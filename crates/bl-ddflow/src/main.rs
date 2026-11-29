@@ -7,7 +7,13 @@
 //!       correctness on the golden networks (C0..C2) and timing on generated networks (C2);
 //!       writes DIR/events.csv, DIR/runs.csv, DIR/summary.md, DIR/summary.json
 //!
-//! Both commands take --sem sum|max (default sum): the cost rule DD computes and is compared with
+//!   lies [NET|DIR...] [--lies N] [--sizes 8,16,32] [--out DIR]
+//!       staged own-link lies as Differential Dataflow input: the sigma1 rule system (ospfag's
+//!       staged batch) is fed to DD as the difference from sigma0 (rules and carried initial values),
+//!       compared with the staged batch values; then the difference is taken back (the lie ends)
+//!       and DD must return to sigma0 exactly; writes DIR/lies.csv and DIR/summary.md
+//!
+//! Every command takes --sem sum|max (default sum): the cost rule DD computes and is compared with
 //! (sum: our solver's sum values; max: its max values, the lower bound LB).
 //!
 //! Events are permanent link changes (`Analyzer::apply_permanent`): failures, restorations, cost
@@ -17,11 +23,12 @@
 
 mod dd;
 
-use ospfag::engine::Analyzer;
+use ospfag::engine::{staged_full_values, staged_system, Analyzer, Fact};
 use ospfag::model::{self, Attr, Change, Network, INF};
 use ospfag::solver::{knuth, DynamicSolver, Rule, Sem};
 use serde_json::json;
 use std::fmt::Write as _;
+use std::collections::HashMap;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Instant;
@@ -956,6 +963,236 @@ fn cmd_bench(args: &[String]) -> Result<(), String> {
     if all_ok { Ok(()) } else { Err("some values differ (see summary.md)".into()) }
 }
 
+// ------------------------------------------------------------------ staged lies
+struct LieRow {
+    net: String,
+    lie: String,
+    removed: usize,
+    added: usize,
+    init_added: usize,
+    dd_s: f64,
+    dd_back_s: f64,
+    ours_s: f64,
+    exact: bool,
+    back_exact: bool,
+}
+
+type Key = (String, Vec<String>, i64);
+
+fn lies_run(name: &str, net: &Network, per: usize) -> (Vec<LieRow>, Vec<String>) {
+    let (name, net) = (name.to_string(), net.clone());
+    timely::execute_directly(move |worker| {
+        let mut ex = Vec::new();
+        let mut a = Analyzer::new(&net, "C2");
+        let att = a.attacker_fact();
+        let cur = a.live_rules();
+        let mut d = dd::Dd::new(worker, max_sem());
+        d.init.insert((att, 0));
+        for r in &cur {
+            d.rules.insert(rec(r));
+        }
+        d.step(worker);
+        d.absorb();
+        let mut names: Vec<String> = a.facts.iter().map(|&f| a.canon(f)).collect();
+        let n0 = names.len();
+        let mut id_of: HashMap<String, u32> = names.iter().enumerate().map(|(i, n)| (n.clone(), i as u32)).collect();
+        let key = |names: &[String], h: u32, body: &[u32], w: i64| -> Key {
+            let mut b: Vec<String> = body.iter().map(|&x| names[x as usize].clone()).collect();
+            b.sort();
+            (names[h as usize].clone(), b, w)
+        };
+        let mut s0: HashMap<Key, Vec<dd::RuleRec>> = HashMap::new();
+        for r in &cur {
+            s0.entry(key(&names, r.1, &r.2, r.3)).or_default().push(rec(r));
+        }
+        let mut next_rid = cur.iter().map(|r| r.0).max().unwrap_or(0) + 1;
+        let sigma0: Vec<i64> = a.solvers[si()].val.clone();
+        let check = |d: &dd::Dd, names: &[String], want: &std::collections::BTreeMap<String, i64>, ex: &mut Vec<String>, what: &str| -> bool {
+            match d.values() {
+                Err(e) => {
+                    ex.push(format!("{what}: DD output is not a function: {e}"));
+                    false
+                }
+                Ok(m) => {
+                    let got: std::collections::BTreeMap<String, i64> = m.iter().map(|(&f, &v)| (names[f as usize].clone(), v)).collect();
+                    if &got != want {
+                        let diff = got.iter().filter(|(k, v)| want.get(*k) != Some(v)).map(|(k, _)| k.clone()).chain(
+                            want.keys().filter(|k| !got.contains_key(*k)).cloned()).take(3).collect::<Vec<_>>();
+                        ex.push(format!("{what}: differs at {diff:?}"));
+                        false
+                    } else {
+                        true
+                    }
+                }
+            }
+        };
+        let base_want: std::collections::BTreeMap<String, i64> =
+            sigma0.iter().enumerate().filter(|(_, v)| **v != INF).map(|(i, &v)| (names[i].clone(), v)).collect();
+        if !check(&d, &names, &base_want, &mut ex, &format!("{name} sigma0")) {
+            return (Vec::new(), ex);
+        }
+        let mut lies = Vec::new();
+        for r in a.ctrl.clone() {
+            if a.value(Fact::Ctrl(r as u32), 0) != INF {
+                for (n, ch) in a.lie_menu(r) {
+                    lies.push((r, n, ch));
+                }
+            }
+        }
+        let step = (lies.len() / per.max(1)).max(1);
+        let mut rows = Vec::new();
+        for (r, lname, ch) in lies.into_iter().step_by(step).take(per) {
+            let sys = staged_system(&a, r, &lname, &ch).expect("controllable");
+            let want = staged_full_values(&a, r, &lname, &ch).expect("controllable")[si()].clone();
+            let map: Vec<u32> = sys
+                .names
+                .iter()
+                .map(|n| {
+                    *id_of.entry(n.clone()).or_insert_with(|| {
+                        names.push(n.clone());
+                        (names.len() - 1) as u32
+                    })
+                })
+                .collect();
+            let mut s1: HashMap<Key, Vec<(u32, Vec<u32>, i64)>> = HashMap::new();
+            for x in &sys.rules {
+                let (h, b) = (map[x.head as usize], x.body.iter().map(|&y| map[y as usize]).collect::<Vec<u32>>());
+                s1.entry(key(&names, h, &b, x.w)).or_default().push((h, b, x.w));
+            }
+            let (mut removed, mut added) = (Vec::new(), Vec::new());
+            for (k, recs) in &s0 {
+                let keep = s1.get(k).map_or(0, |v| v.len());
+                removed.extend(recs.iter().skip(keep).cloned());
+            }
+            for (k, v) in &s1 {
+                let have = s0.get(k).map_or(0, |x| x.len());
+                for (h, b, w) in v.iter().skip(have) {
+                    added.push((next_rid, *h, b.clone(), *w));
+                    next_rid += 1;
+                }
+            }
+            let init_add: Vec<(u32, i64)> = sys.init[si()].iter().map(|&(f, v)| (map[f as usize], v)).filter(|&(f, _)| f != att).collect();
+            let t = Instant::now();
+            for x in &removed {
+                d.rules.remove(x.clone());
+            }
+            for x in &added {
+                d.rules.insert(x.clone());
+            }
+            for &x in &init_add {
+                d.init.insert(x);
+            }
+            d.step(worker);
+            let dd_s = t.elapsed().as_secs_f64();
+            d.absorb();
+            let exact = check(&d, &names, &want, &mut ex, &format!("{name} {lname}"));
+            let t = Instant::now();
+            for x in &added {
+                d.rules.remove(x.clone());
+            }
+            for x in &removed {
+                d.rules.insert(x.clone());
+            }
+            for &x in &init_add {
+                d.init.remove(x);
+            }
+            d.step(worker);
+            let dd_back_s = t.elapsed().as_secs_f64();
+            d.absorb();
+            let back_exact = check(&d, &names, &base_want, &mut ex, &format!("{name} {lname} (lie taken back)"));
+            let t = Instant::now();
+            let _ = a.whatif_lie(r, &lname, &ch, false, false);
+            let ours_s = t.elapsed().as_secs_f64();
+            rows.push(LieRow { net: name.clone(), lie: lname, removed: removed.len(), added: added.len(), init_added: init_add.len(), dd_s,
+                               dd_back_s, ours_s, exact, back_exact });
+        }
+        let _ = n0;
+        (rows, ex)
+    })
+}
+
+fn cmd_lies(args: &[String]) -> Result<(), String> {
+    let per: usize = arg(args, "--lies").and_then(|x| x.parse().ok()).unwrap_or(5);
+    let sizes: Vec<usize> = arg(args, "--sizes")
+        .unwrap_or_else(|| "8,16,32".into())
+        .split(',')
+        .filter(|x| !x.trim().is_empty())
+        .map(|x| x.trim().parse().map_err(|_| format!("bad size {x}")))
+        .collect::<Result<_, _>>()?;
+    let default_out = if max_sem() { "results/bl_ddflow/max/lies" } else { "results/bl_ddflow/lies" };
+    let out = arg(args, "--out").unwrap_or_else(|| default_out.into());
+    std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
+    let mut paths: Vec<String> = Vec::new();
+    let mut i = 0;
+    while i < args.len() {
+        if args[i].starts_with("--") {
+            i += 2;
+            continue;
+        }
+        paths.push(args[i].clone());
+        i += 1;
+    }
+    if paths.is_empty() {
+        paths.push("tests/golden/nets".into());
+    }
+    let mut nets: Vec<(String, Network)> = Vec::new();
+    for f in nets_in(&paths)? {
+        nets.push((stem(&f), model::load(&f)?));
+    }
+    for &a in &sizes {
+        let o = ospfag::generate::Opts { seed: 1, n_access: a, acl_mode: "planted".into(), weak_frac: 0.4, n_sessions: 8, ..Default::default() };
+        nets.push((format!("gen_a{a}_planted_s1"), model::from_value(&ospfag::generate::enterprise(&o)?)?));
+    }
+    let (mut rows, mut ex) = (Vec::new(), Vec::new());
+    for (name, net) in &nets {
+        let (r, e) = lies_run(name, net, per);
+        if !r.is_empty() {
+            eprintln!("{name}: {} lies, exact {}, taken back exactly {}", r.len(), r.iter().filter(|x| x.exact).count(),
+                      r.iter().filter(|x| x.back_exact).count());
+        }
+        rows.extend(r);
+        ex.extend(e);
+    }
+    let mut csv = String::from("network,lie,rules_removed,rules_added,initial_values_added,dd_lie_s,dd_back_s,ours_whatif_s,exact,back_exact\n");
+    for r in &rows {
+        let _ = writeln!(csv, "{},\"{}\",{},{},{},{:.6},{:.6},{:.6},{},{}", r.net, r.lie.replace('"', "'"), r.removed, r.added, r.init_added,
+                         r.dd_s, r.dd_back_s, r.ours_s, r.exact, r.back_exact);
+    }
+    std::fs::write(format!("{out}/lies.csv"), csv).map_err(|e| e.to_string())?;
+    let rule = if max_sem() { "max" } else { "sum" };
+    let ok = rows.iter().filter(|r| r.exact).count();
+    let back = rows.iter().filter(|r| r.back_exact).count();
+    let mut md = String::new();
+    let _ = writeln!(md, "# BL7: staged own-link lies in Differential Dataflow ({rule} rule)\n");
+    let _ = writeln!(md, "Written by `bl-ddflow lies`. For each lie, DD gets the difference between the sigma0 rules and the sigma1 system of \
+                          ospfag's staged batch (rules removed and added, plus the sigma0 privileges carried in as initial values), and must \
+                          give the staged batch values; then the difference is taken back and DD must give sigma0 again. Times in ms; \
+                          *ours* is a full what-if of the lie (`whatif_lie`: routing, reach, rules, both solvers, every goal, undo).\n");
+    let _ = writeln!(md, "{} networks with lies, {} lies: DD equal to the staged batch for {ok}, back to sigma0 exactly for {back}.\n",
+                     rows.iter().map(|r| r.net.as_str()).collect::<std::collections::BTreeSet<_>>().len(), rows.len());
+    let _ = writeln!(md, "| networks | lies | rules removed / added (median) | DD lie (median) | DD back (median) | ours, whole what-if (median) |");
+    let _ = writeln!(md, "|---|---:|---:|---:|---:|---:|");
+    for (label, f) in [("golden", Box::new(|r: &&LieRow| !r.net.starts_with("gen_")) as Box<dyn Fn(&&LieRow) -> bool>),
+                       ("generated", Box::new(|r: &&LieRow| r.net.starts_with("gen_")))] {
+        let rs: Vec<&LieRow> = rows.iter().filter(|r| f(r)).collect();
+        if rs.is_empty() {
+            continue;
+        }
+        let _ = writeln!(md, "| {label} | {} | {:.0} / {:.0} | {} | {} | {} |", rs.len(), med(rs.iter().map(|r| r.removed as f64)),
+                         med(rs.iter().map(|r| r.added as f64)), ms(med(rs.iter().map(|r| r.dd_s))), ms(med(rs.iter().map(|r| r.dd_back_s))),
+                         ms(med(rs.iter().map(|r| r.ours_s))));
+    }
+    if !ex.is_empty() {
+        let _ = writeln!(md, "\n## Differences\n");
+        for e in &ex {
+            let _ = writeln!(md, "- {e}");
+        }
+    }
+    std::fs::write(format!("{out}/summary.md"), &md).map_err(|e| e.to_string())?;
+    println!("{md}");
+    if ok == rows.len() && back == rows.len() && ex.is_empty() { Ok(()) } else { Err("differences found (see summary.md)".into()) }
+}
+
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     if let Some(i) = args.iter().position(|a| a == "--sem") {
@@ -972,6 +1209,7 @@ fn main() {
     let r = match args.first().map(String::as_str) {
         Some("check") => cmd_check(&args[1..]),
         Some("bench") => cmd_bench(&args[1..]),
+        Some("lies") => cmd_lies(&args[1..]),
         _ => Err("usage: bl-ddflow check NET.json|DIR... [--levels L,..] [--events N] [--seed S] [--walk targeted|random] [--no-retract]\n       bl-ddflow bench [--sizes 4,8,16,32,64] [--seeds 3] [--events 40] [--repeat R] [--golden DIR|none] [--golden-events 12] [--out DIR]".into()),
     };
     if let Err(e) = r {
