@@ -1,0 +1,245 @@
+# Validation of inputs/real/*.json (2026-11-29)
+
+## target/release/ospfag.exe validate inputs/real/*.json
+ok   inputs/real/rf-AS1221_planted_s1.json: 104 routers, 151 links, 14 subnets, 40 hosts, 6 goals
+ok   inputs/real/rf-AS1221_planted_s2.json: 104 routers, 151 links, 14 subnets, 40 hosts, 6 goals
+ok   inputs/real/rf-AS1221_policy_s1.json: 104 routers, 151 links, 14 subnets, 40 hosts, 6 goals
+ok   inputs/real/rf-AS1221_policy_s2.json: 104 routers, 151 links, 14 subnets, 40 hosts, 6 goals
+ok   inputs/real/rf-AS1221_random_s1.json: 104 routers, 151 links, 14 subnets, 40 hosts, 6 goals
+ok   inputs/real/rf-AS1221_random_s2.json: 104 routers, 151 links, 14 subnets, 40 hosts, 6 goals
+ok   inputs/real/rf-AS1239_planted_s1.json: 315 routers, 972 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS1239_planted_s2.json: 315 routers, 972 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS1239_policy_s1.json: 315 routers, 972 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS1239_policy_s2.json: 315 routers, 972 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS1239_random_s1.json: 315 routers, 972 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS1239_random_s2.json: 315 routers, 972 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS1755_planted_s1.json: 87 routers, 161 links, 13 subnets, 37 hosts, 6 goals
+ok   inputs/real/rf-AS1755_planted_s2.json: 87 routers, 161 links, 13 subnets, 37 hosts, 6 goals
+ok   inputs/real/rf-AS1755_policy_s1.json: 87 routers, 161 links, 13 subnets, 37 hosts, 6 goals
+ok   inputs/real/rf-AS1755_policy_s2.json: 87 routers, 161 links, 13 subnets, 37 hosts, 6 goals
+ok   inputs/real/rf-AS1755_random_s1.json: 87 routers, 161 links, 13 subnets, 37 hosts, 6 goals
+ok   inputs/real/rf-AS1755_random_s2.json: 87 routers, 161 links, 13 subnets, 37 hosts, 6 goals
+ok   inputs/real/rf-AS3257_planted_s1.json: 161 routers, 328 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS3257_planted_s2.json: 161 routers, 328 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS3257_policy_s1.json: 161 routers, 328 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS3257_policy_s2.json: 161 routers, 328 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS3257_random_s1.json: 161 routers, 328 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS3257_random_s2.json: 161 routers, 328 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/rf-AS3967_planted_s1.json: 79 routers, 147 links, 12 subnets, 34 hosts, 6 goals
+ok   inputs/real/rf-AS3967_planted_s2.json: 79 routers, 147 links, 12 subnets, 34 hosts, 6 goals
+ok   inputs/real/rf-AS3967_policy_s1.json: 79 routers, 147 links, 12 subnets, 34 hosts, 6 goals
+ok   inputs/real/rf-AS3967_policy_s2.json: 79 routers, 147 links, 12 subnets, 34 hosts, 6 goals
+ok   inputs/real/rf-AS3967_random_s1.json: 79 routers, 147 links, 12 subnets, 34 hosts, 6 goals
+ok   inputs/real/rf-AS3967_random_s2.json: 79 routers, 147 links, 12 subnets, 34 hosts, 6 goals
+ok   inputs/real/rf-AS6461_planted_s1.json: 138 routers, 372 links, 18 subnets, 52 hosts, 6 goals
+ok   inputs/real/rf-AS6461_planted_s2.json: 138 routers, 372 links, 18 subnets, 52 hosts, 6 goals
+ok   inputs/real/rf-AS6461_policy_s1.json: 138 routers, 372 links, 18 subnets, 52 hosts, 6 goals
+ok   inputs/real/rf-AS6461_policy_s2.json: 138 routers, 372 links, 18 subnets, 52 hosts, 6 goals
+ok   inputs/real/rf-AS6461_random_s1.json: 138 routers, 372 links, 18 subnets, 52 hosts, 6 goals
+ok   inputs/real/rf-AS6461_random_s2.json: 138 routers, 372 links, 18 subnets, 52 hosts, 6 goals
+ok   inputs/real/zoo-Aarnet_planted_s1.json: 19 routers, 24 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Aarnet_planted_s2.json: 19 routers, 24 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Aarnet_policy_s1.json: 19 routers, 24 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Aarnet_policy_s2.json: 19 routers, 24 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Aarnet_random_s1.json: 19 routers, 24 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Aarnet_random_s2.json: 19 routers, 24 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Abilene_planted_s1.json: 11 routers, 14 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Abilene_planted_s2.json: 11 routers, 14 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Abilene_policy_s1.json: 11 routers, 14 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Abilene_policy_s2.json: 11 routers, 14 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Abilene_random_s1.json: 11 routers, 14 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Abilene_random_s2.json: 11 routers, 14 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-AttMpls_planted_s1.json: 25 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-AttMpls_planted_s2.json: 25 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-AttMpls_policy_s1.json: 25 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-AttMpls_policy_s2.json: 25 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-AttMpls_random_s1.json: 25 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-AttMpls_random_s2.json: 25 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Bellcanada_planted_s1.json: 48 routers, 64 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Bellcanada_planted_s2.json: 48 routers, 64 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Bellcanada_policy_s1.json: 48 routers, 64 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Bellcanada_policy_s2.json: 48 routers, 64 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Bellcanada_random_s1.json: 48 routers, 64 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Bellcanada_random_s2.json: 48 routers, 64 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Cogentco_planted_s1.json: 197 routers, 243 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/zoo-Cogentco_planted_s2.json: 197 routers, 243 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/zoo-Cogentco_policy_s1.json: 197 routers, 243 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/zoo-Cogentco_policy_s2.json: 197 routers, 243 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/zoo-Cogentco_random_s1.json: 197 routers, 243 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/zoo-Cogentco_random_s2.json: 197 routers, 243 links, 20 subnets, 58 hosts, 6 goals
+ok   inputs/real/zoo-Colt_planted_s1.json: 153 routers, 177 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-Colt_planted_s2.json: 153 routers, 177 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-Colt_policy_s1.json: 153 routers, 177 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-Colt_policy_s2.json: 153 routers, 177 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-Colt_random_s1.json: 153 routers, 177 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-Colt_random_s2.json: 153 routers, 177 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-Geant2010_planted_s1.json: 37 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Geant2010_planted_s2.json: 37 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Geant2010_policy_s1.json: 37 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Geant2010_policy_s2.json: 37 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Geant2010_random_s1.json: 37 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-Geant2010_random_s2.json: 37 routers, 56 links, 8 subnets, 22 hosts, 6 goals
+ok   inputs/real/zoo-GtsCe_planted_s1.json: 149 routers, 193 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-GtsCe_planted_s2.json: 149 routers, 193 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-GtsCe_policy_s1.json: 149 routers, 193 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-GtsCe_policy_s2.json: 149 routers, 193 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-GtsCe_random_s1.json: 149 routers, 193 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-GtsCe_random_s2.json: 149 routers, 193 links, 19 subnets, 55 hosts, 6 goals
+ok   inputs/real/zoo-Surfnet_planted_s1.json: 50 routers, 68 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Surfnet_planted_s2.json: 50 routers, 68 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Surfnet_policy_s1.json: 50 routers, 68 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Surfnet_policy_s2.json: 50 routers, 68 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Surfnet_random_s1.json: 50 routers, 68 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Surfnet_random_s2.json: 50 routers, 68 links, 9 subnets, 25 hosts, 6 goals
+ok   inputs/real/zoo-Uninett2010_planted_s1.json: 74 routers, 101 links, 11 subnets, 31 hosts, 6 goals
+ok   inputs/real/zoo-Uninett2010_planted_s2.json: 74 routers, 101 links, 11 subnets, 31 hosts, 6 goals
+ok   inputs/real/zoo-Uninett2010_policy_s1.json: 74 routers, 101 links, 11 subnets, 31 hosts, 6 goals
+ok   inputs/real/zoo-Uninett2010_policy_s2.json: 74 routers, 101 links, 11 subnets, 31 hosts, 6 goals
+ok   inputs/real/zoo-Uninett2010_random_s1.json: 74 routers, 101 links, 11 subnets, 31 hosts, 6 goals
+ok   inputs/real/zoo-Uninett2010_random_s2.json: 74 routers, 101 links, 11 subnets, 31 hosts, 6 goals
+
+## target/ingest/release/ospfag-ingest.exe check inputs/real/*.json
+ok  inputs/real/rf-AS1221_planted_s1.json: 104 routers, 151 links, 14 subnets, 40 hosts, 21 vulns, 12 filters, 4 sessions, 6 goals, 29 controllable routers
+ok  inputs/real/rf-AS1221_planted_s2.json: 104 routers, 151 links, 14 subnets, 40 hosts, 16 vulns, 12 filters, 4 sessions, 6 goals, 34 controllable routers
+ok  inputs/real/rf-AS1221_policy_s1.json: 104 routers, 151 links, 14 subnets, 40 hosts, 21 vulns, 15 filters, 4 sessions, 6 goals, 29 controllable routers
+ok  inputs/real/rf-AS1221_policy_s2.json: 104 routers, 151 links, 14 subnets, 40 hosts, 16 vulns, 15 filters, 4 sessions, 6 goals, 34 controllable routers
+ok  inputs/real/rf-AS1221_random_s1.json: 104 routers, 151 links, 14 subnets, 40 hosts, 21 vulns, 8 filters, 4 sessions, 6 goals, 29 controllable routers
+ok  inputs/real/rf-AS1221_random_s2.json: 104 routers, 151 links, 14 subnets, 40 hosts, 16 vulns, 8 filters, 4 sessions, 6 goals, 34 controllable routers
+ok  inputs/real/rf-AS1239_planted_s1.json: 315 routers, 972 links, 20 subnets, 58 hosts, 31 vulns, 12 filters, 4 sessions, 6 goals, 106 controllable routers
+ok  inputs/real/rf-AS1239_planted_s2.json: 315 routers, 972 links, 20 subnets, 58 hosts, 31 vulns, 12 filters, 4 sessions, 6 goals, 100 controllable routers
+ok  inputs/real/rf-AS1239_policy_s1.json: 315 routers, 972 links, 20 subnets, 58 hosts, 31 vulns, 15 filters, 4 sessions, 6 goals, 106 controllable routers
+ok  inputs/real/rf-AS1239_policy_s2.json: 315 routers, 972 links, 20 subnets, 58 hosts, 31 vulns, 15 filters, 4 sessions, 6 goals, 100 controllable routers
+ok  inputs/real/rf-AS1239_random_s1.json: 315 routers, 972 links, 20 subnets, 58 hosts, 31 vulns, 8 filters, 4 sessions, 6 goals, 106 controllable routers
+ok  inputs/real/rf-AS1239_random_s2.json: 315 routers, 972 links, 20 subnets, 58 hosts, 31 vulns, 8 filters, 4 sessions, 6 goals, 100 controllable routers
+ok  inputs/real/rf-AS1755_planted_s1.json: 87 routers, 161 links, 13 subnets, 37 hosts, 17 vulns, 12 filters, 4 sessions, 6 goals, 23 controllable routers
+ok  inputs/real/rf-AS1755_planted_s2.json: 87 routers, 161 links, 13 subnets, 37 hosts, 20 vulns, 12 filters, 4 sessions, 6 goals, 24 controllable routers
+ok  inputs/real/rf-AS1755_policy_s1.json: 87 routers, 161 links, 13 subnets, 37 hosts, 17 vulns, 15 filters, 4 sessions, 6 goals, 23 controllable routers
+ok  inputs/real/rf-AS1755_policy_s2.json: 87 routers, 161 links, 13 subnets, 37 hosts, 20 vulns, 15 filters, 4 sessions, 6 goals, 24 controllable routers
+ok  inputs/real/rf-AS1755_random_s1.json: 87 routers, 161 links, 13 subnets, 37 hosts, 17 vulns, 8 filters, 4 sessions, 6 goals, 23 controllable routers
+ok  inputs/real/rf-AS1755_random_s2.json: 87 routers, 161 links, 13 subnets, 37 hosts, 20 vulns, 8 filters, 4 sessions, 6 goals, 24 controllable routers
+ok  inputs/real/rf-AS3257_planted_s1.json: 161 routers, 328 links, 20 subnets, 58 hosts, 32 vulns, 12 filters, 4 sessions, 6 goals, 44 controllable routers
+ok  inputs/real/rf-AS3257_planted_s2.json: 161 routers, 328 links, 20 subnets, 58 hosts, 27 vulns, 12 filters, 3 sessions, 6 goals, 54 controllable routers
+ok  inputs/real/rf-AS3257_policy_s1.json: 161 routers, 328 links, 20 subnets, 58 hosts, 32 vulns, 15 filters, 4 sessions, 6 goals, 44 controllable routers
+ok  inputs/real/rf-AS3257_policy_s2.json: 161 routers, 328 links, 20 subnets, 58 hosts, 27 vulns, 15 filters, 3 sessions, 6 goals, 54 controllable routers
+ok  inputs/real/rf-AS3257_random_s1.json: 161 routers, 328 links, 20 subnets, 58 hosts, 32 vulns, 8 filters, 4 sessions, 6 goals, 44 controllable routers
+ok  inputs/real/rf-AS3257_random_s2.json: 161 routers, 328 links, 20 subnets, 58 hosts, 27 vulns, 8 filters, 3 sessions, 6 goals, 54 controllable routers
+ok  inputs/real/rf-AS3967_planted_s1.json: 79 routers, 147 links, 12 subnets, 34 hosts, 19 vulns, 12 filters, 4 sessions, 6 goals, 27 controllable routers
+ok  inputs/real/rf-AS3967_planted_s2.json: 79 routers, 147 links, 12 subnets, 34 hosts, 15 vulns, 12 filters, 4 sessions, 6 goals, 32 controllable routers
+ok  inputs/real/rf-AS3967_policy_s1.json: 79 routers, 147 links, 12 subnets, 34 hosts, 19 vulns, 15 filters, 4 sessions, 6 goals, 27 controllable routers
+ok  inputs/real/rf-AS3967_policy_s2.json: 79 routers, 147 links, 12 subnets, 34 hosts, 15 vulns, 15 filters, 4 sessions, 6 goals, 32 controllable routers
+ok  inputs/real/rf-AS3967_random_s1.json: 79 routers, 147 links, 12 subnets, 34 hosts, 19 vulns, 8 filters, 4 sessions, 6 goals, 27 controllable routers
+ok  inputs/real/rf-AS3967_random_s2.json: 79 routers, 147 links, 12 subnets, 34 hosts, 15 vulns, 8 filters, 4 sessions, 6 goals, 32 controllable routers
+ok  inputs/real/rf-AS6461_planted_s1.json: 138 routers, 372 links, 18 subnets, 52 hosts, 22 vulns, 12 filters, 4 sessions, 6 goals, 43 controllable routers
+ok  inputs/real/rf-AS6461_planted_s2.json: 138 routers, 372 links, 18 subnets, 52 hosts, 22 vulns, 12 filters, 4 sessions, 6 goals, 46 controllable routers
+ok  inputs/real/rf-AS6461_policy_s1.json: 138 routers, 372 links, 18 subnets, 52 hosts, 22 vulns, 15 filters, 4 sessions, 6 goals, 43 controllable routers
+ok  inputs/real/rf-AS6461_policy_s2.json: 138 routers, 372 links, 18 subnets, 52 hosts, 22 vulns, 15 filters, 4 sessions, 6 goals, 46 controllable routers
+ok  inputs/real/rf-AS6461_random_s1.json: 138 routers, 372 links, 18 subnets, 52 hosts, 22 vulns, 8 filters, 4 sessions, 6 goals, 43 controllable routers
+ok  inputs/real/rf-AS6461_random_s2.json: 138 routers, 372 links, 18 subnets, 52 hosts, 22 vulns, 8 filters, 4 sessions, 6 goals, 46 controllable routers
+ok  inputs/real/zoo-Aarnet_planted_s1.json: 19 routers, 24 links, 8 subnets, 22 hosts, 9 vulns, 12 filters, 4 sessions, 6 goals, 4 controllable routers
+ok  inputs/real/zoo-Aarnet_planted_s2.json: 19 routers, 24 links, 8 subnets, 22 hosts, 12 vulns, 12 filters, 4 sessions, 6 goals, 8 controllable routers
+ok  inputs/real/zoo-Aarnet_policy_s1.json: 19 routers, 24 links, 8 subnets, 22 hosts, 9 vulns, 15 filters, 4 sessions, 6 goals, 4 controllable routers
+ok  inputs/real/zoo-Aarnet_policy_s2.json: 19 routers, 24 links, 8 subnets, 22 hosts, 12 vulns, 15 filters, 4 sessions, 6 goals, 8 controllable routers
+ok  inputs/real/zoo-Aarnet_random_s1.json: 19 routers, 24 links, 8 subnets, 22 hosts, 9 vulns, 8 filters, 4 sessions, 6 goals, 4 controllable routers
+ok  inputs/real/zoo-Aarnet_random_s2.json: 19 routers, 24 links, 8 subnets, 22 hosts, 12 vulns, 8 filters, 4 sessions, 6 goals, 8 controllable routers
+ok  inputs/real/zoo-Abilene_planted_s1.json: 11 routers, 14 links, 8 subnets, 22 hosts, 12 vulns, 12 filters, 4 sessions, 6 goals, 5 controllable routers
+ok  inputs/real/zoo-Abilene_planted_s2.json: 11 routers, 14 links, 8 subnets, 22 hosts, 13 vulns, 12 filters, 4 sessions, 6 goals, 6 controllable routers
+ok  inputs/real/zoo-Abilene_policy_s1.json: 11 routers, 14 links, 8 subnets, 22 hosts, 12 vulns, 15 filters, 4 sessions, 6 goals, 5 controllable routers
+ok  inputs/real/zoo-Abilene_policy_s2.json: 11 routers, 14 links, 8 subnets, 22 hosts, 13 vulns, 15 filters, 4 sessions, 6 goals, 6 controllable routers
+ok  inputs/real/zoo-Abilene_random_s1.json: 11 routers, 14 links, 8 subnets, 22 hosts, 12 vulns, 8 filters, 4 sessions, 6 goals, 5 controllable routers
+ok  inputs/real/zoo-Abilene_random_s2.json: 11 routers, 14 links, 8 subnets, 22 hosts, 13 vulns, 8 filters, 4 sessions, 6 goals, 6 controllable routers
+ok  inputs/real/zoo-AttMpls_planted_s1.json: 25 routers, 56 links, 8 subnets, 22 hosts, 16 vulns, 12 filters, 4 sessions, 6 goals, 6 controllable routers
+ok  inputs/real/zoo-AttMpls_planted_s2.json: 25 routers, 56 links, 8 subnets, 22 hosts, 10 vulns, 12 filters, 4 sessions, 6 goals, 8 controllable routers
+ok  inputs/real/zoo-AttMpls_policy_s1.json: 25 routers, 56 links, 8 subnets, 22 hosts, 16 vulns, 15 filters, 4 sessions, 6 goals, 6 controllable routers
+ok  inputs/real/zoo-AttMpls_policy_s2.json: 25 routers, 56 links, 8 subnets, 22 hosts, 10 vulns, 15 filters, 4 sessions, 6 goals, 8 controllable routers
+ok  inputs/real/zoo-AttMpls_random_s1.json: 25 routers, 56 links, 8 subnets, 22 hosts, 16 vulns, 8 filters, 4 sessions, 6 goals, 6 controllable routers
+ok  inputs/real/zoo-AttMpls_random_s2.json: 25 routers, 56 links, 8 subnets, 22 hosts, 10 vulns, 8 filters, 4 sessions, 6 goals, 8 controllable routers
+ok  inputs/real/zoo-Bellcanada_planted_s1.json: 48 routers, 64 links, 9 subnets, 25 hosts, 13 vulns, 12 filters, 4 sessions, 6 goals, 16 controllable routers
+ok  inputs/real/zoo-Bellcanada_planted_s2.json: 48 routers, 64 links, 9 subnets, 25 hosts, 11 vulns, 12 filters, 4 sessions, 6 goals, 18 controllable routers
+ok  inputs/real/zoo-Bellcanada_policy_s1.json: 48 routers, 64 links, 9 subnets, 25 hosts, 13 vulns, 15 filters, 4 sessions, 6 goals, 16 controllable routers
+ok  inputs/real/zoo-Bellcanada_policy_s2.json: 48 routers, 64 links, 9 subnets, 25 hosts, 11 vulns, 15 filters, 4 sessions, 6 goals, 18 controllable routers
+ok  inputs/real/zoo-Bellcanada_random_s1.json: 48 routers, 64 links, 9 subnets, 25 hosts, 13 vulns, 8 filters, 4 sessions, 6 goals, 16 controllable routers
+ok  inputs/real/zoo-Bellcanada_random_s2.json: 48 routers, 64 links, 9 subnets, 25 hosts, 11 vulns, 8 filters, 4 sessions, 6 goals, 18 controllable routers
+ok  inputs/real/zoo-Cogentco_planted_s1.json: 197 routers, 243 links, 20 subnets, 58 hosts, 22 vulns, 12 filters, 4 sessions, 6 goals, 56 controllable routers
+ok  inputs/real/zoo-Cogentco_planted_s2.json: 197 routers, 243 links, 20 subnets, 58 hosts, 27 vulns, 12 filters, 4 sessions, 6 goals, 62 controllable routers
+ok  inputs/real/zoo-Cogentco_policy_s1.json: 197 routers, 243 links, 20 subnets, 58 hosts, 22 vulns, 15 filters, 4 sessions, 6 goals, 56 controllable routers
+ok  inputs/real/zoo-Cogentco_policy_s2.json: 197 routers, 243 links, 20 subnets, 58 hosts, 27 vulns, 15 filters, 4 sessions, 6 goals, 62 controllable routers
+ok  inputs/real/zoo-Cogentco_random_s1.json: 197 routers, 243 links, 20 subnets, 58 hosts, 22 vulns, 8 filters, 4 sessions, 6 goals, 56 controllable routers
+ok  inputs/real/zoo-Cogentco_random_s2.json: 197 routers, 243 links, 20 subnets, 58 hosts, 27 vulns, 8 filters, 4 sessions, 6 goals, 62 controllable routers
+ok  inputs/real/zoo-Colt_planted_s1.json: 153 routers, 177 links, 19 subnets, 55 hosts, 25 vulns, 12 filters, 4 sessions, 6 goals, 50 controllable routers
+ok  inputs/real/zoo-Colt_planted_s2.json: 153 routers, 177 links, 19 subnets, 55 hosts, 24 vulns, 12 filters, 4 sessions, 6 goals, 42 controllable routers
+ok  inputs/real/zoo-Colt_policy_s1.json: 153 routers, 177 links, 19 subnets, 55 hosts, 25 vulns, 15 filters, 4 sessions, 6 goals, 50 controllable routers
+ok  inputs/real/zoo-Colt_policy_s2.json: 153 routers, 177 links, 19 subnets, 55 hosts, 24 vulns, 15 filters, 4 sessions, 6 goals, 42 controllable routers
+ok  inputs/real/zoo-Colt_random_s1.json: 153 routers, 177 links, 19 subnets, 55 hosts, 25 vulns, 8 filters, 4 sessions, 6 goals, 50 controllable routers
+ok  inputs/real/zoo-Colt_random_s2.json: 153 routers, 177 links, 19 subnets, 55 hosts, 24 vulns, 8 filters, 4 sessions, 6 goals, 42 controllable routers
+ok  inputs/real/zoo-Geant2010_planted_s1.json: 37 routers, 56 links, 8 subnets, 22 hosts, 10 vulns, 12 filters, 4 sessions, 6 goals, 15 controllable routers
+ok  inputs/real/zoo-Geant2010_planted_s2.json: 37 routers, 56 links, 8 subnets, 22 hosts, 14 vulns, 12 filters, 4 sessions, 6 goals, 8 controllable routers
+ok  inputs/real/zoo-Geant2010_policy_s1.json: 37 routers, 56 links, 8 subnets, 22 hosts, 10 vulns, 15 filters, 4 sessions, 6 goals, 15 controllable routers
+ok  inputs/real/zoo-Geant2010_policy_s2.json: 37 routers, 56 links, 8 subnets, 22 hosts, 14 vulns, 15 filters, 4 sessions, 6 goals, 8 controllable routers
+ok  inputs/real/zoo-Geant2010_random_s1.json: 37 routers, 56 links, 8 subnets, 22 hosts, 10 vulns, 8 filters, 4 sessions, 6 goals, 15 controllable routers
+ok  inputs/real/zoo-Geant2010_random_s2.json: 37 routers, 56 links, 8 subnets, 22 hosts, 14 vulns, 8 filters, 4 sessions, 6 goals, 8 controllable routers
+ok  inputs/real/zoo-GtsCe_planted_s1.json: 149 routers, 193 links, 19 subnets, 55 hosts, 17 vulns, 12 filters, 4 sessions, 6 goals, 37 controllable routers
+ok  inputs/real/zoo-GtsCe_planted_s2.json: 149 routers, 193 links, 19 subnets, 55 hosts, 29 vulns, 12 filters, 4 sessions, 6 goals, 35 controllable routers
+ok  inputs/real/zoo-GtsCe_policy_s1.json: 149 routers, 193 links, 19 subnets, 55 hosts, 17 vulns, 15 filters, 4 sessions, 6 goals, 37 controllable routers
+ok  inputs/real/zoo-GtsCe_policy_s2.json: 149 routers, 193 links, 19 subnets, 55 hosts, 29 vulns, 15 filters, 4 sessions, 6 goals, 35 controllable routers
+ok  inputs/real/zoo-GtsCe_random_s1.json: 149 routers, 193 links, 19 subnets, 55 hosts, 17 vulns, 8 filters, 4 sessions, 6 goals, 37 controllable routers
+ok  inputs/real/zoo-GtsCe_random_s2.json: 149 routers, 193 links, 19 subnets, 55 hosts, 29 vulns, 8 filters, 4 sessions, 6 goals, 35 controllable routers
+ok  inputs/real/zoo-Surfnet_planted_s1.json: 50 routers, 68 links, 9 subnets, 25 hosts, 13 vulns, 12 filters, 4 sessions, 6 goals, 21 controllable routers
+ok  inputs/real/zoo-Surfnet_planted_s2.json: 50 routers, 68 links, 9 subnets, 25 hosts, 8 vulns, 12 filters, 4 sessions, 6 goals, 12 controllable routers
+ok  inputs/real/zoo-Surfnet_policy_s1.json: 50 routers, 68 links, 9 subnets, 25 hosts, 13 vulns, 15 filters, 4 sessions, 6 goals, 21 controllable routers
+ok  inputs/real/zoo-Surfnet_policy_s2.json: 50 routers, 68 links, 9 subnets, 25 hosts, 8 vulns, 15 filters, 4 sessions, 6 goals, 12 controllable routers
+ok  inputs/real/zoo-Surfnet_random_s1.json: 50 routers, 68 links, 9 subnets, 25 hosts, 13 vulns, 8 filters, 4 sessions, 6 goals, 21 controllable routers
+ok  inputs/real/zoo-Surfnet_random_s2.json: 50 routers, 68 links, 9 subnets, 25 hosts, 8 vulns, 8 filters, 4 sessions, 6 goals, 12 controllable routers
+ok  inputs/real/zoo-Uninett2010_planted_s1.json: 74 routers, 101 links, 11 subnets, 31 hosts, 18 vulns, 12 filters, 4 sessions, 6 goals, 19 controllable routers
+ok  inputs/real/zoo-Uninett2010_planted_s2.json: 74 routers, 101 links, 11 subnets, 31 hosts, 15 vulns, 12 filters, 4 sessions, 6 goals, 24 controllable routers
+ok  inputs/real/zoo-Uninett2010_policy_s1.json: 74 routers, 101 links, 11 subnets, 31 hosts, 18 vulns, 15 filters, 4 sessions, 6 goals, 19 controllable routers
+ok  inputs/real/zoo-Uninett2010_policy_s2.json: 74 routers, 101 links, 11 subnets, 31 hosts, 15 vulns, 15 filters, 4 sessions, 6 goals, 24 controllable routers
+ok  inputs/real/zoo-Uninett2010_random_s1.json: 74 routers, 101 links, 11 subnets, 31 hosts, 18 vulns, 8 filters, 4 sessions, 6 goals, 19 controllable routers
+ok  inputs/real/zoo-Uninett2010_random_s2.json: 74 routers, 101 links, 11 subnets, 31 hosts, 15 vulns, 8 filters, 4 sessions, 6 goals, 24 controllable routers
+96 files checked, 96 valid, 0 invalid
+
+## Python reference src/ospfag/model.py load() on every file
+python reference from_dict: 96 files loaded without error
+
+## Determinism: topology rebuilt into a second directory; SHA-256 of all 97 outputs identical
+
+## target/release/ospfag.exe analyze (wall time; machine also running builds, so timings are indicative)
+Network: Rocketfuel AS1221 seed=1 acl=policy p=epss
+Scenarios tried: 271 own-link lies, 400 prefix lies, 151 link failures (0.653 s)
+  srv1_1: first reached at C0; cost in [6.480, 6.480], plain sum 6.480
+  srv1_2: first reached at C0; cost in [5.978, 5.978], plain sum 5.978
+  srv1_3: first reached at C0; cost in [6.480, 6.480], plain sum 6.480
+  srv2_1: first reached at C0; cost in [5.978, 5.978], plain sum 5.978
+  srv2_2: first reached at C0; cost in [6.480, 6.480], plain sum 6.480
+  srv2_3: first reached at C0; cost in [6.087, 6.087], plain sum 6.087
+
+Network: Rocketfuel AS1239 seed=1 acl=policy p=epss
+Scenarios tried: 2174 own-link lies, 2111 prefix lies, 972 link failures (64.864 s)
+  srv1_1: first reached at C0; cost in [3.402, 3.402], plain sum 3.402
+  srv1_2: not reachable
+  srv1_3: first reached at C0; cost in [3.904, 3.904], plain sum 3.904
+  srv2_1: first reached at C1; cost in [1.927, 2.443], plain sum 2.443
+  srv2_2: not reachable
+  srv2_3: first reached at C0; cost in [3.511, 3.511], plain sum 3.511
+
+Network: Rocketfuel AS1239 seed=1 acl=planted p=epss
+Scenarios tried: 2174 own-link lies, 2111 prefix lies, 972 link failures (222.655 s)
+  srv1_1: first reached at C0; cost in [0.110, 0.110], plain sum 0.110
+  srv1_2: not reachable
+  srv1_3: first reached at C0; cost in [0.503, 0.503], plain sum 0.503
+  srv2_1: first reached at C1; cost in [1.927, 1.927], plain sum 1.927
+  srv2_2: not reachable
+  srv2_3: first reached at C0; cost in [0.110, 0.110], plain sum 0.110
+
+Network: Rocketfuel AS3257 seed=2 acl=planted p=epss
+Scenarios tried: 660 own-link lies, 1072 prefix lies, 328 link failures (7.466 s)
+  srv1_1: first reached at C0; cost in [4.219, 4.219], plain sum 4.219
+  srv1_2: first reached at C0; cost in [4.853, 4.853], plain sum 4.853
+  srv1_3: first reached at C0; cost in [5.364, 5.364], plain sum 5.364
+  srv2_1: first reached at C1; cost in [2.212, 2.212], plain sum 2.985
+  srv2_2: first reached at C1; cost in [2.212, 2.212], plain sum 2.985
+  srv2_3: first reached at C0; cost in [1.276, 1.276], plain sum 1.276
+
+rf-AS1239_policy_s1 exit=0 wall=65.36s
+rf-AS1239_planted_s1 exit=0 wall=222.95s
+rf-AS3257_planted_s2 exit=0 wall=7.71s
+rf-AS1221_policy_s1 exit=0 wall=0.91s
