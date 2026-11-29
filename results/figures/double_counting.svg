@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">
+<rect x="0.0" y="0.0" width="640.0" height="380.0" rx="0" fill="#ffffff" fill-opacity="1"></rect>
+<text x="8.0" y="16.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1b" text-anchor="start" font-weight="bold">How far the plain sum under-states attack probability (C3; 710 of 1847 goals have no error)</text>
+<line x1="62.0" y1="336.0" x2="626.0" y2="336.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="339.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">0</text>
+<line x1="62.0" y1="234.0" x2="626.0" y2="234.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="237.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">500</text>
+<line x1="62.0" y1="132.0" x2="626.0" y2="132.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="135.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">1000</text>
+<line x1="62.0" y1="30.0" x2="626.0" y2="30.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="33.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">1500</text>
+<line x1="62.0" y1="30.0" x2="62.0" y2="336.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="62.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">1</text>
+<line x1="196.5" y1="30.0" x2="196.5" y2="336.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="196.5" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">3</text>
+<line x1="344.0" y1="30.0" x2="344.0" y2="336.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="344.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">10</text>
+<line x1="478.5" y1="30.0" x2="478.5" y2="336.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="478.5" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">30</text>
+<line x1="626.0" y1="30.0" x2="626.0" y2="336.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="626.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">100</text>
+<line x1="62.0" y1="336.0" x2="626.0" y2="336.0" stroke="#c9c8c1" stroke-width="1"/>
+<line x1="62.0" y1="30.0" x2="62.0" y2="336.0" stroke="#c9c8c1" stroke-width="1"/>
+<text x="344.0" y="370.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle">pay-once probability / plain-sum probability (log scale; 1 = no error)</text>
+<text x="14.0" y="183.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle" transform="rotate(-90 14.0 183.0)">goals</text>
+<rect x="63.0" y="121.6" width="16.8" height="214.4" rx="2" fill="#2a78d6" fill-opacity="1"><title>1.00 to 1.17: 1051 goals</title></rect>
+<rect x="81.8" y="321.1" width="16.8" height="14.9" rx="2" fill="#2a78d6" fill-opacity="1"><title>1.17 to 1.36: 73 goals</title></rect>
+<rect x="100.6" y="325.2" width="16.8" height="10.8" rx="2" fill="#2a78d6" fill-opacity="1"><title>1.36 to 1.58: 53 goals</title></rect>
+<rect x="119.4" y="327.4" width="16.8" height="8.6" rx="2" fill="#2a78d6" fill-opacity="1"><title>1.58 to 1.85: 42 goals</title></rect>
+<rect x="138.2" y="278.9" width="16.8" height="57.1" rx="2" fill="#2a78d6" fill-opacity="1"><title>1.85 to 2.15: 280 goals</title></rect>
+<rect x="157.0" y="327.4" width="16.8" height="8.6" rx="2" fill="#2a78d6" fill-opacity="1"><title>2.15 to 2.51: 42 goals</title></rect>
+<rect x="175.8" y="328.5" width="16.8" height="7.5" rx="2" fill="#2a78d6" fill-opacity="1"><title>2.51 to 2.93: 37 goals</title></rect>
+<rect x="194.6" y="333.8" width="16.8" height="2.2" rx="2" fill="#2a78d6" fill-opacity="1"><title>2.93 to 3.41: 11 goals</title></rect>
+<rect x="213.4" y="312.9" width="16.8" height="23.1" rx="2" fill="#2a78d6" fill-opacity="1"><title>3.41 to 3.98: 113 goals</title></rect>
+<rect x="232.2" y="325.0" width="16.8" height="11.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>3.98 to 4.64: 54 goals</title></rect>
+<rect x="251.0" y="328.9" width="16.8" height="7.1" rx="2" fill="#2a78d6" fill-opacity="1"><title>4.64 to 5.41: 35 goals</title></rect>
+<rect x="269.8" y="334.0" width="16.8" height="2.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>5.41 to 6.31: 10 goals</title></rect>
+<rect x="288.6" y="333.1" width="16.8" height="2.9" rx="2" fill="#2a78d6" fill-opacity="1"><title>6.31 to 7.36: 14 goals</title></rect>
+<rect x="307.4" y="332.7" width="16.8" height="3.3" rx="2" fill="#2a78d6" fill-opacity="1"><title>7.36 to 8.58: 16 goals</title></rect>
+<rect x="326.2" y="335.6" width="16.8" height="0.4" rx="2" fill="#2a78d6" fill-opacity="1"><title>8.58 to 10.00: 2 goals</title></rect>
+<rect x="401.4" y="334.8" width="16.8" height="1.2" rx="2" fill="#2a78d6" fill-opacity="1"><title>15.85 to 18.48: 6 goals</title></rect>
+<rect x="457.8" y="334.4" width="16.8" height="1.6" rx="2" fill="#2a78d6" fill-opacity="1"><title>25.12 to 29.29: 8 goals</title></rect>
+</svg>
