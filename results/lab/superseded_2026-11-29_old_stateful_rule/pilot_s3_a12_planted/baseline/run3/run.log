@@ -1,0 +1,20 @@
+01:00:14 === pilot_s3_a12_planted.json scenario=baseline run=3 ports=16 tries=3 conntrack=Model
+01:00:17 created 57 networks (plain bridge, no NAT, no host address)
+01:00:33 started 22 routers and sidecars
+01:00:37 started 16 probe hosts
+01:00:44 FRR configured, filters installed
+01:00:45   [build] poll 1 t=0.8s routers not Full/expected: 22 stable polls: 0
+01:00:53   [build] poll 5 t=8.8s routers not Full/expected: 22 stable polls: 0
+01:01:01   [build] poll 9 t=16.8s routers not Full/expected: 0 stable polls: 1
+01:01:03   [build] poll 10 t=18.8s routers not Full/expected: 0 stable polls: 0
+01:01:05   [build] poll 11 t=20.8s routers not Full/expected: 0 stable polls: 1
+01:01:07   [build] poll 12 t=22.8s routers not Full/expected: 0 stable polls: 2
+01:01:11   [build] poll 14 t=26.8s routers not Full/expected: 0 stable polls: 1
+01:01:13   [build] poll 15 t=28.8s routers not Full/expected: 0 stable polls: 2
+01:01:15   [build] poll 16 t=30.8s routers not Full/expected: 0 stable polls: 3
+01:01:15 converged (build) after 30.8 s, 16 polls
+01:01:18 docker stats: {"router":{"count":22,"mean_mib":18.76,"max_mib":19.52,"total_mib":412.7},"sidecar":{"count":22,"mean_mib":0.27,"max_mib":0.34,"total_mib":5.9},"probe":{"count":16,"mean_mib":0.55,"max_mib":0.63,"total_mib":8.7}}
+01:03:54 probed 1296 (src, dst, port) checks x 16 source ports in 155.8 s
+01:04:06 captured 4 sessions on 22 routers in 12.0 s
+01:04:10 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 236.5 s
+01:04:36 teardown: removed 60 containers, 57 networks
