@@ -1,0 +1,13 @@
+[package]
+name = "bl-mulval"
+version = "0.1.0"
+edition = "2024"
+description = "Baseline BL2: export ospfag networks to MulVAL facts, run MulVAL (Docker), compare goal sets and times"
+
+[dependencies]
+ospfag = { path = "../ospfag" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[[bin]]
+name = "bl-mulval"
+path = "src/main.rs"
