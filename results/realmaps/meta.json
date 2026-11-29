@@ -1,0 +1,19 @@
+{
+  "machine": {
+    "date_utc": "2026-11-29T03:10:07Z",
+    "os": "windows",
+    "arch": "x86_64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threads": 12,
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "build": "release",
+    "single_threaded": true
+  },
+  "params": {
+    "inputs": "D:\\DAA-Research\\project\\crates\\experiments\\..\\..\\inputs\\real",
+    "files": 96,
+    "events": 20,
+    "full": 4,
+    "only": ""
+  }
+}
