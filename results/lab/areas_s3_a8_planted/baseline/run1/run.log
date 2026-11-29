@@ -1,0 +1,18 @@
+13:03:30 === areas_s3_a8_planted.json scenario=baseline run=1 ports=16 tries=3 conntrack=strict model=per-connection
+13:03:42 created 43 networks (plain bridge, no NAT, no host address)
+13:04:05 started 17 routers and sidecars
+13:04:12 started 12 probe hosts
+13:04:19 routers configured, filters installed
+13:04:20   [build] poll 1 t=0.9s routers not Full/expected: 17 stable polls: 0
+13:04:28   [build] poll 5 t=8.9s routers not Full/expected: 17 stable polls: 0
+13:04:38   [build] poll 10 t=18.9s routers not Full/expected: 0 stable polls: 0
+13:04:42   [build] poll 12 t=22.8s routers not Full/expected: 0 stable polls: 1
+13:04:46   [build] poll 14 t=27.0s routers not Full/expected: 0 stable polls: 1
+13:04:48   [build] poll 15 t=28.9s routers not Full/expected: 0 stable polls: 2
+13:04:50   [build] poll 16 t=30.9s routers not Full/expected: 0 stable polls: 3
+13:04:50 converged (build) after 30.9 s, 16 polls
+13:06:48 probed 756 (src, dst, port) checks x 16 source ports in 117.7 s
+13:07:04 captured 4 sessions on 17 routers in 16.0 s
+13:07:11 phase 1 (baseline): 0 differences
+13:07:11 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 221.6 s
+13:07:40 teardown: removed 46 containers, 43 networks
