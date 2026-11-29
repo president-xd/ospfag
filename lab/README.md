@@ -9,7 +9,8 @@ sides use the same files, events and ports.
 
 It replaced the Python lab (deleted on 2026-11-29 with the rest of the Python version) feature for feature and adds:
 identity answers (every listener answers with its own name and the probe records who answered),
-stateful routers (conntrack) and prefix-lie scenarios. The Python lab's last results are kept
+stateful routers (conntrack), prefix-lie scenarios, networks with several OSPF areas, and a real
+exploit with a pivot (`ospfag-lab exploit`, below). The Python lab's last results are kept
 under `results/lab/python_lab/`.
 
 ## Build
@@ -91,7 +92,12 @@ exactly the objects whose name starts with `ospfag-lab-` (other tools of the pro
   `rp_filter=0` (the model has no reverse-path filter, and asymmetric costs give asymmetric paths);
   stateful routers also get `--sysctl net.netfilter.nf_conntrack_tcp_loose=0`. Interface names are
   found inside the container from the addresses (`ip -j addr`), never from eth order. Docker's
-  default route is deleted. `frr.conf`: router-id `1.0.x.y`, every interface `ip ospf area 0`;
+  default route is deleted. `frr.conf`: router-id `1.0.x.y`, every interface in its OSPF area
+  (`ip ospf area N`: the link's area, the subnet's area; area 0 in a single-area network). With
+  several areas, a dummy interface `mgmt0` holds the router's management address (its router id
+  as a /32) in its home area (its lowest area), advertised as a passive stub, because the model
+  routes management traffic to a router's own addresses in its home area; in a single-area
+  network the management address is the interface facing the source, as before;
   link interfaces `ip ospf network point-to-point` and `ip ospf cost <this router's own outgoing
   cost>` (`cost_ab` on `a`, `cost_ba` on `b`); subnet interfaces `ip ospf passive`. Default OSPF
   timers. The configuration is pushed with `vtysh -f /etc/frr/frr.conf` after start (polled until
@@ -401,6 +407,83 @@ client in A7's own subnet). The same holds with BIRD routers and in the mixed ne
 mixed pilot A7 is a BIRD router, so the lie is a BIRD stub advertisement read by FRR neighbours).
 Memory: `lab/LIMITS.md`.
 
+### Several OSPF areas (`inputs/lab/areas_s3_a8_planted.json`, 17 routers, 31 links, 12 subnets, 3 areas)
+
+Generated with `ospfag generate --seed 3 --access 8 --acl-mode planted --areas`: the core, the edge
+and the data centres are the backbone (area 0); distribution router D1 heads area 1 and D2 area 2,
+and since every access router is dual-homed to both, D1 and D2 are border routers of areas 0, 1
+and 2. Routes are compared per subnet (`subnet_routes` of the prediction), because a router's
+subnets can be in different areas. Lies: `prefix A5 dc1` (an access router inside area 1 hijacks a
+backbone subnet: its halves reach the other areas only as summaries of the border routers) and
+`prefix D1 office7` (a border router hijacks a subnet of area 2 from its home area, the backbone).
+One run per scenario and implementation, from a fresh lab each.
+
+| scenario | runs (frr / bird / mixed) | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | differences per run |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 1 / 1 / 1 | 192/192 | 660/660 | 660/660 | 760/760 | 96/96 | 4/4 | 4/4 | - | 0 |
+| cost D2 A1 5 | 1 / 1 / 1 | 192/192 | 660/660 | 660/660 | 760/760 | 96/96 | 4/4 | 4/4 | - | 0 |
+| fail A1 D1 | 1 / 1 / 1 | 192/192 | 660/660 | 660/660 | 760/760 | 96/96 | 4/4 | 4/4 | - | 0 |
+| fail D1 C2 | 1 / 1 / 1 | 192/192 | 660/660 | 660/660 | 760/760 | 96/96 | 4/4 | 4/4 | - | 0 |
+| withdraw D2 C4 | 1 / 1 / 1 | 192/192 | 660/660 | 660/660 | 760/760 | 96/96 | 4/4 | 4/4 | - | 0 |
+| prefix A5 dc1 | 1 / 1 / 1 | 224/224 | 660/660 | 660/660 | 760/760 | 96/96 | 4/4 | 4/4 | 59/59 | 0 |
+| prefix D1 office7 | 1 / 1 / 1 | 224/224 | 660/660 | 660/660 | 760/760 | 96/96 | 4/4 | 4/4 | 55/55 | 0 |
+| prefix A5 dc1; retreat | 1 / 1 / 1 | 416/416 | 1320/1320 | 1320/1320 | 1520/1520 | 192/192 | 8/8 | 8/8 | 59/59 | 0 |
+
+24 runs, 64,959 checks, 0 differences; the checks of a scenario are the same with FRR, BIRD and
+the mixed network.
+
+### The multi-area network where Batfish differs (`inputs/lab/gen_a4_planted_s1_areas.json`, 11 routers)
+
+The 4-access multi-area network of the Batfish corpus (`results/bl_batfish/nets/`), on which
+Batfish disagrees with the model (it passes no route of area 1 into area 2 through the border
+routers, and reaches a border router over a costlier path; see `baselines/batfish/README.md`).
+Run on real routers with the scenarios where Batfish differs most:
+
+| scenario | runs (frr / bird) | routes | reach ok | reach must | answers | mgmt | session ok | on-path | differences per run |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline | 1 / 1 | 80/80 | 280/280 | 280/280 | 308/308 | 24/24 | 4/4 | 4/4 | 0 |
+| fail A3 D2 | 1 / 1 | 80/80 | 280/280 | 280/280 | 308/308 | 24/24 | 4/4 | 4/4 | 0 |
+| cost A1 D1 1 | 1 / 1 | 80/80 | 280/280 | 280/280 | 308/308 | 24/24 | 4/4 | 4/4 | 0 |
+
+6 runs, 5,880 checks, 0 differences: FRR and BIRD route as the model does (for example A1 in area 2
+reaches office2 in area 1 through border router D2), so the difference is Batfish's.
+
+### A real exploit and a pivot (`ospfag-lab exploit`)
+
+`ospfag-lab exploit NET.json [--router-impl frr|bird|mixed]` builds the lab and converges as
+`run` does, then starts the Docker official image `httpd:2.4.49` (Apache httpd 2.4.49, CVE-2021-41773:
+path traversal to code execution with mod_cgid; in CISA KEV) at `.20` of the subnet of the host
+whose http service has that CVE (or names Apache httpd 2.4.49), configured as in the public
+reproductions (mod_cgid loaded, the root directory not denied), with its default route via the
+subnet's router. Then:
+
+1. from every other subnet's probe, the published exploit request
+   (`POST /cgi-bin/.%2e/.%2e/.%2e/.%2e/bin/sh` with a shell script as the body); it works when the
+   server runs the script and returns its output;
+2. from inside the compromised server, through the exploit, a TCP connection (bash `/dev/tcp`)
+   to every other subnet's probe on every service port; it works when the probe's name comes back.
+
+Each outcome is compared with the model's two-direction reach: source subnet to the server's
+subnet on http for step 1, the server's subnet to the destination subnet and service for step 2.
+`inputs/versions_example_cves.json` (its CVEs picked by `ospfag-ingest versions`; web1 is Apache
+httpd 2.4.49 in the DMZ), results in `results/lab/versions_example_cves/exploit_<impl>/summary.json`:
+
+| implementation | checks | agree | worked in the lab |
+|---|---|---|---|
+| frr | 42 | 42 | 12 |
+| bird | 42 | 42 | 12 |
+| mixed | 42 | 42 | 12 |
+
+The exploit works from inet (the attacker's start), dc1 and dc2, and fails from the four offices:
+the edge router E1, which serves the DMZ, drops DMZ to OFFICE for every service, which includes the
+server's replies (the predicted "no" cases time out). From the compromised server the attacker
+reaches the data centres only on http and db (C1 drops DMZ to DC login, ssh and smb), every service
+in inet, and no office (the same E1 rule), exactly as predicted. What a lab cannot give is the success probability of an
+exploit: one run is one try of one exploit against one build, so p stays an input (EPSS or CVSS).
+The first runs of this command failed every exploit because the configuration edit missed the
+tab-indented `LoadModule cgid_module` line of the image (Apache then served `/bin/sh` as a file);
+fixed and rerun, and only the rerun is kept.
+
 ## Done-when evidence (2026-11-29, rerun with the fixed core)
 
 * 127 runs (`results/lab/*/*/run*/summary.json`): 126 measured runs (42 FRR, 42 BIRD, 42 mixed)
@@ -414,6 +497,12 @@ Memory: `lab/LIMITS.md`.
   stable during every observation.
 * Every scenario ran 3 times from a fresh lab per implementation; `repeats.json` says identical for
   all of them.
+* Several OSPF areas (added later the same day, with the multi-area core): 30 more runs, one per
+  scenario and implementation (24 on the 3-area network with FRR, BIRD and mixed, 6 on the Batfish
+  corpus network with FRR and BIRD), 70,839 checks, 0 differences. With them the lab has 156
+  measured runs and 243,873 checks, all equal.
+* The real exploit (`ospfag-lab exploit`): 3 runs (FRR, BIRD, mixed), 42 checks each, all equal;
+  12 exploit or pivot steps worked in each run, and every one the model predicted as blocked failed.
 * The two stateful findings of the first set of runs (old model) are fixed in the core and recorded
   in `results/lab/model_bugs.md`; the runs that found them are in
   `results/lab/superseded_2026-11-29_old_stateful_rule/`.
