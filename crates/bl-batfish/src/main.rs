@@ -303,7 +303,14 @@ fn cmd_run(args: &[String]) -> Result<(), String> {
         std::fs::write(out.join("logs").join(format!("{}.log", case.name)),
                        [r.stdout.as_slice(), r.stderr.as_slice()].concat()).map_err(|e| e.to_string())?;
         if !r.status.success() {
-            return Err(format!("{}: adapter failed (see results/bl_batfish/logs/{}.log)", case.name, case.name));
+            // a Batfish failure on one network (for example its own data-plane computation failing)
+            // is recorded in the report and the other networks are still checked
+            let last = String::from_utf8_lossy(&r.stderr).lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("").to_string();
+            let msg = format!("{}: Batfish failed, network not compared (see results/bl_batfish/logs/{}.log): {}", case.name, case.name, last.trim());
+            println!("{msg}");
+            log.push_str(&msg);
+            log.push('\n');
+            continue;
         }
         let raw: Value = serde_json::from_str(&std::fs::read_to_string(&raw_path).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
