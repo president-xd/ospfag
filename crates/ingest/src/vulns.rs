@@ -109,10 +109,38 @@ struct Node {
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 struct CpeMatch {
     #[serde(default)]
     vulnerable: bool,
     criteria: String,
+    #[serde(default)]
+    version_start_including: Option<String>,
+    #[serde(default)]
+    version_start_excluding: Option<String>,
+    #[serde(default)]
+    version_end_including: Option<String>,
+    #[serde(default)]
+    version_end_excluding: Option<String>,
+}
+
+impl CpeMatch {
+    /// (vendor:product, the version range) of a vulnerable CPE entry, in the form `versions` reads:
+    /// an exact version (the CPE version, with its update part such as "p2" appended), or bounds.
+    fn range(&self) -> Option<(String, Value)> {
+        let parts: Vec<&str> = self.criteria.split(':').collect();
+        if parts.len() < 7 {
+            return None;
+        }
+        let vp = format!("{}:{}", parts[3], parts[4]);
+        let mut exact = parts[5].to_string();
+        if !["*", "-", ""].contains(&parts[6]) && exact != "*" && exact != "-" {
+            exact += parts[6];
+        }
+        Some((vp.clone(), json!({"cpe": vp, "version": exact,
+            "start_including": self.version_start_including, "start_excluding": self.version_start_excluding,
+            "end_including": self.version_end_including, "end_excluding": self.version_end_excluding})))
+    }
 }
 
 // ------------------------------------------------------------------ product rules
@@ -350,6 +378,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     let mut matched: BTreeMap<&str, usize> = BTreeMap::new();
     let mut rejected: BTreeMap<&str, [usize; 5]> = BTreeMap::new();
     let mut nvd_inputs = Vec::new();
+    let mut versions: BTreeMap<&str, Vec<Value>> = BTreeMap::new();
     let mut nvd_keys: Vec<String> = man.entries.iter().filter(|e| e.source == "nvd" && !e.key.ends_with(".meta")).map(|e| e.key.clone()).collect();
     nvd_keys.sort();
     nvd_keys.dedup();
@@ -413,6 +442,19 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 weight(es).map_err(|x| format!("{}: EPSS {x}", c.id))?;
                 weight(p_cvss).map_err(|x| format!("{}: CVSS {x}", c.id))?;
                 let kev_date = kev.map.get(&c.id).cloned();
+                // version ranges of the vulnerable CPE entries of the matched product (every vulnerable
+                // entry when the rule names no CPE)
+                let mut ranges: Vec<Value> = Vec::new();
+                for m in c.configurations.iter().flat_map(|cf| &cf.nodes).flat_map(|nd| &nd.cpe_match).filter(|m| m.vulnerable) {
+                    if let Some((vp, r)) = m.range() {
+                        let (v, p) = vp.split_once(':').unwrap();
+                        if (rule.cpe.is_empty() || rule.cpe.iter().any(|(pv, pp)| glob(pv, v) && glob(pp, p))) && !ranges.contains(&r) {
+                            ranges.push(r);
+                        }
+                    }
+                }
+                versions.entry(rule.service).or_default().push(json!({"id": c.id, "product": rule.product, "in_kev": kev_date.is_some(),
+                    "p": {"epss": es, "cvss": p_cvss}, "ranges": ranges}));
                 let entry = json!({
                     "id": c.id,
                     "product": rule.product,
@@ -508,5 +550,19 @@ pub fn run(args: &[String]) -> Result<(), String> {
     let out = root.join("data").join("vuln_catalog.json");
     write_file(&out, &json_bytes(&cat))?;
     println!("wrote data/vuln_catalog.json");
+    // every eligible CVE with its NVD version ranges, for `ospfag-ingest versions`
+    let mut by_svc = Map::new();
+    for (svc, mut list) in versions {
+        list.sort_by(|a, b| a["id"].as_str().cmp(&b["id"].as_str()));
+        by_svc.insert(svc.to_string(), Value::Array(list));
+    }
+    let ver = json!({
+        "description": "Every eligible CVE of each host service (the filters of vuln_catalog.json) with the version ranges of its vulnerable NVD CPE entries for the matched product. Read by `ospfag-ingest versions`, which gives a service with a known product and version the best eligible CVE whose ranges include that version.",
+        "inputs": cat["inputs"].clone(),
+        "filters": FILTERS,
+        "services": by_svc,
+    });
+    write_file(&root.join("data").join("vuln_versions.json"), &json_bytes(&ver))?;
+    println!("wrote data/vuln_versions.json");
     Ok(())
 }
