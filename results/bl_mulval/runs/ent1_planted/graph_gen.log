@@ -1,0 +1,8 @@
+Goal:
+ execCode(srv1_1,_h323)
+ execCode(srv1_2,_h323)
+ execCode(srv1_3,_h323)
+ execCode(srv2_1,_h323)
+ execCode(srv2_2,_h323)
+ execCode(srv2_3,_h323)
+No attack paths found.
