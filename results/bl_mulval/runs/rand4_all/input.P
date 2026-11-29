@@ -1,0 +1,44 @@
+/* MulVAL input exported by bl-mulval at level C0 from: random-4 */
+attackerLocated('h1_1').
+attackGoal(execCode('h0_0', _)).
+attackGoal(execCode('h1_0', _)).
+attackGoal(execCode('h2_0', _)).
+attackGoal(execCode('h2_1', _)).
+attackGoal(execCode('h3_0', _)).
+networkServiceInfo('h1_0', 'login', tcp, 23, root).
+networkServiceInfo('h1_1', 'ssh', tcp, 22, root).
+networkServiceInfo('h1_1', 'login', tcp, 23, root).
+networkServiceInfo('h2_1', 'login', tcp, 23, root).
+networkServiceInfo('h3_0', 'ssh', tcp, 22, root).
+vulExists('h1_0', 'V10login', 'login').
+vulExists('h1_1', 'V11login', 'login').
+vulExists('h1_1', 'V11ssh', 'ssh').
+vulExists('h3_0', 'V30ssh', 'ssh').
+vulProperty('V10login', remoteExploit, privEscalation).
+vulProperty('V11login', remoteExploit, privEscalation).
+vulProperty('V11ssh', remoteExploit, privEscalation).
+vulProperty('V30ssh', remoteExploit, privEscalation).
+hacl('h0_0', 'h1_0', tcp, 23).
+hacl('h0_0', 'h1_1', tcp, 22).
+hacl('h0_0', 'h1_1', tcp, 23).
+hacl('h0_0', 'h2_1', tcp, 23).
+hacl('h0_0', 'h3_0', tcp, 22).
+hacl('h1_0', 'h1_1', tcp, 22).
+hacl('h1_0', 'h1_1', tcp, 23).
+hacl('h1_0', 'h2_1', tcp, 23).
+hacl('h1_0', 'h3_0', tcp, 22).
+hacl('h1_1', 'h1_0', tcp, 23).
+hacl('h1_1', 'h2_1', tcp, 23).
+hacl('h1_1', 'h3_0', tcp, 22).
+hacl('h2_0', 'h1_0', tcp, 23).
+hacl('h2_0', 'h1_1', tcp, 22).
+hacl('h2_0', 'h1_1', tcp, 23).
+hacl('h2_0', 'h3_0', tcp, 22).
+hacl('h2_1', 'h1_0', tcp, 23).
+hacl('h2_1', 'h1_1', tcp, 22).
+hacl('h2_1', 'h1_1', tcp, 23).
+hacl('h2_1', 'h3_0', tcp, 22).
+hacl('h3_0', 'h1_0', tcp, 23).
+hacl('h3_0', 'h1_1', tcp, 22).
+hacl('h3_0', 'h1_1', tcp, 23).
+hacl('h3_0', 'h2_1', tcp, 23).
