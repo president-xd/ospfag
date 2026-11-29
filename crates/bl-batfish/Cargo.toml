@@ -1,0 +1,12 @@
+[package]
+name = "bl-batfish"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ospfag = { path = "../ospfag" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[[bin]]
+name = "bl-batfish"
+path = "src/main.rs"
