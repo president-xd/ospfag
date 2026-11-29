@@ -1,0 +1,363 @@
+# Real router lab (Part L): `ospfag-lab`
+
+`ospfag-lab` (crate `crates/lab`) builds the network of an ospfag network file out of real
+FRRouting routers in Docker, observes what the real network does, and compares it with the
+predictions of the core library (`ospfag::predict::predict`, the same JSON as
+`ospfag predict NET --change SPEC --out F`). It never changes the prediction code; it only reads
+the model's network loader, change parser and service-port table (`ospfag::model`), so that both
+sides use the same files, events and ports.
+
+It replaced the Python lab (deleted on 2026-11-29 with the rest of the Python version) feature for feature and adds:
+identity answers (every listener answers with its own name and the probe records who answered),
+stateful routers (conntrack) and prefix-lie scenarios. The Python lab's last results are kept
+under `results/lab/python_lab/`.
+
+## Build
+
+```
+# from D:\DAA-Research\project (PowerShell: $env:CARGO_TARGET_DIR = "target/lab")
+CARGO_TARGET_DIR=target/lab cargo build --release -p ospfag-lab
+```
+
+`build.rs` also builds the probe agent (`crates/lab/agent`, no dependencies) as a static
+`x86_64-unknown-linux-musl` binary with `rust-lld` and embeds it in the driver; the driver copies
+it into every netshoot container. This needs the musl standard library
+(`rustup target add x86_64-unknown-linux-musl`, already installed here) and nothing else; the
+agent is built with `--offline`.
+
+## Images (pinned, already pulled; nothing else is downloaded)
+
+| image | use |
+|---|---|
+| `quay.io/frrouting/frr:10.4.1` | routers (zebra, mgmtd, ospfd, staticd) |
+| `nicolaka/netshoot:v0.14` | probe hosts and router sidecars (iptables 1.8.11 nft, tcpdump, ss; runs the agent) |
+
+## How to run
+
+From `D:\DAA-Research\project`, Docker Desktop running. Everything in `results/lab/` (about 75
+minutes): `sh lab/run_all.sh` (Git Bash). Single commands:
+
+```
+target\lab\release\ospfag-lab.exe run inputs\worked_example_ii.json --runs 3 --scenario baseline --scenario "cost R1 R3 1" --scenario "fail R2 R3" --scenario "withdraw R1 R2" --scenario "prefix R1 dc" --scenario "prefix R1 office"
+target\lab\release\ospfag-lab.exe run inputs\lab\stateful_example.json --runs 3 --scenario baseline --scenario "cost R1 R4 20" --scenario "cost R1 R2 1"
+target\lab\release\ospfag-lab.exe run inputs\worked_example_ii.json --runs 1 --internal
+target\release\ospfag.exe generate --seed 3 --access 12 --acl-mode planted -o inputs\lab\pilot_s3_a12_planted.json
+target\lab\release\ospfag-lab.exe run inputs\lab\pilot_s3_a12_planted.json --runs 3 --stats --scenario baseline --scenario "prefix A7 dc2"
+
+target\lab\release\ospfag-lab.exe teardown       # removes every ospfag-lab- container and network
+target\lab\release\ospfag-lab.exe stats          # docker stats of a running lab (after run --keep)
+target\lab\release\ospfag-lab.exe table NET_STEM # rewrite results/lab/<NET_STEM>/table.md
+```
+
+Options of `run`: `--scenario SPEC` (repeatable; `baseline` or a change in the model's syntax:
+`cost A B N`, `fail A B`, `withdraw A B`, `prefix R S`), `--runs K` (fresh lab per run, default 3),
+`--ports N` source ports per check (16), `--tries T` per source port (3), `--timeout S` per TCP
+connect and per answer read (3 s), `--stats` (docker stats after convergence), `--keep` (leave the
+lab up), `--internal` (Docker `--internal` networks; only to reproduce why they cannot be used),
+`--conntrack strict|replies-only` (stateful routers, see below; default `strict`), `--results DIR`
+(default `results/lab`). Every scenario is checked with the model's parser before anything is
+built. `run` and `teardown` hold an exclusive lock (`%TEMP%\ospfag-lab.lock`): one lab at a time.
+
+Each run writes `results/lab/<net file stem>/<scenario>/run<k>/`: `predicted.json` (the
+predictor's output), `observed.json`, `diffs.csv` (one line per difference, with its category and
+the evidence), `summary.json` (counts), `run.log`, `config/` (the generated `frr.conf` and
+iptables rules of every router, and `event.txt`, the commands of the runtime event) and, with
+`--stats`, `stats.json`. `<scenario>/repeats.json` says whether all runs observed the same
+results; `results/lab/<net>/table.md` is the table of all runs. Scenario directory names:
+`baseline` or the spec with `_` for spaces, plus `__docker_internal` / `__replies_only_conntrack`.
+`summary.json` also records the run's start (`started_utc`), the conntrack mode and the core's
+stateful rule (`model_stateful_rule`: `per-connection`, or `legacy` if `OSPFAG_LEGACY_STATEFUL` was
+set). Runs made before the 2026-11-29 model fix are in `results/lab/superseded_2026-11-29_old_stateful_rule/`.
+
+## What the lab builds
+
+Every Docker object is named `ospfag-lab-...` and labelled `ospfag.lab=1`; teardown removes
+exactly the objects whose name starts with `ospfag-lab-` (other tools of the project also use
+`ospfag-` names, e.g. `ospfag-batfish`; they are never touched).
+
+* **One Docker bridge network per link** with the link's `prefix`; router `a` gets `.2`, router `b`
+  gets `.3` (Docker reserves `.1`). **One network per subnet** with its `prefix`; the router gets
+  `.254`, the probe host `.10`.
+* **Routers** (`ospfag-lab-r-<id>`): FRR image, `--privileged`,
+  `--sysctl net.ipv4.ip_forward=1`, ECMP hash `net.ipv4.fib_multipath_hash_policy=3` with
+  `net.ipv4.fib_multipath_hash_fields=0x37` (source and destination address, protocol, source and
+  destination port of the packet itself, so a connection keeps its equal-cost path; policy 1, the
+  Python lab's setting, reuses the sending socket's hash, which Linux TCP re-randomizes on every SYN
+  retransmission, see `LIMITS.md`) and
+  `rp_filter=0` (the model has no reverse-path filter, and asymmetric costs give asymmetric paths);
+  stateful routers also get `--sysctl net.netfilter.nf_conntrack_tcp_loose=0`. Interface names are
+  found inside the container from the addresses (`ip -j addr`), never from eth order. Docker's
+  default route is deleted. `frr.conf`: router-id `1.0.x.y`, every interface `ip ospf area 0`;
+  link interfaces `ip ospf network point-to-point` and `ip ospf cost <this router's own outgoing
+  cost>` (`cost_ab` on `a`, `cost_ba` on `b`); subnet interfaces `ip ospf passive`. Default OSPF
+  timers. The configuration is pushed with `vtysh -f /etc/frr/frr.conf` after start (polled until
+  ospfd reports every interface).
+* **Sidecar per router** (`ospfag-lab-s-<id>`, netshoot, `--net container:<router>`, NET_ADMIN,
+  NET_RAW): installs the filters with `iptables-restore`, runs `tcpdump` for the on-path checks and
+  the router's listeners (management on TCP 2222 for routers with `mgmt_from`; the hijack
+  listeners under a prefix lie), all in the router's network namespace.
+* **Probe host per subnet** (`ospfag-lab-h-<subnet>`, netshoot, NET_ADMIN, `.10`, default route via
+  `.254`) listening on every service port except mgmt (80, 5432, 23, 22, 445). One probe stands for
+  all hosts of its subnet (the model's traffic groups are per subnet). Probes listen on every port,
+  so "reach" means network reachability, whatever services the hosts of the file offer.
+
+### Identity answers
+
+Every listener is the agent (`ospfag-agent serve NAME PORT...`): it accepts a connection, sends
+its own name and closes. Names: `host:<subnet>` for a probe host, `router:<id>` for a router (its
+management listener, and its hijack listeners under a prefix lie). The probe client binds a fixed
+source port, connects (timeout `--timeout`), reads one line (same timeout) and closes with an RST
+(SO_LINGER 0, no TIME_WAIT); a source port succeeds when a name arrives in one of `--tries` tries
+and records that name. So a check is "ok" only if **the intended destination answered**: a TCP
+handshake alone (which the Python lab counted) no longer counts, and an answer from anyone else is
+seen as such. Every reach, management and session check also has a field `answered_by`: the set
+of names that answered, compared with the predicted answerer (the destination if `ok`, the liar if
+`hijack_ok`, nobody otherwise).
+
+### Why not `--internal` networks
+
+Docker gives an `--internal` network the rules
+`DOCKER-INTERNAL ! -s <subnet> -o br-X -j DROP` and `! -d <subnet> -i br-X -j DROP`, and the
+Docker Desktop VM has `net.bridge.bridge-nf-call-iptables = 1`, so these rules also see bridged
+frames. Everything a router forwards (and even OSPF hellos to 224.0.0.5) has an address outside
+the bridge's own subnet and is dropped. Reproduced with
+`ospfag-lab run inputs/worked_example_ii.json --runs 1 --internal`: no adjacency came up in 120 s,
+the run is marked failed and all 131 differences are `lab problem`
+(`results/lab/worked_example_ii/baseline__docker_internal/`; the Python lab saw the same,
+`results/lab/python_lab/worked_example_ii/baseline__docker_internal/`). The lab therefore uses plain bridge networks with
+`com.docker.network.bridge.enable_ip_masquerade=false` (no NAT) and
+`com.docker.network.bridge.inhibit_ipv4=true` (the VM has no address on them, so it cannot route
+into or out of the lab) and deletes Docker's default routes in the containers. Nothing on the
+host or in Docker's own configuration is changed.
+
+### Filters (the meaning of `crates/ospfag/src/reach.rs`)
+
+* Each deny rule `(router, src_zone, dst_zone, service)` becomes, on that router, one
+  `-A FORWARD -s <src prefix> -d <dst prefix> [-p tcp --dport <port>] -j DROP` for every pair of
+  zone prefixes. Zone prefixes are the prefixes of the subnets of that zone; `INFRA` is every link
+  prefix. Service `*` has no port match, so on a stateless router it also drops replies travelling
+  from `src_zone` to `dst_zone`; a named service matches only its destination port, so it never
+  matches replies.
+* Traffic a router sends itself (OUTPUT) or terminates (INPUT) is not filtered, except management.
+* Management: `-A INPUT -s <prefix> -p tcp --dport 2222 -j ACCEPT` for every prefix of every
+  `mgmt_from` zone, then `-A INPUT -p tcp --dport 2222 -j DROP`.
+
+### Stateful routers (`"stateful": true`)
+
+The model's rule (`crates/ospfag/src/reach.rs`, since 2026-11-29), per connection: a connection
+takes one forward and one return path; it works when the forward path passes the deny rules for
+new traffic, the return path passes the reply filters, and every stateful router is on both paths
+or on neither. The reverse `*` rules (`dst_zone -> src_zone`) do not apply to replies at a stateful
+router that carried the connection. Must-reach: every forward and return path passes, none dead-ends,
+and all cross the same stateful routers; on-path: routers on forward paths of working connections.
+
+The lab's default, `--conntrack strict`, is a real stateful firewall in the router's own network
+namespace (conntrack is per namespace). FORWARD chain of a stateful router, in this order:
+
+```
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+<the router's deny rules>
+```
+
+1. Packets of a connection this router has seen in both directions are `ESTABLISHED` and accepted
+   before any deny rule, so reverse `*` rules never drop its replies.
+2. A router on only one of the two paths sees half of the connection, and conntrack calls the rest
+   `INVALID`: on the return path only, the SYN-ACK of an unknown connection is always invalid; on
+   the forward path only, the client's handshake ACK is invalid in state SYN_SENT ("ACK is invalid:
+   we haven't seen a SYN/ACK yet"). `nf_conntrack_tcp_loose=0` (set per container with
+   `docker create --sysctl net.netfilter.nf_conntrack_tcp_loose=0`, checked after the build by reading
+   `/proc/sys/net/netfilter/nf_conntrack_tcp_loose` in the router) stops conntrack from picking up any
+   later packet of such a connection mid-stream. Both are dropped: "on both paths or on neither".
+3. New forward traffic meets the deny rules.
+
+`--conntrack replies-only` is **not the model's rule**: it drops INVALID packets only when they
+come from a service port (replies), so a router on the forward path only lets the connection pass.
+It reproduces the model's retired rule (before 2026-11-29); its scenario directories end in
+`__replies_only_conntrack`, and on a network with stateful routers every difference it gives is
+categorised `lab problem`. The two findings that led to the per-connection rule are in
+`results/lab/model_bugs.md`.
+
+### Prefix lie (`--scenario "prefix R S"`)
+
+Applied at runtime after the first convergence, like the other events (`config/event.txt`):
+
+* on R: `ip link add lie0 type dummy`, addresses `S.1/25` and `S.129/25` on it (generally: the two
+  halves of S, one bit longer), FRR `interface lie0` / `ip ospf area 0` / `ip ospf passive`, so R's
+  router LSA carries both halves as stub networks and every router that reaches R installs them
+  (longest-prefix match beats S's /24, also on S's own router);
+* R answers for every address of S: `ip route add local S/24 dev lo`, plus `local` routes for the
+  two halves. The kernel keeps the `local` and `main` tables in one trie while there are no custom
+  `ip rule`s, and in that trie the longest prefix wins across both tables; with only the /24 local
+  route, the dummy interface's own /25 routes win and R forwards the traffic into `lie0` (seen in
+  the first test). Equal-length `local` routes come before `main` ones;
+* R's sidecar starts `ospfag-agent serve router:R 80 5432 23 22 445`.
+
+R's FORWARD rules do not see the hijacked traffic (it is INPUT/OUTPUT), which is the model's
+"no filter applies at R".
+
+## Convergence
+
+Every 2 s every router is polled (`vtysh -c "show ip ospf neighbor json"` and `ip -j route show`).
+The network has converged when every router has exactly its expected neighbours (usable links:
+up and not withdrawn), all `Full`, none in another state, and every routing table was unchanged
+for 3 polls in a row. After 120 s the run is marked failed. No fixed sleeps are used (FRR
+configuration, tcpdump start and stop, and the hijack listeners are polled).
+
+## Events (applied at runtime, after the first convergence; then the lab converges again)
+
+* `cost A B N`: `vtysh` on A, interface towards B, `ip ospf cost N`.
+* `fail A B`: `ip link set <if> down` on both ends.
+* `withdraw A B`: on A, `no ip ospf area 0` on the interface towards B.
+* `prefix R S`: as above.
+
+The change is observed only after the second convergence.
+
+## Observations
+
+* **Routes**: for every router and every subnet of every other router, the next hops of the
+  subnet prefix in `ip -j route` (`gateway` or `nexthops[]`), mapped from interface addresses to
+  router names. Compared with `routes[router][subnet's router]`. Under a prefix lie also, for every
+  router except R, the next hops of both halves, compared with `routes[router][R]`
+  (field `lie_next_hops`).
+* **Reach**: for every predicted (src subnet, dst subnet, service): from the src probe to the dst
+  probe's address on the service port, from 16 different source ports, each up to 3 tries.
+  may = the intended destination answered on at least one source port, must = on all. Compared:
+  `ok` with may, `must` with must, `answered_by` (see above), and under a prefix lie `hijack_ok`
+  with "R answered on at least one source port". Source ports differ per check, so the 5-tuple
+  ECMP hash spreads them over equal-cost paths, and every try of one source port takes the same
+  path. All checks of one source probe run at the same time; probes
+  run one after the other.
+* **Management**: the same from each subnet probe to the router on TCP 2222 (`ok`, `answered_by`).
+  Address choice: if the source subnet is the router's own, its `.254` on that subnet; otherwise
+  the router's address on the link of its own (lowest) next hop towards the source subnet in its
+  real routing table, i.e. the interface facing the source. This is a link address, so it is in
+  zone `INFRA`, which is the zone the model gives the management service.
+* **On-path**: for each session, `tcpdump -i any` in every router's sidecar, filtered on client
+  probe -> server probe address, destination port = session port, while the client probe connects
+  (always 16 source ports x 3 tries). For every name that answered, the routers that saw a forward
+  packet of a source port that name answered. `onpath` = those of the intended server (the model's
+  on-path set: routers on permitted paths of a working session); `hijack_onpath` = those of the
+  liar, compared with the prediction's `hijack_onpath` (routers that see the client's traffic,
+  R included). The session's `ok`, `answered_by` and `hijack_ok` are compared as for reach.
+
+## Comparison and categories
+
+Every difference gets exactly one category, decided in this order (`categorize()` in
+`crates/lab/src/compare.rs`; the deciding evidence goes into the `note` column of `diffs.csv`):
+
+1. run not converged: `lab problem` if adjacencies were still missing, else `timing`;
+2. routing tables changed between the end of convergence and the end of the observation: `timing`;
+3. route difference: `lab problem` if a configured OSPF cost differs from the file (or, for lie
+   routes, the lie is not set up), else `model bug`;
+4. reach / mgmt / session difference in a `--conntrack replies-only` run of a network with stateful
+   routers: `lab problem` (that mode is not the model's rule);
+5. reach / mgmt / session difference: re-checked once with fresh source ports (re-captured for
+   sessions); if the re-check agrees with the prediction: `timing`;
+6. a failed lab self-check: `lab problem`. Self-checks: iptables rules equal the generated ones,
+   every OSPF cost equals the file, the ECMP hash sysctls are set, every listener is up (probes,
+   management, hijack),
+   `nf_conntrack_tcp_loose=0` on stateful routers, and under a prefix lie both addresses on `lie0`,
+   the three `local` routes and `lie0` in OSPF;
+7. otherwise, if routes differ, the category of the route differences; else `model bug`.
+
+A `model bug` from these rules is a claim to verify by hand (reproduce with the predictor alone);
+the ones found are written up in `results/lab/model_bugs.md`.
+
+## Results (2026-11-29, Rust driver, fixed core)
+
+All runs: `sh lab/run_all.sh` (console logs `results/lab/*_console.log`), started 01:35 UTC on
+2026-11-29 with the core's per-connection stateful rule and the lab's default `--conntrack strict`
+(every `summary.json` records both). 16 source ports x 3 tries,
+3 s timeouts, every run from a fresh lab. All runs below except the `--internal` diagnostic converged, every lab self-check passed,
+routing tables did not change during the observation, and the final teardown left no
+`ospfag-lab-` container or network. Cells are agreeing/total checks per run (the same in all
+runs of a scenario); "answers" counts the `answered_by` fields of reach, management and sessions;
+"hijack" counts `hijack_ok` and `hijack_onpath` fields. Per-run tables:
+`results/lab/<net>/table.md`; every difference with its evidence: `.../run<k>/diffs.csv`.
+
+### Worked example (ii) (`inputs/worked_example_ii.json`, 3 routers)
+
+| scenario | runs | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | differences per run | repeats |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
+| cost R1 R3 1 | 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
+| fail R2 R3 | 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
+| withdraw R1 R2 | 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
+| prefix R1 dc | 3 | 12/12 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | 17/17 | 0 | identical |
+| prefix R1 office | 3 | 12/12 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | 15/15 | 0 | identical |
+| baseline `--internal` (diagnostic) | 1 | 0/8 | 20/60 | 20/60 | 24/65 | 4/4 | 0/1 | 0/1 | - | 131, all `lab problem` (no adjacency in 120 s) | - |
+
+Convergence: 20-26 s after the build; +6 s after `cost` / `fail`, +38-44 s after `withdraw`
+(R2 keeps the adjacency until its 40 s dead timer), +10-12 s after a prefix lie. Under `prefix R1 dc`
+every connection to `dc` from inet, dmz and office was answered by `router:R1` on all 16 ports,
+never by `host:dc`; connections from `dc` got no answer (16 timeouts); the session A->D was
+answered by R1 and seen by R1 and R2 (predicted `hijack_onpath` R1 R2); R2 and R3 route both halves
+of 10.3.0.0/24 to R1 and R2 respectively, as `routes[*][R1]` predicts.
+
+### Stateful example (`inputs/lab/stateful_example.json`, 5 routers, R2 stateful)
+
+R1 -> R2 costs 10 and R3 -> R4 costs 5 (all other directions 1), so paths between R1 and R3 are
+asymmetric; R5 hangs off R2; subnets a (R1), b (R3), c (R5); deny `A -> C *` on R2; management on
+R2 from C and on R3 from A.
+
+All runs with the fixed core (per-connection stateful rule) and the default `--conntrack strict`.
+
+* baseline: `a -> b` goes R1-R4-R3, its replies R3-R2-R1: the stateful R2 is on the return path
+  only, **no session** (16 timeouts on every service; also management a -> R3); `b -> a` is the
+  mirror case, R2 on the forward path only: **no session** either (16 of 16 ports `noanswer`: the
+  SYN-ACK comes back via R4, R2 drops the client's ACK as INVALID); `c -> a` crosses R2 in both
+  directions, **session works** although R2's reverse `*` rule `A -> C` matches the replies (with
+  R2 stateless the predictor says `c -> a` false); `a -> c` is dropped by that rule as forward
+  traffic.
+* `cost R1 R4 20` (the event): R1 now reaches R3 via R2, so `a -> b` and `b -> a` cross R2 both
+  ways and work; session Ha->Hb on R1 R2 R3; management a -> R3 works.
+* `cost R1 R2 1`: equal-cost paths R1 -> R3 via R2 and via R4, R3 -> R1 only via R2: `a -> b` and
+  `b -> a` work for the connections hashed via R2 only (7 to 10 of 16 ports): ok true, must false;
+  session Ha->Hb seen by R1 R2 R3 (R4 carries only failing connections).
+
+| scenario | runs | routes | reach ok | reach must | answers | mgmt | session ok | on-path | differences per run | repeats |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 3 | 12/12 | 30/30 | 30/30 | 39/39 | 6/6 | 3/3 | 3/3 | 0 | identical |
+| cost R1 R4 20 | 3 | 12/12 | 30/30 | 30/30 | 39/39 | 6/6 | 3/3 | 3/3 | 0 | identical |
+| cost R1 R2 1 | 3 | 12/12 | 30/30 | 30/30 | 39/39 | 6/6 | 3/3 | 3/3 | 0 | identical |
+
+Before the model fix the same network showed two persistent `model bug` groups (forward-only
+stateful router; stateful router with ECMP). They are written up, with the fix and these rerun
+numbers, in `results/lab/model_bugs.md`; the runs that found them are in
+`results/lab/superseded_2026-11-29_old_stateful_rule/stateful_example/`.
+
+### Pilot (`inputs/lab/pilot_s3_a12_planted.json`, 22 routers, 41 links, 16 subnets)
+
+Generated with the Rust generator: `ospfag generate --seed 3 --access 12 --acl-mode planted`.
+Lie: `prefix A7 dc2` (A7, an access router with a weakness, advertises the halves of dc2).
+
+| scenario | runs | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | differences per run | repeats |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 3 | 336/336 | 1200/1200 | 1200/1200 | 1300/1300 | 96/96 | 4/4 | 4/4 | - | 0 | identical |
+| prefix A7 dc2 | 3 | 378/378 | 1200/1200 | 1200/1200 | 1300/1300 | 96/96 | 4/4 | 4/4 | 81/81 | 0 | identical |
+
+Under the lie, 21 routers route both halves of 10.0.15.0/24 as `routes[*][A7]` predicts (42 extra
+route rows). Of the 75 checks towards dc2, the 67 with `hijack_ok` true were answered by
+`router:A7` on all 16 source ports, the 8 with `hijack_ok` false (all 5 from inet: E1 drops
+`INET -> DC *`; 3 of 5 from dmz: C4 drops login, ssh and smb from DMZ to DC) got no answer at all,
+and `host:dc2` never answered; all 75 checks from dc2 timed out. The three hijacked sessions were
+answered by A7 and seen exactly by the predicted routers (A1 A7 D3, A6 A7 D3, and A7 alone for the
+client in A7's own subnet). Convergence 25-33 s after the build, +10.7-12.7 s after the lie; one
+run takes about 4 minutes (1 296 checks in 156 s). Memory: `lab/LIMITS.md`.
+
+## Done-when evidence (2026-11-29, rerun with the fixed core)
+
+* 34 runs (`results/lab/*/*/run*/summary.json`), all with `conntrack: strict` and
+  `model_stateful_rule: per-connection`.
+* Routes 100 % equal in every converged run (8, 12, 336 or 378 rows per run).
+* Reach, must, answers, management, on-path and hijack: 100 % equal in every scenario of the worked
+  example, the stateful example and the pilot (0 differences in 33 runs). The only differences are
+  the deliberate `--internal` diagnostic (131, all `lab problem`). No `timing` differences; every
+  lab self-check passed; routing tables stayed stable during every observation.
+* Every scenario ran 3 times from a fresh lab; `repeats.json` says identical for all of them.
+* The two stateful findings of the first set of runs (old model) are fixed in the core and recorded
+  in `results/lab/model_bugs.md`; the runs that found them are in
+  `results/lab/superseded_2026-11-29_old_stateful_rule/`.
+* Teardown: `docker ps -a` and `docker network ls` list no `ospfag-lab-` object after
+  `run_all.sh`.
