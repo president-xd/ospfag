@@ -1,0 +1,168 @@
+06:47:11 === pilot_s3_a12_planted.json scenario=prefix A7 dc2 run=1 ports=16 tries=3 conntrack=strict model=per-connection
+06:47:13 created 57 networks (plain bridge, no NAT, no host address)
+06:47:26 started 22 routers and sidecars
+06:47:30 started 16 probe hosts
+06:47:35 routers configured, filters installed
+06:47:36   [build] poll 1 t=0.8s routers not Full/expected: 22 stable polls: 0
+06:47:44   [build] poll 5 t=8.7s routers not Full/expected: 22 stable polls: 0
+06:47:54   [build] poll 10 t=18.7s routers not Full/expected: 1 stable polls: 0
+06:47:58   [build] poll 12 t=22.7s routers not Full/expected: 0 stable polls: 1
+06:48:00   [build] poll 13 t=24.7s routers not Full/expected: 0 stable polls: 2
+06:48:02   [build] poll 14 t=26.7s routers not Full/expected: 0 stable polls: 3
+06:48:02 converged (build) after 26.7 s, 14 polls
+06:48:03 applied event: prefix A7 dc2
+06:48:04   [after prefix A7 dc2] poll 1 t=0.7s routers not Full/expected: 0 stable polls: 0
+06:48:06   [after prefix A7 dc2] poll 2 t=2.7s routers not Full/expected: 0 stable polls: 1
+06:48:08   [after prefix A7 dc2] poll 3 t=4.8s routers not Full/expected: 0 stable polls: 2
+06:48:10   [after prefix A7 dc2] poll 4 t=6.7s routers not Full/expected: 0 stable polls: 3
+06:48:10 converged (after prefix A7 dc2) after 6.7 s, 4 polls
+06:50:45 probed 1296 (src, dst, port) checks x 16 source ports in 155.7 s
+06:50:55 captured 4 sessions on 22 routers in 9.4 s
+06:50:58 phase 1 (prefix A7 dc2): 0 differences
+06:50:58 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 227.3 s
+06:51:18 teardown: removed 60 containers, 57 networks
+06:51:18 === pilot_s3_a12_planted.json scenario=prefix A7 dc2 run=2 ports=16 tries=3 conntrack=strict model=per-connection
+06:51:20 created 57 networks (plain bridge, no NAT, no host address)
+06:51:32 started 22 routers and sidecars
+06:51:36 started 16 probe hosts
+06:51:41 routers configured, filters installed
+06:51:41   [build] poll 1 t=0.6s routers not Full/expected: 22 stable polls: 0
+06:51:49   [build] poll 5 t=8.6s routers not Full/expected: 22 stable polls: 0
+06:51:59   [build] poll 10 t=18.6s routers not Full/expected: 5 stable polls: 0
+06:52:03   [build] poll 12 t=22.6s routers not Full/expected: 0 stable polls: 1
+06:52:05   [build] poll 13 t=24.6s routers not Full/expected: 0 stable polls: 2
+06:52:07   [build] poll 14 t=26.6s routers not Full/expected: 0 stable polls: 3
+06:52:07 converged (build) after 26.6 s, 14 polls
+06:52:08 applied event: prefix A7 dc2
+06:52:09   [after prefix A7 dc2] poll 1 t=0.6s routers not Full/expected: 8 stable polls: 0
+06:52:13   [after prefix A7 dc2] poll 3 t=4.6s routers not Full/expected: 0 stable polls: 1
+06:52:15   [after prefix A7 dc2] poll 4 t=6.6s routers not Full/expected: 0 stable polls: 2
+06:52:17   [after prefix A7 dc2] poll 5 t=8.6s routers not Full/expected: 0 stable polls: 3
+06:52:17 converged (after prefix A7 dc2) after 8.6 s, 5 polls
+06:54:52 probed 1296 (src, dst, port) checks x 16 source ports in 155.6 s
+06:55:02 captured 4 sessions on 22 routers in 9.3 s
+06:55:05 phase 1 (prefix A7 dc2): 0 differences
+06:55:05 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 226.7 s
+06:55:25 teardown: removed 60 containers, 57 networks
+06:55:25 === pilot_s3_a12_planted.json scenario=prefix A7 dc2 run=3 ports=16 tries=3 conntrack=strict model=per-connection
+06:55:28 created 57 networks (plain bridge, no NAT, no host address)
+06:55:40 started 22 routers and sidecars
+06:55:43 started 16 probe hosts
+06:55:48 routers configured, filters installed
+06:55:48   [build] poll 1 t=0.6s routers not Full/expected: 22 stable polls: 0
+06:55:56   [build] poll 5 t=8.7s routers not Full/expected: 22 stable polls: 0
+06:56:06   [build] poll 10 t=18.6s routers not Full/expected: 0 stable polls: 0
+06:56:10   [build] poll 12 t=22.7s routers not Full/expected: 0 stable polls: 1
+06:56:12   [build] poll 13 t=24.7s routers not Full/expected: 0 stable polls: 2
+06:56:14   [build] poll 14 t=26.6s routers not Full/expected: 0 stable polls: 3
+06:56:14 converged (build) after 26.6 s, 14 polls
+06:56:15 applied event: prefix A7 dc2
+06:56:16   [after prefix A7 dc2] poll 1 t=0.6s routers not Full/expected: 1 stable polls: 0
+06:56:20   [after prefix A7 dc2] poll 3 t=4.6s routers not Full/expected: 0 stable polls: 1
+06:56:22   [after prefix A7 dc2] poll 4 t=6.6s routers not Full/expected: 0 stable polls: 2
+06:56:24   [after prefix A7 dc2] poll 5 t=8.6s routers not Full/expected: 0 stable polls: 3
+06:56:24 converged (after prefix A7 dc2) after 8.6 s, 5 polls
+06:58:59 probed 1296 (src, dst, port) checks x 16 source ports in 155.2 s
+06:59:08 captured 4 sessions on 22 routers in 9.4 s
+06:59:12 phase 1 (prefix A7 dc2): 0 differences
+06:59:12 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 226.5 s
+06:59:32 teardown: removed 60 containers, 57 networks
+06:59:32 scenario prefix A7 dc2: 3 runs, identical: true
+06:59:32 === pilot_s3_a12_planted.json scenario=prefix A7 dc2; retreat run=1 ports=16 tries=3 conntrack=strict model=per-connection
+06:59:34 created 57 networks (plain bridge, no NAT, no host address)
+06:59:47 started 22 routers and sidecars
+06:59:51 started 16 probe hosts
+06:59:56 routers configured, filters installed
+06:59:57   [build] poll 1 t=0.6s routers not Full/expected: 22 stable polls: 0
+07:00:04   [build] poll 5 t=8.6s routers not Full/expected: 22 stable polls: 0
+07:00:14   [build] poll 10 t=18.6s routers not Full/expected: 4 stable polls: 0
+07:00:19   [build] poll 12 t=22.7s routers not Full/expected: 0 stable polls: 1
+07:00:20   [build] poll 13 t=24.6s routers not Full/expected: 0 stable polls: 2
+07:00:22   [build] poll 14 t=26.6s routers not Full/expected: 0 stable polls: 3
+07:00:22 converged (build) after 26.6 s, 14 polls
+07:00:23 applied event: prefix A7 dc2
+07:00:24   [after prefix A7 dc2] poll 1 t=0.7s routers not Full/expected: 0 stable polls: 0
+07:00:26   [after prefix A7 dc2] poll 2 t=2.6s routers not Full/expected: 0 stable polls: 1
+07:00:28   [after prefix A7 dc2] poll 3 t=4.6s routers not Full/expected: 0 stable polls: 2
+07:00:30   [after prefix A7 dc2] poll 4 t=6.6s routers not Full/expected: 0 stable polls: 3
+07:00:30 converged (after prefix A7 dc2) after 6.6 s, 4 polls
+07:03:05 probed 1296 (src, dst, port) checks x 16 source ports in 154.9 s
+07:03:14 captured 4 sessions on 22 routers in 9.1 s
+07:03:17 phase 1 (prefix A7 dc2): 0 differences
+07:03:18 retreat from: prefix A7 dc2
+07:03:19   [after retreat] poll 1 t=0.6s routers not Full/expected: 0 stable polls: 0
+07:03:23   [after retreat] poll 3 t=4.6s routers not Full/expected: 0 stable polls: 1
+07:03:25   [after retreat] poll 4 t=6.6s routers not Full/expected: 0 stable polls: 2
+07:03:27   [after retreat] poll 5 t=8.6s routers not Full/expected: 0 stable polls: 3
+07:03:27 converged (after retreat) after 8.6 s, 5 polls
+07:06:02 probed 1296 (src, dst, port) checks x 16 source ports in 155.1 s
+07:06:11 captured 4 sessions on 22 routers in 9.3 s
+07:06:14 phase 2 (retreat): 0 differences
+07:06:14 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 402.0 s
+07:06:34 teardown: removed 60 containers, 57 networks
+07:06:34 === pilot_s3_a12_planted.json scenario=prefix A7 dc2; retreat run=2 ports=16 tries=3 conntrack=strict model=per-connection
+07:06:37 created 57 networks (plain bridge, no NAT, no host address)
+07:06:49 started 22 routers and sidecars
+07:06:53 started 16 probe hosts
+07:06:57 routers configured, filters installed
+07:06:58   [build] poll 1 t=0.6s routers not Full/expected: 22 stable polls: 0
+07:07:06   [build] poll 5 t=8.6s routers not Full/expected: 22 stable polls: 0
+07:07:16   [build] poll 10 t=18.6s routers not Full/expected: 4 stable polls: 0
+07:07:20   [build] poll 12 t=22.6s routers not Full/expected: 0 stable polls: 1
+07:07:22   [build] poll 13 t=24.6s routers not Full/expected: 0 stable polls: 2
+07:07:24   [build] poll 14 t=26.6s routers not Full/expected: 0 stable polls: 3
+07:07:24 converged (build) after 26.6 s, 14 polls
+07:07:25 applied event: prefix A7 dc2
+07:07:25   [after prefix A7 dc2] poll 1 t=0.6s routers not Full/expected: 0 stable polls: 0
+07:07:27   [after prefix A7 dc2] poll 2 t=2.6s routers not Full/expected: 0 stable polls: 1
+07:07:29   [after prefix A7 dc2] poll 3 t=4.6s routers not Full/expected: 0 stable polls: 2
+07:07:31   [after prefix A7 dc2] poll 4 t=6.7s routers not Full/expected: 0 stable polls: 3
+07:07:31 converged (after prefix A7 dc2) after 6.7 s, 4 polls
+07:10:07 probed 1296 (src, dst, port) checks x 16 source ports in 155.2 s
+07:10:16 captured 4 sessions on 22 routers in 9.2 s
+07:10:19 phase 1 (prefix A7 dc2): 0 differences
+07:10:20 retreat from: prefix A7 dc2
+07:10:20   [after retreat] poll 1 t=0.6s routers not Full/expected: 0 stable polls: 0
+07:10:24   [after retreat] poll 3 t=4.6s routers not Full/expected: 0 stable polls: 1
+07:10:26   [after retreat] poll 4 t=6.6s routers not Full/expected: 0 stable polls: 2
+07:10:28   [after retreat] poll 5 t=8.6s routers not Full/expected: 0 stable polls: 3
+07:10:28 converged (after retreat) after 8.6 s, 5 polls
+07:13:03 probed 1296 (src, dst, port) checks x 16 source ports in 155.1 s
+07:13:13 captured 4 sessions on 22 routers in 9.2 s
+07:13:15 phase 2 (retreat): 0 differences
+07:13:15 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 401.1 s
+07:13:36 teardown: removed 60 containers, 57 networks
+07:13:36 === pilot_s3_a12_planted.json scenario=prefix A7 dc2; retreat run=3 ports=16 tries=3 conntrack=strict model=per-connection
+07:13:38 created 57 networks (plain bridge, no NAT, no host address)
+07:13:50 started 22 routers and sidecars
+07:13:54 started 16 probe hosts
+07:13:58 routers configured, filters installed
+07:13:59   [build] poll 1 t=0.6s routers not Full/expected: 22 stable polls: 0
+07:14:07   [build] poll 5 t=8.6s routers not Full/expected: 22 stable polls: 0
+07:14:17   [build] poll 10 t=18.6s routers not Full/expected: 2 stable polls: 0
+07:14:21   [build] poll 12 t=22.6s routers not Full/expected: 0 stable polls: 1
+07:14:23   [build] poll 13 t=24.6s routers not Full/expected: 0 stable polls: 2
+07:14:25   [build] poll 14 t=26.6s routers not Full/expected: 0 stable polls: 3
+07:14:25 converged (build) after 26.6 s, 14 polls
+07:14:26 applied event: prefix A7 dc2
+07:14:27   [after prefix A7 dc2] poll 1 t=0.6s routers not Full/expected: 1 stable polls: 0
+07:14:31   [after prefix A7 dc2] poll 3 t=4.6s routers not Full/expected: 0 stable polls: 1
+07:14:33   [after prefix A7 dc2] poll 4 t=6.7s routers not Full/expected: 0 stable polls: 2
+07:14:35   [after prefix A7 dc2] poll 5 t=8.7s routers not Full/expected: 0 stable polls: 3
+07:14:35 converged (after prefix A7 dc2) after 8.7 s, 5 polls
+07:17:10 probed 1296 (src, dst, port) checks x 16 source ports in 155.0 s
+07:17:19 captured 4 sessions on 22 routers in 9.2 s
+07:17:22 phase 1 (prefix A7 dc2): 0 differences
+07:17:22 retreat from: prefix A7 dc2
+07:17:23   [after retreat] poll 1 t=0.6s routers not Full/expected: 0 stable polls: 0
+07:17:27   [after retreat] poll 3 t=4.6s routers not Full/expected: 0 stable polls: 1
+07:17:29   [after retreat] poll 4 t=6.6s routers not Full/expected: 0 stable polls: 2
+07:17:31   [after retreat] poll 5 t=8.6s routers not Full/expected: 0 stable polls: 3
+07:17:31 converged (after retreat) after 8.6 s, 5 polls
+07:20:06 probed 1296 (src, dst, port) checks x 16 source ports in 155.1 s
+07:20:16 captured 4 sessions on 22 routers in 9.3 s
+07:20:19 phase 2 (retreat): 0 differences
+07:20:19 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 402.9 s
+07:20:39 teardown: removed 60 containers, 57 networks
+07:20:39 scenario prefix A7 dc2; retreat: 3 runs, identical: true
+07:20:39 table: results\lab\pilot_s3_a12_planted\table.md
