@@ -1,0 +1,27 @@
+#!/bin/sh
+# Every lab run of results/lab/ (Rust driver; stateful routers with the default --conntrack strict), in order; console logs go to results/lab/<net>_console.log.
+# Run from the project root in Git Bash after:
+#   CARGO_TARGET_DIR=target/lab cargo build --release -p ospfag-lab
+set -e
+LAB=target/lab/release/ospfag-lab.exe
+OUT=results/lab
+mkdir -p "$OUT"
+
+$LAB run inputs/lab/stateful_example.json --runs 3 \
+  --scenario baseline --scenario "cost R1 R4 20" --scenario "cost R1 R2 1" > "$OUT/stateful_example_console.log" 2>&1
+
+$LAB run inputs/worked_example_ii.json --runs 3 \
+  --scenario baseline --scenario "cost R1 R3 1" --scenario "fail R2 R3" --scenario "withdraw R1 R2" \
+  --scenario "prefix R1 dc" --scenario "prefix R1 office" > "$OUT/worked_example_ii_console.log" 2>&1
+$LAB run inputs/worked_example_ii.json --runs 1 --internal > "$OUT/worked_example_ii_internal_console.log" 2>&1 || true
+
+target/release/ospfag.exe generate --seed 3 --access 12 --acl-mode planted -o inputs/lab/pilot_s3_a12_planted.json
+mkdir -p "$OUT/pilot_s3_a12_planted"
+$LAB stats --out "$OUT/pilot_s3_a12_planted/vm_before.json"   # Docker VM memory with no lab running
+$LAB run inputs/lab/pilot_s3_a12_planted.json --runs 3 --stats \
+  --scenario baseline --scenario "prefix A7 dc2" > "$OUT/pilot_s3_a12_planted_console.log" 2>&1
+
+$LAB teardown
+$LAB stats --out "$OUT/pilot_s3_a12_planted/vm_after.json"    # and again after the last teardown
+docker ps -a --format '{{.Names}}' | grep '^ospfag-lab-' || echo "no ospfag-lab- containers"
+docker network ls --format '{{.Name}}' | grep '^ospfag-lab-' || echo "no ospfag-lab- networks"
