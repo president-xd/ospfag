@@ -1,0 +1,24 @@
+{
+ "machine": {
+  "date": "2026-11-29T01:27:25",
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu_count": 12,
+  "pythonhashseed": "0",
+  "git_commit": "none (not a git repository)"
+ },
+ "params": {
+  "sizes": [
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "seeds": 10,
+  "events": 30,
+  "full": 6,
+  "mode": "planted"
+ }
+}
