@@ -1,0 +1,14 @@
+/* MulVAL input exported by bl-mulval at level C0 from: worked example, variant (ii): CVE-D patched */
+attackerLocated('X').
+attackGoal(execCode('A', _)).
+attackGoal(execCode('D', _)).
+attackGoal(execCode('W', _)).
+networkServiceInfo('D', 'db', tcp, 5432, root).
+networkServiceInfo('D', 'login', tcp, 23, root).
+networkServiceInfo('W', 'http', tcp, 80, root).
+vulExists('W', 'CVE-W', 'http').
+vulProperty('CVE-W', remoteExploit, privEscalation).
+hacl('A', 'D', tcp, 5432).
+hacl('A', 'D', tcp, 23).
+hacl('A', 'W', tcp, 80).
+hacl('X', 'W', tcp, 80).
