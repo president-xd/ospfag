@@ -25,10 +25,13 @@ step visibility   $B/ospfag-exp visibility
 step sensitivity  $B/ospfag-exp sensitivity
 step exact        $B/ospfag-exp exact
 step multilie     $B/ospfag-exp multilie
+step multilie3    $B/ospfag-exp multilie --max-lies 3 --sizes 4
 step stateful     $B/ospfag-exp stateful
 step bl_networkit $B/bl-networkit bench
 step bl_ddflow    $B/bl-ddflow bench --sizes 4,8,16,32,64,128 --seeds 5 --events 40 --repeat 3
 step bl_ddflow_max $B/bl-ddflow bench --sem max --sizes 4,8,16,32,64,128 --seeds 5 --events 40 --repeat 3 --out results/bl_ddflow/max
+step bl_ddflow_lies $B/bl-ddflow lies
+step bl_ddflow_lies_max $B/bl-ddflow lies --sem max
 step bl_mulval    $B/bl-mulval bench --reps 3 --ladder-max-hosts 300
 step bl_mulval_summary $B/bl-mulval summary
 step bl_batfish   $B/bl-batfish run
