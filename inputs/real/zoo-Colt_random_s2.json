@@ -1,0 +1,3072 @@
+{
+ "name": "Topology Zoo Colt seed=2 acl=random p=epss",
+ "source": {
+  "dataset": "zoo",
+  "network": "Colt",
+  "file": "data/raw/topology-zoo/graphml_2026-11-28.tar.gz",
+  "sha256": "7fba0617df71911a30df116478d1fc75758963c7b2569dd81818f47cf5b814c1",
+  "member": "graphml/Colt.graphml",
+  "cost_rule": "cost = max(1, round(d)) clipped to 65535, where d is the great-circle distance in km between the two nodes' coordinates (haversine, R = 6371 km); the same cost in both directions. Links touching a node without coordinates (map junctions or external nodes) get the median of the network's distance costs. Parallel links are merged into one; self-loops are dropped.",
+  "routers_in_map": 153,
+  "map_notes": {
+   "edges_in_file": 191,
+   "parallel_edges_merged": 14,
+   "self_loops_dropped": 0,
+   "nodes_without_coordinates": 4,
+   "links_with_median_cost": 13,
+   "median_cost": 115,
+   "costs_clipped": 0,
+   "nodes_dropped_outside_largest_component": 0
+  },
+  "seed": 2,
+  "acl_mode": "random",
+  "p_rule": "epss",
+  "vuln_catalog_sha256": "24d59d1ae6bb1bb49de8364804d9a8aacbc976b63423425de0b8d4103829622d",
+  "edge_router": "R139",
+  "generator": "ospfag-ingest topology (rules of src/ospfag/generate.py)"
+ },
+ "routers": [
+  {
+   "id": "R0",
+   "label": "Linz"
+  },
+  {
+   "id": "R1",
+   "label": "St Pollen",
+   "weakness": {
+    "id": "weak-mgmt-R1",
+    "p": 0.265
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R2",
+   "label": "Rostock",
+   "weakness": {
+    "id": "weak-mgmt-R2",
+    "p": 0.537
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R3",
+   "label": "Potsdam",
+   "weakness": {
+    "id": "weak-mgmt-R3",
+    "p": 0.404
+   },
+   "mgmt_from": [
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R4",
+   "label": "Leipzig"
+  },
+  {
+   "id": "R5",
+   "label": "Dresden",
+   "weakness": {
+    "id": "weak-mgmt-R5",
+    "p": 0.541
+   },
+   "mgmt_from": [
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R6",
+   "label": "Krakov",
+   "weakness": {
+    "id": "weak-mgmt-R6",
+    "p": 0.307
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R7",
+   "label": "Warsaw",
+   "weakness": {
+    "id": "weak-mgmt-R7",
+    "p": 0.23
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R8",
+   "label": "Nuremberg",
+   "weakness": {
+    "id": "weak-mgmt-R8",
+    "p": 0.598
+   },
+   "mgmt_from": [
+    "DMZ",
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R9",
+   "label": "Erding"
+  },
+  {
+   "id": "R10",
+   "label": "Vienna"
+  },
+  {
+   "id": "R11",
+   "label": "Prague"
+  },
+  {
+   "id": "R12",
+   "label": "Mannheim"
+  },
+  {
+   "id": "R13",
+   "label": "Munich",
+   "weakness": {
+    "id": "weak-mgmt-R13",
+    "p": 0.433
+   },
+   "mgmt_from": [
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R14",
+   "label": "Cologne"
+  },
+  {
+   "id": "R15",
+   "label": "The Hague"
+  },
+  {
+   "id": "R16",
+   "label": "Hannover"
+  },
+  {
+   "id": "R17",
+   "label": "Dusseldorf"
+  },
+  {
+   "id": "R18",
+   "label": "Antwerp"
+  },
+  {
+   "id": "R19",
+   "label": "Rotterdam"
+  },
+  {
+   "id": "R20",
+   "label": "Sintra"
+  },
+  {
+   "id": "R21",
+   "label": "Catania"
+  },
+  {
+   "id": "R22",
+   "label": "Porto"
+  },
+  {
+   "id": "R23",
+   "label": "Lisbon"
+  },
+  {
+   "id": "R24",
+   "label": "Sassari"
+  },
+  {
+   "id": "R25",
+   "label": "Bari"
+  },
+  {
+   "id": "R26",
+   "label": "Palermo"
+  },
+  {
+   "id": "R27",
+   "label": "Cagliari"
+  },
+  {
+   "id": "R28",
+   "label": "Boston"
+  },
+  {
+   "id": "R29",
+   "label": "Chicago"
+  },
+  {
+   "id": "R30",
+   "label": "Karlsruhe"
+  },
+  {
+   "id": "R31",
+   "label": "Boblingen"
+  },
+  {
+   "id": "R32",
+   "label": "Pfaffikon"
+  },
+  {
+   "id": "R33",
+   "label": "St Gallen",
+   "weakness": {
+    "id": "weak-mgmt-R33",
+    "p": 0.476
+   },
+   "mgmt_from": [
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R34",
+   "label": "Esslingen"
+  },
+  {
+   "id": "R35",
+   "label": "Winterthur"
+  },
+  {
+   "id": "R36",
+   "label": "Lausanne"
+  },
+  {
+   "id": "R37",
+   "label": "Biel/Bienne"
+  },
+  {
+   "id": "R38",
+   "label": "Schaffhausen"
+  },
+  {
+   "id": "R39",
+   "label": "Nyon"
+  },
+  {
+   "id": "R40",
+   "label": "Charleroi"
+  },
+  {
+   "id": "R41",
+   "label": "Liege"
+  },
+  {
+   "id": "R42",
+   "label": "Anderlecht"
+  },
+  {
+   "id": "R43",
+   "label": "Mons",
+   "weakness": {
+    "id": "weak-mgmt-R43",
+    "p": 0.419
+   },
+   "mgmt_from": [
+    "DMZ"
+   ]
+  },
+  {
+   "id": "R44",
+   "label": "Leuven"
+  },
+  {
+   "id": "R45",
+   "label": "Eindhoven"
+  },
+  {
+   "id": "R46",
+   "label": "Luxembourg",
+   "weakness": {
+    "id": "weak-mgmt-R46",
+    "p": 0.34
+   },
+   "mgmt_from": [
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R47",
+   "label": "Evere"
+  },
+  {
+   "id": "R48",
+   "label": "Breda"
+  },
+  {
+   "id": "R49",
+   "label": "Den Bosch",
+   "weakness": {
+    "id": "weak-mgmt-R49",
+    "p": 0.553
+   },
+   "mgmt_from": [
+    "DMZ"
+   ]
+  },
+  {
+   "id": "R50",
+   "label": "Copenhagen"
+  },
+  {
+   "id": "R51",
+   "label": "Hamburg"
+  },
+  {
+   "id": "R52",
+   "label": "Malmo",
+   "weakness": {
+    "id": "weak-mgmt-R52",
+    "p": 0.589
+   },
+   "mgmt_from": [
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R53",
+   "label": "Aarhus"
+  },
+  {
+   "id": "R54",
+   "label": "Newark",
+   "weakness": {
+    "id": "weak-mgmt-R54",
+    "p": 0.48
+   },
+   "mgmt_from": [
+    "DMZ"
+   ]
+  },
+  {
+   "id": "R55",
+   "label": "New York"
+  },
+  {
+   "id": "R56",
+   "label": "Stockholm"
+  },
+  {
+   "id": "R57",
+   "label": "Helsinki"
+  },
+  {
+   "id": "R58",
+   "label": "Gothenburg",
+   "weakness": {
+    "id": "weak-mgmt-R58",
+    "p": 0.418
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R59",
+   "label": "Oslo"
+  },
+  {
+   "id": "R60",
+   "label": "None"
+  },
+  {
+   "id": "R61",
+   "label": "Brindisi",
+   "weakness": {
+    "id": "weak-mgmt-R61",
+    "p": 0.272
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R62",
+   "label": "None"
+  },
+  {
+   "id": "R63",
+   "label": "Lucerne"
+  },
+  {
+   "id": "R64",
+   "label": "Chiasso"
+  },
+  {
+   "id": "R65",
+   "label": "Piacenza"
+  },
+  {
+   "id": "R66",
+   "label": "Genova"
+  },
+  {
+   "id": "R67",
+   "label": "Livorno",
+   "weakness": {
+    "id": "weak-mgmt-R67",
+    "p": 0.397
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R68",
+   "label": "Firenze",
+   "weakness": {
+    "id": "weak-mgmt-R68",
+    "p": 0.278
+   },
+   "mgmt_from": [
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R69",
+   "label": "Rimini",
+   "weakness": {
+    "id": "weak-mgmt-R69",
+    "p": 0.363
+   },
+   "mgmt_from": [
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R70",
+   "label": "Parma"
+  },
+  {
+   "id": "R71",
+   "label": "Varese"
+  },
+  {
+   "id": "R72",
+   "label": "Como"
+  },
+  {
+   "id": "R73",
+   "label": "None",
+   "weakness": {
+    "id": "weak-mgmt-R73",
+    "p": 0.275
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R74",
+   "label": "Zurich"
+  },
+  {
+   "id": "R75",
+   "label": "Dublin"
+  },
+  {
+   "id": "R76",
+   "label": "Manchester",
+   "weakness": {
+    "id": "weak-mgmt-R76",
+    "p": 0.292
+   },
+   "mgmt_from": [
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R77",
+   "label": "Birmingham",
+   "weakness": {
+    "id": "weak-mgmt-R77",
+    "p": 0.212
+   },
+   "mgmt_from": [
+    "DMZ",
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R78",
+   "label": "Ghent"
+  },
+  {
+   "id": "R79",
+   "label": "None"
+  },
+  {
+   "id": "R80",
+   "label": "Valencia"
+  },
+  {
+   "id": "R81",
+   "label": "Rome"
+  },
+  {
+   "id": "R82",
+   "label": "Marseille"
+  },
+  {
+   "id": "R83",
+   "label": "Nice"
+  },
+  {
+   "id": "R84",
+   "label": "Montpellier"
+  },
+  {
+   "id": "R85",
+   "label": "Grenoble"
+  },
+  {
+   "id": "R86",
+   "label": "Bordeaux"
+  },
+  {
+   "id": "R87",
+   "label": "Borgomanero",
+   "weakness": {
+    "id": "weak-mgmt-R87",
+    "p": 0.305
+   },
+   "mgmt_from": [
+    "DMZ"
+   ]
+  },
+  {
+   "id": "R88",
+   "label": "Novara"
+  },
+  {
+   "id": "R89",
+   "label": "Biella"
+  },
+  {
+   "id": "R90",
+   "label": "Cuneo",
+   "weakness": {
+    "id": "weak-mgmt-R90",
+    "p": 0.412
+   },
+   "mgmt_from": [
+    "DMZ",
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R91",
+   "label": "Reading"
+  },
+  {
+   "id": "R92",
+   "label": "Kolding",
+   "weakness": {
+    "id": "weak-mgmt-R92",
+    "p": 0.387
+   },
+   "mgmt_from": [
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R93",
+   "label": "Napoli"
+  },
+  {
+   "id": "R94",
+   "label": "Ostend",
+   "weakness": {
+    "id": "weak-mgmt-R94",
+    "p": 0.523
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R95",
+   "label": "Venezia",
+   "weakness": {
+    "id": "weak-mgmt-R95",
+    "p": 0.207
+   },
+   "mgmt_from": [
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R96",
+   "label": "Treviso"
+  },
+  {
+   "id": "R97",
+   "label": "Graz"
+  },
+  {
+   "id": "R98",
+   "label": "Bratislava"
+  },
+  {
+   "id": "R99",
+   "label": "Salzburg"
+  },
+  {
+   "id": "R100",
+   "label": "Klagenfurt"
+  },
+  {
+   "id": "R101",
+   "label": "Budapest"
+  },
+  {
+   "id": "R102",
+   "label": "Innsbruck"
+  },
+  {
+   "id": "R103",
+   "label": "Trento"
+  },
+  {
+   "id": "R104",
+   "label": "Bucharest",
+   "weakness": {
+    "id": "weak-mgmt-R104",
+    "p": 0.326
+   },
+   "mgmt_from": [
+    "DMZ",
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R105",
+   "label": "Modena",
+   "weakness": {
+    "id": "weak-mgmt-R105",
+    "p": 0.439
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R106",
+   "label": "Reggio Emilia"
+  },
+  {
+   "id": "R107",
+   "label": "Padova"
+  },
+  {
+   "id": "R108",
+   "label": "Bologna"
+  },
+  {
+   "id": "R109",
+   "label": "Bergamo"
+  },
+  {
+   "id": "R110",
+   "label": "Monza"
+  },
+  {
+   "id": "R111",
+   "label": "Verona"
+  },
+  {
+   "id": "R112",
+   "label": "Brescia"
+  },
+  {
+   "id": "R113",
+   "label": "Trieste"
+  },
+  {
+   "id": "R114",
+   "label": "Vicenza"
+  },
+  {
+   "id": "R115",
+   "label": "Lille"
+  },
+  {
+   "id": "R116",
+   "label": "Kortnijk",
+   "weakness": {
+    "id": "weak-mgmt-R116",
+    "p": 0.46
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R117",
+   "label": "Basel"
+  },
+  {
+   "id": "R118",
+   "label": "Strasbourg"
+  },
+  {
+   "id": "R119",
+   "label": "Stuttgart",
+   "weakness": {
+    "id": "weak-mgmt-R119",
+    "p": 0.384
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R120",
+   "label": "Bern"
+  },
+  {
+   "id": "R121",
+   "label": "Nantes"
+  },
+  {
+   "id": "R122",
+   "label": "Toulouse"
+  },
+  {
+   "id": "R123",
+   "label": "Lyon"
+  },
+  {
+   "id": "R124",
+   "label": "Geneve",
+   "weakness": {
+    "id": "weak-mgmt-R124",
+    "p": 0.578
+   },
+   "mgmt_from": [
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R125",
+   "label": "Zug",
+   "weakness": {
+    "id": "weak-mgmt-R125",
+    "p": 0.471
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R126",
+   "label": "Lugano",
+   "weakness": {
+    "id": "weak-mgmt-R126",
+    "p": 0.257
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R127",
+   "label": "Bremen",
+   "weakness": {
+    "id": "weak-mgmt-R127",
+    "p": 0.534
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R128",
+   "label": "Magdemburg"
+  },
+  {
+   "id": "R129",
+   "label": "Utrecht"
+  },
+  {
+   "id": "R130",
+   "label": "Almere",
+   "weakness": {
+    "id": "weak-mgmt-R130",
+    "p": 0.503
+   },
+   "mgmt_from": [
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R131",
+   "label": "Hilversum"
+  },
+  {
+   "id": "R132",
+   "label": "Hoofddorp"
+  },
+  {
+   "id": "R133",
+   "label": "Neuss"
+  },
+  {
+   "id": "R134",
+   "label": "Wuppertal"
+  },
+  {
+   "id": "R135",
+   "label": "Dortmund"
+  },
+  {
+   "id": "R136",
+   "label": "Essen",
+   "weakness": {
+    "id": "weak-mgmt-R136",
+    "p": 0.234
+   },
+   "mgmt_from": [
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R137",
+   "label": "Barcelona"
+  },
+  {
+   "id": "R138",
+   "label": "Turin"
+  },
+  {
+   "id": "R139",
+   "label": "Paris",
+   "weakness": {
+    "id": "weak-mgmt-R139",
+    "p": 0.275
+   },
+   "mgmt_from": [
+    "DMZ",
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R140",
+   "label": "London"
+  },
+  {
+   "id": "R141",
+   "label": "Frankfurt"
+  },
+  {
+   "id": "R142",
+   "label": "Brussels",
+   "weakness": {
+    "id": "weak-mgmt-R142",
+    "p": 0.413
+   },
+   "mgmt_from": [
+    "DMZ"
+   ]
+  },
+  {
+   "id": "R143",
+   "label": "Amsterdam",
+   "weakness": {
+    "id": "weak-mgmt-R143",
+    "p": 0.234
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R144",
+   "label": "Berlin"
+  },
+  {
+   "id": "R145",
+   "label": "Dijon"
+  },
+  {
+   "id": "R146",
+   "label": "Tours"
+  },
+  {
+   "id": "R147",
+   "label": "Poitiers"
+  },
+  {
+   "id": "R148",
+   "label": "Rennes"
+  },
+  {
+   "id": "R149",
+   "label": "Rouen"
+  },
+  {
+   "id": "R150",
+   "label": "Bristol"
+  },
+  {
+   "id": "R151",
+   "label": "Madrid",
+   "weakness": {
+    "id": "weak-mgmt-R151",
+    "p": 0.264
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R152",
+   "label": "Milan",
+   "weakness": {
+    "id": "weak-mgmt-R152",
+    "p": 0.358
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "a": "R0",
+   "b": "R1",
+   "cost_ab": 379,
+   "cost_ba": 379,
+   "prefix": "10.255.0.0/29"
+  },
+  {
+   "a": "R0",
+   "b": "R10",
+   "cost_ab": 155,
+   "cost_ba": 155,
+   "prefix": "10.255.0.8/29"
+  },
+  {
+   "a": "R0",
+   "b": "R99",
+   "cost_ab": 108,
+   "cost_ba": 108,
+   "prefix": "10.255.0.16/29"
+  },
+  {
+   "a": "R2",
+   "b": "R51",
+   "cost_ab": 153,
+   "cost_ba": 153,
+   "prefix": "10.255.0.24/29"
+  },
+  {
+   "a": "R2",
+   "b": "R144",
+   "cost_ab": 193,
+   "cost_ba": 193,
+   "prefix": "10.255.0.32/29"
+  },
+  {
+   "a": "R3",
+   "b": "R144",
+   "cost_ab": 27,
+   "cost_ba": 27,
+   "prefix": "10.255.0.40/29"
+  },
+  {
+   "a": "R4",
+   "b": "R5",
+   "cost_ab": 101,
+   "cost_ba": 101,
+   "prefix": "10.255.0.48/29"
+  },
+  {
+   "a": "R4",
+   "b": "R8",
+   "cost_ab": 230,
+   "cost_ba": 230,
+   "prefix": "10.255.0.56/29"
+  },
+  {
+   "a": "R5",
+   "b": "R11",
+   "cost_ab": 117,
+   "cost_ba": 117,
+   "prefix": "10.255.0.64/29"
+  },
+  {
+   "a": "R5",
+   "b": "R144",
+   "cost_ab": 165,
+   "cost_ba": 165,
+   "prefix": "10.255.0.72/29"
+  },
+  {
+   "a": "R6",
+   "b": "R7",
+   "cost_ab": 251,
+   "cost_ba": 251,
+   "prefix": "10.255.0.80/29"
+  },
+  {
+   "a": "R6",
+   "b": "R11",
+   "cost_ab": 392,
+   "cost_ba": 392,
+   "prefix": "10.255.0.88/29"
+  },
+  {
+   "a": "R7",
+   "b": "R144",
+   "cost_ab": 517,
+   "cost_ba": 517,
+   "prefix": "10.255.0.96/29"
+  },
+  {
+   "a": "R8",
+   "b": "R13",
+   "cost_ab": 150,
+   "cost_ba": 150,
+   "prefix": "10.255.0.104/29"
+  },
+  {
+   "a": "R9",
+   "b": "R13",
+   "cost_ab": 31,
+   "cost_ba": 31,
+   "prefix": "10.255.0.112/29"
+  },
+  {
+   "a": "R10",
+   "b": "R11",
+   "cost_ab": 253,
+   "cost_ba": 253,
+   "prefix": "10.255.0.120/29"
+  },
+  {
+   "a": "R10",
+   "b": "R13",
+   "cost_ab": 356,
+   "cost_ba": 356,
+   "prefix": "10.255.0.128/29"
+  },
+  {
+   "a": "R10",
+   "b": "R97",
+   "cost_ab": 145,
+   "cost_ba": 145,
+   "prefix": "10.255.0.136/29"
+  },
+  {
+   "a": "R10",
+   "b": "R98",
+   "cost_ab": 55,
+   "cost_ba": 55,
+   "prefix": "10.255.0.144/29"
+  },
+  {
+   "a": "R10",
+   "b": "R101",
+   "cost_ab": 214,
+   "cost_ba": 214,
+   "prefix": "10.255.0.152/29"
+  },
+  {
+   "a": "R12",
+   "b": "R30",
+   "cost_ab": 54,
+   "cost_ba": 54,
+   "prefix": "10.255.0.160/29"
+  },
+  {
+   "a": "R12",
+   "b": "R141",
+   "cost_ab": 72,
+   "cost_ba": 72,
+   "prefix": "10.255.0.168/29"
+  },
+  {
+   "a": "R13",
+   "b": "R119",
+   "cost_ab": 191,
+   "cost_ba": 191,
+   "prefix": "10.255.0.176/29"
+  },
+  {
+   "a": "R14",
+   "b": "R17",
+   "cost_ab": 34,
+   "cost_ba": 34,
+   "prefix": "10.255.0.184/29"
+  },
+  {
+   "a": "R14",
+   "b": "R141",
+   "cost_ab": 153,
+   "cost_ba": 153,
+   "prefix": "10.255.0.192/29"
+  },
+  {
+   "a": "R15",
+   "b": "R18",
+   "cost_ab": 96,
+   "cost_ba": 96,
+   "prefix": "10.255.0.200/29"
+  },
+  {
+   "a": "R15",
+   "b": "R19",
+   "cost_ab": 21,
+   "cost_ba": 21,
+   "prefix": "10.255.0.208/29"
+  },
+  {
+   "a": "R15",
+   "b": "R132",
+   "cost_ab": 37,
+   "cost_ba": 37,
+   "prefix": "10.255.0.216/29"
+  },
+  {
+   "a": "R16",
+   "b": "R51",
+   "cost_ab": 132,
+   "cost_ba": 132,
+   "prefix": "10.255.0.224/29"
+  },
+  {
+   "a": "R16",
+   "b": "R60",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.0.232/29"
+  },
+  {
+   "a": "R17",
+   "b": "R133",
+   "cost_ab": 7,
+   "cost_ba": 7,
+   "prefix": "10.255.0.240/29"
+  },
+  {
+   "a": "R17",
+   "b": "R134",
+   "cost_ab": 29,
+   "cost_ba": 29,
+   "prefix": "10.255.0.248/29"
+  },
+  {
+   "a": "R17",
+   "b": "R136",
+   "cost_ab": 30,
+   "cost_ba": 30,
+   "prefix": "10.255.1.0/29"
+  },
+  {
+   "a": "R17",
+   "b": "R143",
+   "cost_ab": 182,
+   "cost_ba": 182,
+   "prefix": "10.255.1.8/29"
+  },
+  {
+   "a": "R18",
+   "b": "R142",
+   "cost_ab": 41,
+   "cost_ba": 41,
+   "prefix": "10.255.1.16/29"
+  },
+  {
+   "a": "R19",
+   "b": "R49",
+   "cost_ab": 62,
+   "cost_ba": 62,
+   "prefix": "10.255.1.24/29"
+  },
+  {
+   "a": "R20",
+   "b": "R23",
+   "cost_ab": 23,
+   "cost_ba": 23,
+   "prefix": "10.255.1.32/29"
+  },
+  {
+   "a": "R21",
+   "b": "R81",
+   "cost_ab": 537,
+   "cost_ba": 537,
+   "prefix": "10.255.1.40/29"
+  },
+  {
+   "a": "R22",
+   "b": "R23",
+   "cost_ab": 274,
+   "cost_ba": 274,
+   "prefix": "10.255.1.48/29"
+  },
+  {
+   "a": "R23",
+   "b": "R151",
+   "cost_ab": 502,
+   "cost_ba": 502,
+   "prefix": "10.255.1.56/29"
+  },
+  {
+   "a": "R24",
+   "b": "R81",
+   "cost_ab": 352,
+   "cost_ba": 352,
+   "prefix": "10.255.1.64/29"
+  },
+  {
+   "a": "R25",
+   "b": "R81",
+   "cost_ab": 374,
+   "cost_ba": 374,
+   "prefix": "10.255.1.72/29"
+  },
+  {
+   "a": "R26",
+   "b": "R81",
+   "cost_ab": 427,
+   "cost_ba": 427,
+   "prefix": "10.255.1.80/29"
+  },
+  {
+   "a": "R27",
+   "b": "R81",
+   "cost_ab": 411,
+   "cost_ba": 411,
+   "prefix": "10.255.1.88/29"
+  },
+  {
+   "a": "R28",
+   "b": "R29",
+   "cost_ab": 1237,
+   "cost_ba": 1237,
+   "prefix": "10.255.1.96/29"
+  },
+  {
+   "a": "R28",
+   "b": "R140",
+   "cost_ab": 164,
+   "cost_ba": 164,
+   "prefix": "10.255.1.104/29"
+  },
+  {
+   "a": "R30",
+   "b": "R118",
+   "cost_ab": 66,
+   "cost_ba": 66,
+   "prefix": "10.255.1.112/29"
+  },
+  {
+   "a": "R30",
+   "b": "R119",
+   "cost_ab": 63,
+   "cost_ba": 63,
+   "prefix": "10.255.1.120/29"
+  },
+  {
+   "a": "R31",
+   "b": "R119",
+   "cost_ab": 16,
+   "cost_ba": 16,
+   "prefix": "10.255.1.128/29"
+  },
+  {
+   "a": "R32",
+   "b": "R33",
+   "cost_ab": 45,
+   "cost_ba": 45,
+   "prefix": "10.255.1.136/29"
+  },
+  {
+   "a": "R32",
+   "b": "R35",
+   "cost_ab": 15,
+   "cost_ba": 15,
+   "prefix": "10.255.1.144/29"
+  },
+  {
+   "a": "R33",
+   "b": "R38",
+   "cost_ab": 63,
+   "cost_ba": 63,
+   "prefix": "10.255.1.152/29"
+  },
+  {
+   "a": "R33",
+   "b": "R74",
+   "cost_ab": 63,
+   "cost_ba": 63,
+   "prefix": "10.255.1.160/29"
+  },
+  {
+   "a": "R34",
+   "b": "R119",
+   "cost_ab": 10,
+   "cost_ba": 10,
+   "prefix": "10.255.1.168/29"
+  },
+  {
+   "a": "R35",
+   "b": "R74",
+   "cost_ab": 21,
+   "cost_ba": 21,
+   "prefix": "10.255.1.176/29"
+  },
+  {
+   "a": "R36",
+   "b": "R39",
+   "cost_ab": 34,
+   "cost_ba": 34,
+   "prefix": "10.255.1.184/29"
+  },
+  {
+   "a": "R36",
+   "b": "R73",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.1.192/29"
+  },
+  {
+   "a": "R37",
+   "b": "R73",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.1.200/29"
+  },
+  {
+   "a": "R38",
+   "b": "R74",
+   "cost_ab": 38,
+   "cost_ba": 38,
+   "prefix": "10.255.1.208/29"
+  },
+  {
+   "a": "R39",
+   "b": "R124",
+   "cost_ab": 21,
+   "cost_ba": 21,
+   "prefix": "10.255.1.216/29"
+  },
+  {
+   "a": "R40",
+   "b": "R142",
+   "cost_ab": 49,
+   "cost_ba": 49,
+   "prefix": "10.255.1.224/29"
+  },
+  {
+   "a": "R41",
+   "b": "R142",
+   "cost_ab": 89,
+   "cost_ba": 89,
+   "prefix": "10.255.1.232/29"
+  },
+  {
+   "a": "R42",
+   "b": "R142",
+   "cost_ab": 3,
+   "cost_ba": 3,
+   "prefix": "10.255.1.240/29"
+  },
+  {
+   "a": "R43",
+   "b": "R142",
+   "cost_ab": 52,
+   "cost_ba": 52,
+   "prefix": "10.255.1.248/29"
+  },
+  {
+   "a": "R44",
+   "b": "R142",
+   "cost_ab": 25,
+   "cost_ba": 25,
+   "prefix": "10.255.2.0/29"
+  },
+  {
+   "a": "R45",
+   "b": "R49",
+   "cost_ab": 31,
+   "cost_ba": 31,
+   "prefix": "10.255.2.8/29"
+  },
+  {
+   "a": "R46",
+   "b": "R142",
+   "cost_ab": 187,
+   "cost_ba": 187,
+   "prefix": "10.255.2.16/29"
+  },
+  {
+   "a": "R47",
+   "b": "R142",
+   "cost_ab": 4,
+   "cost_ba": 4,
+   "prefix": "10.255.2.24/29"
+  },
+  {
+   "a": "R48",
+   "b": "R49",
+   "cost_ab": 39,
+   "cost_ba": 39,
+   "prefix": "10.255.2.32/29"
+  },
+  {
+   "a": "R49",
+   "b": "R129",
+   "cost_ab": 45,
+   "cost_ba": 45,
+   "prefix": "10.255.2.40/29"
+  },
+  {
+   "a": "R50",
+   "b": "R51",
+   "cost_ab": 288,
+   "cost_ba": 288,
+   "prefix": "10.255.2.48/29"
+  },
+  {
+   "a": "R50",
+   "b": "R52",
+   "cost_ab": 28,
+   "cost_ba": 28,
+   "prefix": "10.255.2.56/29"
+  },
+  {
+   "a": "R50",
+   "b": "R53",
+   "cost_ab": 156,
+   "cost_ba": 156,
+   "prefix": "10.255.2.64/29"
+  },
+  {
+   "a": "R50",
+   "b": "R56",
+   "cost_ab": 522,
+   "cost_ba": 522,
+   "prefix": "10.255.2.72/29"
+  },
+  {
+   "a": "R50",
+   "b": "R58",
+   "cost_ab": 229,
+   "cost_ba": 229,
+   "prefix": "10.255.2.80/29"
+  },
+  {
+   "a": "R51",
+   "b": "R53",
+   "cost_ab": 290,
+   "cost_ba": 290,
+   "prefix": "10.255.2.88/29"
+  },
+  {
+   "a": "R51",
+   "b": "R92",
+   "cost_ab": 218,
+   "cost_ba": 218,
+   "prefix": "10.255.2.96/29"
+  },
+  {
+   "a": "R51",
+   "b": "R127",
+   "cost_ab": 95,
+   "cost_ba": 95,
+   "prefix": "10.255.2.104/29"
+  },
+  {
+   "a": "R51",
+   "b": "R136",
+   "cost_ab": 309,
+   "cost_ba": 309,
+   "prefix": "10.255.2.112/29"
+  },
+  {
+   "a": "R53",
+   "b": "R92",
+   "cost_ab": 87,
+   "cost_ba": 87,
+   "prefix": "10.255.2.120/29"
+  },
+  {
+   "a": "R54",
+   "b": "R55",
+   "cost_ab": 45,
+   "cost_ba": 45,
+   "prefix": "10.255.2.128/29"
+  },
+  {
+   "a": "R54",
+   "b": "R139",
+   "cost_ab": 518,
+   "cost_ba": 518,
+   "prefix": "10.255.2.136/29"
+  },
+  {
+   "a": "R54",
+   "b": "R140",
+   "cost_ab": 180,
+   "cost_ba": 180,
+   "prefix": "10.255.2.144/29"
+  },
+  {
+   "a": "R55",
+   "b": "R140",
+   "cost_ab": 175,
+   "cost_ba": 175,
+   "prefix": "10.255.2.152/29"
+  },
+  {
+   "a": "R56",
+   "b": "R57",
+   "cost_ab": 396,
+   "cost_ba": 396,
+   "prefix": "10.255.2.160/29"
+  },
+  {
+   "a": "R56",
+   "b": "R59",
+   "cost_ab": 416,
+   "cost_ba": 416,
+   "prefix": "10.255.2.168/29"
+  },
+  {
+   "a": "R58",
+   "b": "R59",
+   "cost_ab": 255,
+   "cost_ba": 255,
+   "prefix": "10.255.2.176/29"
+  },
+  {
+   "a": "R60",
+   "b": "R128",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.2.184/29"
+  },
+  {
+   "a": "R60",
+   "b": "R144",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.2.192/29"
+  },
+  {
+   "a": "R61",
+   "b": "R81",
+   "cost_ab": 477,
+   "cost_ba": 477,
+   "prefix": "10.255.2.200/29"
+  },
+  {
+   "a": "R62",
+   "b": "R94",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.2.208/29"
+  },
+  {
+   "a": "R62",
+   "b": "R115",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.2.216/29"
+  },
+  {
+   "a": "R62",
+   "b": "R140",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.2.224/29"
+  },
+  {
+   "a": "R63",
+   "b": "R125",
+   "cost_ab": 21,
+   "cost_ba": 21,
+   "prefix": "10.255.2.232/29"
+  },
+  {
+   "a": "R63",
+   "b": "R126",
+   "cost_ab": 126,
+   "cost_ba": 126,
+   "prefix": "10.255.2.240/29"
+  },
+  {
+   "a": "R64",
+   "b": "R72",
+   "cost_ab": 5,
+   "cost_ba": 5,
+   "prefix": "10.255.2.248/29"
+  },
+  {
+   "a": "R64",
+   "b": "R126",
+   "cost_ab": 20,
+   "cost_ba": 20,
+   "prefix": "10.255.3.0/29"
+  },
+  {
+   "a": "R65",
+   "b": "R152",
+   "cost_ab": 61,
+   "cost_ba": 61,
+   "prefix": "10.255.3.8/29"
+  },
+  {
+   "a": "R66",
+   "b": "R68",
+   "cost_ab": 198,
+   "cost_ba": 198,
+   "prefix": "10.255.3.16/29"
+  },
+  {
+   "a": "R66",
+   "b": "R152",
+   "cost_ab": 119,
+   "cost_ba": 119,
+   "prefix": "10.255.3.24/29"
+  },
+  {
+   "a": "R67",
+   "b": "R152",
+   "cost_ab": 232,
+   "cost_ba": 232,
+   "prefix": "10.255.3.32/29"
+  },
+  {
+   "a": "R68",
+   "b": "R81",
+   "cost_ab": 231,
+   "cost_ba": 231,
+   "prefix": "10.255.3.40/29"
+  },
+  {
+   "a": "R68",
+   "b": "R108",
+   "cost_ab": 81,
+   "cost_ba": 81,
+   "prefix": "10.255.3.48/29"
+  },
+  {
+   "a": "R69",
+   "b": "R152",
+   "cost_ab": 310,
+   "cost_ba": 310,
+   "prefix": "10.255.3.56/29"
+  },
+  {
+   "a": "R70",
+   "b": "R152",
+   "cost_ab": 116,
+   "cost_ba": 116,
+   "prefix": "10.255.3.64/29"
+  },
+  {
+   "a": "R71",
+   "b": "R152",
+   "cost_ab": 50,
+   "cost_ba": 50,
+   "prefix": "10.255.3.72/29"
+  },
+  {
+   "a": "R72",
+   "b": "R152",
+   "cost_ab": 39,
+   "cost_ba": 39,
+   "prefix": "10.255.3.80/29"
+  },
+  {
+   "a": "R73",
+   "b": "R117",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.3.88/29"
+  },
+  {
+   "a": "R73",
+   "b": "R120",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.3.96/29"
+  },
+  {
+   "a": "R74",
+   "b": "R117",
+   "cost_ab": 75,
+   "cost_ba": 75,
+   "prefix": "10.255.3.104/29"
+  },
+  {
+   "a": "R74",
+   "b": "R125",
+   "cost_ab": 22,
+   "cost_ba": 22,
+   "prefix": "10.255.3.112/29"
+  },
+  {
+   "a": "R75",
+   "b": "R140",
+   "cost_ab": 464,
+   "cost_ba": 464,
+   "prefix": "10.255.3.120/29"
+  },
+  {
+   "a": "R75",
+   "b": "R150",
+   "cost_ab": 327,
+   "cost_ba": 327,
+   "prefix": "10.255.3.128/29"
+  },
+  {
+   "a": "R76",
+   "b": "R77",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.3.136/29"
+  },
+  {
+   "a": "R76",
+   "b": "R140",
+   "cost_ab": 262,
+   "cost_ba": 262,
+   "prefix": "10.255.3.144/29"
+  },
+  {
+   "a": "R77",
+   "b": "R150",
+   "cost_ab": 122,
+   "cost_ba": 122,
+   "prefix": "10.255.3.152/29"
+  },
+  {
+   "a": "R78",
+   "b": "R94",
+   "cost_ab": 59,
+   "cost_ba": 59,
+   "prefix": "10.255.3.160/29"
+  },
+  {
+   "a": "R78",
+   "b": "R115",
+   "cost_ab": 65,
+   "cost_ba": 65,
+   "prefix": "10.255.3.168/29"
+  },
+  {
+   "a": "R78",
+   "b": "R142",
+   "cost_ab": 50,
+   "cost_ba": 50,
+   "prefix": "10.255.3.176/29"
+  },
+  {
+   "a": "R79",
+   "b": "R84",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.3.184/29"
+  },
+  {
+   "a": "R79",
+   "b": "R122",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.3.192/29"
+  },
+  {
+   "a": "R79",
+   "b": "R137",
+   "cost_ab": 115,
+   "cost_ba": 115,
+   "prefix": "10.255.3.200/29"
+  },
+  {
+   "a": "R80",
+   "b": "R137",
+   "cost_ab": 303,
+   "cost_ba": 303,
+   "prefix": "10.255.3.208/29"
+  },
+  {
+   "a": "R80",
+   "b": "R151",
+   "cost_ab": 302,
+   "cost_ba": 302,
+   "prefix": "10.255.3.216/29"
+  },
+  {
+   "a": "R81",
+   "b": "R93",
+   "cost_ab": 189,
+   "cost_ba": 189,
+   "prefix": "10.255.3.224/29"
+  },
+  {
+   "a": "R81",
+   "b": "R107",
+   "cost_ab": 394,
+   "cost_ba": 394,
+   "prefix": "10.255.3.232/29"
+  },
+  {
+   "a": "R82",
+   "b": "R83",
+   "cost_ab": 159,
+   "cost_ba": 159,
+   "prefix": "10.255.3.240/29"
+  },
+  {
+   "a": "R82",
+   "b": "R84",
+   "cost_ab": 126,
+   "cost_ba": 126,
+   "prefix": "10.255.3.248/29"
+  },
+  {
+   "a": "R82",
+   "b": "R123",
+   "cost_ab": 276,
+   "cost_ba": 276,
+   "prefix": "10.255.4.0/29"
+  },
+  {
+   "a": "R82",
+   "b": "R138",
+   "cost_ab": 270,
+   "cost_ba": 270,
+   "prefix": "10.255.4.8/29"
+  },
+  {
+   "a": "R85",
+   "b": "R123",
+   "cost_ab": 94,
+   "cost_ba": 94,
+   "prefix": "10.255.4.16/29"
+  },
+  {
+   "a": "R86",
+   "b": "R121",
+   "cost_ab": 276,
+   "cost_ba": 276,
+   "prefix": "10.255.4.24/29"
+  },
+  {
+   "a": "R86",
+   "b": "R122",
+   "cost_ab": 211,
+   "cost_ba": 211,
+   "prefix": "10.255.4.32/29"
+  },
+  {
+   "a": "R86",
+   "b": "R151",
+   "cost_ab": 554,
+   "cost_ba": 554,
+   "prefix": "10.255.4.40/29"
+  },
+  {
+   "a": "R87",
+   "b": "R152",
+   "cost_ab": 63,
+   "cost_ba": 63,
+   "prefix": "10.255.4.48/29"
+  },
+  {
+   "a": "R88",
+   "b": "R152",
+   "cost_ab": 45,
+   "cost_ba": 45,
+   "prefix": "10.255.4.56/29"
+  },
+  {
+   "a": "R89",
+   "b": "R152",
+   "cost_ab": 89,
+   "cost_ba": 89,
+   "prefix": "10.255.4.64/29"
+  },
+  {
+   "a": "R90",
+   "b": "R138",
+   "cost_ab": 76,
+   "cost_ba": 76,
+   "prefix": "10.255.4.72/29"
+  },
+  {
+   "a": "R91",
+   "b": "R140",
+   "cost_ab": 59,
+   "cost_ba": 59,
+   "prefix": "10.255.4.80/29"
+  },
+  {
+   "a": "R91",
+   "b": "R150",
+   "cost_ab": 112,
+   "cost_ba": 112,
+   "prefix": "10.255.4.88/29"
+  },
+  {
+   "a": "R95",
+   "b": "R107",
+   "cost_ab": 35,
+   "cost_ba": 35,
+   "prefix": "10.255.4.96/29"
+  },
+  {
+   "a": "R96",
+   "b": "R152",
+   "cost_ab": 239,
+   "cost_ba": 239,
+   "prefix": "10.255.4.104/29"
+  },
+  {
+   "a": "R97",
+   "b": "R100",
+   "cost_ab": 100,
+   "cost_ba": 100,
+   "prefix": "10.255.4.112/29"
+  },
+  {
+   "a": "R98",
+   "b": "R101",
+   "cost_ab": 161,
+   "cost_ba": 161,
+   "prefix": "10.255.4.120/29"
+  },
+  {
+   "a": "R99",
+   "b": "R102",
+   "cost_ab": 137,
+   "cost_ba": 137,
+   "prefix": "10.255.4.128/29"
+  },
+  {
+   "a": "R101",
+   "b": "R104",
+   "cost_ab": 643,
+   "cost_ba": 643,
+   "prefix": "10.255.4.136/29"
+  },
+  {
+   "a": "R103",
+   "b": "R152",
+   "cost_ab": 164,
+   "cost_ba": 164,
+   "prefix": "10.255.4.144/29"
+  },
+  {
+   "a": "R105",
+   "b": "R106",
+   "cost_ab": 24,
+   "cost_ba": 24,
+   "prefix": "10.255.4.152/29"
+  },
+  {
+   "a": "R105",
+   "b": "R108",
+   "cost_ab": 37,
+   "cost_ba": 37,
+   "prefix": "10.255.4.160/29"
+  },
+  {
+   "a": "R106",
+   "b": "R152",
+   "cost_ab": 142,
+   "cost_ba": 142,
+   "prefix": "10.255.4.168/29"
+  },
+  {
+   "a": "R107",
+   "b": "R111",
+   "cost_ab": 69,
+   "cost_ba": 69,
+   "prefix": "10.255.4.176/29"
+  },
+  {
+   "a": "R109",
+   "b": "R112",
+   "cost_ab": 48,
+   "cost_ba": 48,
+   "prefix": "10.255.4.184/29"
+  },
+  {
+   "a": "R109",
+   "b": "R152",
+   "cost_ab": 45,
+   "cost_ba": 45,
+   "prefix": "10.255.4.192/29"
+  },
+  {
+   "a": "R110",
+   "b": "R152",
+   "cost_ab": 15,
+   "cost_ba": 15,
+   "prefix": "10.255.4.200/29"
+  },
+  {
+   "a": "R111",
+   "b": "R112",
+   "cost_ab": 61,
+   "cost_ba": 61,
+   "prefix": "10.255.4.208/29"
+  },
+  {
+   "a": "R113",
+   "b": "R152",
+   "cost_ab": 358,
+   "cost_ba": 358,
+   "prefix": "10.255.4.216/29"
+  },
+  {
+   "a": "R114",
+   "b": "R152",
+   "cost_ab": 184,
+   "cost_ba": 184,
+   "prefix": "10.255.4.224/29"
+  },
+  {
+   "a": "R115",
+   "b": "R139",
+   "cost_ab": 205,
+   "cost_ba": 205,
+   "prefix": "10.255.4.232/29"
+  },
+  {
+   "a": "R116",
+   "b": "R142",
+   "cost_ab": 76,
+   "cost_ba": 76,
+   "prefix": "10.255.4.240/29"
+  },
+  {
+   "a": "R117",
+   "b": "R118",
+   "cost_ab": 114,
+   "cost_ba": 114,
+   "prefix": "10.255.4.248/29"
+  },
+  {
+   "a": "R118",
+   "b": "R139",
+   "cost_ab": 397,
+   "cost_ba": 397,
+   "prefix": "10.255.5.0/29"
+  },
+  {
+   "a": "R121",
+   "b": "R148",
+   "cost_ab": 97,
+   "cost_ba": 97,
+   "prefix": "10.255.5.8/29"
+  },
+  {
+   "a": "R123",
+   "b": "R124",
+   "cost_ab": 112,
+   "cost_ba": 112,
+   "prefix": "10.255.5.16/29"
+  },
+  {
+   "a": "R123",
+   "b": "R139",
+   "cost_ab": 393,
+   "cost_ba": 393,
+   "prefix": "10.255.5.24/29"
+  },
+  {
+   "a": "R123",
+   "b": "R145",
+   "cost_ab": 175,
+   "cost_ba": 175,
+   "prefix": "10.255.5.32/29"
+  },
+  {
+   "a": "R129",
+   "b": "R131",
+   "cost_ab": 15,
+   "cost_ba": 15,
+   "prefix": "10.255.5.40/29"
+  },
+  {
+   "a": "R130",
+   "b": "R143",
+   "cost_ab": 22,
+   "cost_ba": 22,
+   "prefix": "10.255.5.48/29"
+  },
+  {
+   "a": "R131",
+   "b": "R143",
+   "cost_ab": 26,
+   "cost_ba": 26,
+   "prefix": "10.255.5.56/29"
+  },
+  {
+   "a": "R132",
+   "b": "R143",
+   "cost_ab": 16,
+   "cost_ba": 16,
+   "prefix": "10.255.5.64/29"
+  },
+  {
+   "a": "R134",
+   "b": "R135",
+   "cost_ab": 33,
+   "cost_ba": 33,
+   "prefix": "10.255.5.72/29"
+  },
+  {
+   "a": "R135",
+   "b": "R136",
+   "cost_ab": 31,
+   "cost_ba": 31,
+   "prefix": "10.255.5.80/29"
+  },
+  {
+   "a": "R138",
+   "b": "R152",
+   "cost_ab": 125,
+   "cost_ba": 125,
+   "prefix": "10.255.5.88/29"
+  },
+  {
+   "a": "R139",
+   "b": "R146",
+   "cost_ab": 205,
+   "cost_ba": 205,
+   "prefix": "10.255.5.96/29"
+  },
+  {
+   "a": "R139",
+   "b": "R149",
+   "cost_ab": 112,
+   "cost_ba": 112,
+   "prefix": "10.255.5.104/29"
+  },
+  {
+   "a": "R140",
+   "b": "R142",
+   "cost_ab": 320,
+   "cost_ba": 320,
+   "prefix": "10.255.5.112/29"
+  },
+  {
+   "a": "R146",
+   "b": "R147",
+   "cost_ab": 93,
+   "cost_ba": 93,
+   "prefix": "10.255.5.120/29"
+  },
+  {
+   "a": "R148",
+   "b": "R149",
+   "cost_ab": 254,
+   "cost_ba": 254,
+   "prefix": "10.255.5.128/29"
+  }
+ ],
+ "subnets": [
+  {
+   "id": "inet",
+   "zone": "INET",
+   "router": "R139",
+   "prefix": "198.51.100.0/24"
+  },
+  {
+   "id": "dmz",
+   "zone": "DMZ",
+   "router": "R139",
+   "prefix": "10.0.1.0/24"
+  },
+  {
+   "id": "office1",
+   "zone": "OFFICE",
+   "router": "R14",
+   "prefix": "10.0.2.0/24"
+  },
+  {
+   "id": "office2",
+   "zone": "OFFICE",
+   "router": "R48",
+   "prefix": "10.0.3.0/24"
+  },
+  {
+   "id": "office3",
+   "zone": "OFFICE",
+   "router": "R50",
+   "prefix": "10.0.4.0/24"
+  },
+  {
+   "id": "office4",
+   "zone": "OFFICE",
+   "router": "R54",
+   "prefix": "10.0.5.0/24"
+  },
+  {
+   "id": "office5",
+   "zone": "OFFICE",
+   "router": "R86",
+   "prefix": "10.0.6.0/24"
+  },
+  {
+   "id": "office6",
+   "zone": "OFFICE",
+   "router": "R87",
+   "prefix": "10.0.7.0/24"
+  },
+  {
+   "id": "office7",
+   "zone": "OFFICE",
+   "router": "R90",
+   "prefix": "10.0.8.0/24"
+  },
+  {
+   "id": "office8",
+   "zone": "OFFICE",
+   "router": "R95",
+   "prefix": "10.0.9.0/24"
+  },
+  {
+   "id": "office9",
+   "zone": "OFFICE",
+   "router": "R102",
+   "prefix": "10.0.10.0/24"
+  },
+  {
+   "id": "office10",
+   "zone": "OFFICE",
+   "router": "R105",
+   "prefix": "10.0.11.0/24"
+  },
+  {
+   "id": "office11",
+   "zone": "OFFICE",
+   "router": "R111",
+   "prefix": "10.0.12.0/24"
+  },
+  {
+   "id": "office12",
+   "zone": "OFFICE",
+   "router": "R115",
+   "prefix": "10.0.13.0/24"
+  },
+  {
+   "id": "office13",
+   "zone": "OFFICE",
+   "router": "R128",
+   "prefix": "10.0.14.0/24"
+  },
+  {
+   "id": "office14",
+   "zone": "OFFICE",
+   "router": "R138",
+   "prefix": "10.0.15.0/24"
+  },
+  {
+   "id": "office15",
+   "zone": "OFFICE",
+   "router": "R141",
+   "prefix": "10.0.16.0/24"
+  },
+  {
+   "id": "dc1",
+   "zone": "DC",
+   "router": "R106",
+   "prefix": "10.0.17.0/24"
+  },
+  {
+   "id": "dc2",
+   "zone": "DC",
+   "router": "R122",
+   "prefix": "10.0.18.0/24"
+  }
+ ],
+ "hosts": [
+  {
+   "id": "X",
+   "subnet": "inet",
+   "services": []
+  },
+  {
+   "id": "web1",
+   "subnet": "dmz",
+   "services": [
+    {
+     "name": "http",
+     "vuln": {
+      "id": "CVE-2021-42013",
+      "p": 0.99964
+     }
+    }
+   ]
+  },
+  {
+   "id": "web2",
+   "subnet": "dmz",
+   "services": [
+    {
+     "name": "http",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "web3",
+   "subnet": "dmz",
+   "services": [
+    {
+     "name": "http",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws1_1",
+   "subnet": "office1",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2019-10197",
+      "p": 0.03182
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws1_2",
+   "subnet": "office1",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2026-57089",
+      "p": 0.00665
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws1_3",
+   "subnet": "office1",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws2_1",
+   "subnet": "office2",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2020-0796",
+      "p": 0.9981
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws2_2",
+   "subnet": "office2",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2018-1139",
+      "p": 0.03105
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws2_3",
+   "subnet": "office2",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws3_1",
+   "subnet": "office3",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2019-10197",
+      "p": 0.03182
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws3_2",
+   "subnet": "office3",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws3_3",
+   "subnet": "office3",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws4_1",
+   "subnet": "office4",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws4_2",
+   "subnet": "office4",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws4_3",
+   "subnet": "office4",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws5_1",
+   "subnet": "office5",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2019-0786",
+      "p": 0.06999
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws5_2",
+   "subnet": "office5",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws5_3",
+   "subnet": "office5",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2018-1139",
+      "p": 0.03105
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws6_1",
+   "subnet": "office6",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws6_2",
+   "subnet": "office6",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2018-1139",
+      "p": 0.03105
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws6_3",
+   "subnet": "office6",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws7_1",
+   "subnet": "office7",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws7_2",
+   "subnet": "office7",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2026-4480",
+      "p": 0.04307
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws7_3",
+   "subnet": "office7",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws8_1",
+   "subnet": "office8",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws8_2",
+   "subnet": "office8",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2018-1139",
+      "p": 0.03105
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws8_3",
+   "subnet": "office8",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws9_1",
+   "subnet": "office9",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2026-4480",
+      "p": 0.04307
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws9_2",
+   "subnet": "office9",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2019-10197",
+      "p": 0.03182
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws9_3",
+   "subnet": "office9",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws10_1",
+   "subnet": "office10",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws10_2",
+   "subnet": "office10",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2024-43447",
+      "p": 0.01272
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws10_3",
+   "subnet": "office10",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2023-3961",
+      "p": 0.03052
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws11_1",
+   "subnet": "office11",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2019-0786",
+      "p": 0.06999
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws11_2",
+   "subnet": "office11",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws11_3",
+   "subnet": "office11",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2026-57089",
+      "p": 0.00665
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws12_1",
+   "subnet": "office12",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws12_2",
+   "subnet": "office12",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2023-3961",
+      "p": 0.03052
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws12_3",
+   "subnet": "office12",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws13_1",
+   "subnet": "office13",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws13_2",
+   "subnet": "office13",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws13_3",
+   "subnet": "office13",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws14_1",
+   "subnet": "office14",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws14_2",
+   "subnet": "office14",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2025-55234",
+      "p": 0.01485
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws14_3",
+   "subnet": "office14",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2024-43447",
+      "p": 0.01272
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws15_1",
+   "subnet": "office15",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws15_2",
+   "subnet": "office15",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws15_3",
+   "subnet": "office15",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv1_1",
+   "subnet": "dc1",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv1_2",
+   "subnet": "dc1",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv1_3",
+   "subnet": "dc1",
+   "services": [
+    {
+     "name": "db",
+     "vuln": {
+      "id": "CVE-2026-46833",
+      "p": 0.00424
+     }
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv2_1",
+   "subnet": "dc2",
+   "services": [
+    {
+     "name": "db",
+     "vuln": {
+      "id": "CVE-2026-44170",
+      "p": 0.01704
+     }
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv2_2",
+   "subnet": "dc2",
+   "services": [
+    {
+     "name": "db",
+     "vuln": {
+      "id": "CVE-2026-44172",
+      "p": 0.01015
+     }
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": {
+      "id": "CVE-2024-6387",
+      "p": 0.60503
+     }
+    }
+   ]
+  },
+  {
+   "id": "srv2_3",
+   "subnet": "dc2",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  }
+ ],
+ "acls": [
+  {
+   "router": "R70",
+   "src_zone": "INET",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R132",
+   "src_zone": "INFRA",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R105",
+   "src_zone": "INET",
+   "dst_zone": "OFFICE",
+   "service": "*"
+  },
+  {
+   "router": "R105",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "login"
+  },
+  {
+   "router": "R28",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "ssh"
+  },
+  {
+   "router": "R5",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "smb"
+  },
+  {
+   "router": "R58",
+   "src_zone": "DMZ",
+   "dst_zone": "OFFICE",
+   "service": "*"
+  },
+  {
+   "router": "R44",
+   "src_zone": "OFFICE",
+   "dst_zone": "DC",
+   "service": "smb"
+  }
+ ],
+ "sessions": [
+  {
+   "client": "ws11_1",
+   "server": "srv1_3",
+   "service": "login",
+   "cleartext": true
+  },
+  {
+   "client": "ws4_3",
+   "server": "srv1_3",
+   "service": "login",
+   "cleartext": true
+  },
+  {
+   "client": "ws6_3",
+   "server": "srv2_1",
+   "service": "login",
+   "cleartext": true
+  },
+  {
+   "client": "ws6_3",
+   "server": "srv2_2",
+   "service": "login",
+   "cleartext": true
+  }
+ ],
+ "attacker": "X",
+ "goals": [
+  "srv1_1",
+  "srv1_2",
+  "srv1_3",
+  "srv2_1",
+  "srv2_2",
+  "srv2_3"
+ ],
+ "params": {
+  "lie_p": 0.95,
+  "reroute_p": 0.99,
+  "sniff_p": 0.7,
+  "login_p": 0.95
+ }
+}
