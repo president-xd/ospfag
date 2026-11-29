@@ -1,0 +1,7 @@
+/* MulVAL input exported by bl-mulval at level C0 from: random-21 */
+attackerLocated('h1_0').
+attackGoal(execCode('h0_0', _)).
+networkServiceInfo('h1_0', 'http', tcp, 80, root).
+networkServiceInfo('h1_0', 'db', tcp, 5432, root).
+hacl('h0_0', 'h1_0', tcp, 80).
+hacl('h0_0', 'h1_0', tcp, 5432).
