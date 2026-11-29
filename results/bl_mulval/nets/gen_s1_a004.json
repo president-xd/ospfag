@@ -1,0 +1,692 @@
+{
+  "name": "enterprise seed=1 access=4 acl=policy",
+  "routers": [
+    {
+      "id": "C1",
+      "weakness": {
+        "id": "weak-mgmt-C1",
+        "p": 0.342
+      },
+      "mgmt_from": [
+        "INFRA",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "C2",
+      "weakness": {
+        "id": "weak-mgmt-C2",
+        "p": 0.368
+      },
+      "mgmt_from": [
+        "INFRA",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "D1"
+    },
+    {
+      "id": "D2"
+    },
+    {
+      "id": "A1"
+    },
+    {
+      "id": "A2"
+    },
+    {
+      "id": "A3"
+    },
+    {
+      "id": "A4"
+    },
+    {
+      "id": "DC1"
+    },
+    {
+      "id": "DC2"
+    },
+    {
+      "id": "E1",
+      "weakness": {
+        "id": "weak-mgmt-E1",
+        "p": 0.551
+      },
+      "mgmt_from": [
+        "DMZ"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "a": "C1",
+      "b": "C2",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.0/29"
+    },
+    {
+      "a": "D1",
+      "b": "C2",
+      "cost_ab": 20,
+      "cost_ba": 20,
+      "prefix": "10.255.0.8/29"
+    },
+    {
+      "a": "D1",
+      "b": "C1",
+      "cost_ab": 33,
+      "cost_ba": 33,
+      "prefix": "10.255.0.16/29"
+    },
+    {
+      "a": "D2",
+      "b": "C1",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.24/29"
+    },
+    {
+      "a": "D2",
+      "b": "C2",
+      "cost_ab": 36,
+      "cost_ba": 36,
+      "prefix": "10.255.0.32/29"
+    },
+    {
+      "a": "A1",
+      "b": "D2",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.40/29"
+    },
+    {
+      "a": "A1",
+      "b": "D1",
+      "cost_ab": 59,
+      "cost_ba": 59,
+      "prefix": "10.255.0.48/29"
+    },
+    {
+      "a": "A2",
+      "b": "D1",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.56/29"
+    },
+    {
+      "a": "A2",
+      "b": "D2",
+      "cost_ab": 54,
+      "cost_ba": 54,
+      "prefix": "10.255.0.64/29"
+    },
+    {
+      "a": "A3",
+      "b": "D2",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.72/29"
+    },
+    {
+      "a": "A3",
+      "b": "D1",
+      "cost_ab": 23,
+      "cost_ba": 23,
+      "prefix": "10.255.0.80/29"
+    },
+    {
+      "a": "A4",
+      "b": "D2",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.88/29"
+    },
+    {
+      "a": "A4",
+      "b": "D1",
+      "cost_ab": 23,
+      "cost_ba": 23,
+      "prefix": "10.255.0.96/29"
+    },
+    {
+      "a": "DC1",
+      "b": "C2",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.104/29"
+    },
+    {
+      "a": "DC1",
+      "b": "C1",
+      "cost_ab": 30,
+      "cost_ba": 30,
+      "prefix": "10.255.0.112/29"
+    },
+    {
+      "a": "DC2",
+      "b": "C1",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.120/29"
+    },
+    {
+      "a": "DC2",
+      "b": "C2",
+      "cost_ab": 40,
+      "cost_ba": 40,
+      "prefix": "10.255.0.128/29"
+    },
+    {
+      "a": "E1",
+      "b": "C1",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.136/29"
+    },
+    {
+      "a": "E1",
+      "b": "C2",
+      "cost_ab": 26,
+      "cost_ba": 26,
+      "prefix": "10.255.0.144/29"
+    }
+  ],
+  "subnets": [
+    {
+      "id": "inet",
+      "zone": "INET",
+      "router": "E1",
+      "prefix": "198.51.100.0/24"
+    },
+    {
+      "id": "dmz",
+      "zone": "DMZ",
+      "router": "E1",
+      "prefix": "10.0.1.0/24"
+    },
+    {
+      "id": "office1",
+      "zone": "OFFICE",
+      "router": "A1",
+      "prefix": "10.0.2.0/24"
+    },
+    {
+      "id": "office2",
+      "zone": "OFFICE",
+      "router": "A2",
+      "prefix": "10.0.3.0/24"
+    },
+    {
+      "id": "office3",
+      "zone": "OFFICE",
+      "router": "A3",
+      "prefix": "10.0.4.0/24"
+    },
+    {
+      "id": "office4",
+      "zone": "OFFICE",
+      "router": "A4",
+      "prefix": "10.0.5.0/24"
+    },
+    {
+      "id": "dc1",
+      "zone": "DC",
+      "router": "DC1",
+      "prefix": "10.0.6.0/24"
+    },
+    {
+      "id": "dc2",
+      "zone": "DC",
+      "router": "DC2",
+      "prefix": "10.0.7.0/24"
+    }
+  ],
+  "hosts": [
+    {
+      "id": "X",
+      "subnet": "inet",
+      "services": []
+    },
+    {
+      "id": "web1",
+      "subnet": "dmz",
+      "services": [
+        {
+          "name": "http",
+          "vuln": {
+            "id": "CVE-http-web1",
+            "p": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "web2",
+      "subnet": "dmz",
+      "services": [
+        {
+          "name": "http",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "web3",
+      "subnet": "dmz",
+      "services": [
+        {
+          "name": "http",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws1_1",
+      "subnet": "office1",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws1_1",
+            "p": 0.519
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws1_2",
+      "subnet": "office1",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws1_3",
+      "subnet": "office1",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws1_3",
+            "p": 0.392
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws2_1",
+      "subnet": "office2",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws2_2",
+      "subnet": "office2",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws2_2",
+            "p": 0.155
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws2_3",
+      "subnet": "office2",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws2_3",
+            "p": 0.48
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws3_1",
+      "subnet": "office3",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws3_2",
+      "subnet": "office3",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws3_3",
+      "subnet": "office3",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws3_3",
+            "p": 0.057
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws4_1",
+      "subnet": "office4",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws4_1",
+            "p": 0.765
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws4_2",
+      "subnet": "office4",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws4_2",
+            "p": 0.161
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws4_3",
+      "subnet": "office4",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws4_3",
+            "p": 0.86
+          }
+        }
+      ]
+    },
+    {
+      "id": "srv1_1",
+      "subnet": "dc1",
+      "services": [
+        {
+          "name": "db",
+          "vuln": {
+            "id": "CVE-db-srv1_1",
+            "p": 0.106
+          }
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "srv1_2",
+      "subnet": "dc1",
+      "services": [
+        {
+          "name": "db",
+          "vuln": {
+            "id": "CVE-db-srv1_2",
+            "p": 0.515
+          }
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": {
+            "id": "CVE-ssh-srv1_2",
+            "p": 0.433
+          }
+        }
+      ]
+    },
+    {
+      "id": "srv1_3",
+      "subnet": "dc1",
+      "services": [
+        {
+          "name": "db",
+          "vuln": null
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "srv2_1",
+      "subnet": "dc2",
+      "services": [
+        {
+          "name": "db",
+          "vuln": null
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": {
+            "id": "CVE-ssh-srv2_1",
+            "p": 0.648
+          }
+        }
+      ]
+    },
+    {
+      "id": "srv2_2",
+      "subnet": "dc2",
+      "services": [
+        {
+          "name": "db",
+          "vuln": null
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": {
+            "id": "CVE-ssh-srv2_2",
+            "p": 0.791
+          }
+        }
+      ]
+    },
+    {
+      "id": "srv2_3",
+      "subnet": "dc2",
+      "services": [
+        {
+          "name": "db",
+          "vuln": {
+            "id": "CVE-db-srv2_3",
+            "p": 0.665
+          }
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": {
+            "id": "CVE-ssh-srv2_3",
+            "p": 0.655
+          }
+        }
+      ]
+    }
+  ],
+  "acls": [
+    {
+      "router": "DC1",
+      "src_zone": "INET",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "DC1",
+      "src_zone": "INFRA",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "DC1",
+      "src_zone": "DMZ",
+      "dst_zone": "DC",
+      "service": "login"
+    },
+    {
+      "router": "DC1",
+      "src_zone": "DMZ",
+      "dst_zone": "DC",
+      "service": "ssh"
+    },
+    {
+      "router": "DC1",
+      "src_zone": "DMZ",
+      "dst_zone": "DC",
+      "service": "smb"
+    },
+    {
+      "router": "DC1",
+      "src_zone": "OFFICE",
+      "dst_zone": "DC",
+      "service": "smb"
+    },
+    {
+      "router": "DC2",
+      "src_zone": "INET",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "DC2",
+      "src_zone": "INFRA",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "DC2",
+      "src_zone": "DMZ",
+      "dst_zone": "DC",
+      "service": "login"
+    },
+    {
+      "router": "DC2",
+      "src_zone": "DMZ",
+      "dst_zone": "DC",
+      "service": "ssh"
+    },
+    {
+      "router": "DC2",
+      "src_zone": "DMZ",
+      "dst_zone": "DC",
+      "service": "smb"
+    },
+    {
+      "router": "DC2",
+      "src_zone": "OFFICE",
+      "dst_zone": "DC",
+      "service": "smb"
+    },
+    {
+      "router": "E1",
+      "src_zone": "INET",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "E1",
+      "src_zone": "INET",
+      "dst_zone": "OFFICE",
+      "service": "*"
+    },
+    {
+      "router": "E1",
+      "src_zone": "DMZ",
+      "dst_zone": "OFFICE",
+      "service": "*"
+    }
+  ],
+  "sessions": [
+    {
+      "client": "ws1_1",
+      "server": "srv1_1",
+      "service": "login",
+      "cleartext": true
+    },
+    {
+      "client": "ws1_3",
+      "server": "srv2_1",
+      "service": "login",
+      "cleartext": true
+    },
+    {
+      "client": "ws2_1",
+      "server": "srv1_2",
+      "service": "login",
+      "cleartext": true
+    },
+    {
+      "client": "ws4_1",
+      "server": "srv2_2",
+      "service": "login",
+      "cleartext": true
+    }
+  ],
+  "attacker": "X",
+  "goals": [
+    "srv1_1",
+    "srv1_2",
+    "srv1_3",
+    "srv2_1",
+    "srv2_2",
+    "srv2_3"
+  ],
+  "params": {
+    "lie_p": 0.95,
+    "reroute_p": 0.99,
+    "sniff_p": 0.7,
+    "login_p": 0.95
+  }
+}
