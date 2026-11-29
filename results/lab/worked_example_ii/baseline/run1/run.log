@@ -1,0 +1,15 @@
+01:48:57 === worked_example_ii.json scenario=baseline run=1 ports=16 tries=3 conntrack=strict model=per-connection
+01:48:58 created 7 networks (plain bridge, no NAT, no host address)
+01:49:00 started 3 routers and sidecars
+01:49:02 started 4 probe hosts
+01:49:04 FRR configured, filters installed
+01:49:04   [build] poll 1 t=0.3s routers not Full/expected: 3 stable polls: 0
+01:49:12   [build] poll 5 t=8.2s routers not Full/expected: 3 stable polls: 0
+01:49:22   [build] poll 10 t=18.3s routers not Full/expected: 0 stable polls: 1
+01:49:24   [build] poll 11 t=20.3s routers not Full/expected: 0 stable polls: 2
+01:49:26   [build] poll 12 t=22.3s routers not Full/expected: 0 stable polls: 3
+01:49:26 converged (build) after 22.3 s, 12 polls
+01:50:04 probed 64 (src, dst, port) checks x 16 source ports in 38.0 s
+01:50:05 captured 1 sessions on 3 routers in 1.1 s
+01:50:07 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 69.9 s
+01:50:11 teardown: removed 10 containers, 7 networks
