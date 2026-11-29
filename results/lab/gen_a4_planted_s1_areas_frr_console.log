@@ -1,0 +1,72 @@
+15:00:26 === gen_a4_planted_s1_areas.json scenario=baseline run=1 ports=16 tries=3 conntrack=strict model=per-connection
+15:00:28 created 27 networks (plain bridge, no NAT, no host address)
+15:00:36 started 11 routers and sidecars
+15:00:38 started 8 probe hosts
+15:00:43 routers configured, filters installed
+15:00:43   [build] poll 1 t=0.6s routers not Full/expected: 11 stable polls: 0
+15:00:51   [build] poll 5 t=8.6s routers not Full/expected: 11 stable polls: 0
+15:01:01   [build] poll 10 t=18.6s routers not Full/expected: 0 stable polls: 0
+15:01:03   [build] poll 11 t=20.5s routers not Full/expected: 0 stable polls: 1
+15:01:05   [build] poll 12 t=22.6s routers not Full/expected: 0 stable polls: 2
+15:01:09   [build] poll 14 t=26.6s routers not Full/expected: 0 stable polls: 1
+15:01:11   [build] poll 15 t=28.6s routers not Full/expected: 0 stable polls: 2
+15:01:13   [build] poll 16 t=30.6s routers not Full/expected: 0 stable polls: 3
+15:01:13 converged (build) after 30.6 s, 16 polls
+15:02:31 probed 304 (src, dst, port) checks x 16 source ports in 77.9 s
+15:02:40 captured 4 sessions on 11 routers in 9.0 s
+15:02:43 phase 1 (baseline): 0 differences
+15:02:43 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 136.7 s
+15:02:56 teardown: removed 30 containers, 27 networks
+15:02:56 scenario baseline: 1 runs, identical: true
+15:02:56 === gen_a4_planted_s1_areas.json scenario=fail A3 D2 run=1 ports=16 tries=3 conntrack=strict model=per-connection
+15:02:58 created 27 networks (plain bridge, no NAT, no host address)
+15:03:06 started 11 routers and sidecars
+15:03:08 started 8 probe hosts
+15:03:13 routers configured, filters installed
+15:03:13   [build] poll 1 t=0.6s routers not Full/expected: 11 stable polls: 0
+15:03:22   [build] poll 5 t=9.3s routers not Full/expected: 11 stable polls: 0
+15:03:31   [build] poll 10 t=18.6s routers not Full/expected: 0 stable polls: 0
+15:03:35   [build] poll 12 t=22.6s routers not Full/expected: 0 stable polls: 1
+15:03:37   [build] poll 13 t=24.6s routers not Full/expected: 0 stable polls: 2
+15:03:39   [build] poll 14 t=26.6s routers not Full/expected: 0 stable polls: 3
+15:03:39 converged (build) after 26.6 s, 14 polls
+15:03:40 applied event: fail A3 D2
+15:03:40   [after fail A3 D2] poll 1 t=0.5s routers not Full/expected: 0 stable polls: 0
+15:03:42   [after fail A3 D2] poll 2 t=2.6s routers not Full/expected: 0 stable polls: 1
+15:03:44   [after fail A3 D2] poll 3 t=4.7s routers not Full/expected: 0 stable polls: 2
+15:03:49   [after fail A3 D2] poll 5 t=9.1s routers not Full/expected: 0 stable polls: 1
+15:03:50   [after fail A3 D2] poll 6 t=10.5s routers not Full/expected: 0 stable polls: 2
+15:03:52   [after fail A3 D2] poll 7 t=12.6s routers not Full/expected: 0 stable polls: 3
+15:03:52 converged (after fail A3 D2) after 12.6 s, 7 polls
+15:05:10 probed 304 (src, dst, port) checks x 16 source ports in 77.9 s
+15:05:18 captured 4 sessions on 11 routers in 8.0 s
+15:05:21 phase 1 (fail A3 D2): 0 differences
+15:05:21 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 144.9 s
+15:05:33 teardown: removed 30 containers, 27 networks
+15:05:34 scenario fail A3 D2: 1 runs, identical: true
+15:05:34 === gen_a4_planted_s1_areas.json scenario=cost A1 D1 1 run=1 ports=16 tries=3 conntrack=strict model=per-connection
+15:05:35 created 27 networks (plain bridge, no NAT, no host address)
+15:05:42 started 11 routers and sidecars
+15:05:44 started 8 probe hosts
+15:05:49 routers configured, filters installed
+15:05:49   [build] poll 1 t=0.6s routers not Full/expected: 11 stable polls: 0
+15:05:57   [build] poll 5 t=8.5s routers not Full/expected: 11 stable polls: 0
+15:06:07   [build] poll 10 t=18.5s routers not Full/expected: 1 stable polls: 0
+15:06:11   [build] poll 12 t=22.6s routers not Full/expected: 0 stable polls: 1
+15:06:15   [build] poll 14 t=26.5s routers not Full/expected: 0 stable polls: 1
+15:06:17   [build] poll 15 t=28.5s routers not Full/expected: 0 stable polls: 2
+15:06:19   [build] poll 16 t=30.5s routers not Full/expected: 0 stable polls: 3
+15:06:19 converged (build) after 30.5 s, 16 polls
+15:06:19 applied event: cost A1 D1 1
+15:06:20   [after cost A1 D1 1] poll 1 t=0.5s routers not Full/expected: 0 stable polls: 0
+15:06:22   [after cost A1 D1 1] poll 2 t=2.6s routers not Full/expected: 0 stable polls: 1
+15:06:24   [after cost A1 D1 1] poll 3 t=4.5s routers not Full/expected: 0 stable polls: 2
+15:06:26   [after cost A1 D1 1] poll 4 t=6.6s routers not Full/expected: 0 stable polls: 3
+15:06:26 converged (after cost A1 D1 1) after 6.6 s, 4 polls
+15:07:44 probed 304 (src, dst, port) checks x 16 source ports in 77.9 s
+15:07:52 captured 4 sessions on 11 routers in 8.1 s
+15:07:54 phase 1 (cost A1 D1 1): 0 differences
+15:07:54 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 140.9 s
+15:08:07 teardown: removed 30 containers, 27 networks
+15:08:07 scenario cost A1 D1 1: 1 runs, identical: true
+15:08:07 table: results\lab\gen_a4_planted_s1_areas\table.md
