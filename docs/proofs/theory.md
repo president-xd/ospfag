@@ -869,6 +869,53 @@ $O(\text{subnets})$ check for router sources) and evaluates one hijack group per
 
 ---
 
+### 4.5 Configuration changes (vulnerabilities, deny rules, management sources, weaknesses)
+
+`Analyzer::apply_config` changes the network's configuration without touching routing. The values
+of a fresh build are the least fixpoint of its live ground rules with the attacker's fact at 0, and
+that fixpoint does not depend on rule ids, fact ids or the order of rules. So it is enough that,
+after the change, the live rules (as triples of canonical head, canonical body and weight) are the
+same multiset as those of a fresh build of the changed network.
+
+**Rules that do not depend on reach.** A fresh build has one exploit rule
+$\mathrm{exec}(h) \leftarrow \mathrm{hit}(s, v)$ per vulnerable service $v$ of host $h$ in subnet
+$s$, one take-over rule per controlled router, one "use" rule
+$\mathrm{hit}(s, v) \leftarrow \mathrm{priv}(e), \mathrm{reach}(e, s, v)$ per service flow, and the
+session rules (unchanged by configuration changes). A vulnerability change removes the old exploit
+rule of $(h, v)$ and adds the new one; a weakness change replaces the take-over rule. Service flows
+of $(s, v)$ exist in a fresh build exactly when $s$ needs $v$ (a vulnerable host or a cleartext login
+server of $v$ in $s$). The incremental engine keeps a flow of $(s, v)$ active, with its use rule,
+exactly when $s$ needs $v$; a flow made earlier and no longer needed is switched off, and an
+inactive flow has no rules (`desired` returns nothing for it).
+
+**Rules that depend on reach.** The flow rules of an active flow are $\mathrm{Desired}(\varphi)$,
+which depends only on the result of its group (Lemma 4.5). Routing does not change, so by Lemma 4.2
+a group's result can change only if one of its other inputs changes: its blocked sets, which are
+functions of the filter tables. The engine recomputes the tables from the network (so they equal a
+fresh build's) and re-evaluates:
+
+* for a deny rule on zones $(z_1, z_2)$: every group whose zone pair is $(z_1, z_2)$ or
+  $(z_2, z_1)$. The forward blocked set of a group with zones $(s_z, d_z)$ reads deny entries with
+  zones $(s_z, d_z)$ only, and its reply blocked set entries with $(d_z, s_z)$ only, so no other
+  group's blocked sets change;
+* for a management source $(r, z)$: every management group towards $r$ from zone $z$, the only
+  groups that read $\mathrm{MgmtFrom}(r)$ for $z$.
+
+**Service keys.** Flows of a service with no deny rule share the groups of service key $\ast$, whose
+blocked sets ignore service-specific entries. When a service $v$ gets its first deny rule, its key
+becomes $v$, and the engine moves its flows into groups of key $v$ (evaluating those groups). When
+$v$ loses its last deny rule, its flows may stay in groups of key $v$: with no entry naming $v$,
+such a group reads exactly the entries a key-$\ast$ group reads, so its result is the same.
+
+Every re-evaluated group whose signature changed has its flows refreshed, and so do the moved
+flows; every other group keeps a result equal to a fresh evaluation. Hence the live rules equal a
+fresh build's, and every fact value (under both cost rules) equals a fresh build's. Every step is
+logged, so `whatif_config` undoes it exactly (the state hash is checked). Adding a weakness to a
+router, or removing one, changes the set of controlled routers and with it the traffic sources;
+that is not handled in place. This is checked by `crates/ospfag/tests/config.rs` (each of six
+deliberate bugs in the update fails it) and by the stress run, where 30% of the random events are
+configuration changes.
+
 ## 5. T3: lexicographic costs
 
 Ramalingam and Reps (1996b) prove that single-source reachability is unbounded for locally
@@ -1313,14 +1360,31 @@ does not prove, hardness of the integer version of N3.
   (`routing::update_in_place`, see the implementation note after Proposition 2.5). What remains is a
   full Dijkstra run per flagged source and the $O(n |\Delta| + m \log m)$ scan, so the routing layer
   still pays more than the size of its output change; a dynamic shortest-path tree would remove the
-  Dijkstra term.
+  Dijkstra term. Measured (scaling experiment, time profile): routing is 13% of the what-if time at
+  87 routers and 28% at 327, reach re-checks 60 to 75%, so a dynamic tree would gain at most about
+  1.4x at that size.
 * **G3 (implementation terms).** The clean N1 form needs the changes of Corollary 4.9(iv); rule
   removal is linear in index-list lengths ($R_\delta$).
 * **G4 (UB tie-breaking).** UB of an incremental state and of a fresh build can differ when
   derivations tie (Remark 4.7); LB and TREE cannot.
 * **G5 (model scope).** A0 (no overflow), A2 (single area), A3 (consistent LSDB, which the partition
   attack breaks), point-to-point links only. The forwarding model is the definition used here; its
-  agreement with real routers (FRRouting, Batfish) is an empirical question, not a theorem.
+  agreement with real routers (FRRouting and BIRD, alone and mixed) and with Batfish is an empirical
+  question, not a theorem.
+* **G7 (bracket tightness, empirical).** `ospfag-exp exact` computes the true one-stage pay-once
+  optimum OPT by two independent exact methods (an integer program and a branch and bound; where
+  both finish they agree on every goal). Of 726 goals (431 on random small networks, 295 on
+  generated company networks) 718 were solved and 8 stayed unsolved within the limits (3,000,000
+  branch and bound nodes, 120 s per integer program; all 8 are server goals of the two 8-access
+  networks of seed 8). Within 0.1%, both bounds equal OPT for 620 goals, only LB for 46, only UB for
+  24 and neither for 28. On the random small networks both bounds are exact for all 431 goals; every
+  gap is on the company networks. Over the 98 goals with a gap, LB is below OPT by a median of 5.5%
+  (at most 33.6%) and UB above it by a median of 10.3% (at most 38.9%); OPT is nearer to LB for 62
+  of them and nearer to UB for 36. So neither bound is the true cost in general. LB falls short
+  when an AND rule's cheaper body facts are not derived inside the derivation of its most expensive
+  one (the max rule then does not pay for them); UB exceeds OPT when the union of the witness trees
+  is not an optimal plan. This is an observation about these networks, not a theorem;
+  `results/exact/summary.md` has the counts.
 * **G6 (citations to check).** The wording of the s.w.s.f. definition (Proposition 5.3) and the
   exact form and meaning of $M$ in Ramalingam and Reps' bound should be checked against the paper;
   our proofs do not depend on either.
