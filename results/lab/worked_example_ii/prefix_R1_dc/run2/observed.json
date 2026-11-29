@@ -1,0 +1,1005 @@
+{
+  "routes": {
+    "R1": {
+      "dc": [
+        "R2"
+      ],
+      "office": [
+        "R2"
+      ]
+    },
+    "R2": {
+      "dc": [
+        "R3"
+      ],
+      "dmz": [
+        "R1"
+      ],
+      "inet": [
+        "R1"
+      ]
+    },
+    "R3": {
+      "dmz": [
+        "R2"
+      ],
+      "inet": [
+        "R2"
+      ],
+      "office": [
+        "R2"
+      ]
+    }
+  },
+  "reach": {
+    "dc>dmz:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>dmz:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>dmz:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>dmz:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>dmz:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>inet:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>inet:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>inet:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>inet:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>inet:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>office:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>office:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>office:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>office:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dc>office:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false
+    },
+    "dmz>dc:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "dmz>dc:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "dmz>dc:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "dmz>dc:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "dmz>dc:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "dmz>inet:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "dmz>inet:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "dmz>inet:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "dmz>inet:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "dmz>inet:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "dmz>office:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "dmz>office:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "dmz>office:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "dmz>office:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "dmz>office:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>dc:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "inet>dc:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "inet>dc:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "inet>dc:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "inet>dc:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "inet>dmz:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>dmz:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>dmz:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>dmz:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>dmz:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>office:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>office:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>office:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>office:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "inet>office:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office"
+      ],
+      "answers": {
+        "host:office": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>dc:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "office>dc:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "office>dc:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "office>dc:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "office>dc:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true
+    },
+    "office>dmz:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>dmz:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>dmz:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>dmz:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>dmz:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>inet:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>inet:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>inet:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>inet:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    },
+    "office>inet:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {},
+      "hijack_ok": false
+    }
+  },
+  "mgmt": {
+    "dc>R1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false,
+      "address": "10.255.12.2",
+      "address_choice": "link R1-R2"
+    },
+    "dmz>R1:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true,
+      "address": "10.1.0.254",
+      "address_choice": "subnet dmz"
+    },
+    "inet>R1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false,
+      "address": "198.51.100.254",
+      "address_choice": "subnet inet"
+    },
+    "office>R1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "hijack_ok": false,
+      "address": "10.255.12.2",
+      "address_choice": "link R1-R2"
+    }
+  },
+  "sessions": {
+    "0:A>D:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [
+        "router:R1"
+      ],
+      "answers": {
+        "router:R1": 16
+      },
+      "errors": {},
+      "hijack_ok": true,
+      "onpath": [],
+      "onpath_by": {
+        "router:R1": [
+          "R1",
+          "R2"
+        ]
+      },
+      "saw_any": [
+        "R1",
+        "R2"
+      ],
+      "hijack_onpath": [
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "lie_routes": {
+    "R2": {
+      "10.3.0.0/25": [
+        "R1"
+      ],
+      "10.3.0.128/25": [
+        "R1"
+      ]
+    },
+    "R3": {
+      "10.3.0.0/25": [
+        "R2"
+      ],
+      "10.3.0.128/25": [
+        "R2"
+      ]
+    }
+  },
+  "sanity": {
+    "routers": {},
+    "probes": {},
+    "cost_mismatch": false,
+    "filter_mismatch": false,
+    "listener_missing": false,
+    "conntrack_mismatch": false,
+    "lie_mismatch": false,
+    "hash_mismatch": false
+  },
+  "routes_stable": true,
+  "network": "worked example, variant (ii): CVE-D patched",
+  "file": "worked_example_ii.json",
+  "scenario": "prefix R1 dc",
+  "run": 2,
+  "converged": true,
+  "convergence": [
+    {
+      "phase": "build",
+      "converged": true,
+      "seconds": 26.3,
+      "polls": 14
+    },
+    {
+      "phase": "after prefix R1 dc",
+      "converged": true,
+      "seconds": 10.3,
+      "polls": 6
+    }
+  ],
+  "event_commands": [
+    "R1: ip link add lie0 type dummy && ip addr add 10.3.0.1/25 dev lie0 && ip addr add 10.3.0.129/25 dev lie0 && ip link set lie0 up && ip route add local 10.3.0.0/24 dev lo && ip route add local 10.3.0.0/25 dev lo && ip route add local 10.3.0.128/25 dev lo",
+    "R1: interface lie0: ip ospf area 0; ip ospf passive",
+    "R1 (sidecar): /ospfag-agent serve router:R1 80 5432 23 22 445"
+  ],
+  "stateful_routers": [],
+  "images": {
+    "frr": "quay.io/frrouting/frr:10.4.1",
+    "netshoot": "nicolaka/netshoot:v0.14"
+  },
+  "params": {
+    "source_ports": 16,
+    "tries": 3,
+    "timeout_s": 3.0,
+    "internal_networks": false,
+    "conntrack": "strict",
+    "model_stateful_rule": "per-connection"
+  },
+  "started_utc": "2026-11-29 02:07:06",
+  "rechecks": {}
+}
