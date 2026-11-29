@@ -1,0 +1,245 @@
+//! ospfag: the OSPF-aware attack-graph analyzer.
+//!
+//!   analyze  NET [--json OUT] [--check-undo]       capability ladder C0..C4 and F1
+//!   predict  NET [--change SPEC]... --out OUT      routes, two-direction reach, on-path (for the lab)
+//!   generate [options] -o OUT                      company-style network maker
+//!   validate FILE...                               file checks
+//!   routers  NET                                   router criticality (C1, C3, C4)
+//!   trace    NET --level L --events EV --out OUT   apply events, dump every fact value
+//!   bench    NET --events EV [--full K] --out OUT  what-if timings and exactness against full rebuilds
+//!
+//! Tests: crates/ospfag/tests (including the saved answers of the retired Python reference).
+
+use ospfag::model;
+
+use ospfag::engine::{ladder, staged_full_values, Analyzer, GoalRes, Stats};
+use ospfag::model::{change_from_json, Change};
+use serde_json::{json, Map, Value};
+use std::time::Instant;
+
+fn arg(args: &[String], name: &str) -> Option<String> {
+    args.iter().position(|a| a == name).and_then(|i| args.get(i + 1).cloned())
+}
+
+fn args_all(args: &[String], name: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < args.len() {
+        if args[i] == name && i + 1 < args.len() {
+            out.push(args[i + 1].clone());
+            i += 1;
+        }
+        i += 1;
+    }
+    out
+}
+
+fn goal_json(r: &Option<GoalRes>) -> Value {
+    match r {
+        None => Value::Null,
+        Some(g) => json!({"lb": g.lb, "ub": g.ub, "tree": g.tree, "scenario": g.scenario,
+                          "steps": g.steps.iter().map(|(l, w)| json!([l, w])).collect::<Vec<_>>()}),
+    }
+}
+
+fn stats_json(s: &Stats) -> Value {
+    json!({"sum_pops": s.sum.pops, "sum_rhs": s.sum.rhs, "max_pops": s.max.pops, "max_rhs": s.max.rhs,
+           "delta": s.sum.delta, "changed_facts": s.sum.changed_facts, "changed_nh": s.changed_nh,
+           "groups_rewalked": s.groups_rewalked, "flows_refreshed": s.flows_refreshed,
+           "network_s": s.seconds_network, "apply_s": s.seconds})
+}
+
+fn read_events(path: &str) -> Result<Vec<Value>, String> {
+    let t = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+    let v: Value = serde_json::from_str(&t).map_err(|e| format!("{path}: {e}"))?;
+    v.as_array().cloned().ok_or_else(|| "events file must be a list".into())
+}
+
+fn changes_of(ev: &Value) -> Result<Vec<Change>, String> {
+    ev["changes"].as_array().ok_or("event without changes")?.iter().map(change_from_json).collect()
+}
+
+
+fn cmd_analyze(args: &[String]) -> Result<(), String> {
+    let net = model::load(&args[0])?;
+    let out = ladder(&net, args.iter().any(|a| a == "--check-undo"));
+    let mut levels = Map::new();
+    for (lv, res) in &out.levels {
+        let mut m = Map::new();
+        for (g, r) in res {
+            m.insert(g.clone(), goal_json(r));
+        }
+        levels.insert(lv.clone(), Value::Object(m));
+    }
+    let first: Map<String, Value> = out.first.iter().map(|(g, l)| (g.clone(), json!(l))).collect();
+    let v = json!({"levels": levels, "first_level": first,
+                   "scenarios": {"lies": out.lies, "prefix_lies": out.prefix_lies, "failures": out.failures},
+                   "seconds": out.seconds});
+    println!("Network: {}", net.name);
+    println!("Scenarios tried: {} own-link lies, {} prefix lies, {} link failures ({:.3} s)", out.lies,
+             out.prefix_lies, out.failures, out.seconds);
+    for (g, l) in &out.first {
+        let lv = l.clone().unwrap_or_else(|| "none".into());
+        let r = l.as_ref().and_then(|l| out.levels[l].iter().find(|(x, _)| x == g).and_then(|(_, r)| r.clone()));
+        match r {
+            Some(r) => println!("  {g}: first reached at {lv}; cost in [{:.3}, {:.3}], plain sum {:.3}",
+                                r.lb as f64 / 1e6, r.ub as f64 / 1e6, r.tree as f64 / 1e6),
+            None => println!("  {g}: not reachable"),
+        }
+    }
+    if let Some(p) = arg(args, "--json") {
+        std::fs::write(&p, serde_json::to_string_pretty(&v).unwrap()).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+fn cmd_predict(args: &[String]) -> Result<(), String> {
+    let net = model::load(&args[0])?;
+    let specs = args_all(args, "--change");
+    let v = ospfag::predict::predict(&net, &specs)?;
+    let out = arg(args, "--out").ok_or("--out is required")?;
+    std::fs::write(&out, serde_json::to_string_pretty(&v).unwrap()).map_err(|e| e.to_string())?;
+    println!("wrote {out}: {} reach checks, {} sessions", v["reach"].as_array().map_or(0, |a| a.len()),
+             v["sessions"].as_array().map_or(0, |a| a.len()));
+    Ok(())
+}
+
+fn cmd_trace(args: &[String]) -> Result<(), String> {
+    let net = model::load(&args[0])?;
+    let level = arg(args, "--level").unwrap_or_else(|| "C2".into());
+    let events = read_events(&arg(args, "--events").ok_or("--events is required")?)?;
+    let (out, spf_checks) = ospfag::trace::replay(&net, &level, &events)?;
+    let p = arg(args, "--out").ok_or("--out is required")?;
+    std::fs::write(&p, serde_json::to_string(&out).unwrap()).map_err(|e| e.to_string())?;
+    if spf_checks > 0 {
+        eprintln!("incremental SPF checked against full SPF {spf_checks} times: all equal");
+    }
+    Ok(())
+}
+
+fn cmd_bench(args: &[String]) -> Result<(), String> {
+    let net = model::load(&args[0])?;
+    let events = read_events(&arg(args, "--events").ok_or("--events is required")?)?;
+    let full: usize = arg(args, "--full").and_then(|x| x.parse().ok()).unwrap_or(0);
+    let t = Instant::now();
+    let mut a = Analyzer::new(&net, "C2");
+    let build_s = t.elapsed().as_secs_f64();
+    let mut left = [full, full];
+    let mut rows = Vec::new();
+    for ev in &events {
+        let ch = changes_of(ev)?;
+        let kind = ev["op"].as_str().unwrap_or("");
+        let k = if kind == "fail" { 0 } else { 1 };
+        let check = left[k] > 0;
+        let t0 = Instant::now();
+        let w = if kind == "fail" {
+            Some(a.whatif_links(&ch, check, false))
+        } else {
+            let r = a.router_index(ev["router"].as_str().ok_or("lie without router")?);
+            a.whatif_lie(r, ev["name"].as_str().unwrap_or(""), &ch, check, false)
+        };
+        let whatif_s = t0.elapsed().as_secs_f64();
+        let Some(w) = w else { continue };
+        let mut row = stats_json(&w.stats);
+        row["kind"] = json!(kind);
+        row["event"] = ev["name"].clone();
+        row["whatif_s"] = json!(whatif_s);
+        row["groups_total"] = json!(a.group_count());
+        row["rules"] = json!(a.rule_count());
+        if check {
+            left[k] -= 1;
+            let t1 = Instant::now();
+            let want = if kind == "fail" {
+                let mut n2 = a.net.clone();
+                for c in &ch {
+                    n2.apply(c);
+                }
+                let b = Analyzer::new(&n2, "C2");
+                [b.canon_values(0), b.canon_values(1)]
+            } else {
+                let r = a.router_index(ev["router"].as_str().unwrap());
+                staged_full_values(&a, r, ev["name"].as_str().unwrap_or(""), &ch).unwrap()
+            };
+            row["full_s"] = json!(t1.elapsed().as_secs_f64());
+            row["exact"] = json!(w.values.as_ref().unwrap() == &want);
+        }
+        rows.push(row);
+    }
+    let v = json!({"build_s": build_s, "routers": a.routers.len(), "rules": a.rule_count(),
+                   "groups": a.group_count(), "flows": a.flow_count(), "profile_s": a.prof, "events": rows});
+    let p = arg(args, "--out").ok_or("--out is required")?;
+    std::fs::write(&p, serde_json::to_string(&v).unwrap()).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+fn cmd_validate(args: &[String]) -> Result<(), String> {
+    let mut bad = 0;
+    for p in args.iter().filter(|a| !a.starts_with("--")) {
+        match model::load(p) {
+            Ok(n) => println!("ok   {p}: {} routers, {} links, {} subnets, {} hosts, {} goals",
+                              n.routers.len(), n.links.len(), n.subnets.len(), n.hosts.len(), n.goals.len()),
+            Err(e) => {
+                bad += 1;
+                println!("FAIL {p}: {e}");
+            }
+        }
+    }
+    if bad > 0 { Err(format!("{bad} file(s) failed the checks")) } else { Ok(()) }
+}
+
+fn cmd_generate(args: &[String]) -> Result<(), String> {
+    let num = |k: &str, d: f64| arg(args, k).map(|x| x.parse::<f64>().map_err(|_| format!("bad {k}"))).unwrap_or(Ok(d));
+    let o = ospfag::generate::Opts {
+        seed: num("--seed", 0.0)? as u64,
+        n_access: num("--access", 8.0)? as usize,
+        hosts_per_subnet: num("--hosts", 3.0)? as usize,
+        n_dc: num("--dc", 2.0)? as usize,
+        acl_mode: arg(args, "--acl-mode").unwrap_or_else(|| "policy".into()),
+        weak_frac: num("--weak-frac", 0.3)?,
+        vuln_frac: num("--vuln-frac", 0.4)?,
+        n_sessions: num("--sessions", 4.0)? as usize,
+        asym_frac: num("--asym-frac", 0.15)?,
+    };
+    let d = ospfag::generate::enterprise(&o)?;
+    let out = arg(args, "-o").or_else(|| arg(args, "--out")).ok_or("-o OUT is required")?;
+    std::fs::write(&out, serde_json::to_string_pretty(&d).unwrap() + "\n").map_err(|e| e.to_string())?;
+    println!("wrote {out}: {} routers, {} links, {} subnets, {} hosts", d["routers"].as_array().unwrap().len(),
+             d["links"].as_array().unwrap().len(), d["subnets"].as_array().unwrap().len(), d["hosts"].as_array().unwrap().len());
+    Ok(())
+}
+
+/// RQ4: routing-aware router criticality. For each router alone, the goals its takeover makes
+/// reachable or cheaper, without lies (C1), with own-link lies (C3) and with every lie (C4).
+fn cmd_routers(args: &[String]) -> Result<(), String> {
+    let net = model::load(&args[0])?;
+    let rows = ospfag::engine::router_criticality(&net);
+    println!("Router   goals made reachable / cheaper:  no lies (C1)   own-link lies (C3)   all lies (C4)");
+    for r in rows {
+        println!("{:8} {:>34} / {:<6} {:>10} / {:<8} {:>6} / {}", r.router, r.c1_new, r.c1_cheaper, r.c3_new, r.c3_cheaper,
+                 r.c4_new, r.c4_cheaper);
+    }
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.is_empty() || (args.len() < 2 && args[0] != "generate") {
+        eprintln!("usage: ospfag analyze|predict|generate|validate|routers|trace|bench ...");
+        std::process::exit(2);
+    }
+    let rest = &args[1..];
+    let r = match args[0].as_str() {
+        "analyze" => cmd_analyze(rest),
+        "predict" => cmd_predict(rest),
+        "generate" => cmd_generate(rest),
+        "validate" => cmd_validate(rest),
+        "routers" => cmd_routers(rest),
+        "trace" => cmd_trace(rest),
+        "bench" => cmd_bench(rest),
+        c => Err(format!("unknown command {c}")),
+    };
+    if let Err(e) = r {
+        eprintln!("error: {e}");
+        std::process::exit(1);
+    }
+}
