@@ -1,0 +1,12 @@
+# Build output
+/target/
+
+# Downloaded raw data: re-download with `ospfag-ingest fetch`; every file's URL and SHA-256 is in data/MANIFEST.md
+/data/raw/
+
+# Bulk outputs of the Batfish baseline (about 215 MB, single files up to 61 MB); regenerate with `bl-batfish run`.
+# The summary, timing table, logs and the exported networks are kept.
+/results/bl_batfish/raw/
+/results/bl_batfish/snapshots/
+/results/bl_batfish/jobs/
+/results/bl_batfish/compare.csv
