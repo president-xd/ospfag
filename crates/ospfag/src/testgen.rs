@@ -160,3 +160,56 @@ pub fn random_change(rng: &mut Rng, net: &crate::model::Network) -> crate::model
         (i, Attr::Withdrawn(vec![]))
     }
 }
+
+/// The same network in several OSPF areas: every router gets a main area (0 to k, k from 1 to 3,
+/// router R0 in the backbone); a link between two routers of one area is in that area, a link from
+/// the backbone to area i is in area i (the backbone end becomes an area border router), and a link
+/// between two different non-backbone areas is in the backbone (both ends become border routers).
+/// Subnets keep the default area (their router's lowest link area), except that a border router's
+/// subnet is sometimes put in one of its other areas. Always a valid layout (no virtual links).
+pub fn with_areas(v: &Value, seed: u64) -> Value {
+    let mut rng = Rng::new(seed.wrapping_mul(104_729).wrapping_add(3));
+    let mut v = v.clone();
+    let routers: Vec<String> = v["routers"].as_array().unwrap().iter().map(|r| r["id"].as_str().unwrap().to_string()).collect();
+    let k = rng.randint(1, 3);
+    let main: std::collections::HashMap<String, i64> =
+        routers.iter().enumerate().map(|(i, r)| (r.clone(), if i == 0 { 0 } else { rng.randint(0, k) })).collect();
+    for l in v["links"].as_array_mut().unwrap() {
+        let (x, y) = (main[l["a"].as_str().unwrap()], main[l["b"].as_str().unwrap()]);
+        l["area"] = json!(if x == y { x } else if x == 0 { y } else if y == 0 { x } else { 0 });
+    }
+    // a router left in two areas without the backbone gets its first link moved into the backbone
+    // (that only adds area 0 to both ends, so it never breaks another router)
+    let link_areas = |v: &Value| {
+        let mut m: std::collections::HashMap<String, Vec<i64>> = std::collections::HashMap::new();
+        for l in v["links"].as_array().unwrap() {
+            for e in ["a", "b"] {
+                m.entry(l[e].as_str().unwrap().to_string()).or_default().push(l["area"].as_i64().unwrap());
+            }
+        }
+        for x in m.values_mut() {
+            x.sort_unstable();
+            x.dedup();
+        }
+        m
+    };
+    loop {
+        let m = link_areas(&v);
+        let Some(bad) = routers.iter().find(|r| m.get(*r).is_some_and(|x| x.len() > 1 && x[0] != 0)) else { break };
+        let l = v["links"].as_array_mut().unwrap().iter_mut().find(|l| l["a"] == *bad || l["b"] == *bad).unwrap();
+        l["area"] = json!(0);
+    }
+    let areas = link_areas(&v);
+    for s in v["subnets"].as_array_mut().unwrap() {
+        let r = s["router"].as_str().unwrap().to_string();
+        if let Some(a) = areas.get(&r) {
+            if rng.random() < 0.3 {
+                s["area"] = json!(*rng.choice(a));
+            }
+        } else if main[&r] != 0 && rng.random() < 0.5 {
+            s["area"] = json!(main[&r]); // a router with no link, alone in its area
+        }
+    }
+    v["name"] = json!(format!("{} areas", v["name"].as_str().unwrap_or("network")));
+    v
+}
