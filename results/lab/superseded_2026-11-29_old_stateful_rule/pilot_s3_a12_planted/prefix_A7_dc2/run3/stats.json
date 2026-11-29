@@ -1,0 +1,388 @@
+{
+  "containers": [
+    {
+      "name": "ospfag-lab-h-office9",
+      "mem_bytes": 565248.0,
+      "mem": "552KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office8",
+      "mem_bytes": 569344.0,
+      "mem": "556KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office6",
+      "mem_bytes": 569344.0,
+      "mem": "556KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office7",
+      "mem_bytes": 565248.0,
+      "mem": "552KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office5",
+      "mem_bytes": 569344.0,
+      "mem": "556KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office4",
+      "mem_bytes": 565248.0,
+      "mem": "552KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office3",
+      "mem_bytes": 565248.0,
+      "mem": "552KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office2",
+      "mem_bytes": 569344.0,
+      "mem": "556KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-dc2",
+      "mem_bytes": 565248.0,
+      "mem": "552KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office12",
+      "mem_bytes": 565248.0,
+      "mem": "552KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office10",
+      "mem_bytes": 561152.0,
+      "mem": "548KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-dmz",
+      "mem_bytes": 569344.0,
+      "mem": "556KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office11",
+      "mem_bytes": 569344.0,
+      "mem": "556KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-office1",
+      "mem_bytes": 569344.0,
+      "mem": "556KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-inet",
+      "mem_bytes": 565248.0,
+      "mem": "552KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-h-dc1",
+      "mem_bytes": 2170552.32,
+      "mem": "2.07MiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-E1",
+      "mem_bytes": 352256.0,
+      "mem": "344KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-D3",
+      "mem_bytes": 307200.0,
+      "mem": "300KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-D2",
+      "mem_bytes": 253952.0,
+      "mem": "248KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-D1",
+      "mem_bytes": 311296.0,
+      "mem": "304KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-DC1",
+      "mem_bytes": 331776.0,
+      "mem": "324KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-DC2",
+      "mem_bytes": 393216.0,
+      "mem": "384KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-r-E1",
+      "mem_bytes": 19493027.84,
+      "mem": "18.59MiB / 15.44GiB",
+      "cpu": "0.02%"
+    },
+    {
+      "name": "ospfag-lab-s-C4",
+      "mem_bytes": 253952.0,
+      "mem": "248KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-r-DC2",
+      "mem_bytes": 20006830.08,
+      "mem": "19.08MiB / 15.44GiB",
+      "cpu": "0.16%"
+    },
+    {
+      "name": "ospfag-lab-s-C2",
+      "mem_bytes": 249856.0,
+      "mem": "244KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-C1",
+      "mem_bytes": 339968.0,
+      "mem": "332KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-r-DC1",
+      "mem_bytes": 21002977.28,
+      "mem": "20.03MiB / 15.44GiB",
+      "cpu": "0.07%"
+    },
+    {
+      "name": "ospfag-lab-r-D3",
+      "mem_bytes": 21307064.32,
+      "mem": "20.32MiB / 15.44GiB",
+      "cpu": "0.02%"
+    },
+    {
+      "name": "ospfag-lab-s-C3",
+      "mem_bytes": 245760.0,
+      "mem": "240KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-r-D2",
+      "mem_bytes": 20048773.12,
+      "mem": "19.12MiB / 15.44GiB",
+      "cpu": "0.12%"
+    },
+    {
+      "name": "ospfag-lab-s-A9",
+      "mem_bytes": 249856.0,
+      "mem": "244KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-r-D1",
+      "mem_bytes": 20478689.28,
+      "mem": "19.53MiB / 15.44GiB",
+      "cpu": "0.27%"
+    },
+    {
+      "name": "ospfag-lab-s-A8",
+      "mem_bytes": 245760.0,
+      "mem": "240KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-A7",
+      "mem_bytes": 749568.0,
+      "mem": "732KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-A6",
+      "mem_bytes": 249856.0,
+      "mem": "244KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-r-C4",
+      "mem_bytes": 20164116.48,
+      "mem": "19.23MiB / 15.44GiB",
+      "cpu": "0.01%"
+    },
+    {
+      "name": "ospfag-lab-r-C3",
+      "mem_bytes": 19272826.88,
+      "mem": "18.38MiB / 15.44GiB",
+      "cpu": "0.06%"
+    },
+    {
+      "name": "ospfag-lab-r-C2",
+      "mem_bytes": 20185088.0,
+      "mem": "19.25MiB / 15.44GiB",
+      "cpu": "0.01%"
+    },
+    {
+      "name": "ospfag-lab-r-C1",
+      "mem_bytes": 19933429.76,
+      "mem": "19.01MiB / 15.44GiB",
+      "cpu": "0.07%"
+    },
+    {
+      "name": "ospfag-lab-r-A9",
+      "mem_bytes": 19692257.28,
+      "mem": "18.78MiB / 15.44GiB",
+      "cpu": "0.26%"
+    },
+    {
+      "name": "ospfag-lab-r-A8",
+      "mem_bytes": 19839057.92,
+      "mem": "18.92MiB / 15.44GiB",
+      "cpu": "0.31%"
+    },
+    {
+      "name": "ospfag-lab-r-A7",
+      "mem_bytes": 19943915.52,
+      "mem": "19.02MiB / 15.44GiB",
+      "cpu": "0.10%"
+    },
+    {
+      "name": "ospfag-lab-r-A6",
+      "mem_bytes": 19870515.2,
+      "mem": "18.95MiB / 15.44GiB",
+      "cpu": "0.01%"
+    },
+    {
+      "name": "ospfag-lab-s-A5",
+      "mem_bytes": 577536.0,
+      "mem": "564KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-A3",
+      "mem_bytes": 249856.0,
+      "mem": "244KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-A4",
+      "mem_bytes": 253952.0,
+      "mem": "248KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-A10",
+      "mem_bytes": 344064.0,
+      "mem": "336KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-A12",
+      "mem_bytes": 245760.0,
+      "mem": "240KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-A2",
+      "mem_bytes": 348160.0,
+      "mem": "340KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-A11",
+      "mem_bytes": 249856.0,
+      "mem": "244KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-s-A1",
+      "mem_bytes": 651264.0,
+      "mem": "636KiB / 15.44GiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ospfag-lab-r-A2",
+      "mem_bytes": 19094568.96,
+      "mem": "18.21MiB / 15.44GiB",
+      "cpu": "0.02%"
+    },
+    {
+      "name": "ospfag-lab-r-A4",
+      "mem_bytes": 19419627.52,
+      "mem": "18.52MiB / 15.44GiB",
+      "cpu": "0.03%"
+    },
+    {
+      "name": "ospfag-lab-r-A5",
+      "mem_bytes": 19010682.88,
+      "mem": "18.13MiB / 15.44GiB",
+      "cpu": "0.06%"
+    },
+    {
+      "name": "ospfag-lab-r-A3",
+      "mem_bytes": 21978152.96,
+      "mem": "20.96MiB / 15.44GiB",
+      "cpu": "0.02%"
+    },
+    {
+      "name": "ospfag-lab-r-A12",
+      "mem_bytes": 19367198.72,
+      "mem": "18.47MiB / 15.44GiB",
+      "cpu": "0.05%"
+    },
+    {
+      "name": "ospfag-lab-r-A10",
+      "mem_bytes": 19325255.68,
+      "mem": "18.43MiB / 15.44GiB",
+      "cpu": "0.01%"
+    },
+    {
+      "name": "ospfag-lab-r-A11",
+      "mem_bytes": 19828572.16,
+      "mem": "18.91MiB / 15.44GiB",
+      "cpu": "0.11%"
+    },
+    {
+      "name": "ospfag-lab-r-A1",
+      "mem_bytes": 21736980.48,
+      "mem": "20.73MiB / 15.44GiB",
+      "cpu": "0.17%"
+    }
+  ],
+  "summary": {
+    "router": {
+      "count": 22,
+      "mean_mib": 19.12,
+      "max_mib": 20.96,
+      "total_mib": 420.6
+    },
+    "sidecar": {
+      "count": 22,
+      "mean_mib": 0.32,
+      "max_mib": 0.71,
+      "total_mib": 7.1
+    },
+    "probe": {
+      "count": 16,
+      "mean_mib": 0.64,
+      "max_mib": 2.07,
+      "total_mib": 10.2
+    }
+  },
+  "vm_meminfo_mib": {
+    "MemTotal": 15815.0,
+    "MemAvailable": 3814.0
+  }
+}
