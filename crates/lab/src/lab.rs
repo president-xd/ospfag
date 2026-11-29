@@ -1,5 +1,6 @@
 //! The lab itself: build, configure, events, convergence, probes, captures and self-checks.
 
+use crate::bird::{self, BirdIf, BIRD_CTL, BIRD_IMAGE};
 use crate::plan::*;
 use crate::util::*;
 use serde_json::{json, Map, Value};
@@ -73,6 +74,34 @@ pub struct ProbeRes {
     pub errors: BTreeMap<String, usize>,
 }
 
+/// Which OSPF implementation runs on a router.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Impl {
+    Frr,
+    Bird,
+}
+
+impl Impl {
+    pub fn name(self) -> &'static str {
+        match self {
+            Impl::Frr => "frr",
+            Impl::Bird => "bird",
+        }
+    }
+}
+
+/// Implementation per router for a mode: "frr", "bird", or "mixed" (alternating by router order,
+/// FRR first), an interoperability test.
+pub fn impls_for(routers: &[String], mode: &str) -> Res<HashMap<String, Impl>> {
+    let pick = |i: usize| match mode {
+        "frr" => Ok(Impl::Frr),
+        "bird" => Ok(Impl::Bird),
+        "mixed" => Ok(if i % 2 == 0 { Impl::Frr } else { Impl::Bird }),
+        x => Err(format!("--router-impl must be frr, bird or mixed, not {x}")),
+    };
+    routers.iter().enumerate().map(|(i, r)| pick(i).map(|m| (r.clone(), m))).collect()
+}
+
 pub struct Lab {
     pub p: Plan,
     cfg_dir: PathBuf,
@@ -80,11 +109,57 @@ pub struct Lab {
     ifname: HashMap<String, String>,
     capture_no: AtomicUsize,
     pub last_snap: Option<Snap>,
+    pub impls: HashMap<String, Impl>,
+    /// Events applied so far, with the link state before each (for "retreat").
+    undo: Vec<(String, Option<LinkP>)>,
 }
 
 impl Lab {
-    pub fn new(p: Plan, cfg_dir: PathBuf, internal: bool) -> Lab {
-        Lab { p, cfg_dir, internal, ifname: HashMap::new(), capture_no: AtomicUsize::new(0), last_snap: None }
+    pub fn new(p: Plan, cfg_dir: PathBuf, internal: bool, impls: HashMap<String, Impl>) -> Lab {
+        Lab { p, cfg_dir, internal, ifname: HashMap::new(), capture_no: AtomicUsize::new(0), last_snap: None, impls,
+              undo: Vec::new() }
+    }
+
+    fn imp(&self, r: &str) -> Impl {
+        self.impls[r]
+    }
+
+    // ------------------------------------------------------------ BIRD helpers
+    fn birdc(&self, r: &str, args: &[&str]) -> Res<String> {
+        let name = n_router(r);
+        let mut a = vec!["exec", name.as_str(), "birdc", "-s", BIRD_CTL];
+        a.extend(args);
+        docker(&a).map(|o| o.stdout)
+    }
+
+    /// BIRD configuration of router r from the current state of the plan (links, withdrawals, lie).
+    pub fn bird_conf(&self, r: &str) -> String {
+        let p = &self.p;
+        let mut ifs = Vec::new();
+        for l in p.links.iter().filter(|l| l.has(r) && !l.withdrawn.contains(r)) {
+            ifs.push(BirdIf { name: self.ifn(l.ip(r)).to_string(), cost: Some(l.cost(r)) });
+        }
+        for (s, x) in &p.net.subnets {
+            if x.router == r {
+                ifs.push(BirdIf { name: self.ifn(&p.gw[s]).to_string(), cost: None });
+            }
+        }
+        if matches!(&p.lie, Some((lr, _)) if lr == r) {
+            ifs.push(BirdIf { name: LIE_IF.to_string(), cost: None });
+        }
+        bird::conf(&p.rid[r], &ifs)
+    }
+
+    /// Write the current BIRD configuration of r and make BIRD reload it.
+    fn bird_reload(&self, r: &str) -> Res<String> {
+        let conf = self.bird_conf(r);
+        std::fs::write(self.cfg_dir.join(format!("{}.bird.conf", safe(r))), &conf).map_err(|e| e.to_string())?;
+        put_files(&n_router(r), "/etc/bird", &[("bird.conf", conf.as_bytes(), 0o644)])?;
+        let out = self.birdc(r, &["configure"])?;
+        if !(out.contains("Reconfigured") || out.contains("Reconfiguration in progress") || out.contains("unchanged")) {
+            return Err(format!("{r}: birdc configure: {}", out.trim()));
+        }
+        Ok(format!("{r}: wrote /etc/bird/bird.conf; birdc configure"))
     }
 
     fn ifn(&self, ip: &str) -> &str {
@@ -126,7 +201,7 @@ impl Lab {
             self.ifname.extend(f);
         }
         try_pmap(&routers, 8, |r| self.configure(r))?;
-        log("FRR configured, filters installed");
+        log("routers configured, filters installed");
         Ok(())
     }
 
@@ -153,21 +228,32 @@ impl Lab {
             // a reply that arrives without the router having seen the forward packet is INVALID
             a.extend(["--sysctl".into(), "net.netfilter.nf_conntrack_tcp_loose=0".into()]);
         }
-        a.extend(["--network".into(), ifs[0].dnet.clone(), "--ip".into(), ifs[0].ip.clone(), FRR_IMAGE.into()]);
+        let image = match self.imp(r) {
+            Impl::Frr => FRR_IMAGE,
+            Impl::Bird => BIRD_IMAGE,
+        };
+        a.extend(["--network".into(), ifs[0].dnet.clone(), "--ip".into(), ifs[0].ip.clone(), image.into()]);
         docker(&strs(&a))?;
         for f in &ifs[1..] {
             docker(&["network", "connect", "--ip", &f.ip, &f.dnet, &name])?;
         }
-        let base = self.frr_conf(r, true);
-        put_files(
-            &name,
-            "/etc/frr",
-            &[
-                ("daemons", DAEMONS.as_bytes(), 0o644),
-                ("vtysh.conf", b"service integrated-vtysh-config\n", 0o644),
-                ("frr.conf", base.as_bytes(), 0o644),
-            ],
-        )?;
+        match self.imp(r) {
+            Impl::Frr => {
+                let base = self.frr_conf(r, true);
+                put_files(
+                    &name,
+                    "/etc/frr",
+                    &[
+                        ("daemons", DAEMONS.as_bytes(), 0o644),
+                        ("vtysh.conf", b"service integrated-vtysh-config\n", 0o644),
+                        ("frr.conf", base.as_bytes(), 0o644),
+                    ],
+                )?;
+            }
+            Impl::Bird => {
+                put_files(&name, "/etc/bird", &[("bird.conf", bird::base_conf(&self.p.rid[r]).as_bytes(), 0o644)])?;
+            }
+        }
         docker(&["start", &name])?;
         let side = n_side(r);
         let rn = router_name(r);
@@ -258,18 +344,32 @@ impl Lab {
     }
 
     fn ospf_interfaces(&self, r: &str) -> Value {
-        let got = docker_nc(&["exec", &n_router(r), "vtysh", "-c", "show ip ospf interface json"]).map(|o| o.stdout).unwrap_or_default();
-        jparse(&got).map(|v| v["interfaces"].clone()).unwrap_or(Value::Null)
+        match self.imp(r) {
+            Impl::Frr => {
+                let got = docker_nc(&["exec", &n_router(r), "vtysh", "-c", "show ip ospf interface json"])
+                    .map(|o| o.stdout)
+                    .unwrap_or_default();
+                jparse(&got).map(|v| v["interfaces"].clone()).unwrap_or(Value::Null)
+            }
+            Impl::Bird => {
+                let got = docker_nc(&["exec", &n_router(r), "birdc", "-s", BIRD_CTL, "show", "ospf", "interface"])
+                    .map(|o| o.stdout)
+                    .unwrap_or_default();
+                bird::interfaces(&got)
+            }
+        }
     }
 
     fn configure(&self, r: &str) -> Res<()> {
         let p = &self.p;
         let name = n_router(r);
-        let conf = self.frr_conf(r, false);
         let rules = p.iptables_rules(r);
-        std::fs::write(self.cfg_dir.join(format!("{}.frr.conf", safe(r))), &conf).map_err(|e| e.to_string())?;
         std::fs::write(self.cfg_dir.join(format!("{}.iptables", safe(r))), rules.join("\n") + "\n").map_err(|e| e.to_string())?;
-        put_files(&name, "/etc/frr", &[("frr.conf", conf.as_bytes(), 0o644)])?;
+        if self.imp(r) == Impl::Frr {
+            let conf = self.frr_conf(r, false);
+            std::fs::write(self.cfg_dir.join(format!("{}.frr.conf", safe(r))), &conf).map_err(|e| e.to_string())?;
+            put_files(&name, "/etc/frr", &[("frr.conf", conf.as_bytes(), 0o644)])?;
+        }
         let mut want: BTreeSet<String> =
             p.links.iter().filter(|l| l.has(r) && !l.withdrawn.contains(r)).map(|l| self.ifn(l.ip(r)).to_string()).collect();
         for (s, x) in &p.net.subnets {
@@ -280,13 +380,20 @@ impl Lab {
         let t0 = Instant::now();
         loop {
             // poll until the daemons took the configuration
-            docker_nc(&["exec", &name, "vtysh", "-f", "/etc/frr/frr.conf"])?;
+            match self.imp(r) {
+                Impl::Frr => {
+                    docker_nc(&["exec", &name, "vtysh", "-f", "/etc/frr/frr.conf"])?;
+                }
+                Impl::Bird => {
+                    self.bird_reload(r)?;
+                }
+            }
             let have: BTreeSet<String> = self.ospf_interfaces(r).as_object().map(|m| m.keys().cloned().collect()).unwrap_or_default();
             if want.is_subset(&have) {
                 break;
             }
             if t0.elapsed().as_secs_f64() > 60.0 {
-                return Err(format!("{r}: FRR did not take the configuration (want {want:?}, have {have:?})"));
+                return Err(format!("{r}: {} did not take the configuration (want {want:?}, have {have:?})", self.imp(r).name()));
             }
             std::thread::sleep(Duration::from_secs(1));
         }
@@ -317,15 +424,22 @@ impl Lab {
         match w.as_slice() {
             ["cost", a, b, n] => {
                 let i = self.p.link_between(a, b)?;
+                self.undo.push((spec.to_string(), Some(self.p.links[i].clone())));
                 let c: i64 = n.parse().map_err(|_| "bad cost")?;
                 let l = &mut self.p.links[i];
                 if l.a == *a { l.cost_a = c } else { l.cost_b = c }
                 let ifn = self.ifn(self.p.links[i].ip(a)).to_string();
-                self.vtysh_if(a, &ifn, &format!("ip ospf cost {c}"))?;
-                done.push(format!("{a}: interface {ifn}: ip ospf cost {c}"));
+                match self.imp(a) {
+                    Impl::Frr => {
+                        self.vtysh_if(a, &ifn, &format!("ip ospf cost {c}"))?;
+                        done.push(format!("{a}: interface {ifn}: ip ospf cost {c}"));
+                    }
+                    Impl::Bird => done.push(self.bird_reload(a)?),
+                }
             }
             ["fail", a, b] => {
                 let i = self.p.link_between(a, b)?;
+                self.undo.push((spec.to_string(), Some(self.p.links[i].clone())));
                 self.p.links[i].up = false;
                 for r in [*a, *b] {
                     let ifn = self.ifn(self.p.links[i].ip(r)).to_string();
@@ -335,12 +449,21 @@ impl Lab {
             }
             ["withdraw", a, b] => {
                 let i = self.p.link_between(a, b)?;
+                self.undo.push((spec.to_string(), Some(self.p.links[i].clone())));
                 self.p.links[i].withdrawn.insert(a.to_string());
                 let ifn = self.ifn(self.p.links[i].ip(a)).to_string();
-                self.vtysh_if(a, &ifn, "no ip ospf area 0")?;
-                done.push(format!("{a}: interface {ifn}: no ip ospf area 0"));
+                match self.imp(a) {
+                    Impl::Frr => {
+                        self.vtysh_if(a, &ifn, "no ip ospf area 0")?;
+                        done.push(format!("{a}: interface {ifn}: no ip ospf area 0"));
+                    }
+                    Impl::Bird => done.push(self.bird_reload(a)?),
+                }
             }
-            ["prefix", r, s] => done = self.apply_lie(r, s)?,
+            ["prefix", r, s] => {
+                self.undo.push((spec.to_string(), None));
+                done = self.apply_lie(r, s)?
+            }
             _ => return Err(format!("bad change: {spec:?}")),
         }
         log(&format!("applied event: {spec}"));
@@ -362,8 +485,15 @@ impl Lab {
              ip route add local {h1} dev lo"
         );
         docker(&["exec", &n_router(r), "sh", "-c", &sh])?;
-        self.vtysh_if(r, LIE_IF, "ip ospf area 0")?;
-        self.vtysh_if(r, LIE_IF, "ip ospf passive")?;
+        self.p.lie = Some((r.to_string(), s.to_string()));
+        let ospf_cmd = match self.imp(r) {
+            Impl::Frr => {
+                self.vtysh_if(r, LIE_IF, "ip ospf area 0")?;
+                self.vtysh_if(r, LIE_IF, "ip ospf passive")?;
+                format!("{r}: interface {LIE_IF}: ip ospf area 0; ip ospf passive")
+            }
+            Impl::Bird => self.bird_reload(r)?,
+        };
         let side = n_side(r);
         let rn = router_name(r);
         let ports: Vec<String> = probe_ports().iter().map(|p| p.to_string()).collect();
@@ -377,12 +507,68 @@ impl Lab {
             }
             std::thread::sleep(Duration::from_millis(200));
         }
-        self.p.lie = Some((r.to_string(), s.to_string()));
-        Ok(vec![
-            format!("{r}: {sh}"),
-            format!("{r}: interface {LIE_IF}: ip ospf area 0; ip ospf passive"),
-            format!("{r} (sidecar): {AGENT_PATH} serve {rn} {}", ports.join(" ")),
-        ])
+        Ok(vec![format!("{r}: {sh}"), ospf_cmd, format!("{r} (sidecar): {AGENT_PATH} serve {rn} {}", ports.join(" "))])
+    }
+
+    /// Undo the last applied event exactly ("retreat": the attacker stops lying, or a failed link
+    /// comes back). The plan returns to the state before that event.
+    pub fn retreat(&mut self) -> Res<(String, Vec<String>)> {
+        let (spec, old) = self.undo.pop().ok_or("retreat without an earlier event")?;
+        let w: Vec<&str> = spec.split_whitespace().collect();
+        let mut done = Vec::new();
+        match w.as_slice() {
+            ["cost", a, b, _] => {
+                let i = self.p.link_between(a, b)?;
+                self.p.links[i] = old.unwrap();
+                let c = self.p.links[i].cost(a);
+                let ifn = self.ifn(self.p.links[i].ip(a)).to_string();
+                match self.imp(a) {
+                    Impl::Frr => {
+                        self.vtysh_if(a, &ifn, &format!("ip ospf cost {c}"))?;
+                        done.push(format!("{a}: interface {ifn}: ip ospf cost {c}"));
+                    }
+                    Impl::Bird => done.push(self.bird_reload(a)?),
+                }
+            }
+            ["fail", a, b] => {
+                let i = self.p.link_between(a, b)?;
+                self.p.links[i] = old.unwrap();
+                for r in [*a, *b] {
+                    let ifn = self.ifn(self.p.links[i].ip(r)).to_string();
+                    docker(&["exec", &n_router(r), "ip", "link", "set", &ifn, "up"])?;
+                    done.push(format!("{r}: ip link set {ifn} up"));
+                }
+            }
+            ["withdraw", a, b] => {
+                let i = self.p.link_between(a, b)?;
+                self.p.links[i] = old.unwrap();
+                let ifn = self.ifn(self.p.links[i].ip(a)).to_string();
+                match self.imp(a) {
+                    Impl::Frr => {
+                        self.vtysh_if(a, &ifn, "ip ospf area 0")?;
+                        done.push(format!("{a}: interface {ifn}: ip ospf area 0"));
+                    }
+                    Impl::Bird => done.push(self.bird_reload(a)?),
+                }
+            }
+            ["prefix", r, s] => {
+                let [(h0, _), (h1, _)] = self.p.lie_halves(s);
+                let sp = self.p.subnet_pfx(s);
+                self.p.lie = None;
+                if self.imp(r) == Impl::Bird {
+                    done.push(self.bird_reload(r)?);
+                }
+                let sh = format!(
+                    "ip route del local {sp} dev lo && ip route del local {h0} dev lo && ip route del local {h1} dev lo && ip link del {LIE_IF}"
+                );
+                docker(&["exec", &n_router(r), "sh", "-c", &sh])?;
+                done.push(format!("{r}: {sh}"));
+            }
+            _ => return Err(format!("cannot retreat from {spec:?}")),
+        }
+        log(&format!("retreat from: {spec}"));
+        std::fs::write(self.cfg_dir.join("retreat.txt"), done.join("\n") + "\n").map_err(|e| e.to_string())?;
+        Ok((spec, done))
     }
 
     fn missing_listeners(&self, container: &str, ports: &[u16]) -> Res<Vec<u16>> {
@@ -392,8 +578,12 @@ impl Lab {
 
     // ------------------------------------------------------------ convergence
     fn snap_router(&self, r: &str) -> RSnap {
+        let nb_cmd = match self.imp(r) {
+            Impl::Frr => "vtysh -c \"show ip ospf neighbor json\"".to_string(),
+            Impl::Bird => format!("birdc -s {BIRD_CTL} show ospf neighbors"),
+        };
         let out = docker_full(
-            &["exec", &n_router(r), "sh", "-c", "vtysh -c \"show ip ospf neighbor json\"; echo @@@; ip -j route show"],
+            &["exec", &n_router(r), "sh", "-c", &format!("{nb_cmd}; echo @@@; ip -j route show")],
             None,
             false,
             Duration::from_secs(60),
@@ -401,6 +591,11 @@ impl Lab {
         .map(|o| o.stdout)
         .unwrap_or_default();
         let (a, b) = out.split_once("@@@").unwrap_or(("", ""));
+        if self.imp(r) == Impl::Bird {
+            let (full, other) = bird::neighbors(a);
+            let other = other.difference(&full).cloned().collect();
+            return RSnap { full, other, routes: jparse(b.trim()) };
+        }
         let nb = jparse(a).map(|v| v["neighbors"].clone()).unwrap_or(Value::Null);
         let routes = jparse(b.trim());
         let (mut full, mut other) = (BTreeSet::new(), BTreeSet::new());
@@ -429,6 +624,56 @@ impl Lab {
         self.p.routers.iter().cloned().zip(rs).collect()
     }
 
+    /// Routers whose kernel table still lacks a route to some subnet that is reachable through the
+    /// OSPF adjacencies observed in this snapshot (and to the lie halves while a lie is active).
+    /// It uses only what the routers report and the subnet attachments of the file, never the
+    /// model's prediction. Needed because BIRD installs its routes some seconds after its
+    /// neighbours reach Full, so "routes unchanged for a few polls" alone can hold on an empty table.
+    fn routes_incomplete(&self, snap: &Snap) -> BTreeSet<String> {
+        let p = &self.p;
+        let by_rid: HashMap<&str, &str> = p.rid.iter().map(|(r, id)| (id.as_str(), r.as_str())).collect();
+        let mut adj: HashMap<&str, Vec<&str>> = HashMap::new();
+        for r in &p.routers {
+            for id in &snap[r].full {
+                if let Some(o) = by_rid.get(id.as_str()) {
+                    adj.entry(r.as_str()).or_default().push(o);
+                    adj.entry(o).or_default().push(r.as_str());
+                }
+            }
+        }
+        let mut out = BTreeSet::new();
+        for r in &p.routers {
+            let mut seen: BTreeSet<&str> = [r.as_str()].into();
+            let mut stack = vec![r.as_str()];
+            while let Some(u) = stack.pop() {
+                for v in adj.get(u).into_iter().flatten() {
+                    if seen.insert(v) {
+                        stack.push(v);
+                    }
+                }
+            }
+            let have: BTreeSet<String> = snap[r]
+                .routes
+                .as_ref()
+                .and_then(|v| v.as_array())
+                .into_iter()
+                .flatten()
+                .filter_map(|e| e["dst"].as_str().map(String::from))
+                .collect();
+            let mut want: Vec<String> =
+                p.net.subnets.iter().filter(|(_, x)| seen.contains(x.router.as_str())).map(|(s, _)| p.subnet_pfx(s)).collect();
+            if let Some((lr, ls)) = &p.lie {
+                if seen.contains(lr.as_str()) && lr != r {
+                    want.extend(p.lie_halves(ls).into_iter().map(|(h, _)| h));
+                }
+            }
+            if want.iter().any(|w| !have.contains(w)) {
+                out.insert(r.clone());
+            }
+        }
+        out
+    }
+
     pub fn converge(&mut self, phase: &str) -> Value {
         let t0 = Instant::now();
         let mut prev: Option<Vec<Option<Value>>> = None;
@@ -437,13 +682,14 @@ impl Lab {
             let tp = Instant::now();
             let snap = self.snapshot();
             polls += 1;
+            let incomplete = self.routes_incomplete(&snap);
             let bad: Vec<String> = self
                 .p
                 .routers
                 .iter()
                 .filter(|r| {
                     let s = &snap[*r];
-                    s.full != self.p.expected_neighbors(r) || !s.other.is_empty() || s.routes.is_none()
+                    s.full != self.p.expected_neighbors(r) || !s.other.is_empty() || s.routes.is_none() || incomplete.contains(*r)
                 })
                 .cloned()
                 .collect();
