@@ -1,0 +1,2 @@
+A3: ip link set eth2 down
+D2: ip link set eth4 down
