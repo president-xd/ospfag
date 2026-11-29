@@ -265,14 +265,16 @@ pub fn render(net: &Network, lay: &Layout, lie: Option<(&str, &str)>) -> Result<
         }
         c += " permit ip any any\n!\n";
         c += &format!("interface Loopback0\n ip address {} 255.255.255.255\n ip ospf cost 1\n!\n", ip(lo));
-        let mut ospf_net = vec![lo];
+        // (address, OSPF area): the loopback and the lie's halves are in the router's home area
+        let home = net.home_area(r);
+        let mut ospf_net = vec![(lo, home)];
         let mut passive = vec!["Loopback0".to_string()];
         if let Some(s) = lying {
             for (k, (h, a)) in lie_halves(lay, s)?.iter().enumerate() {
                 let ifn = format!("Loopback{}", k + 1);
                 c += &format!("interface {ifn}\n description prefix lie: half {} of subnet {s}\n", h.text());
                 c += &format!(" ip address {} {}\n ip ospf network point-to-point\n ip ospf cost 1\n!\n", ip(*a), dotted_mask(h.len));
-                ospf_net.push(*a);
+                ospf_net.push((*a, home));
                 passive.push(ifn);
             }
         }
@@ -287,7 +289,7 @@ pub fn render(net: &Network, lay: &Layout, lie: Option<(&str, &str)>) -> Result<
             c += " ip ospf network point-to-point\n";
             c += &format!(" ip ospf cost {cost}\n");
             c += if l.up { " no shutdown\n!\n" } else { " shutdown\n!\n" };
-            ospf_net.push(addr);
+            ospf_net.push((addr, l.area));
             if l.withdrawn.iter().any(|w| w == r) {
                 passive.push(ifn.clone()); // this router stops advertising the link
             }
@@ -299,15 +301,15 @@ pub fn render(net: &Network, lay: &Layout, lie: Option<(&str, &str)>) -> Result<
             c += &format!(" ip address {} {}\n", ip(*addr), dotted_mask(lay.subnet_pfx[&s.id].len));
             c += &format!(" ip access-group {ACL} in\n");
             c += " ip ospf cost 1\n no shutdown\n!\n";
-            ospf_net.push(*addr);
+            ospf_net.push((*addr, s.area));
             passive.push(ifn.clone());
         }
         c += &format!("router ospf 1\n router-id {}\n maximum-paths 32\n", ip(lo));
         for p in &passive {
             c += &format!(" passive-interface {p}\n");
         }
-        for a in &ospf_net {
-            c += &format!(" network {} 0.0.0.0 area 0\n", ip(*a));
+        for (a, area) in &ospf_net {
+            c += &format!(" network {} 0.0.0.0 area {area}\n", ip(*a));
         }
         c += "!\nend\n";
         configs.push((format!("{}.cfg", lay.node[r]), c));
