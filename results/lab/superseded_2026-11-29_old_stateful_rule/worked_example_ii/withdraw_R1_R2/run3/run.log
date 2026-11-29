@@ -1,0 +1,25 @@
+00:18:30 === worked_example_ii.json scenario=withdraw R1 R2 run=3 ports=16 tries=3 conntrack=Model
+00:18:31 created 7 networks (plain bridge, no NAT, no host address)
+00:18:33 started 3 routers and sidecars
+00:18:34 started 4 probe hosts
+00:18:36 FRR configured, filters installed
+00:18:36   [build] poll 1 t=0.2s routers not Full/expected: 3 stable polls: 0
+00:18:44   [build] poll 5 t=8.2s routers not Full/expected: 3 stable polls: 0
+00:18:54   [build] poll 10 t=18.2s routers not Full/expected: 2 stable polls: 0
+00:18:58   [build] poll 12 t=22.3s routers not Full/expected: 0 stable polls: 1
+00:19:00   [build] poll 13 t=24.3s routers not Full/expected: 0 stable polls: 2
+00:19:02   [build] poll 14 t=26.2s routers not Full/expected: 0 stable polls: 3
+00:19:02 converged (build) after 26.2 s, 14 polls
+00:19:02 applied event: withdraw R1 R2
+00:19:03   [after withdraw R1 R2] poll 1 t=0.3s routers not Full/expected: 1 stable polls: 0
+00:19:11   [after withdraw R1 R2] poll 5 t=8.3s routers not Full/expected: 1 stable polls: 0
+00:19:21   [after withdraw R1 R2] poll 10 t=18.3s routers not Full/expected: 1 stable polls: 0
+00:19:31   [after withdraw R1 R2] poll 15 t=28.2s routers not Full/expected: 1 stable polls: 0
+00:19:37   [after withdraw R1 R2] poll 18 t=34.3s routers not Full/expected: 0 stable polls: 1
+00:19:39   [after withdraw R1 R2] poll 19 t=36.2s routers not Full/expected: 0 stable polls: 2
+00:19:41   [after withdraw R1 R2] poll 20 t=38.2s routers not Full/expected: 0 stable polls: 3
+00:19:41 converged (after withdraw R1 R2) after 38.2 s, 20 polls
+00:20:09 probed 64 (src, dst, port) checks x 16 source ports in 28.7 s
+00:20:10 captured 1 sessions on 3 routers in 1.1 s
+00:20:12 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 102.1 s
+00:20:16 teardown: removed 10 containers, 7 networks
