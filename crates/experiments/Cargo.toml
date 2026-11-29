@@ -1,0 +1,13 @@
+[package]
+name = "ospfag-experiments"
+version = "0.1.0"
+edition = "2024"
+description = "Experiments, figures (plain SVG) and the RESULTS.md report"
+
+[dependencies]
+ospfag = { path = "../ospfag" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[[bin]]
+name = "ospfag-exp"
+path = "src/main.rs"
