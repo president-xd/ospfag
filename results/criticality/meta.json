@@ -1,0 +1,20 @@
+{
+  "machine": {
+    "date_utc": "2026-11-29T02:51:43Z",
+    "os": "windows",
+    "arch": "x86_64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threads": 12,
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "build": "release",
+    "single_threaded": true
+  },
+  "params": {
+    "seeds": 30,
+    "size": 8,
+    "acl_mode": "planted",
+    "vuln_frac": 0.15,
+    "n_sessions": 8,
+    "router_weakness_p": 0.5
+  }
+}
