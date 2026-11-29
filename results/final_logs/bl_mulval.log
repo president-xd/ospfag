@@ -1,0 +1,81 @@
+bl-mulval bench, 62 networks, 3 timing runs each
+image ospfag-mulval:1:
+base_image=ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+xsb_url=https://sourceforge.net/projects/xsb/files/xsb/3.8%20%28Three-Buck%20Chuck%29/XSB38.tar.gz/download
+xsb_sha256=7cbcc8a178bf386cf0a5c950d9e3977edcbc787fd02f5296f00084c45bbfc1fc
+xsb_version=XSB Version 3.8.0
+mulval_repo=https://github.com/risksense/mulval.git
+mulval_commit=07d279ff03ab86fc14442e56a7e5c045f47a7bbc
+build_pkg=bison 2:3.8.2+dfsg-1ubuntu0.22.04.1
+build_pkg=default-jdk-headless 2:1.11-72build2
+build_pkg=flex 2.6.4-8build2
+build_pkg=g++-9 9.5.0-1ubuntu1~22.04.1
+build_pkg=gcc-9 9.5.0-1ubuntu1~22.04.1
+build_pkg=make 4.3-4.1build1
+runtime_pkg=default-jre-headless 2:1.11-72build2
+
+we_i           hosts    4 hacl       4  goals ours 0 MulVAL 0  AGREE  MulVAL 0.187 s, ours 0.000095 s
+we_ii          hosts    4 hacl       4  goals ours 0 MulVAL 0  AGREE  MulVAL 0.185 s, ours 0.000118 s
+rand0          hosts    5 hacl      28  goals ours 3 MulVAL 3  AGREE  MulVAL 0.287 s, ours 0.000249 s
+rand1          hosts    8 hacl      67  goals ours 5 MulVAL 5  AGREE  MulVAL 0.285 s, ours 0.000545 s
+rand2          hosts    7 hacl       8  goals ours 1 MulVAL 1  AGREE  MulVAL 0.275 s, ours 0.000144 s
+rand3          hosts    8 hacl      48  goals ours 3 MulVAL 3  AGREE  MulVAL 0.303 s, ours 0.000140 s
+rand4          hosts    6 hacl      24  goals ours 2 MulVAL 2  AGREE  MulVAL 0.294 s, ours 0.000081 s
+rand5          hosts    4 hacl      12  goals ours 1 MulVAL 1  AGREE  MulVAL 0.260 s, ours 0.000146 s
+rand6          hosts    3 hacl       3  goals ours 0 MulVAL 0  AGREE  MulVAL 0.185 s, ours 0.000074 s
+rand7          hosts    4 hacl      21  goals ours 3 MulVAL 3  AGREE  MulVAL 0.281 s, ours 0.000149 s
+rand8          hosts    4 hacl      18  goals ours 2 MulVAL 2  AGREE  MulVAL 0.277 s, ours 0.000089 s
+rand9          hosts    2 hacl       1  goals ours 0 MulVAL 0  AGREE  MulVAL 0.185 s, ours 0.000087 s
+rand10         hosts    9 hacl      72  goals ours 5 MulVAL 5  AGREE  MulVAL 0.287 s, ours 0.000296 s
+rand11         hosts    3 hacl       8  goals ours 2 MulVAL 2  AGREE  MulVAL 0.276 s, ours 0.000092 s
+rand12         hosts    3 hacl       0  goals ours 0 MulVAL 0  AGREE  MulVAL 0.208 s, ours 0.000041 s
+rand13         hosts    5 hacl      24  goals ours 2 MulVAL 2  AGREE  MulVAL 0.280 s, ours 0.000119 s
+rand14         hosts    9 hacl      70  goals ours 5 MulVAL 5  AGREE  MulVAL 0.310 s, ours 0.000391 s
+rand15         hosts    8 hacl      28  goals ours 4 MulVAL 4  AGREE  MulVAL 0.305 s, ours 0.000130 s
+rand16         hosts    6 hacl      40  goals ours 4 MulVAL 4  AGREE  MulVAL 0.290 s, ours 0.000280 s
+rand17         hosts    4 hacl      12  goals ours 1 MulVAL 1  AGREE  MulVAL 0.277 s, ours 0.000180 s
+rand18         hosts    7 hacl      45  goals ours 2 MulVAL 2  AGREE  MulVAL 0.282 s, ours 0.000136 s
+rand19         hosts    6 hacl      18  goals ours 1 MulVAL 1  AGREE  MulVAL 0.268 s, ours 0.000077 s
+rand20         hosts    5 hacl      11  goals ours 2 MulVAL 2  AGREE  MulVAL 0.266 s, ours 0.000146 s
+rand21         hosts    2 hacl       2  goals ours 0 MulVAL 0  AGREE  MulVAL 0.184 s, ours 0.000031 s
+rand22         hosts    7 hacl      54  goals ours 5 MulVAL 5  AGREE  MulVAL 0.297 s, ours 0.000389 s
+rand23         hosts    3 hacl      12  goals ours 2 MulVAL 2  AGREE  MulVAL 0.271 s, ours 0.000160 s
+rand24         hosts    3 hacl       8  goals ours 2 MulVAL 2  AGREE  MulVAL 0.266 s, ours 0.000127 s
+rand25         hosts    5 hacl      10  goals ours 0 MulVAL 0  AGREE  MulVAL 0.188 s, ours 0.000099 s
+rand26         hosts    4 hacl      13  goals ours 2 MulVAL 2  AGREE  MulVAL 0.265 s, ours 0.000119 s
+rand27         hosts    4 hacl      12  goals ours 1 MulVAL 1  AGREE  MulVAL 0.261 s, ours 0.000080 s
+rand28         hosts    5 hacl      32  goals ours 4 MulVAL 4  AGREE  MulVAL 0.316 s, ours 0.000222 s
+rand29         hosts    5 hacl      22  goals ours 2 MulVAL 2  AGREE  MulVAL 0.278 s, ours 0.000260 s
+rand30         hosts    3 hacl      10  goals ours 1 MulVAL 1  AGREE  MulVAL 0.298 s, ours 0.000089 s
+rand31         hosts    3 hacl       8  goals ours 2 MulVAL 2  AGREE  MulVAL 0.279 s, ours 0.000097 s
+rand32         hosts    3 hacl       8  goals ours 1 MulVAL 1  AGREE  MulVAL 0.261 s, ours 0.000101 s
+rand33         hosts    8 hacl      53  goals ours 3 MulVAL 3  AGREE  MulVAL 0.293 s, ours 0.000540 s
+rand34         hosts    2 hacl       4  goals ours 1 MulVAL 1  AGREE  MulVAL 0.261 s, ours 0.000109 s
+rand35         hosts    3 hacl       2  goals ours 1 MulVAL 1  AGREE  MulVAL 0.266 s, ours 0.000110 s
+rand36         hosts    8 hacl      69  goals ours 4 MulVAL 4  AGREE  MulVAL 0.287 s, ours 0.000339 s
+rand37         hosts    3 hacl       4  goals ours 1 MulVAL 1  AGREE  MulVAL 0.260 s, ours 0.000130 s
+rand38         hosts    6 hacl      15  goals ours 1 MulVAL 1  AGREE  MulVAL 0.263 s, ours 0.000117 s
+rand39         hosts    3 hacl       4  goals ours 2 MulVAL 2  AGREE  MulVAL 0.277 s, ours 0.000100 s
+ent0_planted   hosts   22 hacl     555  goals ours 0 MulVAL 0  AGREE  MulVAL 0.275 s, ours 0.000724 s
+ent0_policy    hosts   22 hacl     555  goals ours 0 MulVAL 0  AGREE  MulVAL 0.279 s, ours 0.000727 s
+ent0_random    hosts   22 hacl     654  goals ours 1 MulVAL 1  AGREE  MulVAL 0.375 s, ours 0.000674 s
+ent1_planted   hosts   22 hacl     555  goals ours 0 MulVAL 0  AGREE  MulVAL 0.284 s, ours 0.000617 s
+ent1_policy    hosts   22 hacl     555  goals ours 0 MulVAL 0  AGREE  MulVAL 0.272 s, ours 0.000572 s
+ent1_random    hosts   22 hacl     666  goals ours 1 MulVAL 1  AGREE  MulVAL 0.412 s, ours 0.000580 s
+ent2_planted   hosts   22 hacl     555  goals ours 0 MulVAL 0  AGREE  MulVAL 0.306 s, ours 0.000345 s
+ent2_policy    hosts   22 hacl     555  goals ours 0 MulVAL 0  AGREE  MulVAL 0.310 s, ours 0.000408 s
+ent2_random    hosts   22 hacl     636  goals ours 0 MulVAL 0  AGREE  MulVAL 0.321 s, ours 0.000430 s
+ent8_0         hosts   34 hacl    1263  goals ours 5 MulVAL 5  AGREE  MulVAL 0.548 s, ours 0.002058 s
+ent8_1         hosts   34 hacl    1263  goals ours 5 MulVAL 5  AGREE  MulVAL 0.550 s, ours 0.002264 s
+ent_s1_a8      hosts   34 hacl    1263  goals ours 5 MulVAL 5  AGREE  MulVAL 0.568 s, ours 0.001787 s
+pilot          hosts   46 hacl    2259  goals ours 5 MulVAL 5  AGREE  MulVAL 0.800 s, ours 0.002667 s
+gen_s1_a004    hosts   22 hacl     555  goals ours 5 MulVAL 5  AGREE  MulVAL 0.460 s, ours 0.000687 s
+gen_s1_a008    hosts   34 hacl    1263  goals ours 5 MulVAL 5  AGREE  MulVAL 0.622 s, ours 0.001495 s
+gen_s1_a016    hosts   58 hacl    3543  goals ours 4 MulVAL 4  AGREE  MulVAL 1.089 s, ours 0.004723 s
+gen_s1_a032    hosts  106 hacl   11559  goals ours 2 MulVAL 2  AGREE  MulVAL 2.401 s, ours 0.008771 s
+gen_s1_a064    hosts  202 hacl   41415  goals ours 4 MulVAL 4  AGREE  MulVAL 7.933 s, ours 0.080551 s
+gen_s1_a128    hosts  394 hacl  156423  goals ours 4 MulVAL 4  AGREE  MulVAL 28.479 s, ours 0.335629 s
+gen_s1_a256    hosts  778 hacl  607623  goals ours 5 MulVAL 5  AGREE  MulVAL 109.634 s, ours 3.780763 s
+
+goal sets identical on 62 of 62 networks; compromisable-host sets identical on 62 of 62
+wrote D:\DAA-Research\project\results\bl_mulval\compare.csv, D:\DAA-Research\project\results\bl_mulval\timing.csv, D:\DAA-Research\project\results\bl_mulval\bench_log.txt
