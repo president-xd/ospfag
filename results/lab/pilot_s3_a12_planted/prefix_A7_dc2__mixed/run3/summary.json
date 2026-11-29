@@ -1,0 +1,113 @@
+{
+  "network": "enterprise seed=3 access=12 acl=planted",
+  "file": "pilot_s3_a12_planted.json",
+  "scenario": "prefix A7 dc2",
+  "run": 3,
+  "status": "ok",
+  "convergence": [
+    {
+      "phase": "build",
+      "converged": true,
+      "seconds": 26.6,
+      "polls": 14
+    },
+    {
+      "phase": "after prefix A7 dc2",
+      "converged": true,
+      "seconds": 6.6,
+      "polls": 4
+    }
+  ],
+  "checks": {
+    "routes": {
+      "checks": 378,
+      "agree": 378
+    },
+    "reach_ok": {
+      "checks": 1200,
+      "agree": 1200
+    },
+    "reach_must": {
+      "checks": 1200,
+      "agree": 1200
+    },
+    "answers": {
+      "checks": 1300,
+      "agree": 1300
+    },
+    "mgmt_ok": {
+      "checks": 96,
+      "agree": 96
+    },
+    "session_ok": {
+      "checks": 4,
+      "agree": 4
+    },
+    "onpath": {
+      "checks": 4,
+      "agree": 4
+    },
+    "hijack": {
+      "checks": 81,
+      "agree": 81
+    }
+  },
+  "differences": 0,
+  "by_category": {
+    "model bug": 0,
+    "lab problem": 0,
+    "timing": 0
+  },
+  "routes_stable": true,
+  "sanity": {
+    "routers": {},
+    "probes": {},
+    "cost_mismatch": false,
+    "filter_mismatch": false,
+    "listener_missing": false,
+    "conntrack_mismatch": false,
+    "lie_mismatch": false,
+    "hash_mismatch": false
+  },
+  "seconds": 223.2,
+  "params": {
+    "source_ports": 16,
+    "tries": 3,
+    "timeout_s": 3.0,
+    "internal_networks": false,
+    "conntrack": "strict",
+    "model_stateful_rule": "per-connection",
+    "router_impl": "mixed"
+  },
+  "images": {
+    "frr": "quay.io/frrouting/frr:10.4.1",
+    "bird": "ospfag-bird:1",
+    "netshoot": "nicolaka/netshoot:v0.14"
+  },
+  "router_impl": {
+    "DC1": "bird",
+    "A7": "bird",
+    "A1": "frr",
+    "D2": "bird",
+    "DC2": "frr",
+    "E1": "bird",
+    "A12": "bird",
+    "A5": "bird",
+    "A8": "frr",
+    "C1": "frr",
+    "C3": "frr",
+    "A9": "bird",
+    "A11": "frr",
+    "C4": "bird",
+    "C2": "bird",
+    "D1": "frr",
+    "D3": "frr",
+    "A10": "bird",
+    "A2": "frr",
+    "A3": "bird",
+    "A4": "frr",
+    "A6": "frr"
+  },
+  "driver": "ospfag-lab (Rust)",
+  "started_utc": "2026-11-29 08:29:30"
+}
