@@ -99,3 +99,72 @@ fn lies_after_config_changes() {
     }
     assert!(lies > 0);
 }
+
+fn attacker(a: &Analyzer) -> [BTreeMap<String, i64>; 2] {
+    [ospfag::engine::attacker_values(&a.canon_values(0)), ospfag::engine::attacker_values(&a.canon_values(1))]
+}
+
+fn goals(a: &Analyzer) -> Vec<(String, Option<(i64, i64, i64)>)> {
+    a.goal_results().into_iter().map(|(n, r)| (n, r.map(|r| (r.lb, r.ub, r.tree)))).collect()
+}
+
+fn random_takeover(rng: &mut Rng, net: &Network) -> ConfigChange {
+    let r = rng.choice(&net.routers.keys().cloned().collect::<Vec<_>>()).clone();
+    if rng.random() < 0.5 {
+        let p = (rng.randint(5, 95) as f64) / 100.0;
+        ConfigChange::Takeover { router: r.clone(), weakness: Some(ospfag::model::Vuln { id: format!("added-{r}"), p }) }
+    } else {
+        ConfigChange::Takeover { router: r, weakness: None }
+    }
+}
+
+/// A build with every router prepared gives the same attacker values and goal results as a normal
+/// build, and a router weakness added or removed in place equals a normal build of the changed
+/// network (what-if with exact undo, and permanent changes mixed with other changes).
+#[test]
+fn weakness_added_or_removed_in_place() {
+    let mut n = 0;
+    for level in ["C0", "C1", "C2"] {
+        for seed in 0..60 {
+            let mut rng = Rng::new(seed * 13 + 1);
+            let net = from_value(&random_network(seed, 6, true)).unwrap();
+            let mut a = Analyzer::new_all(&net, level);
+            let b = Analyzer::new(&net, level);
+            assert_eq!(attacker(&a), attacker(&b), "seed {seed} {level}: prepared build");
+            assert_eq!(goals(&a), goals(&b), "seed {seed} {level}: prepared build goals");
+            for step in 0..10 {
+                let c = random_takeover(&mut rng, &a.net);
+                let w = a.whatif_config(&c, true, true).unwrap();
+                let mut n2 = a.net.clone();
+                n2.apply_config(&c).unwrap();
+                let fresh = Analyzer::new(&n2, level);
+                let v = w.values.unwrap();
+                assert_eq!([ospfag::engine::attacker_values(&v[0]), ospfag::engine::attacker_values(&v[1])], attacker(&fresh),
+                           "seed {seed} {level}: what-if {c:?}");
+                let c = if step % 2 == 0 { random_takeover(&mut rng, &a.net) } else { random_config(&mut rng, &a.net) };
+                a.apply_config(&c).unwrap();
+                let fresh = Analyzer::new(&a.net, level);
+                assert_eq!(attacker(&a), attacker(&fresh), "seed {seed} {level}: permanent {c:?}");
+                assert_eq!(goals(&a), goals(&fresh), "seed {seed} {level}: goals after {c:?}");
+                a.groups_fresh().unwrap_or_else(|e| panic!("seed {seed} {level}: {e}"));
+                if step % 3 == 2 {
+                    let ch = random_change(&mut rng, &a.net);
+                    a.apply_permanent(&[ch]);
+                    assert_eq!(attacker(&a), attacker(&Analyzer::new(&a.net, level)), "seed {seed} {level}: routing after");
+                }
+                n += 1;
+            }
+        }
+    }
+    assert!(n >= 1800);
+}
+
+#[test]
+fn weakness_change_needs_a_prepared_build() {
+    let net = from_value(&random_network(5, 6, true)).unwrap();
+    let mut a = Analyzer::new(&net, "C2");
+    let h = a.state_hash();
+    let c = ConfigChange::Takeover { router: a.routers[0].clone(), weakness: None };
+    assert!(a.apply_config(&c).unwrap_err().contains("every router prepared"));
+    assert_eq!(a.state_hash(), h);
+}
