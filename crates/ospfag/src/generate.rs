@@ -7,6 +7,9 @@
 //!   planted  the DMZ-to-DC filter sits only on the edge router's main core neighbour, so traffic
 //!            that leaves over the backup uplink is not filtered (as R2 in the worked example)
 //!   random   each policy rule is placed on one random router
+//! Stateful firewalls (connection tracking) can be switched on for the edge router ("edge"), the
+//! edge and data-centre routers ("edge+dc"), or the core routers ("core", transit firewalls that
+//! can see one direction of a connection only); the default "none" keeps every router stateless.
 //! The same seed and settings always give the same bytes.
 
 use serde_json::{json, Value};
@@ -74,6 +77,17 @@ pub struct Opts {
     pub vuln_frac: f64,
     pub n_sessions: usize,
     pub asym_frac: f64,
+    /// Share of admin sessions that are cleartext (readable on the path, stealable by a prefix lie);
+    /// the rest are authenticated (SSH or TLS), whose passwords cannot be stolen. 1.0 (the default)
+    /// draws no random number, so default networks are byte-identical to earlier versions.
+    pub cleartext_frac: f64,
+    /// Success probabilities of the model's own steps (written into the file's "params").
+    pub lie_p: f64,
+    pub reroute_p: f64,
+    pub sniff_p: f64,
+    pub login_p: f64,
+    /// Which routers are stateful firewalls: "none", "edge", "edge+dc" or "core" (draws no random number).
+    pub stateful: String,
 }
 
 impl Default for Opts {
@@ -88,6 +102,12 @@ impl Default for Opts {
             vuln_frac: 0.4,
             n_sessions: 4,
             asym_frac: 0.15,
+            cleartext_frac: 1.0,
+            lie_p: 0.95,
+            reroute_p: 0.99,
+            sniff_p: 0.7,
+            login_p: 0.95,
+            stateful: "none".into(),
         }
     }
 }
@@ -99,6 +119,9 @@ fn r3(x: f64) -> f64 {
 pub fn enterprise(o: &Opts) -> Result<Value, String> {
     if !["policy", "planted", "random"].contains(&o.acl_mode.as_str()) {
         return Err("acl_mode must be policy, planted or random".into());
+    }
+    if !["none", "edge", "edge+dc", "core"].contains(&o.stateful.as_str()) {
+        return Err("stateful must be none, edge, edge+dc or core".into());
     }
     let mut rng = Rng::new(o.seed.wrapping_mul(1_000_003).wrapping_add(o.n_access as u64));
     let n_core = if o.n_access <= 4 { 2 } else { 4 };
@@ -268,6 +291,11 @@ pub fn enterprise(o: &Opts) -> Result<Value, String> {
             mf.dedup();
             entry["mgmt_from"] = json!(mf);
         }
+        if (["edge", "edge+dc"].contains(&o.stateful.as_str()) && *r == edge) || (o.stateful == "edge+dc" && dcs.contains(r))
+            || (o.stateful == "core" && core.contains(r))
+        {
+            entry["stateful"] = json!(true);
+        }
         rlist.push(entry);
     }
     let mut sessions: Vec<(String, String)> = Vec::new();
@@ -281,13 +309,18 @@ pub fn enterprise(o: &Opts) -> Result<Value, String> {
         }
     }
     sessions.sort();
-    let sessions: Vec<Value> =
-        sessions.into_iter().map(|(c, s)| json!({"client": c, "server": s, "service": "login", "cleartext": true})).collect();
+    let sessions: Vec<Value> = sessions
+        .into_iter()
+        .map(|(c, s)| {
+            let clear = o.cleartext_frac >= 1.0 || rng.random() < o.cleartext_frac;
+            json!({"client": c, "server": s, "service": "login", "cleartext": clear})
+        })
+        .collect();
     let d = json!({
         "name": format!("enterprise seed={} access={} acl={}", o.seed, o.n_access, o.acl_mode),
         "routers": rlist, "links": links, "subnets": subnets, "hosts": hosts, "acls": acls, "sessions": sessions,
         "attacker": "X", "goals": servers,
-        "params": {"lie_p": 0.95, "reroute_p": 0.99, "sniff_p": 0.7, "login_p": 0.95}});
+        "params": {"lie_p": o.lie_p, "reroute_p": o.reroute_p, "sniff_p": o.sniff_p, "login_p": o.login_p}});
     crate::model::from_value(&d)?;
     Ok(d)
 }
