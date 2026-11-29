@@ -1,0 +1,5 @@
+-A INPUT -s 10.5.0.0/24 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 2222 -j DROP
+-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -p tcp -m conntrack --ctstate INVALID -m multiport --sports 22,23,80,445,2222,5432 -j DROP
+-A FORWARD -s 10.1.0.0/24 -d 10.5.0.0/24 -j DROP
