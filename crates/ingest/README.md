@@ -1,0 +1,110 @@
+# ospfag-ingest: real maps and real vulnerabilities
+
+Builds analyzable network files for `ospfag` from real router topologies and real CVEs.
+
+1. `fetch` downloads the sources and records where every file came from.
+2. `vulns` picks real CVEs for each host service.
+3. `topology` turns the router maps into network files with enterprise parts attached.
+
+## Build and run (from the project root)
+
+```powershell
+$env:CARGO_TARGET_DIR="target/ingest"; cargo build --release -p ospfag-ingest
+```
+
+```powershell
+.\target\ingest\release\ospfag-ingest.exe fetch
+.\target\ingest\release\ospfag-ingest.exe vulns
+.\target\ingest\release\ospfag-ingest.exe topology
+.\target\ingest\release\ospfag-ingest.exe check inputs\real\rf-AS1221_policy_s1.json
+```
+
+`all` runs `fetch`, `vulns` and `topology` in turn. Every command takes `--root DIR` if you are not in the project root.
+
+| Command | Options | Writes |
+|---|---|---|
+| `fetch` | `--refresh` (new snapshot of the live feeds), `--nvd-from Y`, `--nvd-to Y` (default 2018..2026), `--only KEYPREFIX` | `data/raw/<source>/*`, `data/manifest.json`, `data/MANIFEST.md` |
+| `vulns` | `--per-service N` (default 20) | `data/vuln_catalog.json` |
+| `topology` | `--seeds 1,2` (default), `--p-rule epss\|cvss` (default `epss`), `--out DIR` (default `inputs/real`) | `inputs/real/*.json`, `inputs/real/INDEX.md` |
+| `check` | `FILE...` | nothing; one line per file |
+
+HTTP downloads use the system `curl.exe` (Windows 11 ships one with Schannel TLS). A Rust TLS stack would need a C compiler (ring) or `dlltool` (windows-sys 0.61 via schannel), and the default `windows-gnu` toolchain here has neither.
+
+## Sources and licences
+
+| Source | What | Files | Licence / terms |
+|---|---|---|---|
+| REPETITA (`svissicchio/Repetita`, pinned commit) | the 6 Rocketfuel ISP maps with inferred OSPF weights (`data/2016RocketFuelUCL/rf*_real_hard.graph`) and the README | `data/raw/repetita/` | README says Apache 2.0 (no LICENSE file at that commit). Rocketfuel: cite Spring et al. (SIGCOMM 2002); weights: Mahajan et al. (IMW 2002); REPETITA: Gay, Schaus, Vissicchio (arXiv:1710.08665). |
+| Internet Topology Zoo (`mroughan/InternetTopologyZoo`, pinned commit) | `graphml.tar.gz` (all 261 maps) and `LICENSE` | `data/raw/topology-zoo/` | CC BY 4.0. Cite Knight et al., IEEE JSAC 29(9), 2011. |
+| CISA KEV | `known_exploited_vulnerabilities.json` | `data/raw/kev/` | CC0 1.0 (as stated by CISA in cisagov/kev-data); no endorsement implied. |
+| FIRST / Empirical Security EPSS | daily `epss_scores-<date>.csv.gz` | `data/raw/epss/` | Free, no registration; no explicit licence stated. Cite Jacobs et al., EPSS. |
+| NVD CVE JSON 2.0 feeds | `nvdcve-2.0-<year>.json.gz` and `.meta` for 2018 to 2026 | `data/raw/nvd/` | US Government work. "This product uses data from the NVD API but is not endorsed or certified by the NVD." |
+
+The UW Rocketfuel site was not used (REPETITA has the weighted maps). Nothing else is downloaded.
+
+### Provenance and reproducibility
+
+- Raw files are named `<name>_<UTC download date>.<ext>` and are never edited. `data/manifest.json` (machine-readable) and `data/MANIFEST.md` give the URL, the URL after redirects, the download time, the size and the SHA-256 of each.
+- A rerun of `fetch` checks every recorded file against its hash and downloads only what is missing. The GitHub sources are pinned to commits, so they come back byte for byte. EPSS is re-downloaded from its dated URL, which does not change.
+- KEV and the NVD feeds are live and change daily. If one of them is missing and the new download differs, it is kept as a new dated snapshot and the manifest says so. `--refresh` takes new snapshots on purpose; old files and records stay.
+- `fetch` compares each NVD feed's size with its `.meta` file; `vulns` also checks the SHA-256 and size of the decompressed feed against `.meta`.
+- `vulns` and `topology` read only files recorded in the manifest, check their hashes first, and record the hashes of their inputs in their outputs. Neither writes a timestamp, so the same inputs give the same bytes.
+
+## `vulns`: the CVE catalogue
+
+For each service of the model's catalogue (`http`, `db`, `login`, `ssh`, `smb`; `mgmt` is the router service and has its own weaknesses), a CVE is a candidate if:
+
+1. **Product.** One of its vulnerable NVD CPE entries names a product that offers the service, and its description names the product (this drops CVEs that NVD lists under a product only because it bundles a library, such as OpenSSL or curl under Oracle MySQL):
+   - `http`: Apache HTTP Server, nginx, Microsoft IIS, and Windows HTTP.sys (Windows CPE plus "HTTP Protocol Stack" in the description);
+   - `db`: PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, Oracle Database (client programs, installers, psql, pg_dump and connectors are excluded);
+   - `login` (the model's cleartext login on TCP 23): telnet services (a CPE product containing "telnet", or "telnetd", "telnet server", "telnet service" or "telnet daemon" in the description);
+   - `ssh`: OpenSSH server (ssh-agent, ssh-add, scp and client-only bugs are excluded);
+   - `smb`: Samba (Kerberos, Netlogon and KDC bugs are excluded) and Windows SMB (Windows CPE plus "SMB" or "Server Message Block" in the description; SMB client bugs are excluded).
+2. **Filters.** CVSS v3.1, v3.0 or v4.0 metric (NVD Primary preferred; v3.1 before v3.0 before v4.0); attack vector NETWORK; no privileges and no user interaction (the model's exploit step needs only network reach); confidentiality and integrity impact HIGH (the step gives control of the host); an EPSS score exists.
+3. **Ranking.** In KEV first, then by EPSS, then CVSS base score, then id. Up to 20 per service are listed.
+
+In the 2026-11-28 snapshot this gives (eligible, in KEV, listed): `http` 44, 5, 20; `db` 8, 0, 8; `login` 85, 1, 20; `ssh` 2, 1, 2; `smb` 10, 1, 10. The filters are strict on purpose, so `ssh` and `db` are short: almost all OpenSSH and database CVEs need credentials or user interaction, are client-side, or only crash the service.
+
+Each listed CVE has: id, product, publication date, CVSS version, base score, vector, attack complexity and exploitability sub-score, EPSS score, percentile and date, the KEV flag and date added, a short summary, and `p` under both rules. `counts` in the file says, per service, how many CVEs matched a product, how many each filter removed, how many were eligible (and in KEV), and how many were listed.
+
+### The two p rules (the model needs 0 < p <= 1)
+
+- **`epss` (default):** `p = EPSS score` as published (5 decimals; the smallest score in the snapshot is 0.00052, so p > 0).
+- **`cvss`:** `p = min(1, ES / 3.9)`, rounded to 4 decimals. ES is the CVSS v3.x exploitability sub-score, 8.22 x AV x AC x PR x UI, whose maximum is 3.887 (shown as 3.9). NVD's value is used for v3.x. For a CVE with only v4.0, ES is computed from its AV, AC, PR and UI with the v3.1 weights (UI:P and UI:A count as UI:R; AT is ignored) and rounded up to one decimal. With the catalogue filters (AV:N, PR:N, UI:N), this gives p = 1.0 for AC:L and 0.5641 for AC:H.
+
+### Caveat on EPSS
+
+EPSS is the probability that exploitation activity against a CVE is seen in the wild in the next 30 days, across the whole Internet. It is not the probability that one attacker's attempt against one reachable service succeeds, which is what the model's p means. It mixes attacker interest and exploit availability with ease of exploitation, it is low for unfashionable but easy bugs, and it changes daily. CVSS exploitability is closer in meaning (how hard one attempt is) but coarse: under our filters it only separates easy from hard exploits, and it ignores whether a working exploit exists. Use either rule as a ranking signal, report results under both, and do not read absolute attack probabilities from them.
+
+## `topology`: real-topology networks
+
+Maps used:
+
+- **Rocketfuel (REPETITA), all 6:** AS1221, AS1239, AS1755, AS3257, AS3967, AS6461. Costs: the inferred weights as given, one per direction, rounded and clipped to 1..65535. If a direction is listed twice, the smaller weight is used; if only one direction is listed, it is used both ways.
+- **Topology Zoo, 10 IP-layer maps from 11 to 197 routers:** Abilene, Aarnet, AttMpls, Geant2010, Bellcanada, Surfnet, Uninett2010, GtsCe, Colt, Cogentco. The Zoo has no weights, so cost = max(1, round(great-circle distance in km)), the same both ways. Links that touch a node without coordinates (map junctions or external nodes) get the network's median cost. Parallel links are merged and self-loops dropped.
+
+Routers are the map nodes (largest connected component; id `R<node index in the file>`, with the map's label), and links are the map edges, one per router pair with a cost in each direction. The n-th link gets the prefix `10.255.<n/32>.<(n%32)*8>/29`.
+
+The enterprise parts follow the rules of the network maker (first written in Python as `src/ospfag/generate.py`, now `crates/ospfag/src/generate.rs`; the Python version was deleted on 2026-11-29, and the `generator` field in the files keeps its old name) and are drawn from the seed:
+
+- The Internet subnet with the attacker `X`, and the DMZ, are on an edge router drawn from the top tenth by degree. The edge router always has a management weakness.
+- 2 data-centre subnets are in the far half of the network from the edge.
+- round(routers/10) office subnets (4 to 16) are elsewhere.
+- Hosts and services are as in the maker. Each service has a CVE with probability 0.4, drawn uniformly from the catalogue, with p from the chosen rule. `login` has no CVE: it is reached with sniffed passwords, as in the maker.
+- 30% of routers have management weaknesses (p in [0.2, 0.6]).
+- There are 4 cleartext admin sessions from office workstations to DC servers.
+- The goals are the DC servers.
+- Filters use the maker's 8 policy rules in three placements: `policy`, `planted` (the DMZ-to-DC rules sit only on the edge router's cheapest neighbour) and `random`. The three placements of one seed differ only in their filters.
+
+Each file has a `source` block with the map file, its SHA-256, the cost rule, map-cleaning counts, the seed, the placement, the p rule and the catalogue's SHA-256. The random stream is SplitMix64 seeded from FNV-1a of `<dataset>/<network>/<seed>`, so the same seed gives the same bytes. The files follow the maker's rules but are not byte-compatible with the Python maker.
+
+Each file is checked before it is written. `check` uses `ospfag::model::from_value` plus the remaining checks of the Python `from_dict`, and also requires a connected router graph and unique prefixes. The files also pass the core `target\release\ospfag.exe validate`. `inputs/real/INDEX.md` lists every file with its counts.
+
+## Known limits
+
+- The maps are old: Rocketfuel is from 2002 and the Zoo maps are from about 2010. Rocketfuel weights are inferred, not configured. Zoo costs are a distance proxy.
+- Rocketfuel maps are measured router-level ISP backbones, not enterprise networks. The DMZ, data centres, offices, filters and weaknesses are synthetic, placed by rule.
+- All six REPETITA Rocketfuel maps list both directions of every link with equal weights, so `cost_ab = cost_ba` everywhere.
+- Zoo junction nodes (`hyperedge` nodes, label "None") are kept as routers. In GtsCe, Colt and Cogentco, 8, 4 and 11 nodes have no coordinates, and 17, 13 and 31 links get the median cost. The `login` catalogue is mostly embedded-device telnet bugs; the generated networks do not use it (see above).
+- The product rules use keywords. They are explicit and reproducible, but not a full software inventory: some CVEs are missed and a few loose fits remain (for example, mod_proxy SSRF bugs count under `http` because NVD rates them C:H/I:H).
+- Only NVD years 2018 to 2026 are read, so older landmark CVEs (EternalBlue CVE-2017-0144, SambaCry CVE-2017-7494) are absent. `fetch --nvd-from 2017` followed by `vulns` would add them.
