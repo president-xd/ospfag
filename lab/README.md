@@ -1,7 +1,7 @@
 # Real router lab (Part L): `ospfag-lab`
 
 `ospfag-lab` (crate `crates/lab`) builds the network of an ospfag network file out of real
-FRRouting routers in Docker, observes what the real network does, and compares it with the
+routers in Docker (FRRouting, BIRD 2, or both mixed), observes what the real network does, and compares it with the
 predictions of the core library (`ospfag::predict::predict`, the same JSON as
 `ospfag predict NET --change SPEC --out F`). It never changes the prediction code; it only reads
 the model's network loader, change parser and service-port table (`ospfag::model`), so that both
@@ -31,11 +31,12 @@ agent is built with `--offline`.
 |---|---|
 | `quay.io/frrouting/frr:10.4.1` | routers (zebra, mgmtd, ospfd, staticd) |
 | `nicolaka/netshoot:v0.14` | probe hosts and router sidecars (iptables 1.8.11 nft, tcpdump, ss; runs the agent) |
+| `ospfag-bird:1` | BIRD 2.0.12 routers, built from `lab/images/bird/Dockerfile` (pinned `debian:bookworm-slim` plus the `bird2`, `iproute2` and `procps` packages): `docker build -t ospfag-bird:1 lab/images/bird` |
 
 ## How to run
 
-From `D:\DAA-Research\project`, Docker Desktop running. Everything in `results/lab/` (about 75
-minutes): `sh lab/run_all.sh` (Git Bash). Single commands:
+From `D:\DAA-Research\project`, Docker Desktop running. Everything in `results/lab/` (about 5
+hours): `sh lab/run_all.sh` (Git Bash). Single commands:
 
 ```
 target\lab\release\ospfag-lab.exe run inputs\worked_example_ii.json --runs 3 --scenario baseline --scenario "cost R1 R3 1" --scenario "fail R2 R3" --scenario "withdraw R1 R2" --scenario "prefix R1 dc" --scenario "prefix R1 office"
@@ -50,7 +51,10 @@ target\lab\release\ospfag-lab.exe table NET_STEM # rewrite results/lab/<NET_STEM
 ```
 
 Options of `run`: `--scenario SPEC` (repeatable; `baseline` or a change in the model's syntax:
-`cost A B N`, `fail A B`, `withdraw A B`, `prefix R S`), `--runs K` (fresh lab per run, default 3),
+`cost A B N`, `fail A B`, `withdraw A B`, `prefix R S`, or a sequence of them separated by `;`, where
+`retreat` undoes the last event, as in `"prefix R1 dc; retreat"`: each phase is converged, observed
+and compared with its own prediction), `--router-impl frr|bird|mixed` (every router FRR, every router
+BIRD, or alternating in router order; default `frr`), `--runs K` (fresh lab per run, default 3),
 `--ports N` source ports per check (16), `--tries T` per source port (3), `--timeout S` per TCP
 connect and per answer read (3 s), `--stats` (docker stats after convergence), `--keep` (leave the
 lab up), `--internal` (Docker `--internal` networks; only to reproduce why they cannot be used),
@@ -198,11 +202,29 @@ R's FORWARD rules do not see the hijacked traffic (it is INPUT/OUTPUT), which is
 
 ## Convergence
 
-Every 2 s every router is polled (`vtysh -c "show ip ospf neighbor json"` and `ip -j route show`).
-The network has converged when every router has exactly its expected neighbours (usable links:
-up and not withdrawn), all `Full`, none in another state, and every routing table was unchanged
-for 3 polls in a row. After 120 s the run is marked failed. No fixed sleeps are used (FRR
-configuration, tcpdump start and stop, and the hijack listeners are polled).
+Every 2 s every router is polled (FRR: `vtysh -c "show ip ospf neighbor json"`; BIRD:
+`birdc show ospf neighbors`; both: `ip -j route show`). The network has converged when every router
+has exactly its expected neighbours (usable links: up and not withdrawn), all `Full`, none in
+another state, every router has a kernel route to every subnet reachable over the observed Full
+adjacencies (and to both halves of an active prefix lie), and every routing table was unchanged
+for 3 polls in a row. The route test uses only what was observed, not the predictions; it was
+added because BIRD keeps stable, still empty tables for a few seconds after its adjacencies come
+up. After 120 s the run is marked failed. No fixed sleeps are used (router configuration, tcpdump
+start and stop, and the hijack listeners are polled).
+
+## BIRD routers (`--router-impl bird|mixed`)
+
+A BIRD router runs `bird -f` in the `ospfag-bird:1` image. Its configuration (written to
+`/etc/bird/bird.conf` and loaded with `birdc configure` for every change) has a `kernel` protocol
+that exports every route with ECMP merging (`merge paths yes limit 16`), a `device` protocol, and
+`ospf v2` with `ecmp yes limit 16` and area 0: every usable link interface is `type ptp`, with its
+own `cost`, `hello 10` and `dead 40` (FRR's defaults, so mixed adjacencies come up), and every
+subnet interface is a `stub`. Events rewrite the configuration: a cost is the interface `cost`, a
+withdrawal drops the interface from the area, a prefix lie adds the dummy `lie0` as a stub. A
+failure is `ip link set down` as for FRR. Filters, conntrack, the ECMP hash settings, the probes
+and the observations are the same for both implementations (they live in the sidecar and the
+kernel, not in the routing daemon). With `mixed`, routers alternate FRR, BIRD, FRR, ... in router
+order, so most links join the two implementations.
 
 ## Events (applied at runtime, after the first convergence; then the lab converges again)
 
@@ -210,8 +232,12 @@ configuration, tcpdump start and stop, and the hijack listeners are polled).
 * `fail A B`: `ip link set <if> down` on both ends.
 * `withdraw A B`: on A, `no ip ospf area 0` on the interface towards B.
 * `prefix R S`: as above.
+* `retreat` (in a sequence): the last event is undone exactly: the old cost, the link up again, the
+  interface back in area 0, or the lie interface and its local routes removed.
 
-The change is observed only after the second convergence.
+The change is observed only after the second convergence. In a sequence each phase is observed
+after its own convergence and compared with the prediction of the events applied so far (a retreat
+is predicted as the state before the event it undoes).
 
 ## Observations
 
@@ -267,29 +293,56 @@ the ones found are written up in `results/lab/model_bugs.md`.
 ## Results (2026-11-29, Rust driver, fixed core)
 
 All runs: `sh lab/run_all.sh` (console logs `results/lab/*_console.log`), started 01:35 UTC on
-2026-11-29 with the core's per-connection stateful rule and the lab's default `--conntrack strict`
-(every `summary.json` records both). 16 source ports x 3 tries,
-3 s timeouts, every run from a fresh lab. All runs below except the `--internal` diagnostic converged, every lab self-check passed,
-routing tables did not change during the observation, and the final teardown left no
-`ospfag-lab-` container or network. Cells are agreeing/total checks per run (the same in all
-runs of a scenario); "answers" counts the `answered_by` fields of reach, management and sessions;
-"hijack" counts `hijack_ok` and `hijack_onpath` fields. Per-run tables:
-`results/lab/<net>/table.md`; every difference with its evidence: `.../run<k>/diffs.csv`.
+2026-11-29 and finished 08:54 UTC, with the core's per-connection stateful rule and the lab's
+default `--conntrack strict` (every `summary.json` records both). 16 source ports x 3 tries, 3 s
+timeouts, every run from a fresh lab. 126 runs: every scenario below 3 times with FRR routers
+(`frr`), 3 times with BIRD routers (`bird`) and 3 times with FRR and BIRD alternating (`mixed`).
+173,034 checks, 173,034 equal, 0 differences. All runs below except the `--internal` diagnostic
+converged, every lab self-check passed, routing tables did not change during the observation, and
+the final teardown left no `ospfag-lab-` container or network. The checks of one scenario are the
+same for the three implementations (the same rows, the same answers, the same hijacks), so the
+tables below give one cell per scenario. Cells are agreeing/total checks per run (the same in all
+runs of a scenario; a `; retreat` scenario has two observation phases, the lie and then the
+network after the liar stopped, and its cells add both). "answers" counts the `answered_by` fields
+of reach, management and sessions; "hijack" counts `hijack_ok` and `hijack_onpath` fields. Per-run
+tables: `results/lab/<net>/table.md`; every difference with its evidence: `.../run<k>/diffs.csv`.
+Run folders: `results/lab/<net>/<scenario>[__bird|__mixed]/run<k>/`.
+
+Convergence (seconds from the build or event until the convergence test of the next section
+passed; minimum to maximum over the runs):
+
+| network | implementation | build | cost / fail | withdraw | prefix lie | retreat |
+|---|---|---|---|---|---|---|
+| worked example (ii) | frr | 20.3-26.4 | 6.3 | 38.3-44.3 | 10.3-12.3 | 6.3-12.3 |
+| worked example (ii) | bird | 22.2-22.3 | 8.2-8.3 | 44.3 | 6.2-8.3 | 6.3-8.3 |
+| worked example (ii) | mixed | 22.2 | 6.2-8.2 | 42.2 | 12.2 | 8.2 |
+| stateful example | frr | 26.3 | 6.3 | - | - | - |
+| stateful example | bird | 22.3 | 8.3 | - | - | - |
+| stateful example | mixed | 22.2-28.3 | 6.3 | - | - | - |
+| pilot | frr | 24.7-32.7 | - | - | 10.6-12.7 | 6.6-6.8 |
+| pilot | bird | 26.6-26.7 | - | - | 6.6-8.7 | 8.6 |
+| pilot | mixed | 26.6-28.6 | - | - | 6.6-8.6 | 6.6-8.7 |
+
+One run takes 65-127 s on the worked example, 68-93 s on the stateful example and 216-415 s on the
+pilot (16,295 s for all 126 runs, about 5 hours with the pauses between runs).
 
 ### Worked example (ii) (`inputs/worked_example_ii.json`, 3 routers)
 
-| scenario | runs | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | differences per run | repeats |
+| scenario | runs (frr / bird / mixed) | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | differences per run | repeats |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| baseline | 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
-| cost R1 R3 1 | 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
-| fail R2 R3 | 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
-| withdraw R1 R2 | 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
-| prefix R1 dc | 3 | 12/12 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | 17/17 | 0 | identical |
-| prefix R1 office | 3 | 12/12 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | 15/15 | 0 | identical |
-| baseline `--internal` (diagnostic) | 1 | 0/8 | 20/60 | 20/60 | 24/65 | 4/4 | 0/1 | 0/1 | - | 131, all `lab problem` (no adjacency in 120 s) | - |
+| baseline | 3 / 3 / 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
+| cost R1 R3 1 | 3 / 3 / 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
+| fail R2 R3 | 3 / 3 / 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
+| withdraw R1 R2 | 3 / 3 / 3 | 8/8 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | - | 0 | identical |
+| prefix R1 dc | 3 / 3 / 3 | 12/12 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | 17/17 | 0 | identical |
+| prefix R1 office | 3 / 3 / 3 | 12/12 | 60/60 | 60/60 | 65/65 | 4/4 | 1/1 | 1/1 | 15/15 | 0 | identical |
+| prefix R1 dc; retreat | 3 / 3 / 3 | 20/20 | 120/120 | 120/120 | 130/130 | 8/8 | 2/2 | 2/2 | 17/17 | 0 | identical |
+| cost R1 R3 1; retreat | 3 / 3 / 3 | 16/16 | 120/120 | 120/120 | 130/130 | 8/8 | 2/2 | 2/2 | - | 0 | identical |
+| baseline `--internal` (diagnostic) | 1 / - / - | 0/8 | 20/60 | 20/60 | 24/65 | 4/4 | 0/1 | 0/1 | - | 131, all `lab problem` (no adjacency in 120 s) | - |
 
-Convergence: 20-26 s after the build; +6 s after `cost` / `fail`, +38-44 s after `withdraw`
-(R2 keeps the adjacency until its 40 s dead timer), +10-12 s after a prefix lie. Under `prefix R1 dc`
+After `withdraw` the other end keeps the adjacency until its 40 s dead timer, hence the longer
+convergence. After a retreat every route, answer and session is the baseline's again (the retreat
+phase equals the baseline row, and the lie's `lie0` routes are gone everywhere). Under `prefix R1 dc`
 every connection to `dc` from inet, dmz and office was answered by `router:R1` on all 16 ports,
 never by `host:dc`; connections from `dc` got no answer (16 timeouts); the session A->D was
 answered by R1 and seen by R1 and R2 (predicted `hijack_onpath` R1 R2); R2 and R3 route both halves
@@ -316,11 +369,11 @@ All runs with the fixed core (per-connection stateful rule) and the default `--c
   `b -> a` work for the connections hashed via R2 only (7 to 10 of 16 ports): ok true, must false;
   session Ha->Hb seen by R1 R2 R3 (R4 carries only failing connections).
 
-| scenario | runs | routes | reach ok | reach must | answers | mgmt | session ok | on-path | differences per run | repeats |
+| scenario | runs (frr / bird / mixed) | routes | reach ok | reach must | answers | mgmt | session ok | on-path | differences per run | repeats |
 |---|---|---|---|---|---|---|---|---|---|---|
-| baseline | 3 | 12/12 | 30/30 | 30/30 | 39/39 | 6/6 | 3/3 | 3/3 | 0 | identical |
-| cost R1 R4 20 | 3 | 12/12 | 30/30 | 30/30 | 39/39 | 6/6 | 3/3 | 3/3 | 0 | identical |
-| cost R1 R2 1 | 3 | 12/12 | 30/30 | 30/30 | 39/39 | 6/6 | 3/3 | 3/3 | 0 | identical |
+| baseline | 3 / 3 / 3 | 12/12 | 30/30 | 30/30 | 39/39 | 6/6 | 3/3 | 3/3 | 0 | identical |
+| cost R1 R4 20 | 3 / 3 / 3 | 12/12 | 30/30 | 30/30 | 39/39 | 6/6 | 3/3 | 3/3 | 0 | identical |
+| cost R1 R2 1 | 3 / 3 / 3 | 12/12 | 30/30 | 30/30 | 39/39 | 6/6 | 3/3 | 3/3 | 0 | identical |
 
 Before the model fix the same network showed two persistent `model bug` groups (forward-only
 stateful router; stateful router with ECMP). They are written up, with the fix and these rerun
@@ -332,10 +385,11 @@ numbers, in `results/lab/model_bugs.md`; the runs that found them are in
 Generated with the Rust generator: `ospfag generate --seed 3 --access 12 --acl-mode planted`.
 Lie: `prefix A7 dc2` (A7, an access router with a weakness, advertises the halves of dc2).
 
-| scenario | runs | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | differences per run | repeats |
+| scenario | runs (frr / bird / mixed) | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | differences per run | repeats |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| baseline | 3 | 336/336 | 1200/1200 | 1200/1200 | 1300/1300 | 96/96 | 4/4 | 4/4 | - | 0 | identical |
-| prefix A7 dc2 | 3 | 378/378 | 1200/1200 | 1200/1200 | 1300/1300 | 96/96 | 4/4 | 4/4 | 81/81 | 0 | identical |
+| baseline | 3 / 3 / 3 | 336/336 | 1200/1200 | 1200/1200 | 1300/1300 | 96/96 | 4/4 | 4/4 | - | 0 | identical |
+| prefix A7 dc2 | 3 / 3 / 3 | 378/378 | 1200/1200 | 1200/1200 | 1300/1300 | 96/96 | 4/4 | 4/4 | 81/81 | 0 | identical |
+| prefix A7 dc2; retreat | 3 / 3 / 3 | 714/714 | 2400/2400 | 2400/2400 | 2600/2600 | 192/192 | 8/8 | 8/8 | 81/81 | 0 | identical |
 
 Under the lie, 21 routers route both halves of 10.0.15.0/24 as `routes[*][A7]` predicts (42 extra
 route rows). Of the 75 checks towards dc2, the 67 with `hijack_ok` true were answered by
@@ -343,21 +397,25 @@ route rows). Of the 75 checks towards dc2, the 67 with `hijack_ok` true were ans
 `INET -> DC *`; 3 of 5 from dmz: C4 drops login, ssh and smb from DMZ to DC) got no answer at all,
 and `host:dc2` never answered; all 75 checks from dc2 timed out. The three hijacked sessions were
 answered by A7 and seen exactly by the predicted routers (A1 A7 D3, A6 A7 D3, and A7 alone for the
-client in A7's own subnet). Convergence 25-33 s after the build, +10.7-12.7 s after the lie; one
-run takes about 4 minutes (1 296 checks in 156 s). Memory: `lab/LIMITS.md`.
+client in A7's own subnet). The same holds with BIRD routers and in the mixed network (in the
+mixed pilot A7 is a BIRD router, so the lie is a BIRD stub advertisement read by FRR neighbours).
+Memory: `lab/LIMITS.md`.
 
 ## Done-when evidence (2026-11-29, rerun with the fixed core)
 
-* 34 runs (`results/lab/*/*/run*/summary.json`), all with `conntrack: strict` and
+* 127 runs (`results/lab/*/*/run*/summary.json`): 126 measured runs (42 FRR, 42 BIRD, 42 mixed)
+  and the `--internal` diagnostic, all with `conntrack: strict` and
   `model_stateful_rule: per-connection`.
-* Routes 100 % equal in every converged run (8, 12, 336 or 378 rows per run).
+* Routes 100 % equal in every converged run (8, 12, 16, 20, 336, 378 or 714 rows per run).
 * Reach, must, answers, management, on-path and hijack: 100 % equal in every scenario of the worked
-  example, the stateful example and the pilot (0 differences in 33 runs). The only differences are
-  the deliberate `--internal` diagnostic (131, all `lab problem`). No `timing` differences; every
-  lab self-check passed; routing tables stayed stable during every observation.
-* Every scenario ran 3 times from a fresh lab; `repeats.json` says identical for all of them.
+  example, the stateful example and the pilot, with every implementation (0 differences in 126
+  runs, 173,034 checks). The only differences are the deliberate `--internal` diagnostic (131, all
+  `lab problem`). No `timing` differences; every lab self-check passed; routing tables stayed
+  stable during every observation.
+* Every scenario ran 3 times from a fresh lab per implementation; `repeats.json` says identical for
+  all of them.
 * The two stateful findings of the first set of runs (old model) are fixed in the core and recorded
   in `results/lab/model_bugs.md`; the runs that found them are in
   `results/lab/superseded_2026-11-29_old_stateful_rule/`.
-* Teardown: `docker ps -a` and `docker network ls` list no `ospfag-lab-` object after
-  `run_all.sh`.
+* Teardown: `docker ps -a` and `docker network ls` list no `ospfag-lab-` object after the last
+  run.
