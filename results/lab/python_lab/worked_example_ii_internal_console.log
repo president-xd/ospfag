@@ -1,0 +1,26 @@
+02:09:40 === worked_example_ii.json scenario=baseline run=1 ports=16 tries=3
+02:09:41 created 7 networks (internal)
+02:09:43 started 3 routers and sidecars
+02:09:45 started 4 probe hosts
+02:09:47 FRR configured, filters installed
+02:09:47   [build] poll 1 t=0.3s routers not Full/expected: 3 stable polls: 0
+02:09:55   [build] poll 5 t=8.3s routers not Full/expected: 3 stable polls: 0
+02:10:05   [build] poll 10 t=18.3s routers not Full/expected: 3 stable polls: 0
+02:10:15   [build] poll 15 t=28.2s routers not Full/expected: 3 stable polls: 0
+02:10:25   [build] poll 20 t=38.2s routers not Full/expected: 3 stable polls: 0
+02:10:35   [build] poll 25 t=48.2s routers not Full/expected: 3 stable polls: 0
+02:10:45   [build] poll 30 t=58.3s routers not Full/expected: 3 stable polls: 0
+02:10:55   [build] poll 35 t=68.3s routers not Full/expected: 3 stable polls: 0
+02:11:05   [build] poll 40 t=78.3s routers not Full/expected: 3 stable polls: 0
+02:11:15   [build] poll 45 t=88.3s routers not Full/expected: 3 stable polls: 0
+02:11:25   [build] poll 50 t=98.3s routers not Full/expected: 3 stable polls: 0
+02:11:35   [build] poll 55 t=108.3s routers not Full/expected: 3 stable polls: 0
+02:11:45   [build] poll 60 t=118.3s routers not Full/expected: 3 stable polls: 0
+02:11:47 NOT converged (build) after 120.3 s; routers still waiting: ['R1', 'R2', 'R3']
+02:12:24 probed 64 (src, dst, port) checks x 16 source ports in 37.6 s
+02:12:35 captured 1 sessions on 3 routers
+02:13:24 re-checked 41 differing checks
+02:13:24 run done: 90 differences {'model bug': 0, 'lab problem': 90, 'timing': 0} in 224.7 s
+02:13:28 teardown: removed 10 containers, 7 networks
+02:13:28 scenario baseline: 1 runs, identical: True
+02:13:28 table: D:\DAA-Research\project\results\lab\worked_example_ii\table.md
