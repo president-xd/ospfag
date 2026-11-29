@@ -1,0 +1,855 @@
+ent0_planted C0 random: 11 routers, 89 facts (39 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_planted C0 targeted: 11 routers, 89 facts (39 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 26, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_planted C1 random: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_planted C1 targeted: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 33, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_planted C2 random: 11 routers, 156 facts (89 with a value), 211 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_planted C2 targeted: 11 routers, 156 facts (89 with a value), 211 rules | from scratch: DD exact | events: 12/12 exact (rules removed 45, added 39) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_policy C0 random: 11 routers, 89 facts (39 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_policy C0 targeted: 11 routers, 89 facts (39 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_policy C1 random: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_policy C1 targeted: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 34, added 34) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_policy C2 random: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_policy C2 targeted: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 34, added 34) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_random C0 random: 11 routers, 88 facts (59 with a value), 121 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_random C0 targeted: 11 routers, 88 facts (59 with a value), 121 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_random C1 random: 11 routers, 233 facts (144 with a value), 331 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_random C1 targeted: 11 routers, 233 facts (144 with a value), 331 rules | from scratch: DD exact | events: 12/12 exact (rules removed 22, added 28) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_random C2 random: 11 routers, 233 facts (150 with a value), 337 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_random C2 targeted: 11 routers, 233 facts (150 with a value), 337 rules | from scratch: DD exact | events: 12/12 exact (rules removed 50, added 50) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_planted C0 random: 11 routers, 70 facts (28 with a value), 83 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_planted C0 targeted: 11 routers, 70 facts (28 with a value), 83 rules | from scratch: DD exact | events: 12/12 exact (rules removed 13, added 13) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_planted C1 random: 11 routers, 230 facts (115 with a value), 302 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_planted C1 targeted: 11 routers, 230 facts (115 with a value), 302 rules | from scratch: DD exact | events: 12/12 exact (rules removed 68, added 68) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_planted C2 random: 11 routers, 230 facts (121 with a value), 308 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_planted C2 targeted: 11 routers, 230 facts (121 with a value), 308 rules | from scratch: DD exact | events: 12/12 exact (rules removed 84, added 78) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_policy C0 random: 11 routers, 70 facts (28 with a value), 83 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_policy C0 targeted: 11 routers, 70 facts (28 with a value), 83 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 24) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_policy C1 random: 11 routers, 230 facts (115 with a value), 302 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_policy C1 targeted: 11 routers, 230 facts (115 with a value), 302 rules | from scratch: DD exact | events: 12/12 exact (rules removed 37, added 39) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_policy C2 random: 11 routers, 230 facts (115 with a value), 302 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_policy C2 targeted: 11 routers, 230 facts (115 with a value), 302 rules | from scratch: DD exact | events: 12/12 exact (rules removed 37, added 39) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_random C0 random: 11 routers, 71 facts (42 with a value), 93 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_random C0 targeted: 11 routers, 71 facts (42 with a value), 93 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_random C1 random: 11 routers, 191 facts (104 with a value), 261 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_random C1 targeted: 11 routers, 191 facts (104 with a value), 261 rules | from scratch: DD exact | events: 12/12 exact (rules removed 31, added 36) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_random C2 random: 11 routers, 191 facts (104 with a value), 261 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent1_random C2 targeted: 11 routers, 191 facts (104 with a value), 261 rules | from scratch: DD exact | events: 12/12 exact (rules removed 31, added 36) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_planted C0 random: 11 routers, 62 facts (21 with a value), 68 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_planted C0 targeted: 11 routers, 62 facts (21 with a value), 68 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_planted C1 random: 11 routers, 174 facts (77 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_planted C1 targeted: 11 routers, 174 facts (77 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 50, added 49) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_planted C2 random: 11 routers, 174 facts (79 with a value), 212 rules | from scratch: DD exact | events: 12/12 exact (rules removed 13, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_planted C2 targeted: 11 routers, 174 facts (79 with a value), 212 rules | from scratch: DD exact | events: 12/12 exact (rules removed 52, added 49) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_policy C0 random: 11 routers, 62 facts (21 with a value), 68 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_policy C0 targeted: 11 routers, 62 facts (21 with a value), 68 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_policy C1 random: 11 routers, 174 facts (77 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_policy C1 targeted: 11 routers, 174 facts (77 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 19) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_policy C2 random: 11 routers, 174 facts (77 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_policy C2 targeted: 11 routers, 174 facts (77 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 19) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_random C0 random: 11 routers, 61 facts (28 with a value), 72 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_random C0 targeted: 11 routers, 61 facts (28 with a value), 72 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_random C1 random: 11 routers, 339 facts (143 with a value), 431 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_random C1 targeted: 11 routers, 339 facts (143 with a value), 431 rules | from scratch: DD exact | events: 12/12 exact (rules removed 27, added 25) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_random C2 random: 11 routers, 339 facts (143 with a value), 431 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent2_random C2 targeted: 11 routers, 339 facts (143 with a value), 431 rules | from scratch: DD exact | events: 12/12 exact (rules removed 27, added 25) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_0 C0 random: 17 routers, 179 facts (127 with a value), 265 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_0 C0 targeted: 17 routers, 179 facts (127 with a value), 265 rules | from scratch: DD exact | events: 12/12 exact (rules removed 31, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_0 C1 random: 17 routers, 629 facts (372 with a value), 929 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_0 C1 targeted: 17 routers, 629 facts (372 with a value), 929 rules | from scratch: DD exact | events: 12/12 exact (rules removed 61, added 19) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_0 C2 random: 17 routers, 629 facts (378 with a value), 935 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_0 C2 targeted: 17 routers, 629 facts (378 with a value), 935 rules | from scratch: DD exact | events: 12/12 exact (rules removed 30, added 30) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_1 C0 random: 17 routers, 205 facts (154 with a value), 311 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_1 C0 targeted: 17 routers, 205 facts (154 with a value), 311 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_1 C1 random: 17 routers, 466 facts (303 with a value), 700 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_1 C1 targeted: 17 routers, 466 facts (303 with a value), 700 rules | from scratch: DD exact | events: 12/12 exact (rules removed 35, added 37) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_1 C2 random: 17 routers, 466 facts (307 with a value), 704 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent8_1 C2 targeted: 17 routers, 466 facts (307 with a value), 704 rules | from scratch: DD exact | events: 12/12 exact (rules removed 90, added 91) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_0 C0 random: 5 routers, 17 facts (16 with a value), 23 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_0 C0 targeted: 5 routers, 17 facts (16 with a value), 23 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_0 C1 random: 5 routers, 93 facts (81 with a value), 149 rules | from scratch: DD exact | events: 12/12 exact (rules removed 26, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_0 C1 targeted: 5 routers, 93 facts (81 with a value), 149 rules | from scratch: DD exact | events: 12/12 exact (rules removed 39, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_0 C2 random: 5 routers, 93 facts (81 with a value), 149 rules | from scratch: DD exact | events: 12/12 exact (rules removed 26, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_0 C2 targeted: 5 routers, 93 facts (81 with a value), 149 rules | from scratch: DD exact | events: 12/12 exact (rules removed 39, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_1 C0 random: 6 routers, 8 facts (7 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_1 C0 targeted: 6 routers, 8 facts (7 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_1 C1 random: 6 routers, 20 facts (17 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_1 C1 targeted: 6 routers, 20 facts (17 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_1 C2 random: 6 routers, 20 facts (17 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_1 C2 targeted: 6 routers, 20 facts (17 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_10 C0 random: 3 routers, 17 facts (10 with a value), 19 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_10 C0 targeted: 3 routers, 17 facts (10 with a value), 19 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_10 C1 random: 3 routers, 62 facts (47 with a value), 89 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_10 C1 targeted: 3 routers, 62 facts (47 with a value), 89 rules | from scratch: DD exact | events: 12/12 exact (rules removed 66, added 42) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_10 C2 random: 3 routers, 62 facts (47 with a value), 89 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_10 C2 targeted: 3 routers, 62 facts (47 with a value), 89 rules | from scratch: DD exact | events: 12/12 exact (rules removed 66, added 42) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_11 C0 random: 6 routers, 25 facts (22 with a value), 34 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_11 C0 targeted: 6 routers, 25 facts (22 with a value), 34 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_11 C1 random: 6 routers, 79 facts (64 with a value), 118 rules | from scratch: DD exact | events: 12/12 exact (rules removed 19, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_11 C1 targeted: 6 routers, 79 facts (64 with a value), 118 rules | from scratch: DD exact | events: 12/12 exact (rules removed 76, added 57) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_11 C2 random: 6 routers, 79 facts (64 with a value), 118 rules | from scratch: DD exact | events: 12/12 exact (rules removed 19, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_11 C2 targeted: 6 routers, 79 facts (64 with a value), 118 rules | from scratch: DD exact | events: 12/12 exact (rules removed 76, added 57) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_12 C0 random: 2 routers, 20 facts (16 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_12 C0 targeted: 2 routers, 20 facts (16 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_12 C1 random: 2 routers, 34 facts (29 with a value), 48 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_12 C1 targeted: 2 routers, 34 facts (29 with a value), 48 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_12 C2 random: 2 routers, 34 facts (29 with a value), 48 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_12 C2 targeted: 2 routers, 34 facts (29 with a value), 48 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_13 C0 random: 5 routers, 19 facts (14 with a value), 23 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_13 C0 targeted: 5 routers, 19 facts (14 with a value), 23 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_13 C1 random: 5 routers, 27 facts (19 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_13 C1 targeted: 5 routers, 27 facts (19 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_13 C2 random: 5 routers, 27 facts (19 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_13 C2 targeted: 5 routers, 27 facts (19 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_14 C0 random: 4 routers, 16 facts (9 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_14 C0 targeted: 4 routers, 16 facts (9 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_14 C1 random: 4 routers, 50 facts (30 with a value), 65 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_14 C1 targeted: 4 routers, 50 facts (30 with a value), 65 rules | from scratch: DD exact | events: 12/12 exact (rules removed 13, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_14 C2 random: 4 routers, 50 facts (30 with a value), 65 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_14 C2 targeted: 4 routers, 50 facts (30 with a value), 65 rules | from scratch: DD exact | events: 12/12 exact (rules removed 13, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_15 C0 random: 2 routers, 11 facts (10 with a value), 13 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_15 C0 targeted: 2 routers, 11 facts (10 with a value), 13 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_15 C1 random: 2 routers, 19 facts (18 with a value), 26 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_15 C1 targeted: 2 routers, 19 facts (18 with a value), 26 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_15 C2 random: 2 routers, 19 facts (18 with a value), 26 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_15 C2 targeted: 2 routers, 19 facts (18 with a value), 26 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_16 C0 random: 5 routers, 31 facts (27 with a value), 44 rules | from scratch: DD exact | events: 12/12 exact (rules removed 26, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_16 C0 targeted: 5 routers, 31 facts (27 with a value), 44 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_16 C1 random: 5 routers, 85 facts (75 with a value), 137 rules | from scratch: DD exact | events: 12/12 exact (rules removed 100, added 69) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_16 C1 targeted: 5 routers, 85 facts (75 with a value), 137 rules | from scratch: DD exact | events: 12/12 exact (rules removed 90, added 59) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_16 C2 random: 5 routers, 85 facts (75 with a value), 137 rules | from scratch: DD exact | events: 12/12 exact (rules removed 100, added 69) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_16 C2 targeted: 5 routers, 85 facts (75 with a value), 137 rules | from scratch: DD exact | events: 12/12 exact (rules removed 90, added 59) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_17 C0 random: 3 routers, 55 facts (52 with a value), 85 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_17 C0 targeted: 3 routers, 55 facts (52 with a value), 85 rules | from scratch: DD exact | events: 12/12 exact (rules removed 30, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_17 C1 random: 3 routers, 76 facts (72 with a value), 123 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_17 C1 targeted: 3 routers, 76 facts (72 with a value), 123 rules | from scratch: DD exact | events: 12/12 exact (rules removed 68, added 42) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_17 C2 random: 3 routers, 76 facts (72 with a value), 123 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_17 C2 targeted: 3 routers, 76 facts (72 with a value), 123 rules | from scratch: DD exact | events: 12/12 exact (rules removed 68, added 42) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_18 C0 random: 6 routers, 31 facts (25 with a value), 41 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_18 C0 targeted: 6 routers, 31 facts (25 with a value), 41 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 24) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_18 C1 random: 6 routers, 136 facts (103 with a value), 209 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_18 C1 targeted: 6 routers, 136 facts (103 with a value), 209 rules | from scratch: DD exact | events: 12/12 exact (rules removed 134, added 134) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_18 C2 random: 6 routers, 136 facts (105 with a value), 211 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_18 C2 targeted: 6 routers, 136 facts (105 with a value), 211 rules | from scratch: DD exact | events: 12/12 exact (rules removed 137, added 137) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_19 C0 random: 3 routers, 50 facts (45 with a value), 75 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 24) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_19 C0 targeted: 3 routers, 50 facts (45 with a value), 75 rules | from scratch: DD exact | events: 12/12 exact (rules removed 48, added 36) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_19 C1 random: 3 routers, 82 facts (77 with a value), 135 rules | from scratch: DD exact | events: 12/12 exact (rules removed 28, added 28) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_19 C1 targeted: 3 routers, 82 facts (77 with a value), 135 rules | from scratch: DD exact | events: 12/12 exact (rules removed 56, added 42) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_19 C2 random: 3 routers, 82 facts (77 with a value), 135 rules | from scratch: DD exact | events: 12/12 exact (rules removed 42, added 42) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_19 C2 targeted: 3 routers, 82 facts (77 with a value), 135 rules | from scratch: DD exact | events: 12/12 exact (rules removed 98, added 98) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_2 C0 random: 2 routers, 35 facts (33 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_2 C0 targeted: 2 routers, 35 facts (33 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 21) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_2 C1 random: 2 routers, 35 facts (33 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_2 C1 targeted: 2 routers, 35 facts (33 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 21) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_2 C2 random: 2 routers, 35 facts (33 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_2 C2 targeted: 2 routers, 35 facts (33 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 21) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_20 C0 random: 6 routers, 29 facts (24 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_20 C0 targeted: 6 routers, 29 facts (24 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_20 C1 random: 6 routers, 59 facts (48 with a value), 87 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_20 C1 targeted: 6 routers, 59 facts (48 with a value), 87 rules | from scratch: DD exact | events: 12/12 exact (rules removed 26, added 25) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_20 C2 random: 6 routers, 59 facts (48 with a value), 87 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_20 C2 targeted: 6 routers, 59 facts (48 with a value), 87 rules | from scratch: DD exact | events: 12/12 exact (rules removed 29, added 29) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_21 C0 random: 5 routers, 24 facts (17 with a value), 30 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_21 C0 targeted: 5 routers, 24 facts (17 with a value), 30 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_21 C1 random: 5 routers, 97 facts (64 with a value), 138 rules | from scratch: DD exact | events: 12/12 exact (rules removed 34, added 32) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_21 C1 targeted: 5 routers, 97 facts (64 with a value), 138 rules | from scratch: DD exact | events: 12/12 exact (rules removed 86, added 86) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_21 C2 random: 5 routers, 97 facts (66 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 42, added 44) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_21 C2 targeted: 5 routers, 97 facts (66 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 90, added 88) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_22 C0 random: 6 routers, 27 facts (15 with a value), 31 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_22 C0 targeted: 6 routers, 27 facts (15 with a value), 31 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_22 C1 random: 6 routers, 71 facts (41 with a value), 92 rules | from scratch: DD exact | events: 12/12 exact (rules removed 30, added 30) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_22 C1 targeted: 6 routers, 71 facts (41 with a value), 92 rules | from scratch: DD exact | events: 12/12 exact (rules removed 51, added 51) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_22 C2 random: 6 routers, 71 facts (41 with a value), 92 rules | from scratch: DD exact | events: 12/12 exact (rules removed 30, added 30) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_22 C2 targeted: 6 routers, 71 facts (41 with a value), 92 rules | from scratch: DD exact | events: 12/12 exact (rules removed 51, added 51) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_23 C0 random: 5 routers, 10 facts (7 with a value), 11 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_23 C0 targeted: 5 routers, 10 facts (7 with a value), 11 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_23 C1 random: 5 routers, 38 facts (22 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_23 C1 targeted: 5 routers, 38 facts (22 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_23 C2 random: 5 routers, 38 facts (22 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_23 C2 targeted: 5 routers, 38 facts (22 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_24 C0 random: 5 routers, 9 facts (5 with a value), 9 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_24 C0 targeted: 5 routers, 9 facts (5 with a value), 9 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_24 C1 random: 5 routers, 9 facts (5 with a value), 9 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_24 C1 targeted: 5 routers, 9 facts (5 with a value), 9 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_24 C2 random: 5 routers, 9 facts (5 with a value), 9 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_24 C2 targeted: 5 routers, 9 facts (5 with a value), 9 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_3 C0 random: 2 routers, 16 facts (14 with a value), 19 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_3 C0 targeted: 2 routers, 16 facts (14 with a value), 19 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_3 C1 random: 2 routers, 27 facts (25 with a value), 37 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_3 C1 targeted: 2 routers, 27 facts (25 with a value), 37 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_3 C2 random: 2 routers, 27 facts (25 with a value), 37 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_3 C2 targeted: 2 routers, 27 facts (25 with a value), 37 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_4 C0 random: 6 routers, 62 facts (58 with a value), 97 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_4 C0 targeted: 6 routers, 62 facts (58 with a value), 97 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_4 C1 random: 6 routers, 146 facts (134 with a value), 247 rules | from scratch: DD exact | events: 12/12 exact (rules removed 51, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_4 C1 targeted: 6 routers, 146 facts (134 with a value), 247 rules | from scratch: DD exact | events: 12/12 exact (rules removed 87, added 88) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_4 C2 random: 6 routers, 146 facts (134 with a value), 247 rules | from scratch: DD exact | events: 12/12 exact (rules removed 51, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_4 C2 targeted: 6 routers, 146 facts (134 with a value), 247 rules | from scratch: DD exact | events: 12/12 exact (rules removed 87, added 88) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_5 C0 random: 5 routers, 9 facts (2 with a value), 6 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_5 C0 targeted: 5 routers, 9 facts (2 with a value), 6 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_5 C1 random: 5 routers, 32 facts (20 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_5 C1 targeted: 5 routers, 32 facts (20 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 23, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_5 C2 random: 5 routers, 32 facts (20 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_5 C2 targeted: 5 routers, 32 facts (20 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 30, added 23) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_6 C0 random: 6 routers, 48 facts (45 with a value), 74 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_6 C0 targeted: 6 routers, 48 facts (45 with a value), 74 rules | from scratch: DD exact | events: 12/12 exact (rules removed 42, added 25) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_6 C1 random: 6 routers, 97 facts (94 with a value), 166 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_6 C1 targeted: 6 routers, 97 facts (94 with a value), 166 rules | from scratch: DD exact | events: 12/12 exact (rules removed 124, added 81) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_6 C2 random: 6 routers, 97 facts (94 with a value), 166 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_6 C2 targeted: 6 routers, 97 facts (94 with a value), 166 rules | from scratch: DD exact | events: 12/12 exact (rules removed 170, added 130) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_7 C0 random: 3 routers, 13 facts (10 with a value), 14 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_7 C0 targeted: 3 routers, 13 facts (10 with a value), 14 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_7 C1 random: 3 routers, 48 facts (39 with a value), 68 rules | from scratch: DD exact | events: 12/12 exact (rules removed 39, added 39) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_7 C1 targeted: 3 routers, 48 facts (39 with a value), 68 rules | from scratch: DD exact | events: 12/12 exact (rules removed 14, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_7 C2 random: 3 routers, 48 facts (39 with a value), 68 rules | from scratch: DD exact | events: 12/12 exact (rules removed 39, added 39) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_7 C2 targeted: 3 routers, 48 facts (39 with a value), 68 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_8 C0 random: 3 routers, 20 facts (17 with a value), 26 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_8 C0 targeted: 3 routers, 20 facts (17 with a value), 26 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_8 C1 random: 3 routers, 32 facts (27 with a value), 44 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_8 C1 targeted: 3 routers, 32 facts (27 with a value), 44 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_8 C2 random: 3 routers, 32 facts (27 with a value), 44 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_8 C2 targeted: 3 routers, 32 facts (27 with a value), 44 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_9 C0 random: 4 routers, 8 facts (7 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_9 C0 targeted: 4 routers, 8 facts (7 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_9 C1 random: 4 routers, 13 facts (12 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_9 C1 targeted: 4 routers, 13 facts (12 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_9 C2 random: 4 routers, 13 facts (12 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+predict_9 C2 targeted: 4 routers, 13 facts (12 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand0 C0 random: 5 routers, 25 facts (22 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand0 C0 targeted: 5 routers, 25 facts (22 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand0 C1 random: 5 routers, 36 facts (31 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand0 C1 targeted: 5 routers, 36 facts (31 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand0 C2 random: 5 routers, 36 facts (31 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand0 C2 targeted: 5 routers, 36 facts (31 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand1 C0 random: 3 routers, 56 facts (47 with a value), 80 rules | from scratch: DD exact | events: 12/12 exact (rules removed 38, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand1 C0 targeted: 3 routers, 56 facts (47 with a value), 80 rules | from scratch: DD exact | events: 12/12 exact (rules removed 26, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand1 C1 random: 3 routers, 78 facts (70 with a value), 121 rules | from scratch: DD exact | events: 12/12 exact (rules removed 82, added 60) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand1 C1 targeted: 3 routers, 78 facts (70 with a value), 121 rules | from scratch: DD exact | events: 12/12 exact (rules removed 50, added 50) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand1 C2 random: 3 routers, 78 facts (70 with a value), 121 rules | from scratch: DD exact | events: 12/12 exact (rules removed 82, added 60) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand1 C2 targeted: 3 routers, 78 facts (70 with a value), 121 rules | from scratch: DD exact | events: 12/12 exact (rules removed 50, added 50) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand10 C0 random: 6 routers, 50 facts (46 with a value), 76 rules | from scratch: DD exact | events: 12/12 exact (rules removed 26, added 13) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand10 C0 targeted: 6 routers, 50 facts (46 with a value), 76 rules | from scratch: DD exact | events: 12/12 exact (rules removed 39, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand10 C1 random: 6 routers, 132 facts (110 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 98, added 49) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand10 C1 targeted: 6 routers, 132 facts (110 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 156, added 98) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand10 C2 random: 6 routers, 132 facts (110 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 98, added 49) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand10 C2 targeted: 6 routers, 132 facts (110 with a value), 210 rules | from scratch: DD exact | events: 12/12 exact (rules removed 156, added 98) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand11 C0 random: 5 routers, 14 facts (14 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand11 C0 targeted: 5 routers, 14 facts (14 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand11 C1 random: 5 routers, 24 facts (20 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand11 C1 targeted: 5 routers, 24 facts (20 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand11 C2 random: 5 routers, 24 facts (20 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand11 C2 targeted: 5 routers, 24 facts (20 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand12 C0 random: 5 routers, 5 facts (2 with a value), 3 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand12 C0 targeted: 5 routers, 5 facts (2 with a value), 3 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand12 C1 random: 5 routers, 5 facts (2 with a value), 3 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand12 C1 targeted: 5 routers, 5 facts (2 with a value), 3 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand12 C2 random: 5 routers, 5 facts (2 with a value), 3 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand12 C2 targeted: 5 routers, 5 facts (2 with a value), 3 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand13 C0 random: 4 routers, 17 facts (13 with a value), 21 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand13 C0 targeted: 4 routers, 17 facts (13 with a value), 21 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand13 C1 random: 4 routers, 25 facts (20 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand13 C1 targeted: 4 routers, 25 facts (20 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand13 C2 random: 4 routers, 25 facts (20 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand13 C2 targeted: 4 routers, 25 facts (20 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand14 C0 random: 2 routers, 64 facts (57 with a value), 98 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand14 C0 targeted: 2 routers, 64 facts (57 with a value), 98 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand14 C1 random: 2 routers, 136 facts (124 with a value), 229 rules | from scratch: DD exact | events: 12/12 exact (rules removed 42, added 42) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand14 C1 targeted: 2 routers, 136 facts (124 with a value), 229 rules | from scratch: DD exact | events: 12/12 exact (rules removed 28, added 28) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand14 C2 random: 2 routers, 136 facts (124 with a value), 229 rules | from scratch: DD exact | events: 12/12 exact (rules removed 42, added 42) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand14 C2 targeted: 2 routers, 136 facts (124 with a value), 229 rules | from scratch: DD exact | events: 12/12 exact (rules removed 28, added 28) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand15 C0 random: 3 routers, 28 facts (23 with a value), 37 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand15 C0 targeted: 3 routers, 28 facts (23 with a value), 37 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand15 C1 random: 3 routers, 39 facts (31 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand15 C1 targeted: 3 routers, 39 facts (31 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand15 C2 random: 3 routers, 39 facts (31 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand15 C2 targeted: 3 routers, 39 facts (31 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand16 C0 random: 4 routers, 40 facts (39 with a value), 60 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand16 C0 targeted: 4 routers, 40 facts (39 with a value), 60 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand16 C1 random: 4 routers, 58 facts (55 with a value), 91 rules | from scratch: DD exact | events: 12/12 exact (rules removed 40, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand16 C1 targeted: 4 routers, 58 facts (55 with a value), 91 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand16 C2 random: 4 routers, 58 facts (55 with a value), 91 rules | from scratch: DD exact | events: 12/12 exact (rules removed 40, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand16 C2 targeted: 4 routers, 58 facts (55 with a value), 91 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand17 C0 random: 6 routers, 17 facts (13 with a value), 20 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand17 C0 targeted: 6 routers, 17 facts (13 with a value), 20 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand17 C1 random: 6 routers, 55 facts (46 with a value), 79 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand17 C1 targeted: 6 routers, 55 facts (46 with a value), 79 rules | from scratch: DD exact | events: 12/12 exact (rules removed 45, added 46) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand17 C2 random: 6 routers, 55 facts (46 with a value), 79 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand17 C2 targeted: 6 routers, 55 facts (46 with a value), 79 rules | from scratch: DD exact | events: 12/12 exact (rules removed 51, added 52) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand18 C0 random: 3 routers, 32 facts (24 with a value), 42 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand18 C0 targeted: 3 routers, 32 facts (24 with a value), 42 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand18 C1 random: 3 routers, 89 facts (70 with a value), 136 rules | from scratch: DD exact | events: 12/12 exact (rules removed 44, added 22) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand18 C1 targeted: 3 routers, 89 facts (70 with a value), 136 rules | from scratch: DD exact | events: 12/12 exact (rules removed 59, added 59) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand18 C2 random: 3 routers, 89 facts (70 with a value), 136 rules | from scratch: DD exact | events: 12/12 exact (rules removed 44, added 22) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand18 C2 targeted: 3 routers, 89 facts (70 with a value), 136 rules | from scratch: DD exact | events: 12/12 exact (rules removed 80, added 80) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand19 C0 random: 2 routers, 15 facts (9 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand19 C0 targeted: 2 routers, 15 facts (9 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand19 C1 random: 2 routers, 15 facts (9 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand19 C1 targeted: 2 routers, 15 facts (9 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand19 C2 random: 2 routers, 15 facts (9 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand19 C2 targeted: 2 routers, 15 facts (9 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand2 C0 random: 2 routers, 22 facts (11 with a value), 23 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand2 C0 targeted: 2 routers, 22 facts (11 with a value), 23 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand2 C1 random: 2 routers, 35 facts (24 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 55, added 55) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand2 C1 targeted: 2 routers, 35 facts (24 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 44, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand2 C2 random: 2 routers, 35 facts (24 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 55, added 55) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand2 C2 targeted: 2 routers, 35 facts (24 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 44, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand20 C0 random: 3 routers, 20 facts (14 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand20 C0 targeted: 3 routers, 20 facts (14 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand20 C1 random: 3 routers, 34 facts (22 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand20 C1 targeted: 3 routers, 34 facts (22 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand20 C2 random: 3 routers, 34 facts (22 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand20 C2 targeted: 3 routers, 34 facts (22 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand21 C0 random: 3 routers, 4 facts (2 with a value), 2 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand21 C0 targeted: 3 routers, 4 facts (2 with a value), 2 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand21 C1 random: 3 routers, 8 facts (5 with a value), 6 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand21 C1 targeted: 3 routers, 8 facts (5 with a value), 6 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand21 C2 random: 3 routers, 8 facts (5 with a value), 6 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand21 C2 targeted: 3 routers, 8 facts (5 with a value), 6 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand22 C0 random: 3 routers, 60 facts (58 with a value), 95 rules | from scratch: DD exact | events: 12/12 exact (rules removed 40, added 40) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand22 C0 targeted: 3 routers, 60 facts (58 with a value), 95 rules | from scratch: DD exact | events: 12/12 exact (rules removed 62, added 62) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand22 C1 random: 3 routers, 151 facts (130 with a value), 249 rules | from scratch: DD exact | events: 12/12 exact (rules removed 104, added 104) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand22 C1 targeted: 3 routers, 151 facts (130 with a value), 249 rules | from scratch: DD exact | events: 12/12 exact (rules removed 148, added 148) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand22 C2 random: 3 routers, 151 facts (130 with a value), 249 rules | from scratch: DD exact | events: 12/12 exact (rules removed 132, added 132) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand22 C2 targeted: 3 routers, 151 facts (130 with a value), 249 rules | from scratch: DD exact | events: 12/12 exact (rules removed 228, added 228) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand23 C0 random: 4 routers, 17 facts (17 with a value), 23 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand23 C0 targeted: 4 routers, 17 facts (17 with a value), 23 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand23 C1 random: 4 routers, 53 facts (51 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand23 C1 targeted: 4 routers, 53 facts (51 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 41, added 35) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand23 C2 random: 4 routers, 53 facts (51 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand23 C2 targeted: 4 routers, 53 facts (51 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 68, added 71) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand24 C0 random: 5 routers, 11 facts (11 with a value), 14 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand24 C0 targeted: 5 routers, 11 facts (11 with a value), 14 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand24 C1 random: 5 routers, 28 facts (25 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand24 C1 targeted: 5 routers, 28 facts (25 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 14, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand24 C2 random: 5 routers, 28 facts (25 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand24 C2 targeted: 5 routers, 28 facts (25 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 14, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand25 C0 random: 5 routers, 17 facts (6 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand25 C0 targeted: 5 routers, 17 facts (6 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand25 C1 random: 5 routers, 41 facts (30 with a value), 55 rules | from scratch: DD exact | events: 12/12 exact (rules removed 37, added 22) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand25 C1 targeted: 5 routers, 41 facts (30 with a value), 55 rules | from scratch: DD exact | events: 12/12 exact (rules removed 35, added 23) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand25 C2 random: 5 routers, 41 facts (30 with a value), 55 rules | from scratch: DD exact | events: 12/12 exact (rules removed 37, added 22) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand25 C2 targeted: 5 routers, 41 facts (30 with a value), 55 rules | from scratch: DD exact | events: 12/12 exact (rules removed 35, added 23) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand26 C0 random: 3 routers, 15 facts (14 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand26 C0 targeted: 3 routers, 15 facts (14 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand26 C1 random: 3 routers, 34 facts (32 with a value), 49 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand26 C1 targeted: 3 routers, 34 facts (32 with a value), 49 rules | from scratch: DD exact | events: 12/12 exact (rules removed 38, added 24) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand26 C2 random: 3 routers, 34 facts (32 with a value), 49 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand26 C2 targeted: 3 routers, 34 facts (32 with a value), 49 rules | from scratch: DD exact | events: 12/12 exact (rules removed 38, added 24) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand27 C0 random: 5 routers, 11 facts (8 with a value), 11 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand27 C0 targeted: 5 routers, 11 facts (8 with a value), 11 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand27 C1 random: 5 routers, 41 facts (32 with a value), 56 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand27 C1 targeted: 5 routers, 41 facts (32 with a value), 56 rules | from scratch: DD exact | events: 12/12 exact (rules removed 22, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand27 C2 random: 5 routers, 41 facts (32 with a value), 56 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand27 C2 targeted: 5 routers, 41 facts (32 with a value), 56 rules | from scratch: DD exact | events: 12/12 exact (rules removed 22, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand28 C0 random: 2 routers, 36 facts (36 with a value), 54 rules | from scratch: DD exact | events: 12/12 exact (rules removed 32, added 32) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand28 C0 targeted: 2 routers, 36 facts (36 with a value), 54 rules | from scratch: DD exact | events: 12/12 exact (rules removed 40, added 40) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand28 C1 random: 2 routers, 55 facts (55 with a value), 89 rules | from scratch: DD exact | events: 12/12 exact (rules removed 88, added 88) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand28 C1 targeted: 2 routers, 55 facts (55 with a value), 89 rules | from scratch: DD exact | events: 12/12 exact (rules removed 110, added 110) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand28 C2 random: 2 routers, 55 facts (55 with a value), 89 rules | from scratch: DD exact | events: 12/12 exact (rules removed 88, added 88) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand28 C2 targeted: 2 routers, 55 facts (55 with a value), 89 rules | from scratch: DD exact | events: 12/12 exact (rules removed 110, added 110) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand29 C0 random: 6 routers, 20 facts (17 with a value), 25 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand29 C0 targeted: 6 routers, 20 facts (17 with a value), 25 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand29 C1 random: 6 routers, 60 facts (45 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand29 C1 targeted: 6 routers, 60 facts (45 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand29 C2 random: 6 routers, 60 facts (45 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand29 C2 targeted: 6 routers, 60 facts (45 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand3 C0 random: 3 routers, 25 facts (18 with a value), 30 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand3 C0 targeted: 3 routers, 25 facts (18 with a value), 30 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand3 C1 random: 3 routers, 74 facts (62 with a value), 114 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand3 C1 targeted: 3 routers, 74 facts (62 with a value), 114 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 24) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand3 C2 random: 3 routers, 74 facts (62 with a value), 114 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand3 C2 targeted: 3 routers, 74 facts (62 with a value), 114 rules | from scratch: DD exact | events: 12/12 exact (rules removed 72, added 72) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand30 C0 random: 6 routers, 14 facts (13 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand30 C0 targeted: 6 routers, 14 facts (13 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand30 C1 random: 6 routers, 14 facts (13 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand30 C1 targeted: 6 routers, 14 facts (13 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand30 C2 random: 6 routers, 14 facts (13 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand30 C2 targeted: 6 routers, 14 facts (13 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand31 C0 random: 2 routers, 14 facts (14 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand31 C0 targeted: 2 routers, 14 facts (14 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand31 C1 random: 2 routers, 21 facts (14 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand31 C1 targeted: 2 routers, 21 facts (14 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand31 C2 random: 2 routers, 21 facts (14 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand31 C2 targeted: 2 routers, 21 facts (14 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand32 C0 random: 2 routers, 14 facts (12 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand32 C0 targeted: 2 routers, 14 facts (12 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand32 C1 random: 2 routers, 14 facts (12 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand32 C1 targeted: 2 routers, 14 facts (12 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand32 C2 random: 2 routers, 14 facts (12 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand32 C2 targeted: 2 routers, 14 facts (12 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand33 C0 random: 6 routers, 48 facts (40 with a value), 70 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand33 C0 targeted: 6 routers, 48 facts (40 with a value), 70 rules | from scratch: DD exact | events: 12/12 exact (rules removed 22, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand33 C1 random: 6 routers, 86 facts (73 with a value), 134 rules | from scratch: DD exact | events: 12/12 exact (rules removed 28, added 32) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand33 C1 targeted: 6 routers, 86 facts (73 with a value), 134 rules | from scratch: DD exact | events: 12/12 exact (rules removed 56, added 47) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand33 C2 random: 6 routers, 86 facts (79 with a value), 140 rules | from scratch: DD exact | events: 12/12 exact (rules removed 58, added 56) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand33 C2 targeted: 6 routers, 86 facts (79 with a value), 140 rules | from scratch: DD exact | events: 12/12 exact (rules removed 101, added 101) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand34 C0 random: 6 routers, 13 facts (13 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand34 C0 targeted: 6 routers, 13 facts (13 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand34 C1 random: 6 routers, 33 facts (28 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand34 C1 targeted: 6 routers, 33 facts (28 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand34 C2 random: 6 routers, 33 facts (28 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand34 C2 targeted: 6 routers, 33 facts (28 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand35 C0 random: 6 routers, 8 facts (7 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand35 C0 targeted: 6 routers, 8 facts (7 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand35 C1 random: 6 routers, 48 facts (40 with a value), 69 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand35 C1 targeted: 6 routers, 48 facts (40 with a value), 69 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand35 C2 random: 6 routers, 48 facts (40 with a value), 69 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand35 C2 targeted: 6 routers, 48 facts (40 with a value), 69 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand36 C0 random: 4 routers, 49 facts (43 with a value), 74 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand36 C0 targeted: 4 routers, 49 facts (43 with a value), 74 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand36 C1 random: 4 routers, 68 facts (59 with a value), 106 rules | from scratch: DD exact | events: 12/12 exact (rules removed 54, added 54) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand36 C1 targeted: 4 routers, 68 facts (59 with a value), 106 rules | from scratch: DD exact | events: 12/12 exact (rules removed 36, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand36 C2 random: 4 routers, 68 facts (59 with a value), 106 rules | from scratch: DD exact | events: 12/12 exact (rules removed 54, added 54) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand36 C2 targeted: 4 routers, 68 facts (59 with a value), 106 rules | from scratch: DD exact | events: 12/12 exact (rules removed 36, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand37 C0 random: 6 routers, 8 facts (7 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand37 C0 targeted: 6 routers, 8 facts (7 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand37 C1 random: 6 routers, 20 facts (17 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand37 C1 targeted: 6 routers, 20 facts (17 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand37 C2 random: 6 routers, 20 facts (17 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand37 C2 targeted: 6 routers, 20 facts (17 with a value), 24 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand38 C0 random: 5 routers, 18 facts (11 with a value), 20 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand38 C0 targeted: 5 routers, 18 facts (11 with a value), 20 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand38 C1 random: 5 routers, 55 facts (31 with a value), 74 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand38 C1 targeted: 5 routers, 55 facts (31 with a value), 74 rules | from scratch: DD exact | events: 12/12 exact (rules removed 23, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand38 C2 random: 5 routers, 55 facts (31 with a value), 74 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand38 C2 targeted: 5 routers, 55 facts (31 with a value), 74 rules | from scratch: DD exact | events: 12/12 exact (rules removed 23, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand39 C0 random: 3 routers, 15 facts (11 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand39 C0 targeted: 3 routers, 15 facts (11 with a value), 17 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand39 C1 random: 3 routers, 37 facts (33 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand39 C1 targeted: 3 routers, 37 facts (33 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 21) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand39 C2 random: 3 routers, 37 facts (33 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand39 C2 targeted: 3 routers, 37 facts (33 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 21) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand4 C0 random: 3 routers, 26 facts (20 with a value), 35 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand4 C0 targeted: 3 routers, 26 facts (20 with a value), 35 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand4 C1 random: 3 routers, 42 facts (35 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 34, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand4 C1 targeted: 3 routers, 42 facts (35 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 51, added 34) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand4 C2 random: 3 routers, 42 facts (35 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 34, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand4 C2 targeted: 3 routers, 42 facts (35 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 51, added 34) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand5 C0 random: 6 routers, 24 facts (20 with a value), 32 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand5 C0 targeted: 6 routers, 24 facts (20 with a value), 32 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand5 C1 random: 6 routers, 110 facts (88 with a value), 168 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand5 C1 targeted: 6 routers, 110 facts (88 with a value), 168 rules | from scratch: DD exact | events: 12/12 exact (rules removed 64, added 63) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand5 C2 random: 6 routers, 110 facts (88 with a value), 168 rules | from scratch: DD exact | events: 12/12 exact (rules removed 29, added 29) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand5 C2 targeted: 6 routers, 110 facts (88 with a value), 168 rules | from scratch: DD exact | events: 12/12 exact (rules removed 64, added 63) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand6 C0 random: 6 routers, 9 facts (3 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand6 C0 targeted: 6 routers, 9 facts (3 with a value), 8 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand6 C1 random: 6 routers, 39 facts (31 with a value), 54 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand6 C1 targeted: 6 routers, 39 facts (31 with a value), 54 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand6 C2 random: 6 routers, 39 facts (31 with a value), 54 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand6 C2 targeted: 6 routers, 39 facts (31 with a value), 54 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand7 C0 random: 4 routers, 23 facts (23 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 13) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand7 C0 targeted: 4 routers, 23 facts (23 with a value), 33 rules | from scratch: DD exact | events: 12/12 exact (rules removed 14, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand7 C1 random: 4 routers, 48 facts (43 with a value), 72 rules | from scratch: DD exact | events: 12/12 exact (rules removed 36, added 25) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand7 C1 targeted: 4 routers, 48 facts (43 with a value), 72 rules | from scratch: DD exact | events: 12/12 exact (rules removed 33, added 22) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand7 C2 random: 4 routers, 48 facts (43 with a value), 72 rules | from scratch: DD exact | events: 12/12 exact (rules removed 36, added 25) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand7 C2 targeted: 4 routers, 48 facts (43 with a value), 72 rules | from scratch: DD exact | events: 12/12 exact (rules removed 33, added 22) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand8 C0 random: 3 routers, 19 facts (17 with a value), 25 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand8 C0 targeted: 3 routers, 19 facts (17 with a value), 25 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand8 C1 random: 3 routers, 28 facts (25 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand8 C1 targeted: 3 routers, 28 facts (25 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand8 C2 random: 3 routers, 28 facts (25 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand8 C2 targeted: 3 routers, 28 facts (25 with a value), 39 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand9 C0 random: 5 routers, 7 facts (5 with a value), 7 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand9 C0 targeted: 5 routers, 7 facts (5 with a value), 7 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand9 C1 random: 5 routers, 31 facts (23 with a value), 40 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand9 C1 targeted: 5 routers, 31 facts (23 with a value), 40 rules | from scratch: DD exact | events: 12/12 exact (rules removed 14, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand9 C2 random: 5 routers, 31 facts (23 with a value), 40 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+rand9 C2 targeted: 5 routers, 31 facts (23 with a value), 40 rules | from scratch: DD exact | events: 12/12 exact (rules removed 25, added 21) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_0 C0 random: 11 routers, 89 facts (39 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_0 C0 targeted: 11 routers, 89 facts (39 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_0 C1 random: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_0 C1 targeted: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 23, added 23) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_0 C2 random: 11 routers, 156 facts (89 with a value), 211 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_0 C2 targeted: 11 routers, 156 facts (89 with a value), 211 rules | from scratch: DD exact | events: 12/12 exact (rules removed 29, added 23) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_1 C0 random: 2 routers, 16 facts (6 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_1 C0 targeted: 2 routers, 16 facts (6 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_1 C1 random: 2 routers, 26 facts (10 with a value), 28 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_1 C1 targeted: 2 routers, 26 facts (10 with a value), 28 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_1 C2 random: 2 routers, 26 facts (10 with a value), 28 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_1 C2 targeted: 2 routers, 26 facts (10 with a value), 28 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_10 C0 random: 6 routers, 19 facts (11 with a value), 22 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_10 C0 targeted: 6 routers, 19 facts (11 with a value), 22 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_10 C1 random: 6 routers, 81 facts (55 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 35, added 23) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_10 C1 targeted: 6 routers, 81 facts (55 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 55, added 38) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_10 C2 random: 6 routers, 81 facts (55 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 35, added 23) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_10 C2 targeted: 6 routers, 81 facts (55 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 55, added 38) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_11 C0 random: 4 routers, 44 facts (38 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_11 C0 targeted: 4 routers, 44 facts (38 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 23, added 23) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_11 C1 random: 4 routers, 148 facts (123 with a value), 239 rules | from scratch: DD exact | events: 12/12 exact (rules removed 66, added 66) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_11 C1 targeted: 4 routers, 148 facts (123 with a value), 239 rules | from scratch: DD exact | events: 12/12 exact (rules removed 98, added 98) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_11 C2 random: 4 routers, 148 facts (123 with a value), 239 rules | from scratch: DD exact | events: 12/12 exact (rules removed 66, added 66) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_11 C2 targeted: 4 routers, 148 facts (123 with a value), 239 rules | from scratch: DD exact | events: 12/12 exact (rules removed 98, added 98) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_12 C0 random: 11 routers, 106 facts (69 with a value), 144 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_12 C0 targeted: 11 routers, 106 facts (69 with a value), 144 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_12 C1 random: 11 routers, 294 facts (172 with a value), 413 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_12 C1 targeted: 11 routers, 294 facts (172 with a value), 413 rules | from scratch: DD exact | events: 12/12 exact (rules removed 62, added 61) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_12 C2 random: 11 routers, 294 facts (174 with a value), 415 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_12 C2 targeted: 11 routers, 294 facts (174 with a value), 415 rules | from scratch: DD exact | events: 12/12 exact (rules removed 76, added 73) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_13 C0 random: 5 routers, 38 facts (28 with a value), 48 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_13 C0 targeted: 5 routers, 38 facts (28 with a value), 48 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_13 C1 random: 5 routers, 50 facts (32 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_13 C1 targeted: 5 routers, 50 facts (32 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_13 C2 random: 5 routers, 50 facts (32 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_13 C2 targeted: 5 routers, 50 facts (32 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 18, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_14 C0 random: 6 routers, 38 facts (31 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_14 C0 targeted: 6 routers, 38 facts (31 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 29, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_14 C1 random: 6 routers, 101 facts (94 with a value), 169 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_14 C1 targeted: 6 routers, 101 facts (94 with a value), 169 rules | from scratch: DD exact | events: 12/12 exact (rules removed 141, added 94) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_14 C2 random: 6 routers, 101 facts (94 with a value), 169 rules | from scratch: DD exact | events: 12/12 exact (rules removed 56, added 56) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_14 C2 targeted: 6 routers, 101 facts (94 with a value), 169 rules | from scratch: DD exact | events: 12/12 exact (rules removed 195, added 166) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_15 C0 random: 11 routers, 89 facts (52 with a value), 115 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_15 C0 targeted: 11 routers, 89 facts (52 with a value), 115 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_15 C1 random: 11 routers, 345 facts (182 with a value), 472 rules | from scratch: DD exact | events: 12/12 exact (rules removed 5, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_15 C1 targeted: 11 routers, 345 facts (182 with a value), 472 rules | from scratch: DD exact | events: 12/12 exact (rules removed 31, added 29) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_15 C2 random: 11 routers, 345 facts (182 with a value), 472 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_15 C2 targeted: 11 routers, 345 facts (182 with a value), 472 rules | from scratch: DD exact | events: 12/12 exact (rules removed 59, added 53) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_16 C0 random: 4 routers, 15 facts (12 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_16 C0 targeted: 4 routers, 15 facts (12 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_16 C1 random: 4 routers, 50 facts (41 with a value), 73 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_16 C1 targeted: 4 routers, 50 facts (41 with a value), 73 rules | from scratch: DD exact | events: 12/12 exact (rules removed 22, added 22) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_16 C2 random: 4 routers, 50 facts (41 with a value), 73 rules | from scratch: DD exact | events: 12/12 exact (rules removed 33, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_16 C2 targeted: 4 routers, 50 facts (41 with a value), 73 rules | from scratch: DD exact | events: 12/12 exact (rules removed 34, added 34) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_17 C0 random: 5 routers, 35 facts (31 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_17 C0 targeted: 5 routers, 35 facts (31 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 22, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_17 C1 random: 5 routers, 88 facts (78 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 40, added 31) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_17 C1 targeted: 5 routers, 88 facts (78 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 70, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_17 C2 random: 5 routers, 88 facts (78 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 40, added 31) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_17 C2 targeted: 5 routers, 88 facts (78 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 70, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_18 C0 random: 11 routers, 88 facts (40 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_18 C0 targeted: 11 routers, 88 facts (40 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_18 C1 random: 11 routers, 305 facts (167 with a value), 420 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_18 C1 targeted: 11 routers, 305 facts (167 with a value), 420 rules | from scratch: DD exact | events: 12/12 exact (rules removed 29, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_18 C2 random: 11 routers, 305 facts (173 with a value), 426 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_18 C2 targeted: 11 routers, 305 facts (173 with a value), 426 rules | from scratch: DD exact | events: 12/12 exact (rules removed 49, added 47) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_19 C0 random: 2 routers, 27 facts (17 with a value), 32 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_19 C0 targeted: 2 routers, 27 facts (17 with a value), 32 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_19 C1 random: 2 routers, 38 facts (23 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_19 C1 targeted: 2 routers, 38 facts (23 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_19 C2 random: 2 routers, 38 facts (23 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_19 C2 targeted: 2 routers, 38 facts (23 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_2 C0 random: 6 routers, 30 facts (24 with a value), 40 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_2 C0 targeted: 6 routers, 30 facts (24 with a value), 40 rules | from scratch: DD exact | events: 12/12 exact (rules removed 19, added 13) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_2 C1 random: 6 routers, 135 facts (90 with a value), 196 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_2 C1 targeted: 6 routers, 135 facts (90 with a value), 196 rules | from scratch: DD exact | events: 12/12 exact (rules removed 94, added 59) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_2 C2 random: 6 routers, 135 facts (90 with a value), 196 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_2 C2 targeted: 6 routers, 135 facts (90 with a value), 196 rules | from scratch: DD exact | events: 12/12 exact (rules removed 142, added 107) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_3 C0 random: 11 routers, 88 facts (52 with a value), 114 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_3 C0 targeted: 11 routers, 88 facts (52 with a value), 114 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_3 C1 random: 11 routers, 337 facts (172 with a value), 455 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_3 C1 targeted: 11 routers, 337 facts (172 with a value), 455 rules | from scratch: DD exact | events: 12/12 exact (rules removed 43, added 43) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_3 C2 random: 11 routers, 337 facts (176 with a value), 459 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_3 C2 targeted: 11 routers, 337 facts (176 with a value), 459 rules | from scratch: DD exact | events: 12/12 exact (rules removed 52, added 52) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_4 C0 random: 5 routers, 37 facts (30 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_4 C0 targeted: 5 routers, 37 facts (30 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_4 C1 random: 5 routers, 48 facts (33 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 19, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_4 C1 targeted: 5 routers, 48 facts (33 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 13) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_4 C2 random: 5 routers, 48 facts (33 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 19, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_4 C2 targeted: 5 routers, 48 facts (33 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 13) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_5 C0 random: 5 routers, 30 facts (21 with a value), 36 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_5 C0 targeted: 5 routers, 30 facts (21 with a value), 36 rules | from scratch: DD exact | events: 12/12 exact (rules removed 14, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_5 C1 random: 5 routers, 70 facts (59 with a value), 107 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_5 C1 targeted: 5 routers, 70 facts (59 with a value), 107 rules | from scratch: DD exact | events: 12/12 exact (rules removed 60, added 59) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_5 C2 random: 5 routers, 70 facts (59 with a value), 107 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_5 C2 targeted: 5 routers, 70 facts (59 with a value), 107 rules | from scratch: DD exact | events: 12/12 exact (rules removed 93, added 92) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_6 C0 random: 11 routers, 69 facts (27 with a value), 82 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_6 C0 targeted: 11 routers, 69 facts (27 with a value), 82 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_6 C1 random: 11 routers, 221 facts (123 with a value), 303 rules | from scratch: DD exact | events: 12/12 exact (rules removed 5, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_6 C1 targeted: 11 routers, 221 facts (123 with a value), 303 rules | from scratch: DD exact | events: 12/12 exact (rules removed 29, added 28) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_6 C2 random: 11 routers, 221 facts (125 with a value), 305 rules | from scratch: DD exact | events: 12/12 exact (rules removed 5, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_6 C2 targeted: 11 routers, 221 facts (125 with a value), 305 rules | from scratch: DD exact | events: 12/12 exact (rules removed 56, added 38) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_7 C0 random: 2 routers, 10 facts (8 with a value), 10 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_7 C0 targeted: 2 routers, 10 facts (8 with a value), 10 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_7 C1 random: 2 routers, 17 facts (10 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_7 C1 targeted: 2 routers, 17 facts (10 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_7 C2 random: 2 routers, 17 facts (10 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_7 C2 targeted: 2 routers, 17 facts (10 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_8 C0 random: 6 routers, 29 facts (25 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_8 C0 targeted: 6 routers, 29 facts (25 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_8 C1 random: 6 routers, 57 facts (49 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_8 C1 targeted: 6 routers, 57 facts (49 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_8 C2 random: 6 routers, 57 facts (52 with a value), 87 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_8 C2 targeted: 6 routers, 57 facts (52 with a value), 87 rules | from scratch: DD exact | events: 12/12 exact (rules removed 27, added 27) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_9 C0 random: 11 routers, 106 facts (70 with a value), 144 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_9 C0 targeted: 11 routers, 106 facts (70 with a value), 144 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_9 C1 random: 11 routers, 318 facts (182 with a value), 447 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_9 C1 targeted: 11 routers, 318 facts (182 with a value), 447 rules | from scratch: DD exact | events: 12/12 exact (rules removed 83, added 83) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_9 C2 random: 11 routers, 318 facts (184 with a value), 449 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C1_9 C2 targeted: 11 routers, 318 facts (184 with a value), 449 rules | from scratch: DD exact | events: 12/12 exact (rules removed 87, added 85) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_0 C0 random: 11 routers, 89 facts (39 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_0 C0 targeted: 11 routers, 89 facts (39 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_0 C1 random: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_0 C1 targeted: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 12/12 exact (rules removed 35, added 35) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_0 C2 random: 11 routers, 156 facts (89 with a value), 211 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_0 C2 targeted: 11 routers, 156 facts (89 with a value), 211 rules | from scratch: DD exact | events: 12/12 exact (rules removed 47, added 47) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_1 C0 random: 2 routers, 16 facts (6 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_1 C0 targeted: 2 routers, 16 facts (6 with a value), 15 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_1 C1 random: 2 routers, 26 facts (10 with a value), 28 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_1 C1 targeted: 2 routers, 26 facts (10 with a value), 28 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_1 C2 random: 2 routers, 26 facts (10 with a value), 28 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_1 C2 targeted: 2 routers, 26 facts (10 with a value), 28 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_10 C0 random: 6 routers, 19 facts (11 with a value), 22 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_10 C0 targeted: 6 routers, 19 facts (11 with a value), 22 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_10 C1 random: 6 routers, 81 facts (55 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 31, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_10 C1 targeted: 6 routers, 81 facts (55 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 40, added 40) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_10 C2 random: 6 routers, 81 facts (55 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 31, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_10 C2 targeted: 6 routers, 81 facts (55 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 40, added 40) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_11 C0 random: 4 routers, 44 facts (38 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_11 C0 targeted: 4 routers, 44 facts (38 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 28, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_11 C1 random: 4 routers, 148 facts (123 with a value), 239 rules | from scratch: DD exact | events: 12/12 exact (rules removed 76, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_11 C1 targeted: 4 routers, 148 facts (123 with a value), 239 rules | from scratch: DD exact | events: 12/12 exact (rules removed 121, added 71) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_11 C2 random: 4 routers, 148 facts (123 with a value), 239 rules | from scratch: DD exact | events: 12/12 exact (rules removed 76, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_11 C2 targeted: 4 routers, 148 facts (123 with a value), 239 rules | from scratch: DD exact | events: 12/12 exact (rules removed 121, added 71) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_12 C0 random: 11 routers, 106 facts (69 with a value), 144 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_12 C0 targeted: 11 routers, 106 facts (69 with a value), 144 rules | from scratch: DD exact | events: 12/12 exact (rules removed 26, added 27) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_12 C1 random: 11 routers, 294 facts (172 with a value), 413 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_12 C1 targeted: 11 routers, 294 facts (172 with a value), 413 rules | from scratch: DD exact | events: 12/12 exact (rules removed 44, added 46) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_12 C2 random: 11 routers, 294 facts (174 with a value), 415 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_12 C2 targeted: 11 routers, 294 facts (174 with a value), 415 rules | from scratch: DD exact | events: 12/12 exact (rules removed 60, added 64) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_13 C0 random: 5 routers, 38 facts (28 with a value), 48 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_13 C0 targeted: 5 routers, 38 facts (28 with a value), 48 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_13 C1 random: 5 routers, 50 facts (32 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_13 C1 targeted: 5 routers, 50 facts (32 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_13 C2 random: 5 routers, 50 facts (32 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_13 C2 targeted: 5 routers, 50 facts (32 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_14 C0 random: 6 routers, 38 facts (31 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 13, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_14 C0 targeted: 6 routers, 38 facts (31 with a value), 53 rules | from scratch: DD exact | events: 12/12 exact (rules removed 32, added 22) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_14 C1 random: 6 routers, 101 facts (94 with a value), 169 rules | from scratch: DD exact | events: 12/12 exact (rules removed 60, added 48) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_14 C1 targeted: 6 routers, 101 facts (94 with a value), 169 rules | from scratch: DD exact | events: 12/12 exact (rules removed 136, added 94) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_14 C2 random: 6 routers, 101 facts (94 with a value), 169 rules | from scratch: DD exact | events: 12/12 exact (rules removed 84, added 96) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_14 C2 targeted: 6 routers, 101 facts (94 with a value), 169 rules | from scratch: DD exact | events: 12/12 exact (rules removed 208, added 178) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_15 C0 random: 11 routers, 89 facts (52 with a value), 115 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_15 C0 targeted: 11 routers, 89 facts (52 with a value), 115 rules | from scratch: DD exact | events: 12/12 exact (rules removed 19, added 19) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_15 C1 random: 11 routers, 345 facts (182 with a value), 472 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_15 C1 targeted: 11 routers, 345 facts (182 with a value), 472 rules | from scratch: DD exact | events: 12/12 exact (rules removed 107, added 109) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_15 C2 random: 11 routers, 345 facts (182 with a value), 472 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_15 C2 targeted: 11 routers, 345 facts (182 with a value), 472 rules | from scratch: DD exact | events: 12/12 exact (rules removed 113, added 117) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_16 C0 random: 4 routers, 15 facts (12 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_16 C0 targeted: 4 routers, 15 facts (12 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_16 C1 random: 4 routers, 50 facts (41 with a value), 73 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 21) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_16 C1 targeted: 4 routers, 50 facts (41 with a value), 73 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_16 C2 random: 4 routers, 50 facts (41 with a value), 73 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 21) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_16 C2 targeted: 4 routers, 50 facts (41 with a value), 73 rules | from scratch: DD exact | events: 12/12 exact (rules removed 41, added 41) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_17 C0 random: 5 routers, 35 facts (31 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_17 C0 targeted: 5 routers, 35 facts (31 with a value), 51 rules | from scratch: DD exact | events: 12/12 exact (rules removed 22, added 13) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_17 C1 random: 5 routers, 88 facts (78 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 66, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_17 C1 targeted: 5 routers, 88 facts (78 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 70, added 61) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_17 C2 random: 5 routers, 88 facts (78 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 66, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_17 C2 targeted: 5 routers, 88 facts (78 with a value), 142 rules | from scratch: DD exact | events: 12/12 exact (rules removed 70, added 61) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_18 C0 random: 11 routers, 88 facts (40 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_18 C0 targeted: 11 routers, 88 facts (40 with a value), 113 rules | from scratch: DD exact | events: 12/12 exact (rules removed 14, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_18 C1 random: 11 routers, 305 facts (167 with a value), 420 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_18 C1 targeted: 11 routers, 305 facts (167 with a value), 420 rules | from scratch: DD exact | events: 12/12 exact (rules removed 34, added 34) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_18 C2 random: 11 routers, 305 facts (173 with a value), 426 rules | from scratch: DD exact | events: 12/12 exact (rules removed 2, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_18 C2 targeted: 11 routers, 305 facts (173 with a value), 426 rules | from scratch: DD exact | events: 12/12 exact (rules removed 52, added 52) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_19 C0 random: 2 routers, 27 facts (17 with a value), 32 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_19 C0 targeted: 2 routers, 27 facts (17 with a value), 32 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_19 C1 random: 2 routers, 38 facts (23 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_19 C1 targeted: 2 routers, 38 facts (23 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_19 C2 random: 2 routers, 38 facts (23 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 16, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_19 C2 targeted: 2 routers, 38 facts (23 with a value), 46 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_2 C0 random: 6 routers, 30 facts (24 with a value), 40 rules | from scratch: DD exact | events: 12/12 exact (rules removed 14, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_2 C0 targeted: 6 routers, 30 facts (24 with a value), 40 rules | from scratch: DD exact | events: 12/12 exact (rules removed 17, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_2 C1 random: 6 routers, 135 facts (90 with a value), 196 rules | from scratch: DD exact | events: 12/12 exact (rules removed 72, added 37) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_2 C1 targeted: 6 routers, 135 facts (90 with a value), 196 rules | from scratch: DD exact | events: 12/12 exact (rules removed 79, added 78) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_2 C2 random: 6 routers, 135 facts (90 with a value), 196 rules | from scratch: DD exact | events: 12/12 exact (rules removed 76, added 41) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_2 C2 targeted: 6 routers, 135 facts (90 with a value), 196 rules | from scratch: DD exact | events: 12/12 exact (rules removed 105, added 106) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_3 C0 random: 11 routers, 88 facts (52 with a value), 114 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_3 C0 targeted: 11 routers, 88 facts (52 with a value), 114 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_3 C1 random: 11 routers, 337 facts (172 with a value), 455 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_3 C1 targeted: 11 routers, 337 facts (172 with a value), 455 rules | from scratch: DD exact | events: 12/12 exact (rules removed 67, added 64) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_3 C2 random: 11 routers, 337 facts (176 with a value), 459 rules | from scratch: DD exact | events: 12/12 exact (rules removed 5, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_3 C2 targeted: 11 routers, 337 facts (176 with a value), 459 rules | from scratch: DD exact | events: 12/12 exact (rules removed 79, added 72) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_4 C0 random: 5 routers, 37 facts (30 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_4 C0 targeted: 5 routers, 37 facts (30 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 21, added 14) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_4 C1 random: 5 routers, 48 facts (33 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_4 C1 targeted: 5 routers, 48 facts (33 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 27, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_4 C2 random: 5 routers, 48 facts (33 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_4 C2 targeted: 5 routers, 48 facts (33 with a value), 63 rules | from scratch: DD exact | events: 12/12 exact (rules removed 27, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_5 C0 random: 5 routers, 30 facts (21 with a value), 36 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_5 C0 targeted: 5 routers, 30 facts (21 with a value), 36 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_5 C1 random: 5 routers, 70 facts (59 with a value), 107 rules | from scratch: DD exact | events: 12/12 exact (rules removed 24, added 24) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_5 C1 targeted: 5 routers, 70 facts (59 with a value), 107 rules | from scratch: DD exact | events: 12/12 exact (rules removed 36, added 36) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_5 C2 random: 5 routers, 70 facts (59 with a value), 107 rules | from scratch: DD exact | events: 12/12 exact (rules removed 71, added 71) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_5 C2 targeted: 5 routers, 70 facts (59 with a value), 107 rules | from scratch: DD exact | events: 12/12 exact (rules removed 59, added 59) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_6 C0 random: 11 routers, 69 facts (27 with a value), 82 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_6 C0 targeted: 11 routers, 69 facts (27 with a value), 82 rules | from scratch: DD exact | events: 12/12 exact (rules removed 13, added 16) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_6 C1 random: 11 routers, 221 facts (123 with a value), 303 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_6 C1 targeted: 11 routers, 221 facts (123 with a value), 303 rules | from scratch: DD exact | events: 12/12 exact (rules removed 47, added 55) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_6 C2 random: 11 routers, 221 facts (125 with a value), 305 rules | from scratch: DD exact | events: 12/12 exact (rules removed 7, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_6 C2 targeted: 11 routers, 221 facts (125 with a value), 305 rules | from scratch: DD exact | events: 12/12 exact (rules removed 59, added 65) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_7 C0 random: 2 routers, 10 facts (8 with a value), 10 rules | from scratch: DD exact | events: 12/12 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_7 C0 targeted: 2 routers, 10 facts (8 with a value), 10 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_7 C1 random: 2 routers, 17 facts (10 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_7 C1 targeted: 2 routers, 17 facts (10 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_7 C2 random: 2 routers, 17 facts (10 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 9, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_7 C2 targeted: 2 routers, 17 facts (10 with a value), 18 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_8 C0 random: 6 routers, 29 facts (25 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_8 C0 targeted: 6 routers, 29 facts (25 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_8 C1 random: 6 routers, 57 facts (49 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_8 C1 targeted: 6 routers, 57 facts (49 with a value), 84 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_8 C2 random: 6 routers, 57 facts (52 with a value), 87 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_8 C2 targeted: 6 routers, 57 facts (52 with a value), 87 rules | from scratch: DD exact | events: 12/12 exact (rules removed 15, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_9 C0 random: 11 routers, 106 facts (70 with a value), 144 rules | from scratch: DD exact | events: 12/12 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_9 C0 targeted: 11 routers, 106 facts (70 with a value), 144 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 8) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_9 C1 random: 11 routers, 318 facts (182 with a value), 447 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_9 C1 targeted: 11 routers, 318 facts (182 with a value), 447 rules | from scratch: DD exact | events: 12/12 exact (rules removed 58, added 33) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_9 C2 random: 11 routers, 318 facts (184 with a value), 449 rules | from scratch: DD exact | events: 12/12 exact (rules removed 1, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+trace_C2_9 C2 targeted: 11 routers, 318 facts (184 with a value), 449 rules | from scratch: DD exact | events: 12/12 exact (rules removed 62, added 35) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_i C0 random: 3 routers, 24 facts (12 with a value), 26 rules | from scratch: DD exact | events: 12/12 exact (rules removed 6, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_i C0 targeted: 3 routers, 24 facts (12 with a value), 26 rules | from scratch: DD exact | events: 12/12 exact (rules removed 11, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_i C1 random: 3 routers, 40 facts (18 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 10, added 15) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_i C1 targeted: 3 routers, 40 facts (18 with a value), 45 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 18) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_i C2 random: 3 routers, 40 facts (27 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 20, added 20) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_i C2 targeted: 3 routers, 40 facts (27 with a value), 50 rules | from scratch: DD exact | events: 12/12 exact (rules removed 35, added 28) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_ii C0 random: 3 routers, 19 facts (10 with a value), 19 rules | from scratch: DD exact | events: 12/12 exact (rules removed 4, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_ii C0 targeted: 3 routers, 19 facts (10 with a value), 19 rules | from scratch: DD exact | events: 12/12 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_ii C1 random: 3 routers, 32 facts (16 with a value), 35 rules | from scratch: DD exact | events: 12/12 exact (rules removed 5, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_ii C1 targeted: 3 routers, 32 facts (16 with a value), 35 rules | from scratch: DD exact | events: 12/12 exact (rules removed 22, added 22) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_ii C2 random: 3 routers, 32 facts (20 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 8, added 9) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+we_ii C2 targeted: 3 routers, 32 facts (20 with a value), 38 rules | from scratch: DD exact | events: 12/12 exact (rules removed 31, added 28) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s0_policy C2 random: 11 routers, 371 facts (224 with a value), 540 rules | from scratch: DD exact | events: 40/40 exact (rules removed 5, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s0_policy C2 targeted: 11 routers, 371 facts (224 with a value), 540 rules | from scratch: DD exact | events: 40/40 exact (rules removed 147, added 123) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s1_planted C2 random: 11 routers, 240 facts (159 with a value), 349 rules | from scratch: DD exact | events: 40/40 exact (rules removed 44, added 44) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s1_planted C2 targeted: 11 routers, 240 facts (159 with a value), 349 rules | from scratch: DD exact | events: 40/40 exact (rules removed 190, added 193) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s2_random C2 random: 11 routers, 333 facts (259 with a value), 539 rules | from scratch: DD exact | events: 40/40 exact (rules removed 23, added 23) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s2_random C2 targeted: 11 routers, 333 facts (259 with a value), 539 rules | from scratch: DD exact | events: 40/40 exact (rules removed 319, added 319) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s3_policy C2 random: 11 routers, 283 facts (182 with a value), 412 rules | from scratch: DD exact | events: 40/40 exact (rules removed 2, added 2) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s3_policy C2 targeted: 11 routers, 283 facts (182 with a value), 412 rules | from scratch: DD exact | events: 40/40 exact (rules removed 174, added 172) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s4_planted C2 random: 11 routers, 301 facts (189 with a value), 434 rules | from scratch: DD exact | events: 40/40 exact (rules removed 20, added 25) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a4_s4_planted C2 targeted: 11 routers, 301 facts (189 with a value), 434 rules | from scratch: DD exact | events: 40/40 exact (rules removed 123, added 131) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s0_policy C2 random: 17 routers, 539 facts (335 with a value), 806 rules | from scratch: DD exact | events: 40/40 exact (rules removed 5, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s0_policy C2 targeted: 17 routers, 539 facts (335 with a value), 806 rules | from scratch: DD exact | events: 40/40 exact (rules removed 152, added 81) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s1_planted C2 random: 17 routers, 732 facts (441 with a value), 1096 rules | from scratch: DD exact | events: 40/40 exact (rules removed 26, added 26) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s1_planted C2 targeted: 17 routers, 732 facts (441 with a value), 1096 rules | from scratch: DD exact | events: 40/40 exact (rules removed 165, added 169) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s2_random C2 random: 17 routers, 362 facts (293 with a value), 593 rules | from scratch: DD exact | events: 40/40 exact (rules removed 45, added 39) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s2_random C2 targeted: 17 routers, 362 facts (293 with a value), 593 rules | from scratch: DD exact | events: 40/40 exact (rules removed 645, added 639) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s3_policy C2 random: 17 routers, 545 facts (299 with a value), 773 rules | from scratch: DD exact | events: 40/40 exact (rules removed 53, added 53) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s3_policy C2 targeted: 17 routers, 545 facts (299 with a value), 773 rules | from scratch: DD exact | events: 40/40 exact (rules removed 96, added 94) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s4_planted C2 random: 17 routers, 539 facts (343 with a value), 817 rules | from scratch: DD exact | events: 40/40 exact (rules removed 3, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a8_s4_planted C2 targeted: 17 routers, 539 facts (343 with a value), 817 rules | from scratch: DD exact | events: 40/40 exact (rules removed 324, added 326) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s0_policy C2 random: 27 routers, 969 facts (606 with a value), 1482 rules | from scratch: DD exact | events: 40/40 exact (rules removed 5, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s0_policy C2 targeted: 27 routers, 969 facts (606 with a value), 1482 rules | from scratch: DD exact | events: 40/40 exact (rules removed 302, added 305) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s1_planted C2 random: 27 routers, 1233 facts (853 with a value), 1977 rules | from scratch: DD exact | events: 40/40 exact (rules removed 6, added 6) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s1_planted C2 targeted: 27 routers, 1233 facts (853 with a value), 1977 rules | from scratch: DD exact | events: 40/40 exact (rules removed 253, added 255) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s2_random C2 random: 27 routers, 1098 facts (867 with a value), 1866 rules | from scratch: DD exact | events: 40/40 exact (rules removed 4, added 3) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s2_random C2 targeted: 27 routers, 1098 facts (867 with a value), 1866 rules | from scratch: DD exact | events: 40/40 exact (rules removed 193, added 188) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s3_policy C2 random: 27 routers, 1244 facts (888 with a value), 2023 rules | from scratch: DD exact | events: 40/40 exact (rules removed 4, added 4) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s3_policy C2 targeted: 27 routers, 1244 facts (888 with a value), 2023 rules | from scratch: DD exact | events: 40/40 exact (rules removed 40, added 44) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s4_planted C2 random: 27 routers, 1358 facts (980 with a value), 2225 rules | from scratch: DD exact | events: 40/40 exact (rules removed 37, added 28) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a16_s4_planted C2 targeted: 27 routers, 1358 facts (980 with a value), 2225 rules | from scratch: DD exact | events: 40/40 exact (rules removed 435, added 435) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s0_policy C2 random: 47 routers, 2963 facts (2398 with a value), 5182 rules | from scratch: DD exact | events: 40/40 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s0_policy C2 targeted: 47 routers, 2963 facts (2398 with a value), 5182 rules | from scratch: DD exact | events: 40/40 exact (rules removed 18, added 17) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s1_planted C2 random: 47 routers, 3512 facts (2333 with a value), 5672 rules | from scratch: DD exact | events: 40/40 exact (rules removed 7, added 7) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s1_planted C2 targeted: 47 routers, 3512 facts (2333 with a value), 5672 rules | from scratch: DD exact | events: 40/40 exact (rules removed 411, added 412) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s2_random C2 random: 47 routers, 3126 facts (2707 with a value), 5659 rules | from scratch: DD exact | events: 40/40 exact (rules removed 22, added 24) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s2_random C2 targeted: 47 routers, 3126 facts (2707 with a value), 5659 rules | from scratch: DD exact | events: 40/40 exact (rules removed 104, added 104) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s3_policy C2 random: 47 routers, 2773 facts (2056 with a value), 4666 rules | from scratch: DD exact | events: 40/40 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s3_policy C2 targeted: 47 routers, 2773 facts (2056 with a value), 4666 rules | from scratch: DD exact | events: 40/40 exact (rules removed 57, added 58) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s4_planted C2 random: 47 routers, 2154 facts (1818 with a value), 3821 rules | from scratch: DD exact | events: 40/40 exact (rules removed 5, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a32_s4_planted C2 targeted: 47 routers, 2154 facts (1818 with a value), 3821 rules | from scratch: DD exact | events: 40/40 exact (rules removed 223, added 223) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s0_policy C2 random: 87 routers, 10573 facts (8195 with a value), 18448 rules | from scratch: DD exact | events: 40/40 exact (rules removed 5, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s0_policy C2 targeted: 87 routers, 10573 facts (8195 with a value), 18448 rules | from scratch: DD exact | events: 40/40 exact (rules removed 29, added 28) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s1_planted C2 random: 87 routers, 10796 facts (8780 with a value), 19246 rules | from scratch: DD exact | events: 40/40 exact (rules removed 1, added 1) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s1_planted C2 targeted: 87 routers, 10796 facts (8780 with a value), 19246 rules | from scratch: DD exact | events: 40/40 exact (rules removed 65, added 69) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s2_random C2 random: 87 routers, 8162 facts (6962 with a value), 14831 rules | from scratch: DD exact | events: 40/40 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s2_random C2 targeted: 87 routers, 8162 facts (6962 with a value), 14831 rules | from scratch: DD exact | events: 40/40 exact (rules removed 654, added 640) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s3_policy C2 random: 87 routers, 9438 facts (7625 with a value), 16754 rules | from scratch: DD exact | events: 40/40 exact (rules removed 5, added 5) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s3_policy C2 targeted: 87 routers, 9438 facts (7625 with a value), 16754 rules | from scratch: DD exact | events: 40/40 exact (rules removed 26, added 25) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s4_planted C2 random: 87 routers, 10536 facts (8096 with a value), 18317 rules | from scratch: DD exact | events: 40/40 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a64_s4_planted C2 targeted: 87 routers, 10536 facts (8096 with a value), 18317 rules | from scratch: DD exact | events: 40/40 exact (rules removed 72, added 68) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s0_policy C2 random: 167 routers, 37493 facts (30174 with a value), 67045 rules | from scratch: DD exact | events: 40/40 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s0_policy C2 targeted: 167 routers, 37493 facts (30174 with a value), 67045 rules | from scratch: DD exact | events: 40/40 exact (rules removed 11, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s1_planted C2 random: 167 routers, 35260 facts (27762 with a value), 62422 rules | from scratch: DD exact | events: 40/40 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s1_planted C2 targeted: 167 routers, 35260 facts (27762 with a value), 62422 rules | from scratch: DD exact | events: 40/40 exact (rules removed 19, added 21) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s2_random C2 random: 167 routers, 36369 facts (29834 with a value), 65587 rules | from scratch: DD exact | events: 40/40 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s2_random C2 targeted: 167 routers, 36369 facts (29834 with a value), 65587 rules | from scratch: DD exact | events: 40/40 exact (rules removed 1363, added 1363) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s3_policy C2 random: 167 routers, 36788 facts (29900 with a value), 66080 rules | from scratch: DD exact | events: 40/40 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s3_policy C2 targeted: 167 routers, 36788 facts (29900 with a value), 66080 rules | from scratch: DD exact | events: 40/40 exact (rules removed 36, added 34) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s4_planted C2 random: 167 routers, 29586 facts (24510 with a value), 53534 rules | from scratch: DD exact | events: 40/40 exact (rules removed 0, added 0) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent_a128_s4_planted C2 targeted: 167 routers, 29586 facts (24510 with a value), 53534 rules | from scratch: DD exact | events: 40/40 exact (rules removed 10, added 11) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+# BL7: Differential Dataflow vs. our incremental solver
+
+differential-dataflow 0.26.1, timely 0.32.0, one worker thread. Times in milliseconds. Written by `bl-ddflow bench`; per-event rows in `events.csv`, per-run rows in `runs.csv`. Generated networks: each run repeated 3 time(s) with the same events; every time is the minimum over the repeats.
+
+## Correctness
+
+| set | walk | runs | events | events with removals | fact values compared | runs exact (DD) | events exact (DD) | differing facts | stand-alone solver and Knuth agree |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| golden | random | 354 | 4248 | 693 | 379717 | 354 | 4248 | 0 | yes |
+| golden | targeted | 354 | 4248 | 1366 | 379717 | 354 | 4248 | 0 | yes |
+| gen | random | 30 | 1200 | 95 | 10236716 | 30 | 1200 | 0 | yes |
+| gen | targeted | 30 | 1200 | 652 | 10236716 | 30 | 1200 | 0 | yes |
+
+Every comparison is over every fact id (a fact without a value must be absent from the DD output).
+
+## Update time per event (generated networks, level C2)
+
+Medians over all events of all seeds of a size (p90 in brackets). *random*: a random walk of link changes; *targeted*: every failure and cost change is the one of 40 random candidates that changes the most values (restorations follow). *DD* and *ours* get the same input: the rule-set difference. *engine solvers* is `Stats.seconds - Stats.seconds_network` (our sum and max solvers inside `apply_permanent`); *engine total* is `Stats.seconds` (routing, reach re-checks, rule refresh, both solvers). *Knuth* is a from-scratch recomputation of the new rule set.
+
+| walk | routers | access | nets | events | events with removals / any rule change | rules | +/- rules per event (median / max) | values changed (median / max) | DD update | ours (sum solver) | DD / ours | engine solvers | engine total | Knuth from scratch |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| random | 11 | 4 | 5 | 200 | 28 / 46 | 434 | 0 / 13 | 0 / 12 | 0.0622 (0.5993) | 0.0001 (0.0026) | 685x | 0.0002 (0.0047) | 0.0540 (0.1471) | 0.0317 |
+| random | 17 | 8 | 5 | 200 | 29 / 48 | 806 | 0 / 41 | 0 / 43 | 0.0627 (0.5740) | 0.0001 (0.0029) | 627x | 0.0002 (0.0050) | 0.0833 (0.2753) | 0.0493 |
+| random | 27 | 16 | 5 | 200 | 18 / 28 | 1977 | 0 / 16 | 0 / 71 | 0.0651 (0.5107) | 0.0001 (0.0022) | 608x | 0.0002 (0.0037) | 0.1661 (0.4016) | 0.1112 |
+| random | 47 | 32 | 5 | 200 | 14 / 19 | 5182 | 0 / 8 | 0 / 11 | 0.0756 (0.2093) | 0.0001 (0.0007) | 630x | 0.0002 (0.0017) | 0.2839 (1.0838) | 0.2896 |
+| random | 87 | 64 | 5 | 200 | 6 / 12 | 18317 | 0 / 3 | 0 / 6 | 0.1296 (0.1695) | 0.0003 (0.0011) | 469x | 0.0004 (0.0024) | 0.8811 (2.8708) | 1.1126 |
+| random | 167 | 128 | 5 | 200 | 0 / 0 | 65587 | 0 / 0 | 0 / 0 | 0.1443 (0.1598) | 0.0005 (0.0008) | 287x | 0.0006 (0.0008) | 2.8761 (7.1693) | 4.4005 |
+| targeted | 11 | 4 | 5 | 200 | 138 / 178 | 434 | 7 / 50 | 8 / 66 | 1.1390 (1.8895) | 0.0055 (0.0164) | 194x | 0.0085 (0.0324) | 0.1335 (0.2213) | 0.0410 |
+| targeted | 17 | 8 | 5 | 200 | 130 / 177 | 806 | 5 / 78 | 6 / 100 | 0.9135 (2.4092) | 0.0047 (0.0484) | 189x | 0.0078 (0.0938) | 0.2485 (0.3878) | 0.0629 |
+| targeted | 27 | 16 | 5 | 200 | 113 / 167 | 1977 | 3 / 123 | 6 / 179 | 0.9237 (4.2993) | 0.0051 (0.1159) | 178x | 0.0090 (0.2371) | 0.4639 (0.7889) | 0.1477 |
+| targeted | 47 | 32 | 5 | 200 | 108 / 161 | 5182 | 2 / 170 | 3 / 287 | 0.7395 (3.0473) | 0.0045 (0.0758) | 161x | 0.0072 (0.1626) | 0.6769 (1.3061) | 0.3199 |
+| targeted | 87 | 64 | 5 | 200 | 105 / 161 | 18317 | 2 / 357 | 3 / 364 | 0.7230 (2.7949) | 0.0069 (0.0745) | 106x | 0.0107 (0.1685) | 1.6522 (4.8555) | 1.1535 |
+| targeted | 167 | 128 | 5 | 200 | 58 / 92 | 65587 | 0 / 671 | 0 / 679 | 0.1766 (2.0902) | 0.0048 (0.1562) | 73x | 0.0095 (0.4138) | 5.2487 (28.17) | 4.5565 |
+
+## From scratch (generated networks, level C2; medians over all runs of a size)
+
+| routers | facts | rules | engine build (routing + reach + rules + both solvers) | ours: incremental solver, all rules | ours: Knuth batch | DD: load all rules to fixpoint | DD / Knuth |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 | 301 | 434 | 2.4541 | 0.1222 | 0.0328 | 2.3941 | 73x |
+| 17 | 539 | 806 | 3.8795 | 0.2396 | 0.0702 | 3.0194 | 43x |
+| 27 | 1233 | 1977 | 11.95 | 0.4778 | 0.1255 | 5.1709 | 41x |
+| 47 | 2963 | 5182 | 31.90 | 1.5510 | 0.3373 | 9.1515 | 27x |
+| 87 | 10536 | 18317 | 138.92 | 6.3150 | 1.1352 | 24.49 | 22x |
+| 167 | 36369 | 65587 | 609.85 | 36.54 | 4.3895 | 108.80 | 25x |
+
+## Events that change at least one rule (generated networks, C2, both walks pooled)
+
+Events with no rule change cost DD an empty epoch and our solver an empty commit; a deployment would skip both, so this table is the like-for-like one. *network + DD* is `engine_network_s + dd_s`: the engine with DD in place of our solvers (sum values only; the max values would come on top).
+
+| routers | events | with removals | +/- rules (median / max) | values changed (median / max) | DD update | ours (sum solver) | DD / ours | engine solvers | engine total | network + DD |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 | 224 | 166 | 6 / 50 | 7 / 66 | 1.0942 (1.8895) | 0.0053 (0.0161) | 191x | 0.0084 | 0.1363 | 1.2001 |
+| 17 | 225 | 159 | 5 / 78 | 6 / 100 | 0.8965 (2.4070) | 0.0045 (0.0470) | 186x | 0.0078 | 0.2490 | 1.1162 |
+| 27 | 195 | 131 | 3 / 123 | 6 / 179 | 0.9710 (4.3019) | 0.0054 (0.1655) | 169x | 0.0095 | 0.4725 | 1.3827 |
+| 47 | 180 | 122 | 2 / 170 | 5 / 287 | 0.9481 (3.2462) | 0.0067 (0.0909) | 120x | 0.0109 | 0.7476 | 2.1399 |
+| 87 | 173 | 111 | 2 / 357 | 4 / 364 | 0.8024 (3.0186) | 0.0079 (0.0808) | 100x | 0.0126 | 1.9332 | 3.5986 |
+| 167 | 92 | 58 | 2 / 671 | 3 / 679 | 0.8562 (2.5224) | 0.0116 (0.2812) | 64x | 0.0188 | 16.32 | 19.17 |
+
+## Update time by number of values changed (all generated events that change a rule)
+
+| values changed | events | +/- rules (median) | DD update (median) | ours (median) | DD / ours (median) | Knuth from scratch (median) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1-3 | 332 | 1 | 0.6070 | 0.0037 | 171x | 0.3066 |
+| 4-30 | 604 | 4 | 1.0408 | 0.0068 | 151x | 0.1335 |
+| 31-300 | 147 | 31 | 2.5064 | 0.0528 | 44x | 0.0774 |
+| > 300 | 6 | 670 | 14.61 | 1.1238 | 13x | 4.5752 |
+
+## Rule removals vs insertions (all generated events that change a rule)
+
+| events | n | values changed (median) | DD update (median) | ours (median) | DD / ours (median) |
+|---|---:|---:|---:|---:|---:|
+| with removals | 747 | 6 | 1.0325 | 0.0071 | 135x |
+| removals only | 336 | 4 | 0.7677 | 0.0057 | 134x |
+| insertions only | 342 | 4 | 0.7316 | 0.0047 | 152x |
+
+## By event kind (167 routers, events that change a rule, both walks)
+
+| kind | events | rules removed (median) | rules added (median) | values changed (median) | DD update | ours (sum solver) | engine total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| fail | 30 | 1 | 1 | 4 | 0.9224 | 0.0125 | 12.88 |
+| restore | 24 | 1 | 1 | 4 | 1.0136 | 0.0130 | 15.30 |
+| cost | 28 | 1 | 1 | 3 | 0.7618 | 0.0112 | 20.19 |
+| cost_restore | 10 | 1 | 1 | 4 | 1.0159 | 0.0140 | 19.23 |
+
+real	4m1.728s
+user	0m0.015s
+sys	0m0.015s
