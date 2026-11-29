@@ -1,0 +1,71 @@
+/* MulVAL input exported by bl-mulval at level C0 from: random-3 */
+attackerLocated('h0_0').
+attackGoal(execCode('h1_0', _)).
+attackGoal(execCode('h2_0', _)).
+attackGoal(execCode('h2_1', _)).
+attackGoal(execCode('h3_0', _)).
+attackGoal(execCode('h3_1', _)).
+attackGoal(execCode('h4_0', _)).
+attackGoal(execCode('h4_1', _)).
+networkServiceInfo('h1_0', 'http', tcp, 80, root).
+networkServiceInfo('h2_0', 'ssh', tcp, 22, root).
+networkServiceInfo('h2_1', 'ssh', tcp, 22, root).
+networkServiceInfo('h3_1', 'http', tcp, 80, root).
+networkServiceInfo('h4_0', 'ssh', tcp, 22, root).
+networkServiceInfo('h4_0', 'login', tcp, 23, root).
+networkServiceInfo('h4_1', 'login', tcp, 23, root).
+networkServiceInfo('h4_1', 'ssh', tcp, 22, root).
+vulExists('h3_1', 'V31http', 'http').
+vulExists('h4_0', 'V40login', 'login').
+vulExists('h4_1', 'V41login', 'login').
+vulProperty('V31http', remoteExploit, privEscalation).
+vulProperty('V40login', remoteExploit, privEscalation).
+vulProperty('V41login', remoteExploit, privEscalation).
+hacl('h0_0', 'h1_0', tcp, 80).
+hacl('h0_0', 'h2_0', tcp, 22).
+hacl('h0_0', 'h2_1', tcp, 22).
+hacl('h0_0', 'h3_1', tcp, 80).
+hacl('h0_0', 'h4_0', tcp, 22).
+hacl('h0_0', 'h4_0', tcp, 23).
+hacl('h0_0', 'h4_1', tcp, 23).
+hacl('h0_0', 'h4_1', tcp, 22).
+hacl('h1_0', 'h3_1', tcp, 80).
+hacl('h1_0', 'h4_0', tcp, 22).
+hacl('h1_0', 'h4_0', tcp, 23).
+hacl('h1_0', 'h4_1', tcp, 23).
+hacl('h1_0', 'h4_1', tcp, 22).
+hacl('h2_0', 'h2_1', tcp, 22).
+hacl('h2_0', 'h3_1', tcp, 80).
+hacl('h2_0', 'h4_0', tcp, 22).
+hacl('h2_0', 'h4_0', tcp, 23).
+hacl('h2_0', 'h4_1', tcp, 23).
+hacl('h2_0', 'h4_1', tcp, 22).
+hacl('h2_1', 'h2_0', tcp, 22).
+hacl('h2_1', 'h3_1', tcp, 80).
+hacl('h2_1', 'h4_0', tcp, 22).
+hacl('h2_1', 'h4_0', tcp, 23).
+hacl('h2_1', 'h4_1', tcp, 23).
+hacl('h2_1', 'h4_1', tcp, 22).
+hacl('h3_0', 'h1_0', tcp, 80).
+hacl('h3_0', 'h2_0', tcp, 22).
+hacl('h3_0', 'h2_1', tcp, 22).
+hacl('h3_0', 'h3_1', tcp, 80).
+hacl('h3_0', 'h4_0', tcp, 22).
+hacl('h3_0', 'h4_0', tcp, 23).
+hacl('h3_0', 'h4_1', tcp, 23).
+hacl('h3_0', 'h4_1', tcp, 22).
+hacl('h3_1', 'h1_0', tcp, 80).
+hacl('h3_1', 'h2_0', tcp, 22).
+hacl('h3_1', 'h2_1', tcp, 22).
+hacl('h3_1', 'h4_0', tcp, 22).
+hacl('h3_1', 'h4_0', tcp, 23).
+hacl('h3_1', 'h4_1', tcp, 23).
+hacl('h3_1', 'h4_1', tcp, 22).
+hacl('h4_0', 'h1_0', tcp, 80).
+hacl('h4_0', 'h2_0', tcp, 22).
+hacl('h4_0', 'h2_1', tcp, 22).
+hacl('h4_0', 'h3_1', tcp, 80).
+hacl('h4_1', 'h1_0', tcp, 80).
+hacl('h4_1', 'h2_0', tcp, 22).
+hacl('h4_1', 'h2_1', tcp, 22).
+hacl('h4_1', 'h3_1', tcp, 80).
