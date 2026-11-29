@@ -1,0 +1,45 @@
+{
+  "machine": {
+    "date_utc": "2026-11-29T06:10:09Z",
+    "os": "windows",
+    "arch": "x86_64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threads": 12,
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "build": "release",
+    "single_threaded": true
+  },
+  "params": {
+    "seeds": 10,
+    "size": 8,
+    "acl_mode": "planted",
+    "n_sessions": 8,
+    "sniff_p": [
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "lie_p": [
+      0.5,
+      0.95
+    ],
+    "login_p": [
+      0.5,
+      0.95
+    ],
+    "weak_frac": [
+      0.1,
+      0.25,
+      0.4
+    ],
+    "cleartext_frac": [
+      0.5,
+      1.0
+    ],
+    "vuln_frac": [
+      0.1,
+      0.4
+    ]
+  }
+}
