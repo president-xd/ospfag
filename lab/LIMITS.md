@@ -2,7 +2,9 @@
 
 ## What is and is not checked
 
-Checked against real routers (FRRouting 10.4.1, Linux 6.18 netfilter in the Docker Desktop VM):
+Checked against real routers of two independent OSPF implementations, FRRouting 10.4.1 and BIRD
+2.0.12, each alone and both alternating in one network (`--router-impl frr|bird|mixed`), with
+Linux 6.18 netfilter in the Docker Desktop VM:
 
 * OSPF routes: next hops of every subnet prefix on every other router, and under a prefix lie the
   next hops of both advertised halves on every router except the liar;
@@ -12,7 +14,9 @@ Checked against real routers (FRRouting 10.4.1, Linux 6.18 netfilter in the Dock
 * on-path routers of every session (routers that saw the forward packets of answered connections);
 * deny rules, `INFRA`, `*` against named services, management INPUT rules, stateful routers
   (conntrack), and the prefix lie (hijack answers and the hijacked session's on-path routers);
-* the events `cost`, `fail`, `withdraw` and `prefix`, applied at runtime after convergence.
+* the events `cost`, `fail`, `withdraw` and `prefix`, applied at runtime after convergence, and
+  sequences of them with `retreat` (undo the last event), such as lie then stop lying
+  (`"prefix R1 dc; retreat"`), each phase compared with its own prediction.
 
 Not checked:
 
@@ -20,8 +24,6 @@ Not checked:
   service port; services, vulnerabilities, router weaknesses, credentials, exploit probabilities
   and the attack-graph values (C0 to C4) are not emulated. The lab checks the network layer the
   attack graph is built on, not the graph itself.
-* **Lie then retreat** (C4's sigma0'): only one stage at a time is built; a retreat is a separate
-  scenario (the baseline).
 * **One prefix lie at a time** (the predictor accepts only one), TCP only, IPv4 only, area 0 only,
   default OSPF timers; convergence times are measured but there is nothing to compare them with.
 * **Must-reach is a sample.** 16 source ports x 3 tries per check. With the 5-tuple ECMP hash
@@ -51,6 +53,18 @@ Not checked:
   which hashes the packet itself; a self-check reads both sysctls back.
 * **Two labs at once.** A second run's build tears down the first run's lab. `run` and `teardown`
   now hold an exclusive lock (`%TEMP%\ospfag-lab.lock`).
+* **A stale Docker endpoint.** Once in the second set of runs (BIRD pilot, between two runs of
+  `prefix A7 dc2`), `docker network rm` failed with "has active endpoints" for a router container
+  that no longer existed; neither `network disconnect -f` nor a dummy container of the same name
+  cleared it, and only a restart of the Docker engine did. The run set stopped there (no result was
+  affected; the scenario was rerun from scratch). Teardown now retries the removal up to six times,
+  force-disconnecting the named endpoints in between, and reports the networks it could not remove.
+* **BIRD looked converged too early.** BIRD reports stable, unchanging routing tables for a few
+  seconds after its adjacencies come up and before it installs its routes, so the old "tables
+  stable for three polls" test passed with empty tables. Convergence now also requires, from the
+  observed Full adjacencies alone (not from the model), a kernel route on every router to every
+  subnet reachable over them (and to both halves of a prefix lie). This is independent of the
+  router implementation and of the predictions.
 
 ## Pilot size and memory
 
