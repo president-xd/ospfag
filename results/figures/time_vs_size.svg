@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440">
+<rect x="0.0" y="0.0" width="640.0" height="440.0" rx="0" fill="#ffffff" fill-opacity="1"></rect>
+<text x="8.0" y="16.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1b" text-anchor="start" font-weight="bold">Time per scenario</text>
+<line x1="62.0" y1="346.0" x2="626.0" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="349.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">1e-5</text>
+<line x1="62.0" y1="293.3" x2="626.0" y2="293.3" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="296.8" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">1e-4</text>
+<line x1="62.0" y1="240.7" x2="626.0" y2="240.7" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="244.2" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">0.001</text>
+<line x1="62.0" y1="188.0" x2="626.0" y2="188.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="191.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">0.01</text>
+<line x1="62.0" y1="135.3" x2="626.0" y2="135.3" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="138.8" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">0.1</text>
+<line x1="62.0" y1="82.7" x2="626.0" y2="82.7" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="86.2" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">1</text>
+<line x1="62.0" y1="30.0" x2="626.0" y2="30.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="33.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">10</text>
+<line x1="62.0" y1="30.0" x2="62.0" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="62.0" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">10</text>
+<line x1="196.5" y1="30.0" x2="196.5" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="196.5" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">30</text>
+<line x1="344.0" y1="30.0" x2="344.0" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="344.0" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">100</text>
+<line x1="478.5" y1="30.0" x2="478.5" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="478.5" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">300</text>
+<line x1="626.0" y1="30.0" x2="626.0" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="626.0" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">1000</text>
+<line x1="62.0" y1="346.0" x2="626.0" y2="346.0" stroke="#c9c8c1" stroke-width="1"/>
+<line x1="62.0" y1="30.0" x2="62.0" y2="346.0" stroke="#c9c8c1" stroke-width="1"/>
+<text x="344.0" y="380.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle">routers (log scale)</text>
+<text x="14.0" y="188.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle" transform="rotate(-90 14.0 188.0)">seconds (median, log scale)</text>
+<polyline points="73.7,235.2 127.0,217.9 183.6,198.4 251.5,172.6 326.9,139.0 406.8,104.3 489.1,64.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="235.2" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 11 routers, 0.0013 s</title></circle>
+<circle cx="127.0" cy="217.9" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 17 routers, 0.0027 s</title></circle>
+<circle cx="183.6" cy="198.4" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 27 routers, 0.0064 s</title></circle>
+<circle cx="251.5" cy="172.6" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 47 routers, 0.0196 s</title></circle>
+<circle cx="326.9" cy="139.0" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 87 routers, 0.0850 s</title></circle>
+<circle cx="406.8" cy="104.3" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 167 routers, 0.3879 s</title></circle>
+<circle cx="489.1" cy="64.2" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 327 routers, 2.2437 s</title></circle>
+<polyline points="73.7,303.0 127.0,290.2 183.6,287.2 251.5,270.8 326.9,247.7 406.8,218.2 489.1,188.2" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="303.0" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 11 routers, 0.0001 s</title></circle>
+<circle cx="127.0" cy="290.2" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 17 routers, 0.0001 s</title></circle>
+<circle cx="183.6" cy="287.2" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 27 routers, 0.0001 s</title></circle>
+<circle cx="251.5" cy="270.8" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 47 routers, 0.0003 s</title></circle>
+<circle cx="326.9" cy="247.7" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 87 routers, 0.0007 s</title></circle>
+<circle cx="406.8" cy="218.2" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 167 routers, 0.0027 s</title></circle>
+<circle cx="489.1" cy="188.2" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 327 routers, 0.0099 s</title></circle>
+<polyline points="73.7,298.2 127.0,289.0 183.6,280.6 251.5,264.2 326.9,244.4 406.8,215.0 489.1,182.8" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="298.2" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 11 routers, 0.0001 s</title></circle>
+<circle cx="127.0" cy="289.0" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 17 routers, 0.0001 s</title></circle>
+<circle cx="183.6" cy="280.6" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 27 routers, 0.0002 s</title></circle>
+<circle cx="251.5" cy="264.2" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 47 routers, 0.0004 s</title></circle>
+<circle cx="326.9" cy="244.4" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 87 routers, 0.0009 s</title></circle>
+<circle cx="406.8" cy="215.0" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 167 routers, 0.0031 s</title></circle>
+<circle cx="489.1" cy="182.8" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 327 routers, 0.0126 s</title></circle>
+<polyline points="73.7,296.4 127.0,291.5 183.6,279.8 251.5,259.3 326.9,232.6 406.8,200.3 489.1,167.6" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="296.4" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 11 routers, 0.0001 s</title></circle>
+<circle cx="127.0" cy="291.5" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 17 routers, 0.0001 s</title></circle>
+<circle cx="183.6" cy="279.8" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 27 routers, 0.0002 s</title></circle>
+<circle cx="251.5" cy="259.3" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 47 routers, 0.0004 s</title></circle>
+<circle cx="326.9" cy="232.6" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 87 routers, 0.0014 s</title></circle>
+<circle cx="406.8" cy="200.3" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 167 routers, 0.0058 s</title></circle>
+<circle cx="489.1" cy="167.6" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 327 routers, 0.0244 s</title></circle>
+<line x1="70.0" y1="408.5" x2="84.0" y2="408.5" stroke="#2a78d6" stroke-width="2"/>
+<text x="87.0" y="412.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">full build (BL1)</text>
+<line x1="199.0" y1="408.5" x2="213.0" y2="408.5" stroke="#eb6834" stroke-width="2"/>
+<text x="216.0" y="412.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">what-if: link failure</text>
+<line x1="358.0" y1="408.5" x2="372.0" y2="408.5" stroke="#1baf7a" stroke-width="2"/>
+<text x="375.0" y="412.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">what-if: own-link lie</text>
+<line x1="70.0" y1="426.5" x2="84.0" y2="426.5" stroke="#eda100" stroke-width="2"/>
+<text x="87.0" y="430.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">what-if: prefix lie + retreat</text>
+</svg>
