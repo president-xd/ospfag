@@ -2,7 +2,8 @@
 //! full recomputation (baseline BL1), what-if throughput, and where full recomputation wins.
 //!
 //! For every instance (size x seed) and every sampled event (single link failures, own-link
-//! routing lies, and prefix lies with retreat):
+//! routing lies, prefix lies with retreat, and random configuration changes: a vulnerability, deny
+//! rule, management source or weakness):
 //!   * incremental: apply the event, read every goal, undo it (what-if), timed;
 //!   * BL1 time: build a fresh analyzer on the changed network (routing, reach, ground rules and
 //!     the full solve; for a prefix lie, with the lie active);
@@ -13,7 +14,8 @@
 use crate::util::{list, median, num, arg, results, write_csv, write_meta, Row};
 use ospfag::engine::{retreat_full_values, staged_full_prefix, staged_full_values, Action, Analyzer, Fact};
 use ospfag::generate::{enterprise, Opts, Rng};
-use ospfag::model::{from_value, Change, Network, INF};
+use ospfag::model::{from_value, Change, ConfigChange, Network, INF};
+use ospfag::testgen::random_config;
 use serde_json::json;
 use std::time::Instant;
 
@@ -21,6 +23,7 @@ enum Ev {
     Fail(String, Vec<Change>),
     Lie(usize, String, Vec<Change>),
     Prefix(usize, String, u32),
+    Config(String, ConfigChange),
 }
 
 impl Ev {
@@ -29,11 +32,12 @@ impl Ev {
             Ev::Fail(..) => 0,
             Ev::Lie(..) => 1,
             Ev::Prefix(..) => 2,
+            Ev::Config(..) => 3,
         }
     }
 }
 
-const KINDS: [&str; 3] = ["fail", "lie", "prefix"];
+pub const KINDS: [&str; 4] = ["fail", "lie", "prefix", "config"];
 
 pub fn run(args: &[String]) -> Result<(), String> {
     let sizes: Vec<usize> = list(args, "--sizes", vec![4, 8, 16, 32, 64, 128, 256])?;
@@ -104,6 +108,10 @@ pub fn measure(net: &Network, rng_seed: u64, n_events: usize, n_full: usize) -> 
     events.extend(rng.sample(&fails, n_events.min(fails.len())).into_iter().map(|(n, c)| Ev::Fail(n, c)));
     events.extend(rng.sample(&lies, n_events.min(lies.len())).into_iter().map(|(r, n, c)| Ev::Lie(r, n, c)));
     events.extend(rng.sample(&prefixes, n_events.min(prefixes.len())).into_iter().map(|(r, n, s)| Ev::Prefix(r, n, s)));
+    for _ in 0..n_events {
+        let c = random_config(&mut rng, &a.net);
+        events.push(Ev::Config(format!("{c:?}"), c));
+    }
     let mut ir = Row::new();
     ir.set("routers", net.routers.len()).set("links", net.links.len());
     ir.set("subnets", net.subnets.len()).set("hosts", net.hosts.len()).set("rules", a.rule_count());
@@ -112,16 +120,22 @@ pub fn measure(net: &Network, rng_seed: u64, n_events: usize, n_full: usize) -> 
         ir.set(&format!("events_{name}"), events.iter().filter(|e| e.kind() == k).count());
     }
     let mut rows = Vec::new();
-    let mut left = [n_full; 3];
+    let mut left = [n_full; 4];
+    let mut prof_events = [0.0f64; 7];
     for ev in &events {
         let k = ev.kind();
+        let p0 = a.prof;
         let t0 = Instant::now();
         let (stats, name) = match ev {
             Ev::Fail(n, ch) => (a.whatif_links(ch, false, false).stats, n),
             Ev::Lie(r, n, ch) => (a.whatif_lie(*r, n, ch, false, false).unwrap().stats, n),
             Ev::Prefix(r, n, s) => (a.run_scenario(*r, n, Action::Prefix(*s), true, false, false).unwrap().stats, n),
+            Ev::Config(n, c) => (a.whatif_config(c, false, false).expect("configuration what-if").stats, n),
         };
         let whatif_s = t0.elapsed().as_secs_f64();
+        for (x, (now, before)) in prof_events.iter_mut().zip(a.prof.iter().zip(p0.iter())) {
+            *x += now - before;
+        }
         let mut row = Row::new();
         row.set("kind", KINDS[k]).set("event", name);
         row.set("whatif_s", whatif_s).set("apply_s", stats.seconds).set("network_s", stats.seconds_network);
@@ -136,6 +150,10 @@ pub fn measure(net: &Network, rng_seed: u64, n_events: usize, n_full: usize) -> 
             row.set("full_s", full_s).set("exact", exact);
         }
         rows.push(row);
+    }
+    // where the what-if time went, over all events of this instance (Analyzer::prof, exactness checks excluded)
+    for (k, name) in ["routing", "index", "groups", "rules", "solver", "goals", "undo"].iter().enumerate() {
+        ir.set(&format!("prof_{name}_s"), prof_events[k]);
     }
     (rows, ir)
 }
@@ -175,6 +193,15 @@ fn check(a: &mut Analyzer, ev: &Ev) -> (f64, bool) {
             let ok1 = s1 == staged_full_prefix(a, *r, &subnet, n).unwrap();
             let ok2 = sc.values_retreat.is_none_or(|v| v == retreat_full_values(a, &s1));
             (full_s, ok1 && ok2)
+        }
+        Ev::Config(_, c) => {
+            let w = a.whatif_config(c, true, false).expect("configuration what-if");
+            let mut n2 = a.net.clone();
+            n2.apply_config(c).expect("configuration change");
+            let t = Instant::now();
+            let b = Analyzer::new(&n2, "C2");
+            let full_s = t.elapsed().as_secs_f64();
+            (full_s, w.values.unwrap() == [b.canon_values(0), b.canon_values(1)])
         }
     }
 }
