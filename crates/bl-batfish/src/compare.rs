@@ -201,18 +201,26 @@ pub fn compare_case(case: &Case, lay: &Layout, raw: &Value, wall: f64) -> Result
             let nh = nh.cloned().unwrap_or_else(|| format!("?{nhip}"));
             bf_nh.entry((node.to_string(), pfx)).or_default().insert(nh);
         }
+        let hops_of = |x: Option<&Value>| -> Option<Vec<String>> {
+            x.and_then(|v| v.as_array()).map(|a| {
+                let mut v: Vec<String> = a.iter().filter_map(|x| x.as_str().map(String::from)).collect();
+                v.sort();
+                v
+            })
+        };
         for u in net.routers.keys() {
             for t in net.routers.keys().filter(|t| *t != u) {
-                let ours: Option<Vec<String>> = pred["routes"][u].get(t).and_then(|v| v.as_array()).map(|a| {
-                    let mut v: Vec<String> = a.iter().filter_map(|x| x.as_str().map(String::from)).collect();
-                    v.sort();
-                    v
-                });
-                let mut prefixes = vec![(format!("lo {t}"), format!("{}/32", ip(lay.loopback[t])))];
+                // the loopback is in t's home area (routes[u][t]); with several areas a subnet's
+                // route is predicted per subnet (subnet_routes), since it can be in another area
+                let mut prefixes = vec![(format!("lo {t}"), format!("{}/32", ip(lay.loopback[t])), hops_of(pred["routes"][u].get(t)))];
                 for s in net.subnets.values().filter(|s| &s.router == t) {
-                    prefixes.push((format!("subnet {}", s.id), lay.subnet_pfx[&s.id].text()));
+                    let ours = match pred.get("subnet_routes") {
+                        Some(sr) => hops_of(sr[u].get(&s.id)),
+                        None => hops_of(pred["routes"][u].get(t)),
+                    };
+                    prefixes.push((format!("subnet {}", s.id), lay.subnet_pfx[&s.id].text(), ours));
                 }
-                for (label, pfx) in prefixes {
+                for (label, pfx, ours) in prefixes {
                     let bf: Option<Vec<String>> =
                         bf_nh.get(&(lay.node[u].clone(), pfx.clone())).map(|s| s.iter().cloned().collect());
                     let show = |x: &Option<Vec<String>>| x.as_ref().map_or("none".to_string(), |v| v.join(" "));
