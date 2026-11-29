@@ -1,0 +1,25 @@
+01:04:36 === pilot_s3_a12_planted.json scenario=prefix A7 dc2 run=1 ports=16 tries=3 conntrack=Model
+01:04:40 created 57 networks (plain bridge, no NAT, no host address)
+01:04:55 started 22 routers and sidecars
+01:05:00 started 16 probe hosts
+01:05:06 FRR configured, filters installed
+01:05:07   [build] poll 1 t=0.9s routers not Full/expected: 22 stable polls: 0
+01:05:15   [build] poll 5 t=8.8s routers not Full/expected: 22 stable polls: 0
+01:05:25   [build] poll 10 t=18.8s routers not Full/expected: 1 stable polls: 0
+01:05:29   [build] poll 12 t=22.8s routers not Full/expected: 0 stable polls: 1
+01:05:33   [build] poll 14 t=26.8s routers not Full/expected: 0 stable polls: 1
+01:05:35   [build] poll 15 t=28.7s routers not Full/expected: 0 stable polls: 2
+01:05:37   [build] poll 16 t=30.8s routers not Full/expected: 0 stable polls: 3
+01:05:37 converged (build) after 30.8 s, 16 polls
+01:05:38 applied event: prefix A7 dc2
+01:05:39   [after prefix A7 dc2] poll 1 t=0.8s routers not Full/expected: 0 stable polls: 0
+01:05:41   [after prefix A7 dc2] poll 2 t=2.8s routers not Full/expected: 0 stable polls: 1
+01:05:45   [after prefix A7 dc2] poll 4 t=6.8s routers not Full/expected: 0 stable polls: 1
+01:05:47   [after prefix A7 dc2] poll 5 t=8.8s routers not Full/expected: 0 stable polls: 2
+01:05:49   [after prefix A7 dc2] poll 6 t=10.8s routers not Full/expected: 0 stable polls: 3
+01:05:49 converged (after prefix A7 dc2) after 10.8 s, 6 polls
+01:05:52 docker stats: {"router":{"count":22,"mean_mib":18.85,"max_mib":19.67,"total_mib":414.8},"sidecar":{"count":22,"mean_mib":0.32,"max_mib":0.96,"total_mib":7.0},"probe":{"count":16,"mean_mib":0.64,"max_mib":1.92,"total_mib":10.2}}
+01:08:28 probed 1296 (src, dst, port) checks x 16 source ports in 155.6 s
+01:08:40 captured 4 sessions on 22 routers in 11.6 s
+01:08:44 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 247.8 s
+01:09:10 teardown: removed 60 containers, 57 networks
