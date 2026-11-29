@@ -1,0 +1,3132 @@
+{
+  "baseline": "BL4: NetworKit dynamic shortest paths vs ospfag::routing::{compute, update}",
+  "written": "2026-11-29 03:21 UTC",
+  "bl4_exact": true,
+  "bl4_networkit_configuration": "DynAPSP: update() for arc additions and weight decreases, run() (rebuild) for arc removals and weight increases",
+  "versions": {
+    "networkit": "11.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "threads": 1,
+    "image_versions": [
+      "base_image=python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "python=3.12.16",
+      "networkit=11.3",
+      "pip=networkit==11.3",
+      "pip=numpy==2.5.5",
+      "pip=scipy==1.18.1",
+      "pip=tabulate==0.10.0"
+    ],
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H"
+  },
+  "image": {
+    "tag": "ospfag-networkit:1",
+    "id": "sha256:a1ed983b1fa56952a596752d4eec2a9376b9bd2bb9575fba044ceadfb87cba6e",
+    "base": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  },
+  "settings": {
+    "n_access": [
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "real_maps": true,
+    "real_file_suffix": "_policy_s1.json",
+    "events_per_network": 40,
+    "repeats": 3,
+    "event_seed": 4,
+    "acl_mode": "planted",
+    "timing": "minimum over the repeats, per event",
+    "classes": [
+      "DynDijkstra",
+      "DynAPSP",
+      "APSP",
+      "DynDijkstra-fresh"
+    ]
+  },
+  "support_probe": [
+    {
+      "event": "EDGE_ADDITION",
+      "class": "DynDijkstra",
+      "outcome": "accepted"
+    },
+    {
+      "event": "EDGE_ADDITION",
+      "class": "DynAPSP",
+      "outcome": "accepted"
+    },
+    {
+      "event": "EDGE_REMOVAL",
+      "class": "DynDijkstra",
+      "outcome": "accepted"
+    },
+    {
+      "event": "EDGE_REMOVAL",
+      "class": "DynAPSP",
+      "outcome": "raised RuntimeError: event type not allowed. Edge insertions and edge weight decreases only."
+    },
+    {
+      "event": "EDGE_WEIGHT_UPDATE (increase)",
+      "class": "DynDijkstra",
+      "outcome": "accepted"
+    },
+    {
+      "event": "EDGE_WEIGHT_UPDATE (increase)",
+      "class": "DynAPSP",
+      "outcome": "raised RuntimeError: event type not allowed. Edge insertions and edge weight decreases only."
+    },
+    {
+      "event": "EDGE_WEIGHT_UPDATE (decrease)",
+      "class": "DynDijkstra",
+      "outcome": "accepted"
+    },
+    {
+      "event": "EDGE_WEIGHT_UPDATE (decrease)",
+      "class": "DynAPSP",
+      "outcome": "raised RuntimeError: event type not allowed. Edge insertions and edge weight decreases only."
+    },
+    {
+      "event": "EDGE_WEIGHT_INCREMENT (positive)",
+      "class": "DynDijkstra",
+      "outcome": "accepted"
+    },
+    {
+      "event": "EDGE_WEIGHT_INCREMENT (positive)",
+      "class": "DynAPSP",
+      "outcome": "raised RuntimeError: event type not allowed. Edge insertions and edge weight decreases only."
+    },
+    {
+      "event": "EDGE_WEIGHT_INCREMENT (negative)",
+      "class": "DynDijkstra",
+      "outcome": "accepted, wrong distances"
+    },
+    {
+      "event": "EDGE_WEIGHT_INCREMENT (negative)",
+      "class": "DynAPSP",
+      "outcome": "accepted"
+    }
+  ],
+  "correctness": [
+    {
+      "set": "enterprise, 4 access",
+      "nets": 3,
+      "routers": "11",
+      "events": 120,
+      "states_compared": 123,
+      "distances_compared_per_class": 14883,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 120,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 120,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "enterprise, 8 access",
+      "nets": 3,
+      "routers": "17",
+      "events": 120,
+      "states_compared": 123,
+      "distances_compared_per_class": 35547,
+      "differences": {
+        "DynDijkstra": 211,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 1
+      },
+      "events_exact": 120,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 29,
+      "dyndijkstra_fresh_wrong_events": 1,
+      "dyndijkstra_too_small": 3,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 120,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "enterprise, 16 access",
+      "nets": 3,
+      "routers": "27",
+      "events": 120,
+      "states_compared": 123,
+      "distances_compared_per_class": 89667,
+      "differences": {
+        "DynDijkstra": 107,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 3
+      },
+      "events_exact": 120,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 14,
+      "dyndijkstra_fresh_wrong_events": 1,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 120,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "enterprise, 32 access",
+      "nets": 3,
+      "routers": "47",
+      "events": 120,
+      "states_compared": 123,
+      "distances_compared_per_class": 271707,
+      "differences": {
+        "DynDijkstra": 9,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 1
+      },
+      "events_exact": 120,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 9,
+      "dyndijkstra_fresh_wrong_events": 1,
+      "dyndijkstra_too_small": 9,
+      "dyndijkstra_fresh_too_small": 1,
+      "ours_update_equals_compute_events": 120,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "enterprise, 64 access",
+      "nets": 3,
+      "routers": "87",
+      "events": 120,
+      "states_compared": 123,
+      "distances_compared_per_class": 930987,
+      "differences": {
+        "DynDijkstra": 1809,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 6
+      },
+      "events_exact": 120,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 49,
+      "dyndijkstra_fresh_wrong_events": 4,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 120,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "enterprise, 128 access",
+      "nets": 3,
+      "routers": "167",
+      "events": 120,
+      "states_compared": 123,
+      "distances_compared_per_class": 3430347,
+      "differences": {
+        "DynDijkstra": 322,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 23
+      },
+      "events_exact": 120,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 54,
+      "dyndijkstra_fresh_wrong_events": 5,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 120,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "enterprise, 256 access",
+      "nets": 3,
+      "routers": "327",
+      "events": 120,
+      "states_compared": 123,
+      "distances_compared_per_class": 13152267,
+      "differences": {
+        "DynDijkstra": 7906,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 41
+      },
+      "events_exact": 120,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 53,
+      "dyndijkstra_fresh_wrong_events": 10,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 120,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "zoo-Abilene",
+      "nets": 1,
+      "routers": "11",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 4961,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "zoo-Aarnet",
+      "nets": 1,
+      "routers": "19",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 14801,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 200
+    },
+    {
+      "set": "zoo-AttMpls",
+      "nets": 1,
+      "routers": "25",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 25625,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "zoo-Geant2010",
+      "nets": 1,
+      "routers": "37",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 56129,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "zoo-Bellcanada",
+      "nets": 1,
+      "routers": "48",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 94464,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 352
+    },
+    {
+      "set": "zoo-Surfnet",
+      "nets": 1,
+      "routers": "50",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 102500,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 98
+    },
+    {
+      "set": "zoo-Uninett2010",
+      "nets": 1,
+      "routers": "74",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 224516,
+      "differences": {
+        "DynDijkstra": 3715,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 184
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 23,
+      "dyndijkstra_fresh_wrong_events": 4,
+      "dyndijkstra_too_small": 3715,
+      "dyndijkstra_fresh_too_small": 184,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 438
+    },
+    {
+      "set": "rf-AS3967",
+      "nets": 1,
+      "routers": "79",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 255881,
+      "differences": {
+        "DynDijkstra": 1392,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 119
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 28,
+      "dyndijkstra_fresh_wrong_events": 6,
+      "dyndijkstra_too_small": 1392,
+      "dyndijkstra_fresh_too_small": 119,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "rf-AS1755",
+      "nets": 1,
+      "routers": "87",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 310329,
+      "differences": {
+        "DynDijkstra": 699,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 43
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 30,
+      "dyndijkstra_fresh_wrong_events": 4,
+      "dyndijkstra_too_small": 698,
+      "dyndijkstra_fresh_too_small": 42,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "rf-AS1221",
+      "nets": 1,
+      "routers": "104",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 443456,
+      "differences": {
+        "DynDijkstra": 43,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 1
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 11,
+      "dyndijkstra_fresh_wrong_events": 1,
+      "dyndijkstra_too_small": 22,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 614
+    },
+    {
+      "set": "rf-AS6461",
+      "nets": 1,
+      "routers": "138",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 780804,
+      "differences": {
+        "DynDijkstra": 28,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 25
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 5,
+      "dyndijkstra_fresh_wrong_events": 4,
+      "dyndijkstra_too_small": 22,
+      "dyndijkstra_fresh_too_small": 22,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "zoo-GtsCe",
+      "nets": 1,
+      "routers": "149",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 910241,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "zoo-Colt",
+      "nets": 1,
+      "routers": "153",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 959769,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 608
+    },
+    {
+      "set": "rf-AS3257",
+      "nets": 1,
+      "routers": "161",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 1062761,
+      "differences": {
+        "DynDijkstra": 1459,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 59
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 35,
+      "dyndijkstra_fresh_wrong_events": 6,
+      "dyndijkstra_too_small": 866,
+      "dyndijkstra_fresh_too_small": 47,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "zoo-Cogentco",
+      "nets": 1,
+      "routers": "197",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 1591169,
+      "differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_too_small": 0,
+      "dyndijkstra_fresh_too_small": 0,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 1920
+    },
+    {
+      "set": "rf-AS1239",
+      "nets": 1,
+      "routers": "315",
+      "events": 40,
+      "states_compared": 41,
+      "distances_compared_per_class": 4068225,
+      "differences": {
+        "DynDijkstra": 3188,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 115
+      },
+      "events_exact": 40,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 35,
+      "dyndijkstra_fresh_wrong_events": 5,
+      "dyndijkstra_too_small": 2944,
+      "dyndijkstra_fresh_too_small": 112,
+      "ours_update_equals_compute_events": 40,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 0
+    },
+    {
+      "set": "all",
+      "nets": 37,
+      "routers": "11-327",
+      "events": 1480,
+      "states_compared": 1517,
+      "distances_compared_per_class": 28831036,
+      "differences": {
+        "DynDijkstra": 20888,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 621
+      },
+      "events_exact": 1480,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 375,
+      "dyndijkstra_fresh_wrong_events": 52,
+      "dyndijkstra_too_small": 9671,
+      "dyndijkstra_fresh_too_small": 527,
+      "ours_update_equals_compute_events": 1480,
+      "ours_update_vs_compute_distance_differences": 0,
+      "non_integral_values": 0,
+      "unreachable_pairs_compared": 4230
+    }
+  ],
+  "timing": [
+    {
+      "set": "enterprise, 4 access",
+      "nets": 3,
+      "routers": "11",
+      "arcs_median": 38.0,
+      "events": 120,
+      "changed_distances": {
+        "median": 10.0,
+        "max": 36.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.0084955,
+        "p90": 0.01344
+      },
+      "supported": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.001428,
+          "p90": 0.002944
+        },
+        "ours_update_ms": {
+          "median": 0.00925,
+          "p90": 0.0141
+        },
+        "ratio_medians": 0.1543783783783784
+      },
+      "rebuilt": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.011901499999999999,
+          "p90": 0.014478
+        },
+        "ours_update_ms": {
+          "median": 0.009149999999999998,
+          "p90": 0.015000000000000001
+        },
+        "ratio_medians": 1.3007103825136612
+      },
+      "nk_dynapsp_rebuilt_events": 60,
+      "nk_apsp_scratch_ms": {
+        "median": 0.006086,
+        "p90": 0.008046
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.006763,
+        "p90": 0.010184
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.008528,
+      "ours_update_ms": {
+        "median": 0.009149999999999998,
+        "p90": 0.0147
+      },
+      "ours_compute_ms": {
+        "median": 0.0085,
+        "p90": 0.0118
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 0.9284699453551913
+    },
+    {
+      "set": "enterprise, 8 access",
+      "nets": 3,
+      "routers": "17",
+      "arcs_median": 62.0,
+      "events": 120,
+      "changed_distances": {
+        "median": 16.0,
+        "max": 49.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.015991000000000002,
+        "p90": 0.035953
+      },
+      "supported": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.0022825,
+          "p90": 0.004157
+        },
+        "ours_update_ms": {
+          "median": 0.0172,
+          "p90": 0.0286
+        },
+        "ratio_medians": 0.132703488372093
+      },
+      "rebuilt": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.02951,
+          "p90": 0.03837
+        },
+        "ours_update_ms": {
+          "median": 0.02025,
+          "p90": 0.0331
+        },
+        "ratio_medians": 1.4572839506172839
+      },
+      "nk_dynapsp_rebuilt_events": 60,
+      "nk_apsp_scratch_ms": {
+        "median": 0.014645499999999999,
+        "p90": 0.021264
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.01219,
+        "p90": 0.019662
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.0111,
+      "ours_update_ms": {
+        "median": 0.0193,
+        "p90": 0.0307
+      },
+      "ours_compute_ms": {
+        "median": 0.0214,
+        "p90": 0.0239
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 0.8285492227979275
+    },
+    {
+      "set": "enterprise, 16 access",
+      "nets": 3,
+      "routers": "27",
+      "arcs_median": 102.0,
+      "events": 120,
+      "changed_distances": {
+        "median": 38.0,
+        "max": 190.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.0364565,
+        "p90": 0.088491
+      },
+      "supported": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.003208,
+          "p90": 0.00737
+        },
+        "ours_update_ms": {
+          "median": 0.038599999999999995,
+          "p90": 0.0626
+        },
+        "ratio_medians": 0.08310880829015545
+      },
+      "rebuilt": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.07972950000000001,
+          "p90": 0.095576
+        },
+        "ours_update_ms": {
+          "median": 0.0362,
+          "p90": 0.073
+        },
+        "ratio_medians": 2.2024723756906077
+      },
+      "nk_dynapsp_rebuilt_events": 60,
+      "nk_apsp_scratch_ms": {
+        "median": 0.0438195,
+        "p90": 0.056597
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.020054500000000003,
+        "p90": 0.036011
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.01389,
+      "ours_update_ms": {
+        "median": 0.03735,
+        "p90": 0.0711
+      },
+      "ours_compute_ms": {
+        "median": 0.04525,
+        "p90": 0.0601
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 0.9760776439089692
+    },
+    {
+      "set": "enterprise, 32 access",
+      "nets": 3,
+      "routers": "47",
+      "arcs_median": 182.0,
+      "events": 120,
+      "changed_distances": {
+        "median": 46.0,
+        "max": 205.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.1411375,
+        "p90": 0.306291
+      },
+      "supported": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.0042474999999999995,
+          "p90": 0.007206
+        },
+        "ours_update_ms": {
+          "median": 0.043,
+          "p90": 0.1877
+        },
+        "ratio_medians": 0.09877906976744186
+      },
+      "rebuilt": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.2889005,
+          "p90": 0.318828
+        },
+        "ours_update_ms": {
+          "median": 0.045149999999999996,
+          "p90": 0.1914
+        },
+        "ratio_medians": 6.398682170542636
+      },
+      "nk_dynapsp_rebuilt_events": 60,
+      "nk_apsp_scratch_ms": {
+        "median": 0.16415649999999998,
+        "p90": 0.178207
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.0315695,
+        "p90": 0.051061
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.018662,
+      "ours_update_ms": {
+        "median": 0.0436,
+        "p90": 0.19039999999999999
+      },
+      "ours_compute_ms": {
+        "median": 0.14600000000000002,
+        "p90": 0.24879999999999997
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 3.237098623853211
+    },
+    {
+      "set": "enterprise, 64 access",
+      "nets": 3,
+      "routers": "87",
+      "arcs_median": 342.0,
+      "events": 120,
+      "changed_distances": {
+        "median": 94.5,
+        "max": 711.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.511886,
+        "p90": 1.079659
+      },
+      "supported": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.0081905,
+          "p90": 0.015124
+        },
+        "ours_update_ms": {
+          "median": 0.24614999999999998,
+          "p90": 0.5708
+        },
+        "ratio_medians": 0.0332744261629088
+      },
+      "rebuilt": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 1.0440355000000001,
+          "p90": 1.089518
+        },
+        "ours_update_ms": {
+          "median": 0.2701,
+          "p90": 0.5974
+        },
+        "ratio_medians": 3.8653665309144762
+      },
+      "nk_dynapsp_rebuilt_events": 60,
+      "nk_apsp_scratch_ms": {
+        "median": 0.6506025,
+        "p90": 0.710276
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.070567,
+        "p90": 0.158243
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.033846,
+      "ours_update_ms": {
+        "median": 0.2547,
+        "p90": 0.5828
+      },
+      "ours_compute_ms": {
+        "median": 0.5838,
+        "p90": 0.6650999999999999
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 2.0097605025520218
+    },
+    {
+      "set": "enterprise, 128 access",
+      "nets": 3,
+      "routers": "167",
+      "arcs_median": 662.0,
+      "events": 120,
+      "changed_distances": {
+        "median": 166.0,
+        "max": 2682.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 1.9595255,
+        "p90": 4.241693
+      },
+      "supported": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.0164535,
+          "p90": 0.027438
+        },
+        "ours_update_ms": {
+          "median": 0.8847,
+          "p90": 2.2910999999999997
+        },
+        "ratio_medians": 0.018597829772804338
+      },
+      "rebuilt": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 4.1593990000000005,
+          "p90": 4.301029
+        },
+        "ours_update_ms": {
+          "median": 0.97715,
+          "p90": 2.3227
+        },
+        "ratio_medians": 4.256663767077726
+      },
+      "nk_dynapsp_rebuilt_events": 60,
+      "nk_apsp_scratch_ms": {
+        "median": 2.6851645,
+        "p90": 2.826651
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.15354649999999997,
+        "p90": 0.548144
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.075187,
+      "ours_update_ms": {
+        "median": 0.9397,
+        "p90": 2.3227
+      },
+      "ours_compute_ms": {
+        "median": 2.25205,
+        "p90": 2.4285
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 2.0852671065233586
+    },
+    {
+      "set": "enterprise, 256 access",
+      "nets": 3,
+      "routers": "327",
+      "arcs_median": 1302.0,
+      "events": 120,
+      "changed_distances": {
+        "median": 326.0,
+        "max": 6617.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 7.920371,
+        "p90": 17.605685
+      },
+      "supported": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 0.0339165,
+          "p90": 0.056131
+        },
+        "ours_update_ms": {
+          "median": 0.5639,
+          "p90": 9.3537
+        },
+        "ratio_medians": 0.060146302535910634
+      },
+      "rebuilt": {
+        "events": 60,
+        "nk_dynapsp_ms": {
+          "median": 16.730198,
+          "p90": 18.697495
+        },
+        "ours_update_ms": {
+          "median": 0.57755,
+          "p90": 9.447199999999999
+        },
+        "ratio_medians": 28.967531815427236
+      },
+      "nk_dynapsp_rebuilt_events": 60,
+      "nk_apsp_scratch_ms": {
+        "median": 11.808837,
+        "p90": 12.616269
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.421848,
+        "p90": 1.157494
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.21121,
+      "ours_update_ms": {
+        "median": 0.57755,
+        "p90": 9.447199999999999
+      },
+      "ours_compute_ms": {
+        "median": 8.9546,
+        "p90": 9.5009
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 13.713740801662194
+    },
+    {
+      "set": "zoo-Abilene",
+      "nets": 1,
+      "routers": "11",
+      "arcs_median": 28.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 11.5,
+        "max": 26.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.007608500000000001,
+        "p90": 0.011373
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.0014725,
+          "p90": 0.002794
+        },
+        "ours_update_ms": {
+          "median": 0.0053,
+          "p90": 0.0073
+        },
+        "ratio_medians": 0.2778301886792453
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.0101665,
+          "p90": 0.011711
+        },
+        "ours_update_ms": {
+          "median": 0.0051,
+          "p90": 0.0074
+        },
+        "ratio_medians": 1.9934313725490196
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 0.0048485,
+        "p90": 0.006275
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.0060645000000000004,
+        "p90": 0.009036
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.007507,
+      "ours_update_ms": {
+        "median": 0.0051,
+        "p90": 0.0074
+      },
+      "ours_compute_ms": {
+        "median": 0.0048,
+        "p90": 0.0051
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.4918627450980393
+    },
+    {
+      "set": "zoo-Aarnet",
+      "nets": 1,
+      "routers": "19",
+      "arcs_median": 48.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 34.0,
+        "max": 96.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.0058625,
+        "p90": 0.033439
+      },
+      "supported": {
+        "events": 19,
+        "nk_dynapsp_ms": {
+          "median": 0.002127,
+          "p90": 0.004649
+        },
+        "ours_update_ms": {
+          "median": 0.0189,
+          "p90": 0.0293
+        },
+        "ratio_medians": 0.11253968253968254
+      },
+      "rebuilt": {
+        "events": 19,
+        "nk_dynapsp_ms": {
+          "median": 0.029251,
+          "p90": 0.035889
+        },
+        "ours_update_ms": {
+          "median": 0.0202,
+          "p90": 0.0348
+        },
+        "ratio_medians": 1.4480693069306931
+      },
+      "nk_dynapsp_rebuilt_events": 19,
+      "nk_apsp_scratch_ms": {
+        "median": 0.0122695,
+        "p90": 0.015959
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.014297500000000001,
+        "p90": 0.020949
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.010513,
+      "ours_update_ms": {
+        "median": 0.0194,
+        "p90": 0.0299
+      },
+      "ours_compute_ms": {
+        "median": 0.01815,
+        "p90": 0.0205
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 0.3021907216494845
+    },
+    {
+      "set": "zoo-AttMpls",
+      "nets": 1,
+      "routers": "25",
+      "arcs_median": 112.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 27.5,
+        "max": 123.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.036378,
+        "p90": 0.080768
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.003644,
+          "p90": 0.005413
+        },
+        "ours_update_ms": {
+          "median": 0.022,
+          "p90": 0.0349
+        },
+        "ratio_medians": 0.16563636363636364
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.0760535,
+          "p90": 0.083045
+        },
+        "ours_update_ms": {
+          "median": 0.0257,
+          "p90": 0.0339
+        },
+        "ratio_medians": 2.959280155642023
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 0.0423405,
+        "p90": 0.05023
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.0210335,
+        "p90": 0.050652
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.014636,
+      "ours_update_ms": {
+        "median": 0.0223,
+        "p90": 0.0347
+      },
+      "ours_compute_ms": {
+        "median": 0.0282,
+        "p90": 0.0332
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.6313004484304934
+    },
+    {
+      "set": "zoo-Geant2010",
+      "nets": 1,
+      "routers": "37",
+      "arcs_median": 112.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 59.5,
+        "max": 348.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.0669735,
+        "p90": 0.140412
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.0037064999999999997,
+          "p90": 0.006701
+        },
+        "ours_update_ms": {
+          "median": 0.048799999999999996,
+          "p90": 0.0778
+        },
+        "ratio_medians": 0.07595286885245901
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.1367955,
+          "p90": 0.144863
+        },
+        "ours_update_ms": {
+          "median": 0.0567,
+          "p90": 0.0779
+        },
+        "ratio_medians": 2.412619047619047
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 0.09215699999999999,
+        "p90": 0.10413
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.030893,
+        "p90": 0.051438
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.015761,
+      "ours_update_ms": {
+        "median": 0.0511,
+        "p90": 0.0779
+      },
+      "ours_compute_ms": {
+        "median": 0.06295,
+        "p90": 0.0735
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.3106360078277888
+    },
+    {
+      "set": "zoo-Bellcanada",
+      "nets": 1,
+      "routers": "48",
+      "arcs_median": 128.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 88.0,
+        "max": 592.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.11458,
+        "p90": 0.259067
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.0037905,
+          "p90": 0.007914
+        },
+        "ours_update_ms": {
+          "median": 0.0644,
+          "p90": 0.089
+        },
+        "ratio_medians": 0.058858695652173915
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.25452949999999996,
+          "p90": 0.262287
+        },
+        "ours_update_ms": {
+          "median": 0.0655,
+          "p90": 0.094
+        },
+        "ratio_medians": 3.8859465648854954
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 0.09900400000000001,
+        "p90": 0.109789
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.0356495,
+        "p90": 0.050305
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.017657,
+      "ours_update_ms": {
+        "median": 0.0644,
+        "p90": 0.0929
+      },
+      "ours_compute_ms": {
+        "median": 0.0754,
+        "p90": 0.0828
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.779192546583851
+    },
+    {
+      "set": "zoo-Surfnet",
+      "nets": 1,
+      "routers": "50",
+      "arcs_median": 136.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 122.5,
+        "max": 296.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.14723,
+        "p90": 0.304172
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.0050360000000000005,
+          "p90": 0.008207
+        },
+        "ours_update_ms": {
+          "median": 0.09494999999999999,
+          "p90": 0.15919999999999998
+        },
+        "ratio_medians": 0.05303844128488679
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.296999,
+          "p90": 0.320436
+        },
+        "ours_update_ms": {
+          "median": 0.10289999999999999,
+          "p90": 0.15080000000000002
+        },
+        "ratio_medians": 2.8862876579203114
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 0.148204,
+        "p90": 0.158548
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.040863,
+        "p90": 0.069086
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.018097,
+      "ours_update_ms": {
+        "median": 0.09905,
+        "p90": 0.1538
+      },
+      "ours_compute_ms": {
+        "median": 0.1376,
+        "p90": 0.15259999999999999
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.4864209994952045
+    },
+    {
+      "set": "zoo-Uninett2010",
+      "nets": 1,
+      "routers": "74",
+      "arcs_median": 202.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 146.0,
+        "max": 1313.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.304278,
+        "p90": 0.658874
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.006588,
+          "p90": 0.011063
+        },
+        "ours_update_ms": {
+          "median": 0.2328,
+          "p90": 0.45790000000000003
+        },
+        "ratio_medians": 0.028298969072164948
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.641841,
+          "p90": 0.666253
+        },
+        "ours_update_ms": {
+          "median": 0.2491,
+          "p90": 0.42569999999999997
+        },
+        "ratio_medians": 2.5766399036531515
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 0.3093265,
+        "p90": 0.330899
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.0559335,
+        "p90": 0.115045
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.03053,
+      "ours_update_ms": {
+        "median": 0.24105,
+        "p90": 0.45790000000000003
+      },
+      "ours_compute_ms": {
+        "median": 0.35914999999999997,
+        "p90": 0.46
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.2623024268823897
+    },
+    {
+      "set": "rf-AS3967",
+      "nets": 1,
+      "routers": "79",
+      "arcs_median": 294.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 98.0,
+        "max": 1413.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.428983,
+        "p90": 0.905699
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.007964,
+          "p90": 0.015417
+        },
+        "ours_update_ms": {
+          "median": 0.2336,
+          "p90": 0.4349
+        },
+        "ratio_medians": 0.03409246575342466
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.8806959999999999,
+          "p90": 0.942794
+        },
+        "ours_update_ms": {
+          "median": 0.23845,
+          "p90": 0.4365
+        },
+        "ratio_medians": 3.6934200041937513
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 0.486871,
+        "p90": 0.523694
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.0864595,
+        "p90": 0.320256
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.028327,
+      "ours_update_ms": {
+        "median": 0.2384,
+        "p90": 0.4365
+      },
+      "ours_compute_ms": {
+        "median": 0.4174,
+        "p90": 0.4255
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.79942533557047
+    },
+    {
+      "set": "rf-AS1755",
+      "nets": 1,
+      "routers": "87",
+      "arcs_median": 322.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 114.0,
+        "max": 766.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.4886705,
+        "p90": 1.120196
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.010849000000000001,
+          "p90": 0.016877
+        },
+        "ours_update_ms": {
+          "median": 0.25885,
+          "p90": 0.4611
+        },
+        "ratio_medians": 0.04191230442341124
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 1.0903955,
+          "p90": 1.131111
+        },
+        "ours_update_ms": {
+          "median": 0.2928,
+          "p90": 0.4842
+        },
+        "ratio_medians": 3.724028346994536
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 0.616182,
+        "p90": 0.705506
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.1001765,
+        "p90": 0.226858
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.036953,
+      "ours_update_ms": {
+        "median": 0.27105,
+        "p90": 0.4842
+      },
+      "ours_compute_ms": {
+        "median": 0.50895,
+        "p90": 0.5222
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.8028795425198303
+    },
+    {
+      "set": "rf-AS1221",
+      "nets": 1,
+      "routers": "104",
+      "arcs_median": 302.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 125.0,
+        "max": 1594.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.512907,
+        "p90": 1.286154
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.007749,
+          "p90": 0.017422
+        },
+        "ours_update_ms": {
+          "median": 0.274,
+          "p90": 0.49850000000000005
+        },
+        "ratio_medians": 0.028281021897810215
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 1.255016,
+          "p90": 1.297901
+        },
+        "ours_update_ms": {
+          "median": 0.32989999999999997,
+          "p90": 0.4967
+        },
+        "ratio_medians": 3.8042315853288877
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 0.603774,
+        "p90": 0.629153
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.075997,
+        "p90": 0.146192
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.034797,
+      "ours_update_ms": {
+        "median": 0.3004,
+        "p90": 0.49850000000000005
+      },
+      "ours_compute_ms": {
+        "median": 0.46104999999999996,
+        "p90": 0.49739999999999995
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.7074134487350199
+    },
+    {
+      "set": "rf-AS6461",
+      "nets": 1,
+      "routers": "138",
+      "arcs_median": 744.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 110.0,
+        "max": 1553.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 1.410262,
+        "p90": 3.273835
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.015792,
+          "p90": 0.022865
+        },
+        "ours_update_ms": {
+          "median": 0.3059,
+          "p90": 1.1528
+        },
+        "ratio_medians": 0.05162471395881007
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 3.1651945,
+          "p90": 3.343898
+        },
+        "ours_update_ms": {
+          "median": 0.43884999999999996,
+          "p90": 1.1193
+        },
+        "ratio_medians": 7.212474649652502
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 1.8858175,
+        "p90": 2.0354
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.134311,
+        "p90": 0.461504
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.066079,
+      "ours_update_ms": {
+        "median": 0.30795,
+        "p90": 1.1528
+      },
+      "ours_compute_ms": {
+        "median": 1.5281500000000001,
+        "p90": 1.6689999999999998
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 4.579516155220003
+    },
+    {
+      "set": "zoo-GtsCe",
+      "nets": 1,
+      "routers": "149",
+      "arcs_median": 386.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 479.5,
+        "max": 8690.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 1.2538259999999999,
+        "p90": 2.679619
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.016391000000000003,
+          "p90": 0.031742
+        },
+        "ours_update_ms": {
+          "median": 0.929,
+          "p90": 1.167
+        },
+        "ratio_medians": 0.01764370290635092
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 2.5973215,
+          "p90": 2.726725
+        },
+        "ours_update_ms": {
+          "median": 0.9722999999999999,
+          "p90": 1.1574
+        },
+        "ratio_medians": 2.6713169803558574
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 1.459233,
+        "p90": 1.521811
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.170546,
+        "p90": 0.650581
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.067466,
+      "ours_update_ms": {
+        "median": 0.94205,
+        "p90": 1.167
+      },
+      "ours_compute_ms": {
+        "median": 1.1299,
+        "p90": 1.1784000000000001
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.330954832546043
+    },
+    {
+      "set": "zoo-Colt",
+      "nets": 1,
+      "routers": "153",
+      "arcs_median": 354.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 303.0,
+        "max": 2448.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 1.3896359999999999,
+        "p90": 3.027541
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.017326,
+          "p90": 0.023073
+        },
+        "ours_update_ms": {
+          "median": 0.47335000000000005,
+          "p90": 1.2322
+        },
+        "ratio_medians": 0.036602936516319844
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 2.8967644999999997,
+          "p90": 3.302917
+        },
+        "ours_update_ms": {
+          "median": 0.47395,
+          "p90": 1.2553
+        },
+        "ratio_medians": 6.111962232302985
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 1.4571025,
+        "p90": 1.586728
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.145214,
+        "p90": 0.439883
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.075437,
+      "ours_update_ms": {
+        "median": 0.47335000000000005,
+        "p90": 1.2469
+      },
+      "ours_compute_ms": {
+        "median": 1.1209500000000001,
+        "p90": 1.1517000000000002
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 2.9357473328403922
+    },
+    {
+      "set": "rf-AS3257",
+      "nets": 1,
+      "routers": "161",
+      "arcs_median": 656.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 160.0,
+        "max": 3452.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 1.7696494999999999,
+        "p90": 5.058222
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.020194999999999998,
+          "p90": 0.043297
+        },
+        "ours_update_ms": {
+          "median": 0.58185,
+          "p90": 1.6824999999999999
+        },
+        "ratio_medians": 0.03470825814213285
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 4.134139,
+          "p90": 5.497711
+        },
+        "ours_update_ms": {
+          "median": 0.8809,
+          "p90": 1.7501
+        },
+        "ratio_medians": 4.693085480758316
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 2.510083,
+        "p90": 3.537685
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.300344,
+        "p90": 1.380841
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.161202,
+      "ours_update_ms": {
+        "median": 0.73625,
+        "p90": 1.7501
+      },
+      "ours_compute_ms": {
+        "median": 1.9066,
+        "p90": 1.9358000000000002
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 2.4035986417657047
+    },
+    {
+      "set": "zoo-Cogentco",
+      "nets": 1,
+      "routers": "197",
+      "arcs_median": 486.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 426.0,
+        "max": 3424.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 2.1462235,
+        "p90": 4.681938
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.0221355,
+          "p90": 0.033481
+        },
+        "ours_update_ms": {
+          "median": 1.59845,
+          "p90": 1.8941999999999999
+        },
+        "ratio_medians": 0.013848102849635585
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 4.469307499999999,
+          "p90": 4.973349
+        },
+        "ours_update_ms": {
+          "median": 1.61065,
+          "p90": 1.9806
+        },
+        "ratio_medians": 2.774847111414646
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 2.2443685,
+        "p90": 2.415743
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.2042835,
+        "p90": 0.504159
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.095751,
+      "ours_update_ms": {
+        "median": 1.5989999999999998,
+        "p90": 1.9806
+      },
+      "ours_compute_ms": {
+        "median": 1.7914500000000002,
+        "p90": 1.8997
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 1.342228580362727
+    },
+    {
+      "set": "rf-AS1239",
+      "nets": 1,
+      "routers": "315",
+      "arcs_median": 1944.0,
+      "events": 40,
+      "changed_distances": {
+        "median": 118.0,
+        "max": 7711.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 8.368511,
+        "p90": 18.450975
+      },
+      "supported": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 0.024528,
+          "p90": 0.049912
+        },
+        "ours_update_ms": {
+          "median": 1.0219999999999998,
+          "p90": 6.0878
+        },
+        "ratio_medians": 0.024000000000000007
+      },
+      "rebuilt": {
+        "events": 20,
+        "nk_dynapsp_ms": {
+          "median": 17.918236999999998,
+          "p90": 18.810135
+        },
+        "ours_update_ms": {
+          "median": 1.357,
+          "p90": 6.0199
+        },
+        "ratio_medians": 13.204301400147383
+      },
+      "nk_dynapsp_rebuilt_events": 20,
+      "nk_apsp_scratch_ms": {
+        "median": 10.978714,
+        "p90": 11.366814
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.471967,
+        "p90": 1.107618
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.209191,
+      "ours_update_ms": {
+        "median": 1.1391999999999998,
+        "p90": 6.0878
+      },
+      "ours_compute_ms": {
+        "median": 7.977499999999999,
+        "p90": 8.6748
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 7.345954178370788
+    },
+    {
+      "set": "all",
+      "nets": 37,
+      "routers": "11-327",
+      "arcs_median": 202.0,
+      "events": 1480,
+      "changed_distances": {
+        "median": 59.0,
+        "max": 8690.0
+      },
+      "nk_dynapsp_ms": {
+        "median": 0.02427,
+        "p90": 4.112271
+      },
+      "supported": {
+        "events": 739,
+        "nk_dynapsp_ms": {
+          "median": 0.005717,
+          "p90": 0.027125
+        },
+        "ours_update_ms": {
+          "median": 0.07619999999999999,
+          "p90": 1.5785
+        },
+        "ratio_medians": 0.07502624671916011
+      },
+      "rebuilt": {
+        "events": 739,
+        "nk_dynapsp_ms": {
+          "median": 0.642992,
+          "p90": 16.250937
+        },
+        "ours_update_ms": {
+          "median": 0.0805,
+          "p90": 1.5777
+        },
+        "ratio_medians": 7.987478260869565
+      },
+      "nk_dynapsp_rebuilt_events": 739,
+      "nk_apsp_scratch_ms": {
+        "median": 0.3093265,
+        "p90": 10.757089
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.049783499999999994,
+        "p90": 0.411366
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms_median": 0.028327,
+      "ours_update_ms": {
+        "median": 0.07765,
+        "p90": 1.5488
+      },
+      "ours_compute_ms": {
+        "median": 0.35914999999999997,
+        "p90": 7.8610999999999995
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 0.3125563425627817
+    }
+  ],
+  "by_change": [
+    {
+      "change": "add",
+      "events": 259,
+      "nk_dynapsp_rebuilt_events": 0,
+      "nk_dynapsp_ms": {
+        "median": 0.008084,
+        "p90": 0.030699
+      },
+      "nk_apsp_scratch_ms": {
+        "median": 0.308391,
+        "p90": 10.719727
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.049773,
+        "p90": 0.387434
+      },
+      "ours_update_ms": {
+        "median": 0.0986,
+        "p90": 1.8431000000000002
+      },
+      "ours_compute_ms": {
+        "median": 0.372,
+        "p90": 7.917000000000001
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 0.08198782961460446,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 64,
+      "dyndijkstra_fresh_wrong_events": 1,
+      "dyndijkstra_fresh_wrong_distances": 1
+    },
+    {
+      "change": "decrease",
+      "events": 480,
+      "nk_dynapsp_rebuilt_events": 0,
+      "nk_dynapsp_ms": {
+        "median": 0.004321500000000001,
+        "p90": 0.022683
+      },
+      "nk_apsp_scratch_ms": {
+        "median": 0.29120650000000003,
+        "p90": 10.749324
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.0441565,
+        "p90": 0.367309
+      },
+      "ours_update_ms": {
+        "median": 0.06185,
+        "p90": 1.1528
+      },
+      "ours_compute_ms": {
+        "median": 0.3684,
+        "p90": 7.7636
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 0.06987065481002426,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 115,
+      "dyndijkstra_fresh_wrong_events": 7,
+      "dyndijkstra_fresh_wrong_distances": 32
+    },
+    {
+      "change": "increase",
+      "events": 480,
+      "nk_dynapsp_rebuilt_events": 480,
+      "nk_dynapsp_ms": {
+        "median": 0.645473,
+        "p90": 16.04844
+      },
+      "nk_apsp_scratch_ms": {
+        "median": 0.31884049999999997,
+        "p90": 10.689375
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.0477745,
+        "p90": 0.441386
+      },
+      "ours_update_ms": {
+        "median": 0.06285,
+        "p90": 1.2572
+      },
+      "ours_compute_ms": {
+        "median": 0.38725,
+        "p90": 7.8610999999999995
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 10.27005568814638,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 129,
+      "dyndijkstra_fresh_wrong_events": 32,
+      "dyndijkstra_fresh_wrong_distances": 499
+    },
+    {
+      "change": "none",
+      "events": 2,
+      "nk_dynapsp_rebuilt_events": 0,
+      "nk_dynapsp_ms": {
+        "median": 0.0,
+        "p90": 0.0
+      },
+      "nk_apsp_scratch_ms": {
+        "median": 0.010422,
+        "p90": 0.010986
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.000118,
+        "p90": 0.000147
+      },
+      "ours_update_ms": {
+        "median": 0.0030499999999999998,
+        "p90": 0.0031999999999999997
+      },
+      "ours_compute_ms": {
+        "median": 0.01685,
+        "p90": 0.017
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 0.0,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_events": 0,
+      "dyndijkstra_fresh_wrong_distances": 0
+    },
+    {
+      "change": "remove",
+      "events": 259,
+      "nk_dynapsp_rebuilt_events": 259,
+      "nk_dynapsp_ms": {
+        "median": 0.631947,
+        "p90": 16.402322
+      },
+      "nk_apsp_scratch_ms": {
+        "median": 0.310248,
+        "p90": 10.848114
+      },
+      "nk_dyndijkstra_update_ms": {
+        "median": 0.067205,
+        "p90": 0.481457
+      },
+      "ours_update_ms": {
+        "median": 0.1144,
+        "p90": 1.8287
+      },
+      "ours_compute_ms": {
+        "median": 0.3482,
+        "p90": 7.9101
+      },
+      "ratio_nk_dynapsp_to_ours_update_medians": 5.524012237762238,
+      "dynapsp_wrong_events": 0,
+      "dyndijkstra_wrong_events": 67,
+      "dyndijkstra_fresh_wrong_events": 12,
+      "dyndijkstra_fresh_wrong_distances": 89
+    }
+  ],
+  "networks": [
+    {
+      "name": "ent-a4-s1",
+      "family": "enterprise",
+      "seed": 1,
+      "n_access": 4,
+      "routers": 11,
+      "links": 19,
+      "arcs": 38,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.047005,
+        "DynAPSP_run": 0.037023,
+        "APSP_run": 0.011812
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.008296,
+      "ours_compute_start_ms": 0.0123,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a4-s2",
+      "family": "enterprise",
+      "seed": 2,
+      "n_access": 4,
+      "routers": 11,
+      "links": 19,
+      "arcs": 38,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.041837,
+        "DynAPSP_run": 0.034864,
+        "APSP_run": 0.012233
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.008528,
+      "ours_compute_start_ms": 0.008,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a4-s3",
+      "family": "enterprise",
+      "seed": 3,
+      "n_access": 4,
+      "routers": 11,
+      "links": 19,
+      "arcs": 38,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.046563,
+        "DynAPSP_run": 0.040173,
+        "APSP_run": 0.013152
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.009331,
+      "ours_compute_start_ms": 0.009099999999999999,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a8-s1",
+      "family": "enterprise",
+      "seed": 1,
+      "n_access": 8,
+      "routers": 17,
+      "links": 31,
+      "arcs": 62,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.071202,
+        "DynAPSP_run": 0.058257,
+        "APSP_run": 0.026936
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.012237,
+      "ours_compute_start_ms": 0.022799999999999997,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a8-s2",
+      "family": "enterprise",
+      "seed": 2,
+      "n_access": 8,
+      "routers": 17,
+      "links": 31,
+      "arcs": 62,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.070084,
+        "DynAPSP_run": 0.058161,
+        "APSP_run": 0.023685
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.010906,
+      "ours_compute_start_ms": 0.0231,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a8-s3",
+      "family": "enterprise",
+      "seed": 3,
+      "n_access": 8,
+      "routers": 17,
+      "links": 31,
+      "arcs": 62,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.076905,
+        "DynAPSP_run": 0.053446,
+        "APSP_run": 0.024339
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.0111,
+      "ours_compute_start_ms": 0.0188,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a16-s1",
+      "family": "enterprise",
+      "seed": 1,
+      "n_access": 16,
+      "routers": 27,
+      "links": 51,
+      "arcs": 102,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.124258,
+        "DynAPSP_run": 0.105278,
+        "APSP_run": 0.062452
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.012411,
+      "ours_compute_start_ms": 0.058,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a16-s2",
+      "family": "enterprise",
+      "seed": 2,
+      "n_access": 16,
+      "routers": 27,
+      "links": 51,
+      "arcs": 102,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.143317,
+        "DynAPSP_run": 0.104983,
+        "APSP_run": 0.060091
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.015046,
+      "ours_compute_start_ms": 0.031900000000000005,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a16-s3",
+      "family": "enterprise",
+      "seed": 3,
+      "n_access": 16,
+      "routers": 27,
+      "links": 51,
+      "arcs": 102,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.129003,
+        "DynAPSP_run": 0.103076,
+        "APSP_run": 0.066112
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.01389,
+      "ours_compute_start_ms": 0.0402,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a32-s1",
+      "family": "enterprise",
+      "seed": 1,
+      "n_access": 32,
+      "routers": 47,
+      "links": 91,
+      "arcs": 182,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.346471,
+        "DynAPSP_run": 0.34142,
+        "APSP_run": 0.187968
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.018558,
+      "ours_compute_start_ms": 0.2399,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a32-s2",
+      "family": "enterprise",
+      "seed": 2,
+      "n_access": 32,
+      "routers": 47,
+      "links": 91,
+      "arcs": 182,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.355465,
+        "DynAPSP_run": 0.369794,
+        "APSP_run": 0.216598
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.018662,
+      "ours_compute_start_ms": 0.2221,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a32-s3",
+      "family": "enterprise",
+      "seed": 3,
+      "n_access": 32,
+      "routers": 47,
+      "links": 91,
+      "arcs": 182,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.393184,
+        "DynAPSP_run": 0.387744,
+        "APSP_run": 0.213082
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.021627,
+      "ours_compute_start_ms": 0.1643,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a64-s1",
+      "family": "enterprise",
+      "seed": 1,
+      "n_access": 64,
+      "routers": 87,
+      "links": 171,
+      "arcs": 342,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.985321,
+        "DynAPSP_run": 1.084521,
+        "APSP_run": 0.66262
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.033846,
+      "ours_compute_start_ms": 0.5649000000000001,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a64-s2",
+      "family": "enterprise",
+      "seed": 2,
+      "n_access": 64,
+      "routers": 87,
+      "links": 171,
+      "arcs": 342,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 1.091332,
+        "DynAPSP_run": 1.242074,
+        "APSP_run": 0.691977
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.045322,
+      "ours_compute_start_ms": 0.6472,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a64-s3",
+      "family": "enterprise",
+      "seed": 3,
+      "n_access": 64,
+      "routers": 87,
+      "links": 171,
+      "arcs": 342,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 1.015523,
+        "DynAPSP_run": 1.141623,
+        "APSP_run": 0.710753
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.030869,
+      "ours_compute_start_ms": 0.6237,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a128-s1",
+      "family": "enterprise",
+      "seed": 1,
+      "n_access": 128,
+      "routers": 167,
+      "links": 331,
+      "arcs": 662,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 4.023923,
+        "DynAPSP_run": 4.074302,
+        "APSP_run": 2.707619
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.070542,
+      "ours_compute_start_ms": 2.5055,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a128-s2",
+      "family": "enterprise",
+      "seed": 2,
+      "n_access": 128,
+      "routers": 167,
+      "links": 331,
+      "arcs": 662,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 4.42761,
+        "DynAPSP_run": 4.199789,
+        "APSP_run": 2.693742
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.075993,
+      "ours_compute_start_ms": 2.2464,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a128-s3",
+      "family": "enterprise",
+      "seed": 3,
+      "n_access": 128,
+      "routers": 167,
+      "links": 331,
+      "arcs": 662,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 4.165132,
+        "DynAPSP_run": 4.148257,
+        "APSP_run": 2.789522
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.075187,
+      "ours_compute_start_ms": 2.3244,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a256-s1",
+      "family": "enterprise",
+      "seed": 1,
+      "n_access": 256,
+      "routers": 327,
+      "links": 651,
+      "arcs": 1302,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 14.477999,
+        "DynAPSP_run": 16.912096,
+        "APSP_run": 11.182562
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.233276,
+      "ours_compute_start_ms": 9.3537,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a256-s2",
+      "family": "enterprise",
+      "seed": 2,
+      "n_access": 256,
+      "routers": 327,
+      "links": 651,
+      "arcs": 1302,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 15.075287,
+        "DynAPSP_run": 19.777523,
+        "APSP_run": 13.4436
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.199888,
+      "ours_compute_start_ms": 9.5741,
+      "non_integral_values": 0
+    },
+    {
+      "name": "ent-a256-s3",
+      "family": "enterprise",
+      "seed": 3,
+      "n_access": 256,
+      "routers": 327,
+      "links": 651,
+      "arcs": 1302,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 16.386523,
+        "DynAPSP_run": 17.833732,
+        "APSP_run": 11.848425
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.21121,
+      "ours_compute_start_ms": 10.0138,
+      "non_integral_values": 0
+    },
+    {
+      "name": "rf-AS1221",
+      "family": "rocketfuel",
+      "seed": null,
+      "n_access": null,
+      "routers": 104,
+      "links": 151,
+      "arcs": 302,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 1.188631,
+        "DynAPSP_run": 1.472801,
+        "APSP_run": 0.64397
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.034797,
+      "ours_compute_start_ms": 0.467,
+      "non_integral_values": 0
+    },
+    {
+      "name": "rf-AS1239",
+      "family": "rocketfuel",
+      "seed": null,
+      "n_access": null,
+      "routers": 315,
+      "links": 972,
+      "arcs": 1944,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 16.988549,
+        "DynAPSP_run": 17.618999,
+        "APSP_run": 11.2593
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.209191,
+      "ours_compute_start_ms": 9.201,
+      "non_integral_values": 0
+    },
+    {
+      "name": "rf-AS1755",
+      "family": "rocketfuel",
+      "seed": null,
+      "n_access": null,
+      "routers": 87,
+      "links": 161,
+      "arcs": 322,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 1.245019,
+        "DynAPSP_run": 1.344125,
+        "APSP_run": 0.698286
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.036953,
+      "ours_compute_start_ms": 0.5185,
+      "non_integral_values": 0
+    },
+    {
+      "name": "rf-AS3257",
+      "family": "rocketfuel",
+      "seed": null,
+      "n_access": null,
+      "routers": 161,
+      "links": 328,
+      "arcs": 656,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 4.464365,
+        "DynAPSP_run": 4.141529,
+        "APSP_run": 2.504506
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.161202,
+      "ours_compute_start_ms": 1.9116,
+      "non_integral_values": 0
+    },
+    {
+      "name": "rf-AS3967",
+      "family": "rocketfuel",
+      "seed": null,
+      "n_access": null,
+      "routers": 79,
+      "links": 147,
+      "arcs": 294,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.928506,
+        "DynAPSP_run": 1.069644,
+        "APSP_run": 0.534126
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.028327,
+      "ours_compute_start_ms": 0.42860000000000004,
+      "non_integral_values": 0
+    },
+    {
+      "name": "rf-AS6461",
+      "family": "rocketfuel",
+      "seed": null,
+      "n_access": null,
+      "routers": 138,
+      "links": 372,
+      "arcs": 744,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 2.992315,
+        "DynAPSP_run": 3.3824,
+        "APSP_run": 1.858392
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.066079,
+      "ours_compute_start_ms": 1.9434,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-Aarnet",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 19,
+      "links": 24,
+      "arcs": 48,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.080988,
+        "DynAPSP_run": 0.060093,
+        "APSP_run": 0.025887
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.010513,
+      "ours_compute_start_ms": 0.0205,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-Abilene",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 11,
+      "links": 14,
+      "arcs": 28,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.042085,
+        "DynAPSP_run": 0.042156,
+        "APSP_run": 0.010947
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.007507,
+      "ours_compute_start_ms": 0.0049,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-AttMpls",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 25,
+      "links": 56,
+      "arcs": 112,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.131139,
+        "DynAPSP_run": 0.094245,
+        "APSP_run": 0.057663
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.014636,
+      "ours_compute_start_ms": 0.0295,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-Bellcanada",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 48,
+      "links": 64,
+      "arcs": 128,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.299588,
+        "DynAPSP_run": 0.306179,
+        "APSP_run": 0.145263
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.017657,
+      "ours_compute_start_ms": 0.0746,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-Cogentco",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 197,
+      "links": 243,
+      "arcs": 486,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 3.711309,
+        "DynAPSP_run": 4.938068,
+        "APSP_run": 2.462636
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.095751,
+      "ours_compute_start_ms": 1.848,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-Colt",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 153,
+      "links": 177,
+      "arcs": 354,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 2.407066,
+        "DynAPSP_run": 3.087197,
+        "APSP_run": 1.526699
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.075437,
+      "ours_compute_start_ms": 1.1142999999999998,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-Geant2010",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 37,
+      "links": 56,
+      "arcs": 112,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.190351,
+        "DynAPSP_run": 0.158813,
+        "APSP_run": 0.106548
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.015761,
+      "ours_compute_start_ms": 0.0625,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-GtsCe",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 149,
+      "links": 193,
+      "arcs": 386,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 2.824395,
+        "DynAPSP_run": 2.817193,
+        "APSP_run": 1.493774
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.067466,
+      "ours_compute_start_ms": 1.5711,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-Surfnet",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 50,
+      "links": 68,
+      "arcs": 136,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.348168,
+        "DynAPSP_run": 0.366816,
+        "APSP_run": 0.165816
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.018097,
+      "ours_compute_start_ms": 0.12290000000000001,
+      "non_integral_values": 0
+    },
+    {
+      "name": "zoo-Uninett2010",
+      "family": "zoo",
+      "seed": null,
+      "n_access": null,
+      "routers": 74,
+      "links": 101,
+      "arcs": 202,
+      "states_compared": 41,
+      "start_state_differences": {
+        "DynDijkstra": 0,
+        "DynAPSP": 0,
+        "APSP": 0,
+        "DynDijkstra-fresh": 0
+      },
+      "nk_init_ms": {
+        "DynDijkstra_all_sources_run": 0.568073,
+        "DynAPSP_run": 0.730095,
+        "APSP_run": 0.41521
+      },
+      "nk_dyndijkstra_empty_batch_calls_ms": 0.03053,
+      "ours_compute_start_ms": 0.4591,
+      "non_integral_values": 0
+    }
+  ]
+}
