@@ -1234,9 +1234,33 @@ pub fn teardown(quiet: bool) -> Res<()> {
         .map(String::from)
         .collect();
     if !nets.is_empty() {
-        let mut a = vec!["network", "rm"];
-        a.extend(strs(&nets));
-        docker_full(&a, None, true, Duration::from_secs(300))?;
+        // Docker Desktop sometimes keeps a removed container's endpoint on a network for a while
+        // ("has active endpoints"); disconnect such endpoints by force and try again before failing.
+        let mut left = nets.clone();
+        for attempt in 0..6 {
+            let mut a = vec!["network", "rm"];
+            a.extend(strs(&left));
+            let out = docker_full(&a, None, false, Duration::from_secs(300))?;
+            left = docker(&["network", "ls", "--format", "{{.Name}}"])?
+                .stdout
+                .split_whitespace()
+                .filter(|n| n.starts_with(PREFIX))
+                .map(String::from)
+                .collect();
+            if left.is_empty() {
+                break;
+            }
+            if attempt == 5 {
+                return Err(format!("docker network rm left {} network(s): {}", left.len(), out.stderr.trim()));
+            }
+            for n in &left {
+                for name in out.stderr.split("name:\"").skip(1).filter_map(|x| x.split('"').next()) {
+                    let _ = docker_nc(&["network", "disconnect", "-f", n, name]);
+                }
+            }
+            log(&format!("teardown: {} network(s) still in use, retrying", left.len()));
+            std::thread::sleep(Duration::from_secs(3));
+        }
     }
     if !names.is_empty() || !nets.is_empty() || !quiet {
         log(&format!("teardown: removed {} containers, {} networks", names.len(), nets.len()));
