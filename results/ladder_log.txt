@@ -1,0 +1,29 @@
+size 8 policy vuln=0.1: done (2s)
+size 8 policy vuln=0.4: done (5s)
+size 8 planted vuln=0.1: done (7s)
+size 8 planted vuln=0.4: done (9s)
+size 8 random vuln=0.1: done (11s)
+size 8 random vuln=0.4: done (13s)
+size 16 policy vuln=0.1: done (18s)
+size 16 policy vuln=0.4: done (24s)
+size 16 planted vuln=0.1: done (29s)
+size 16 planted vuln=0.4: done (35s)
+size 16 random vuln=0.1: done (40s)
+size 16 random vuln=0.4: done (49s)
+
+First level reached, per size, filter placement and vulnerability density:
+  size 8 planted  vuln=0.1: {"C0": 13, "C1": 128, "C3": 3, "C4": 3, "none": 33}; cheaper with an own-link lie: 26; cheaper again at C4: 78
+  size 8 planted  vuln=0.4: {"C0": 115, "C1": 56, "none": 9}; cheaper with an own-link lie: 8; cheaper again at C4: 48
+  size 8 policy   vuln=0.1: {"C0": 13, "C1": 128, "C3": 3, "C4": 3, "none": 33}; cheaper with an own-link lie: 14; cheaper again at C4: 70
+  size 8 policy   vuln=0.4: {"C0": 115, "C1": 56, "none": 9}; cheaper with an own-link lie: 8; cheaper again at C4: 48
+  size 8 random   vuln=0.1: {"C0": 27, "C1": 117, "C3": 1, "C4": 4, "none": 31}; cheaper with an own-link lie: 10; cheaper again at C4: 68
+  size 8 random   vuln=0.4: {"C0": 117, "C1": 50, "C3": 1, "C4": 1, "none": 11}; cheaper with an own-link lie: 4; cheaper again at C4: 38
+  size 16 planted  vuln=0.1: {"C0": 27, "C1": 110, "C3": 3, "C4": 4, "none": 36}; cheaper with an own-link lie: 15; cheaper again at C4: 89
+  size 16 planted  vuln=0.4: {"C0": 111, "C1": 47, "C3": 1, "C4": 4, "none": 17}; cheaper with an own-link lie: 9; cheaper again at C4: 67
+  size 16 policy   vuln=0.1: {"C0": 27, "C1": 110, "C3": 3, "C4": 4, "none": 36}; cheaper with an own-link lie: 16; cheaper again at C4: 87
+  size 16 policy   vuln=0.4: {"C0": 111, "C1": 47, "C3": 1, "C4": 4, "none": 17}; cheaper with an own-link lie: 9; cheaper again at C4: 66
+  size 16 random   vuln=0.1: {"C0": 34, "C1": 107, "C3": 3, "C4": 6, "none": 30}; cheaper with an own-link lie: 14; cheaper again at C4: 77
+  size 16 random   vuln=0.4: {"C0": 111, "C1": 49, "C3": 2, "C4": 3, "none": 15}; cheaper with an own-link lie: 10; cheaper again at C4: 53
+
+Plain-sum error (pay-once / sum probability): median 1.33x, max 71.03x over 1883 goals
+Bracket width (UB - LB): median 0.0000, max 1.1651; exact to 0.001 for 1425 of 1883
