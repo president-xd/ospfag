@@ -37,17 +37,36 @@ pub fn predict(net: &Network, specs: &[String]) -> Result<Value, String> {
     }
     let mut a = Analyzer::new(&net, "C0");
     let n = a.routers.len();
+    // next hops of every router towards every other router's own addresses (its home area)
+    let hops = |a: &Analyzer, u: usize, t: usize| -> Value {
+        let mut v: Vec<&str> = a.routing.nh(u, t).iter().map(|&x| a.routers[x as usize].as_str()).collect();
+        v.sort();
+        json!(v)
+    };
     let mut routes = Map::new();
     for u in 0..n {
         let mut row = Map::new();
         for t in 0..n {
-            if t != u && a.routing.d(u, t) != model::INF {
-                let mut v: Vec<&str> = a.routing.nh(u, t).iter().map(|&x| a.routers[x as usize].as_str()).collect();
-                v.sort();
-                row.insert(a.routers[t].clone(), json!(v));
+            let ht = a.routing.home(t);
+            if t != u && a.routing.d(u, ht) != model::INF {
+                row.insert(a.routers[t].clone(), hops(&a, u, ht));
             }
         }
         routes.insert(a.routers[u].clone(), Value::Object(row));
+    }
+    // with several areas a router's subnets can be in different areas: next hops per subnet
+    let mut subnet_routes = Map::new();
+    if a.routing.multi_area() {
+        for u in 0..n {
+            let mut row = Map::new();
+            for (sid, sn) in &net.subnets {
+                let t = a.routing.target(a.router_index(&sn.router), sn.area).unwrap();
+                if a.routing.owner(t) != u && a.routing.d(u, t) != model::INF {
+                    row.insert(sid.clone(), hops(&a, u, t));
+                }
+            }
+            subnet_routes.insert(a.routers[u].clone(), Value::Object(row));
+        }
     }
     let hj = hijack.as_ref().map(|(r, s)| (a.router_index(r), s.clone()));
     let router_of = |net: &Network, a: &Analyzer, s: &str| a.router_index(&net.subnets[s].router);
@@ -56,13 +75,16 @@ pub fn predict(net: &Network, specs: &[String]) -> Result<Value, String> {
         let sz = a.syms.get(&net.subnets[src].zone);
         let dz = a.syms.get(&net.subnets[s].zone);
         let sv = a.syms.get(svc);
+        let sr = router_of(net, a, src);
         a.evaluate_group_direct(Group {
             src_router: false,
-            sr: router_of(net, a, src),
+            sr,
+            st: a.routing.target(sr, net.subnets[src].area).unwrap(),
             sz,
             dst_mgmt: false,
             dst_local: true,
             dr: r,
+            dt: a.routing.home(r),
             dz,
             svc: sv,
         })
@@ -84,11 +106,11 @@ pub fn predict(net: &Network, specs: &[String]) -> Result<Value, String> {
                                    "ret": r.ret, "ok": r.ok, "must": r.must});
                 if let Some((hr, hs)) = &hj {
                     let (sr, dr) = (router_of(&net, &a, s1), router_of(&net, &a, s2));
-                    if s2 == hs && a.routing.d(sr, *hr) != model::INF {
+                    if s2 == hs && a.routing.d(sr, a.routing.home(*hr)) != model::INF {
                         let h = hijack_eval(&mut a, &net, s1, *hr, hs, svc);
                         e = json!({"src": s1, "dst": s2, "service": svc, "port": port, "fwd": false, "ret": false,
                                    "ok": false, "must": false, "hijacked_by": a.routers[*hr], "hijack_ok": h.ok});
-                    } else if s1 == hs && a.routing.d(dr, *hr) != model::INF {
+                    } else if s1 == hs && a.routing.d(dr, a.routing.home(*hr)) != model::INF {
                         e = json!({"src": s1, "dst": s2, "service": svc, "port": port, "fwd": r.fwd, "ret": false,
                                    "ok": false, "must": false, "hijacked_by": a.routers[*hr]});
                     }
@@ -105,7 +127,7 @@ pub fn predict(net: &Network, specs: &[String]) -> Result<Value, String> {
                 let r = a.predict_group(s1, Dst::Mgmt(ri), "mgmt");
                 let mut ok = r.ok;
                 if let Some((hr, hs)) = &hj {
-                    if s1 == hs && a.routing.d(ri as usize, *hr) != model::INF {
+                    if s1 == hs && a.routing.d(ri as usize, a.routing.home(*hr)) != model::INF {
                         ok = false;
                     }
                 }
@@ -125,20 +147,24 @@ pub fn predict(net: &Network, specs: &[String]) -> Result<Value, String> {
         let mut e = json!({"index": i, "client": s.client, "server": s.server, "service": s.service,
                            "port": port, "ok": r.ok, "onpath": on});
         if let Some((hr, hs)) = &hj {
-            if ssn == *hs && a.routing.d(router_of(&net, &a, &csn), *hr) != model::INF {
+            if ssn == *hs && a.routing.d(router_of(&net, &a, &csn), a.routing.home(*hr)) != model::INF {
                 let h = hijack_eval(&mut a, &net, &csn, *hr, hs, &s.service);
                 let mut hon: Vec<&str> = h.onpath.iter().map(|&x| a.routers[x].as_str()).collect();
                 hon.sort();
                 e = json!({"index": i, "client": s.client, "server": s.server, "service": s.service, "port": port,
                            "ok": false, "onpath": [], "hijacked_by": a.routers[*hr], "hijack_ok": h.ok,
                            "hijack_onpath": hon});
-            } else if csn == *hs && a.routing.d(router_of(&net, &a, &ssn), *hr) != model::INF {
+            } else if csn == *hs && a.routing.d(router_of(&net, &a, &ssn), a.routing.home(*hr)) != model::INF {
                 e = json!({"index": i, "client": s.client, "server": s.server, "service": s.service, "port": port,
                            "ok": false, "onpath": [], "hijacked_by": a.routers[*hr]});
             }
         }
         sessions.push(e);
     }
-    Ok(json!({"network": net.name, "changes": specs, "routes": routes, "reach": reach, "mgmt": mgmt,
-              "sessions": sessions}))
+    let mut out = json!({"network": net.name, "changes": specs, "routes": routes, "reach": reach, "mgmt": mgmt,
+                         "sessions": sessions});
+    if a.routing.multi_area() {
+        out["subnet_routes"] = Value::Object(subnet_routes);
+    }
+    Ok(out)
 }
