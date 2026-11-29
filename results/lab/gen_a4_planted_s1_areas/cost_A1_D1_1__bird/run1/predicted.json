@@ -1,0 +1,3632 @@
+{
+  "network": "enterprise seed=1 access=4 acl=planted areas",
+  "changes": [
+    "cost A1 D1 1"
+  ],
+  "routes": {
+    "A1": {
+      "A2": [
+        "D1"
+      ],
+      "A3": [
+        "D2"
+      ],
+      "A4": [
+        "D2"
+      ],
+      "C1": [
+        "D2"
+      ],
+      "C2": [
+        "D1"
+      ],
+      "D1": [
+        "D1"
+      ],
+      "D2": [
+        "D2"
+      ],
+      "DC1": [
+        "D1"
+      ],
+      "DC2": [
+        "D2"
+      ],
+      "E1": [
+        "D2"
+      ]
+    },
+    "A2": {
+      "A1": [
+        "D1"
+      ],
+      "A3": [
+        "D1"
+      ],
+      "A4": [
+        "D1"
+      ],
+      "C1": [
+        "D1"
+      ],
+      "C2": [
+        "D1"
+      ],
+      "D1": [
+        "D1"
+      ],
+      "D2": [
+        "D1"
+      ],
+      "DC1": [
+        "D1"
+      ],
+      "DC2": [
+        "D1"
+      ],
+      "E1": [
+        "D1"
+      ]
+    },
+    "A3": {
+      "A1": [
+        "D2"
+      ],
+      "A2": [
+        "D2"
+      ],
+      "A4": [
+        "D2"
+      ],
+      "C1": [
+        "D2"
+      ],
+      "C2": [
+        "D2"
+      ],
+      "D1": [
+        "D2"
+      ],
+      "D2": [
+        "D2"
+      ],
+      "DC1": [
+        "D2"
+      ],
+      "DC2": [
+        "D2"
+      ],
+      "E1": [
+        "D2"
+      ]
+    },
+    "A4": {
+      "A1": [
+        "D2"
+      ],
+      "A2": [
+        "D2"
+      ],
+      "A3": [
+        "D2"
+      ],
+      "C1": [
+        "D2"
+      ],
+      "C2": [
+        "D2"
+      ],
+      "D1": [
+        "D2"
+      ],
+      "D2": [
+        "D2"
+      ],
+      "DC1": [
+        "D2"
+      ],
+      "DC2": [
+        "D2"
+      ],
+      "E1": [
+        "D2"
+      ]
+    },
+    "C1": {
+      "A1": [
+        "D2"
+      ],
+      "A2": [
+        "C2"
+      ],
+      "A3": [
+        "D2"
+      ],
+      "A4": [
+        "D2"
+      ],
+      "C2": [
+        "C2"
+      ],
+      "D1": [
+        "C2"
+      ],
+      "D2": [
+        "D2"
+      ],
+      "DC1": [
+        "C2"
+      ],
+      "DC2": [
+        "DC2"
+      ],
+      "E1": [
+        "E1"
+      ]
+    },
+    "C2": {
+      "A1": [
+        "C1"
+      ],
+      "A2": [
+        "D1"
+      ],
+      "A3": [
+        "C1"
+      ],
+      "A4": [
+        "C1"
+      ],
+      "C1": [
+        "C1"
+      ],
+      "D1": [
+        "D1"
+      ],
+      "D2": [
+        "C1"
+      ],
+      "DC1": [
+        "DC1"
+      ],
+      "DC2": [
+        "C1"
+      ],
+      "E1": [
+        "C1"
+      ]
+    },
+    "D1": {
+      "A1": [
+        "A3",
+        "A4"
+      ],
+      "A2": [
+        "A2"
+      ],
+      "A3": [
+        "A3"
+      ],
+      "A4": [
+        "A4"
+      ],
+      "C1": [
+        "C2"
+      ],
+      "C2": [
+        "C2"
+      ],
+      "D2": [
+        "C2"
+      ],
+      "DC1": [
+        "C2"
+      ],
+      "DC2": [
+        "C2"
+      ],
+      "E1": [
+        "C2"
+      ]
+    },
+    "D2": {
+      "A1": [
+        "A1"
+      ],
+      "A2": [
+        "A2"
+      ],
+      "A3": [
+        "A3"
+      ],
+      "A4": [
+        "A4"
+      ],
+      "C1": [
+        "C1"
+      ],
+      "C2": [
+        "C1"
+      ],
+      "D1": [
+        "C1"
+      ],
+      "DC1": [
+        "C1"
+      ],
+      "DC2": [
+        "C1"
+      ],
+      "E1": [
+        "C1"
+      ]
+    },
+    "DC1": {
+      "A1": [
+        "C2"
+      ],
+      "A2": [
+        "C2"
+      ],
+      "A3": [
+        "C2"
+      ],
+      "A4": [
+        "C2"
+      ],
+      "C1": [
+        "C2"
+      ],
+      "C2": [
+        "C2"
+      ],
+      "D1": [
+        "C2"
+      ],
+      "D2": [
+        "C2"
+      ],
+      "DC2": [
+        "C2"
+      ],
+      "E1": [
+        "C2"
+      ]
+    },
+    "DC2": {
+      "A1": [
+        "C1"
+      ],
+      "A2": [
+        "C1"
+      ],
+      "A3": [
+        "C1"
+      ],
+      "A4": [
+        "C1"
+      ],
+      "C1": [
+        "C1"
+      ],
+      "C2": [
+        "C1"
+      ],
+      "D1": [
+        "C1"
+      ],
+      "D2": [
+        "C1"
+      ],
+      "DC1": [
+        "C1"
+      ],
+      "E1": [
+        "C1"
+      ]
+    },
+    "E1": {
+      "A1": [
+        "C1"
+      ],
+      "A2": [
+        "C1"
+      ],
+      "A3": [
+        "C1"
+      ],
+      "A4": [
+        "C1"
+      ],
+      "C1": [
+        "C1"
+      ],
+      "C2": [
+        "C1"
+      ],
+      "D1": [
+        "C1"
+      ],
+      "D2": [
+        "C1"
+      ],
+      "DC1": [
+        "C1"
+      ],
+      "DC2": [
+        "C1"
+      ]
+    }
+  },
+  "reach": [
+    {
+      "src": "dc1",
+      "dst": "dc2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "dc2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "dc2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "dc2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "dc2",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "dmz",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "dmz",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "dmz",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "dmz",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "dmz",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "inet",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc1",
+      "dst": "inet",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc1",
+      "dst": "inet",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc1",
+      "dst": "inet",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc1",
+      "dst": "inet",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc1",
+      "dst": "office1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office1",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office2",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office3",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office3",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office3",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office3",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office3",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office4",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office4",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office4",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office4",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc1",
+      "dst": "office4",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dc1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dc1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dc1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dc1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dc1",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dmz",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dmz",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dmz",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dmz",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "dmz",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "inet",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc2",
+      "dst": "inet",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc2",
+      "dst": "inet",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc2",
+      "dst": "inet",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc2",
+      "dst": "inet",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dc2",
+      "dst": "office1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office1",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office2",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office3",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office3",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office3",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office3",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office3",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office4",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office4",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office4",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office4",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dc2",
+      "dst": "office4",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "dc1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "dc1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "dc1",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "dc1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "dc1",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "dc2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "dc2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "dc2",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "dc2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "dc2",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "inet",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "inet",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "inet",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "inet",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "inet",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "dmz",
+      "dst": "office1",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office1",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office1",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office1",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office2",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office2",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office2",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office2",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office3",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office3",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office3",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office3",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office3",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office4",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office4",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office4",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office4",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "dmz",
+      "dst": "office4",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc1",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc1",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc1",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc1",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc2",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc2",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc2",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dc2",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "dmz",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "inet",
+      "dst": "dmz",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "inet",
+      "dst": "dmz",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "inet",
+      "dst": "dmz",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "inet",
+      "dst": "dmz",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "inet",
+      "dst": "office1",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office1",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office1",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office1",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office2",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office2",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office2",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office2",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office3",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office3",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office3",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office3",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office3",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office4",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office4",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office4",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office4",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "inet",
+      "dst": "office4",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "dc1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "dc1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "dc1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "dc1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "dc1",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "dc2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "dc2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "dc2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "dc2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "dc2",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "dmz",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "dmz",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "dmz",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "dmz",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "dmz",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "inet",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "inet",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "inet",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "inet",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "inet",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office1",
+      "dst": "office2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office2",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office3",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office3",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office3",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office3",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office3",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office4",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office4",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office4",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office4",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office1",
+      "dst": "office4",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "dc1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "dc1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "dc1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "dc1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "dc1",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "dc2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "dc2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "dc2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "dc2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "dc2",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "dmz",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "dmz",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "dmz",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "dmz",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "dmz",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "inet",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "inet",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "inet",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "inet",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "inet",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office2",
+      "dst": "office1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office1",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office3",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office3",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office3",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office3",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office3",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office4",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office4",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office4",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office4",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office2",
+      "dst": "office4",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "dc1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "dc1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "dc1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "dc1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "dc1",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "dc2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "dc2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "dc2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "dc2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "dc2",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "dmz",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "dmz",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "dmz",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "dmz",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "dmz",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "inet",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "inet",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "inet",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "inet",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "inet",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office3",
+      "dst": "office1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office1",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office2",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office4",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office4",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office4",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office4",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office3",
+      "dst": "office4",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "dc1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "dc1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "dc1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "dc1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "dc1",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "dc2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "dc2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "dc2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "dc2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "dc2",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": true,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "dmz",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "dmz",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "dmz",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "dmz",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "dmz",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "inet",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "inet",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "inet",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "inet",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "inet",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "office4",
+      "dst": "office1",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office1",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office1",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office1",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office1",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office2",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office2",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office2",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office2",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office2",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office3",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office3",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office3",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office3",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "office4",
+      "dst": "office3",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    }
+  ],
+  "mgmt": [
+    {
+      "src": "dc1",
+      "router": "C1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "dc1",
+      "router": "C2",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "dc1",
+      "router": "E1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "dc2",
+      "router": "C1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "dc2",
+      "router": "C2",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "dc2",
+      "router": "E1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "dmz",
+      "router": "C1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "dmz",
+      "router": "C2",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "dmz",
+      "router": "E1",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "inet",
+      "router": "C1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "inet",
+      "router": "C2",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "inet",
+      "router": "E1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "office1",
+      "router": "C1",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "office1",
+      "router": "C2",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "office1",
+      "router": "E1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "office2",
+      "router": "C1",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "office2",
+      "router": "C2",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "office2",
+      "router": "E1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "office3",
+      "router": "C1",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "office3",
+      "router": "C2",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "office3",
+      "router": "E1",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "office4",
+      "router": "C1",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "office4",
+      "router": "C2",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "office4",
+      "router": "E1",
+      "port": 2222,
+      "ok": false
+    }
+  ],
+  "sessions": [
+    {
+      "index": 0,
+      "client": "ws1_1",
+      "server": "srv1_1",
+      "service": "login",
+      "port": 23,
+      "ok": true,
+      "onpath": [
+        "A1",
+        "C2",
+        "D1",
+        "DC1"
+      ]
+    },
+    {
+      "index": 1,
+      "client": "ws1_3",
+      "server": "srv2_1",
+      "service": "login",
+      "port": 23,
+      "ok": true,
+      "onpath": [
+        "A1",
+        "C1",
+        "D2",
+        "DC2"
+      ]
+    },
+    {
+      "index": 2,
+      "client": "ws2_1",
+      "server": "srv1_2",
+      "service": "login",
+      "port": 23,
+      "ok": true,
+      "onpath": [
+        "A2",
+        "C2",
+        "D1",
+        "DC1"
+      ]
+    },
+    {
+      "index": 3,
+      "client": "ws4_1",
+      "server": "srv2_2",
+      "service": "login",
+      "port": 23,
+      "ok": true,
+      "onpath": [
+        "A4",
+        "C1",
+        "D2",
+        "DC2"
+      ]
+    }
+  ],
+  "subnet_routes": {
+    "A1": {
+      "dc1": [
+        "D1"
+      ],
+      "dc2": [
+        "D2"
+      ],
+      "dmz": [
+        "D2"
+      ],
+      "inet": [
+        "D2"
+      ],
+      "office2": [
+        "D1"
+      ],
+      "office3": [
+        "D2"
+      ],
+      "office4": [
+        "D2"
+      ]
+    },
+    "A2": {
+      "dc1": [
+        "D1"
+      ],
+      "dc2": [
+        "D1"
+      ],
+      "dmz": [
+        "D1"
+      ],
+      "inet": [
+        "D1"
+      ],
+      "office1": [
+        "D1"
+      ],
+      "office3": [
+        "D1"
+      ],
+      "office4": [
+        "D1"
+      ]
+    },
+    "A3": {
+      "dc1": [
+        "D2"
+      ],
+      "dc2": [
+        "D2"
+      ],
+      "dmz": [
+        "D2"
+      ],
+      "inet": [
+        "D2"
+      ],
+      "office1": [
+        "D2"
+      ],
+      "office2": [
+        "D2"
+      ],
+      "office4": [
+        "D2"
+      ]
+    },
+    "A4": {
+      "dc1": [
+        "D2"
+      ],
+      "dc2": [
+        "D2"
+      ],
+      "dmz": [
+        "D2"
+      ],
+      "inet": [
+        "D2"
+      ],
+      "office1": [
+        "D2"
+      ],
+      "office2": [
+        "D2"
+      ],
+      "office3": [
+        "D2"
+      ]
+    },
+    "C1": {
+      "dc1": [
+        "C2"
+      ],
+      "dc2": [
+        "DC2"
+      ],
+      "dmz": [
+        "E1"
+      ],
+      "inet": [
+        "E1"
+      ],
+      "office1": [
+        "D2"
+      ],
+      "office2": [
+        "C2"
+      ],
+      "office3": [
+        "D2"
+      ],
+      "office4": [
+        "D2"
+      ]
+    },
+    "C2": {
+      "dc1": [
+        "DC1"
+      ],
+      "dc2": [
+        "C1"
+      ],
+      "dmz": [
+        "C1"
+      ],
+      "inet": [
+        "C1"
+      ],
+      "office1": [
+        "C1"
+      ],
+      "office2": [
+        "D1"
+      ],
+      "office3": [
+        "C1"
+      ],
+      "office4": [
+        "C1"
+      ]
+    },
+    "D1": {
+      "dc1": [
+        "C2"
+      ],
+      "dc2": [
+        "C2"
+      ],
+      "dmz": [
+        "C2"
+      ],
+      "inet": [
+        "C2"
+      ],
+      "office1": [
+        "A3",
+        "A4"
+      ],
+      "office2": [
+        "A2"
+      ],
+      "office3": [
+        "A3"
+      ],
+      "office4": [
+        "A4"
+      ]
+    },
+    "D2": {
+      "dc1": [
+        "C1"
+      ],
+      "dc2": [
+        "C1"
+      ],
+      "dmz": [
+        "C1"
+      ],
+      "inet": [
+        "C1"
+      ],
+      "office1": [
+        "A1"
+      ],
+      "office2": [
+        "A2"
+      ],
+      "office3": [
+        "A3"
+      ],
+      "office4": [
+        "A4"
+      ]
+    },
+    "DC1": {
+      "dc2": [
+        "C2"
+      ],
+      "dmz": [
+        "C2"
+      ],
+      "inet": [
+        "C2"
+      ],
+      "office1": [
+        "C2"
+      ],
+      "office2": [
+        "C2"
+      ],
+      "office3": [
+        "C2"
+      ],
+      "office4": [
+        "C2"
+      ]
+    },
+    "DC2": {
+      "dc1": [
+        "C1"
+      ],
+      "dmz": [
+        "C1"
+      ],
+      "inet": [
+        "C1"
+      ],
+      "office1": [
+        "C1"
+      ],
+      "office2": [
+        "C1"
+      ],
+      "office3": [
+        "C1"
+      ],
+      "office4": [
+        "C1"
+      ]
+    },
+    "E1": {
+      "dc1": [
+        "C1"
+      ],
+      "dc2": [
+        "C1"
+      ],
+      "office1": [
+        "C1"
+      ],
+      "office2": [
+        "C1"
+      ],
+      "office3": [
+        "C1"
+      ],
+      "office4": [
+        "C1"
+      ]
+    }
+  }
+}
