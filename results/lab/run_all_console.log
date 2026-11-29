@@ -1,0 +1,7 @@
+wrote inputs/lab/pilot_s3_a12_planted.json: 22 routers, 41 links, 16 subnets, 46 hosts
+{}
+02:44:23 teardown: removed 0 containers, 0 networks
+{}
+no ospfag-lab- containers
+no ospfag-lab- networks
+exit=0
