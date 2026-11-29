@@ -1,0 +1,615 @@
+1,"execCode(srv1_1,root)","OR",0
+2,"RULE 2 (remote exploit of a server program)","AND",0
+3,"netAccess(srv1_1,tcp,5432)","OR",0
+4,"RULE 5 (multi-hop access)","AND",0
+5,"hacl(srv1_2,srv1_1,tcp,5432)","LEAF",1
+6,"execCode(srv1_2,root)","OR",0
+7,"RULE 2 (remote exploit of a server program)","AND",0
+8,"netAccess(srv1_2,tcp,22)","OR",0
+9,"RULE 5 (multi-hop access)","AND",0
+10,"hacl(srv1_1,srv1_2,tcp,22)","LEAF",1
+11,"RULE 5 (multi-hop access)","AND",0
+12,"hacl(srv1_3,srv1_2,tcp,22)","LEAF",1
+13,"execCode(srv1_3,root)","OR",0
+14,"RULE 2 (remote exploit of a server program)","AND",0
+15,"netAccess(srv1_3,tcp,5432)","OR",0
+16,"RULE 5 (multi-hop access)","AND",0
+17,"hacl(srv1_1,srv1_3,tcp,5432)","LEAF",1
+18,"RULE 5 (multi-hop access)","AND",0
+19,"hacl(srv1_2,srv1_3,tcp,5432)","LEAF",1
+20,"RULE 5 (multi-hop access)","AND",0
+21,"hacl(srv2_2,srv1_3,tcp,5432)","LEAF",1
+22,"execCode(srv2_2,root)","OR",0
+23,"RULE 2 (remote exploit of a server program)","AND",0
+24,"netAccess(srv2_2,tcp,5432)","OR",0
+25,"RULE 5 (multi-hop access)","AND",0
+26,"hacl(srv1_1,srv2_2,tcp,5432)","LEAF",1
+27,"RULE 5 (multi-hop access)","AND",0
+28,"hacl(srv1_2,srv2_2,tcp,5432)","LEAF",1
+29,"RULE 5 (multi-hop access)","AND",0
+30,"hacl(srv1_3,srv2_2,tcp,5432)","LEAF",1
+31,"RULE 5 (multi-hop access)","AND",0
+32,"hacl(srv2_3,srv2_2,tcp,5432)","LEAF",1
+33,"execCode(srv2_3,root)","OR",0
+34,"RULE 2 (remote exploit of a server program)","AND",0
+35,"netAccess(srv2_3,tcp,5432)","OR",0
+36,"RULE 5 (multi-hop access)","AND",0
+37,"hacl(srv1_1,srv2_3,tcp,5432)","LEAF",1
+38,"RULE 5 (multi-hop access)","AND",0
+39,"hacl(srv1_2,srv2_3,tcp,5432)","LEAF",1
+40,"RULE 5 (multi-hop access)","AND",0
+41,"hacl(srv1_3,srv2_3,tcp,5432)","LEAF",1
+42,"RULE 5 (multi-hop access)","AND",0
+43,"hacl(srv2_2,srv2_3,tcp,5432)","LEAF",1
+44,"RULE 5 (multi-hop access)","AND",0
+45,"hacl(web1,srv2_3,tcp,5432)","LEAF",1
+46,"execCode(web1,root)","OR",0
+47,"RULE 2 (remote exploit of a server program)","AND",0
+48,"netAccess(web1,tcp,80)","OR",0
+49,"RULE 5 (multi-hop access)","AND",0
+50,"hacl(srv1_1,web1,tcp,80)","LEAF",1
+51,"RULE 5 (multi-hop access)","AND",0
+52,"hacl(srv1_2,web1,tcp,80)","LEAF",1
+53,"RULE 5 (multi-hop access)","AND",0
+54,"hacl(srv1_3,web1,tcp,80)","LEAF",1
+55,"RULE 5 (multi-hop access)","AND",0
+56,"hacl(srv2_2,web1,tcp,80)","LEAF",1
+57,"RULE 5 (multi-hop access)","AND",0
+58,"hacl(srv2_3,web1,tcp,80)","LEAF",1
+59,"RULE 5 (multi-hop access)","AND",0
+60,"hacl(web2,web1,tcp,80)","LEAF",1
+61,"execCode(web2,root)","OR",0
+62,"RULE 2 (remote exploit of a server program)","AND",0
+63,"netAccess(web2,tcp,80)","OR",0
+64,"RULE 5 (multi-hop access)","AND",0
+65,"hacl(srv1_1,web2,tcp,80)","LEAF",1
+66,"RULE 5 (multi-hop access)","AND",0
+67,"hacl(srv1_2,web2,tcp,80)","LEAF",1
+68,"RULE 5 (multi-hop access)","AND",0
+69,"hacl(srv1_3,web2,tcp,80)","LEAF",1
+70,"RULE 5 (multi-hop access)","AND",0
+71,"hacl(srv2_2,web2,tcp,80)","LEAF",1
+72,"RULE 5 (multi-hop access)","AND",0
+73,"hacl(srv2_3,web2,tcp,80)","LEAF",1
+74,"RULE 5 (multi-hop access)","AND",0
+75,"hacl(web1,web2,tcp,80)","LEAF",1
+76,"RULE 6 (direct network access)","AND",0
+77,"hacl('X',web2,tcp,80)","LEAF",1
+78,"attackerLocated('X')","LEAF",1
+79,"networkServiceInfo(web2,http,tcp,80,root)","LEAF",1
+80,"vulExists(web2,'CVE-http-web2',http,remoteExploit,privEscalation)","LEAF",1
+81,"RULE 6 (direct network access)","AND",0
+82,"hacl('X',web1,tcp,80)","LEAF",1
+83,"networkServiceInfo(web1,http,tcp,80,root)","LEAF",1
+84,"vulExists(web1,'CVE-http-web1',http,remoteExploit,privEscalation)","LEAF",1
+85,"RULE 5 (multi-hop access)","AND",0
+86,"hacl(web2,srv2_3,tcp,5432)","LEAF",1
+87,"RULE 5 (multi-hop access)","AND",0
+88,"hacl(ws1_1,srv2_3,tcp,5432)","LEAF",1
+89,"execCode(ws1_1,root)","OR",0
+90,"RULE 2 (remote exploit of a server program)","AND",0
+91,"netAccess(ws1_1,tcp,445)","OR",0
+92,"RULE 5 (multi-hop access)","AND",0
+93,"hacl(srv1_1,ws1_1,tcp,445)","LEAF",1
+94,"RULE 5 (multi-hop access)","AND",0
+95,"hacl(srv1_2,ws1_1,tcp,445)","LEAF",1
+96,"RULE 5 (multi-hop access)","AND",0
+97,"hacl(srv1_3,ws1_1,tcp,445)","LEAF",1
+98,"RULE 5 (multi-hop access)","AND",0
+99,"hacl(srv2_2,ws1_1,tcp,445)","LEAF",1
+100,"RULE 5 (multi-hop access)","AND",0
+101,"hacl(srv2_3,ws1_1,tcp,445)","LEAF",1
+102,"RULE 5 (multi-hop access)","AND",0
+103,"hacl(ws1_2,ws1_1,tcp,445)","LEAF",1
+104,"execCode(ws1_2,root)","OR",0
+105,"RULE 2 (remote exploit of a server program)","AND",0
+106,"netAccess(ws1_2,tcp,445)","OR",0
+107,"RULE 5 (multi-hop access)","AND",0
+108,"hacl(srv1_1,ws1_2,tcp,445)","LEAF",1
+109,"RULE 5 (multi-hop access)","AND",0
+110,"hacl(srv1_2,ws1_2,tcp,445)","LEAF",1
+111,"RULE 5 (multi-hop access)","AND",0
+112,"hacl(srv1_3,ws1_2,tcp,445)","LEAF",1
+113,"RULE 5 (multi-hop access)","AND",0
+114,"hacl(srv2_2,ws1_2,tcp,445)","LEAF",1
+115,"RULE 5 (multi-hop access)","AND",0
+116,"hacl(srv2_3,ws1_2,tcp,445)","LEAF",1
+117,"RULE 5 (multi-hop access)","AND",0
+118,"hacl(ws1_1,ws1_2,tcp,445)","LEAF",1
+119,"RULE 5 (multi-hop access)","AND",0
+120,"hacl(ws1_3,ws1_2,tcp,445)","LEAF",1
+121,"execCode(ws1_3,root)","OR",0
+122,"RULE 2 (remote exploit of a server program)","AND",0
+123,"netAccess(ws1_3,tcp,445)","OR",0
+124,"RULE 5 (multi-hop access)","AND",0
+125,"hacl(srv1_1,ws1_3,tcp,445)","LEAF",1
+126,"RULE 5 (multi-hop access)","AND",0
+127,"hacl(srv1_2,ws1_3,tcp,445)","LEAF",1
+128,"RULE 5 (multi-hop access)","AND",0
+129,"hacl(srv1_3,ws1_3,tcp,445)","LEAF",1
+130,"RULE 5 (multi-hop access)","AND",0
+131,"hacl(srv2_2,ws1_3,tcp,445)","LEAF",1
+132,"RULE 5 (multi-hop access)","AND",0
+133,"hacl(srv2_3,ws1_3,tcp,445)","LEAF",1
+134,"RULE 5 (multi-hop access)","AND",0
+135,"hacl(ws1_1,ws1_3,tcp,445)","LEAF",1
+136,"RULE 5 (multi-hop access)","AND",0
+137,"hacl(ws1_2,ws1_3,tcp,445)","LEAF",1
+138,"RULE 5 (multi-hop access)","AND",0
+139,"hacl(ws3_1,ws1_3,tcp,445)","LEAF",1
+140,"execCode(ws3_1,root)","OR",0
+141,"RULE 2 (remote exploit of a server program)","AND",0
+142,"netAccess(ws3_1,tcp,445)","OR",0
+143,"RULE 5 (multi-hop access)","AND",0
+144,"hacl(srv1_1,ws3_1,tcp,445)","LEAF",1
+145,"RULE 5 (multi-hop access)","AND",0
+146,"hacl(srv1_2,ws3_1,tcp,445)","LEAF",1
+147,"RULE 5 (multi-hop access)","AND",0
+148,"hacl(srv1_3,ws3_1,tcp,445)","LEAF",1
+149,"RULE 5 (multi-hop access)","AND",0
+150,"hacl(srv2_2,ws3_1,tcp,445)","LEAF",1
+151,"RULE 5 (multi-hop access)","AND",0
+152,"hacl(srv2_3,ws3_1,tcp,445)","LEAF",1
+153,"RULE 5 (multi-hop access)","AND",0
+154,"hacl(ws1_1,ws3_1,tcp,445)","LEAF",1
+155,"RULE 5 (multi-hop access)","AND",0
+156,"hacl(ws1_2,ws3_1,tcp,445)","LEAF",1
+157,"RULE 5 (multi-hop access)","AND",0
+158,"hacl(ws1_3,ws3_1,tcp,445)","LEAF",1
+159,"RULE 5 (multi-hop access)","AND",0
+160,"hacl(ws3_2,ws3_1,tcp,445)","LEAF",1
+161,"execCode(ws3_2,root)","OR",0
+162,"RULE 2 (remote exploit of a server program)","AND",0
+163,"netAccess(ws3_2,tcp,445)","OR",0
+164,"RULE 5 (multi-hop access)","AND",0
+165,"hacl(srv1_1,ws3_2,tcp,445)","LEAF",1
+166,"RULE 5 (multi-hop access)","AND",0
+167,"hacl(srv1_2,ws3_2,tcp,445)","LEAF",1
+168,"RULE 5 (multi-hop access)","AND",0
+169,"hacl(srv1_3,ws3_2,tcp,445)","LEAF",1
+170,"RULE 5 (multi-hop access)","AND",0
+171,"hacl(srv2_2,ws3_2,tcp,445)","LEAF",1
+172,"RULE 5 (multi-hop access)","AND",0
+173,"hacl(srv2_3,ws3_2,tcp,445)","LEAF",1
+174,"RULE 5 (multi-hop access)","AND",0
+175,"hacl(ws1_1,ws3_2,tcp,445)","LEAF",1
+176,"RULE 5 (multi-hop access)","AND",0
+177,"hacl(ws1_2,ws3_2,tcp,445)","LEAF",1
+178,"RULE 5 (multi-hop access)","AND",0
+179,"hacl(ws1_3,ws3_2,tcp,445)","LEAF",1
+180,"RULE 5 (multi-hop access)","AND",0
+181,"hacl(ws3_1,ws3_2,tcp,445)","LEAF",1
+182,"RULE 5 (multi-hop access)","AND",0
+183,"hacl(ws5_2,ws3_2,tcp,445)","LEAF",1
+184,"execCode(ws5_2,root)","OR",0
+185,"RULE 2 (remote exploit of a server program)","AND",0
+186,"netAccess(ws5_2,tcp,445)","OR",0
+187,"RULE 5 (multi-hop access)","AND",0
+188,"hacl(srv1_1,ws5_2,tcp,445)","LEAF",1
+189,"RULE 5 (multi-hop access)","AND",0
+190,"hacl(srv1_2,ws5_2,tcp,445)","LEAF",1
+191,"RULE 5 (multi-hop access)","AND",0
+192,"hacl(srv1_3,ws5_2,tcp,445)","LEAF",1
+193,"RULE 5 (multi-hop access)","AND",0
+194,"hacl(srv2_2,ws5_2,tcp,445)","LEAF",1
+195,"RULE 5 (multi-hop access)","AND",0
+196,"hacl(srv2_3,ws5_2,tcp,445)","LEAF",1
+197,"RULE 5 (multi-hop access)","AND",0
+198,"hacl(ws1_1,ws5_2,tcp,445)","LEAF",1
+199,"RULE 5 (multi-hop access)","AND",0
+200,"hacl(ws1_2,ws5_2,tcp,445)","LEAF",1
+201,"RULE 5 (multi-hop access)","AND",0
+202,"hacl(ws1_3,ws5_2,tcp,445)","LEAF",1
+203,"RULE 5 (multi-hop access)","AND",0
+204,"hacl(ws3_1,ws5_2,tcp,445)","LEAF",1
+205,"RULE 5 (multi-hop access)","AND",0
+206,"hacl(ws3_2,ws5_2,tcp,445)","LEAF",1
+207,"RULE 5 (multi-hop access)","AND",0
+208,"hacl(ws5_3,ws5_2,tcp,445)","LEAF",1
+209,"execCode(ws5_3,root)","OR",0
+210,"RULE 2 (remote exploit of a server program)","AND",0
+211,"netAccess(ws5_3,tcp,445)","OR",0
+212,"RULE 5 (multi-hop access)","AND",0
+213,"hacl(srv1_1,ws5_3,tcp,445)","LEAF",1
+214,"RULE 5 (multi-hop access)","AND",0
+215,"hacl(srv1_2,ws5_3,tcp,445)","LEAF",1
+216,"RULE 5 (multi-hop access)","AND",0
+217,"hacl(srv1_3,ws5_3,tcp,445)","LEAF",1
+218,"RULE 5 (multi-hop access)","AND",0
+219,"hacl(srv2_2,ws5_3,tcp,445)","LEAF",1
+220,"RULE 5 (multi-hop access)","AND",0
+221,"hacl(srv2_3,ws5_3,tcp,445)","LEAF",1
+222,"RULE 5 (multi-hop access)","AND",0
+223,"hacl(ws1_1,ws5_3,tcp,445)","LEAF",1
+224,"RULE 5 (multi-hop access)","AND",0
+225,"hacl(ws1_2,ws5_3,tcp,445)","LEAF",1
+226,"RULE 5 (multi-hop access)","AND",0
+227,"hacl(ws1_3,ws5_3,tcp,445)","LEAF",1
+228,"RULE 5 (multi-hop access)","AND",0
+229,"hacl(ws3_1,ws5_3,tcp,445)","LEAF",1
+230,"RULE 5 (multi-hop access)","AND",0
+231,"hacl(ws3_2,ws5_3,tcp,445)","LEAF",1
+232,"RULE 5 (multi-hop access)","AND",0
+233,"hacl(ws5_2,ws5_3,tcp,445)","LEAF",1
+234,"RULE 5 (multi-hop access)","AND",0
+235,"hacl(ws6_1,ws5_3,tcp,445)","LEAF",1
+236,"execCode(ws6_1,root)","OR",0
+237,"RULE 2 (remote exploit of a server program)","AND",0
+238,"netAccess(ws6_1,tcp,445)","OR",0
+239,"RULE 5 (multi-hop access)","AND",0
+240,"hacl(srv1_1,ws6_1,tcp,445)","LEAF",1
+241,"RULE 5 (multi-hop access)","AND",0
+242,"hacl(srv1_2,ws6_1,tcp,445)","LEAF",1
+243,"RULE 5 (multi-hop access)","AND",0
+244,"hacl(srv1_3,ws6_1,tcp,445)","LEAF",1
+245,"RULE 5 (multi-hop access)","AND",0
+246,"hacl(srv2_2,ws6_1,tcp,445)","LEAF",1
+247,"RULE 5 (multi-hop access)","AND",0
+248,"hacl(srv2_3,ws6_1,tcp,445)","LEAF",1
+249,"RULE 5 (multi-hop access)","AND",0
+250,"hacl(ws1_1,ws6_1,tcp,445)","LEAF",1
+251,"RULE 5 (multi-hop access)","AND",0
+252,"hacl(ws1_2,ws6_1,tcp,445)","LEAF",1
+253,"RULE 5 (multi-hop access)","AND",0
+254,"hacl(ws1_3,ws6_1,tcp,445)","LEAF",1
+255,"RULE 5 (multi-hop access)","AND",0
+256,"hacl(ws3_1,ws6_1,tcp,445)","LEAF",1
+257,"RULE 5 (multi-hop access)","AND",0
+258,"hacl(ws3_2,ws6_1,tcp,445)","LEAF",1
+259,"RULE 5 (multi-hop access)","AND",0
+260,"hacl(ws5_2,ws6_1,tcp,445)","LEAF",1
+261,"RULE 5 (multi-hop access)","AND",0
+262,"hacl(ws5_3,ws6_1,tcp,445)","LEAF",1
+263,"RULE 5 (multi-hop access)","AND",0
+264,"hacl(ws6_2,ws6_1,tcp,445)","LEAF",1
+265,"execCode(ws6_2,root)","OR",0
+266,"RULE 2 (remote exploit of a server program)","AND",0
+267,"netAccess(ws6_2,tcp,445)","OR",0
+268,"RULE 5 (multi-hop access)","AND",0
+269,"hacl(srv1_1,ws6_2,tcp,445)","LEAF",1
+270,"RULE 5 (multi-hop access)","AND",0
+271,"hacl(srv1_2,ws6_2,tcp,445)","LEAF",1
+272,"RULE 5 (multi-hop access)","AND",0
+273,"hacl(srv1_3,ws6_2,tcp,445)","LEAF",1
+274,"RULE 5 (multi-hop access)","AND",0
+275,"hacl(srv2_2,ws6_2,tcp,445)","LEAF",1
+276,"RULE 5 (multi-hop access)","AND",0
+277,"hacl(srv2_3,ws6_2,tcp,445)","LEAF",1
+278,"RULE 5 (multi-hop access)","AND",0
+279,"hacl(ws1_1,ws6_2,tcp,445)","LEAF",1
+280,"RULE 5 (multi-hop access)","AND",0
+281,"hacl(ws1_2,ws6_2,tcp,445)","LEAF",1
+282,"RULE 5 (multi-hop access)","AND",0
+283,"hacl(ws1_3,ws6_2,tcp,445)","LEAF",1
+284,"RULE 5 (multi-hop access)","AND",0
+285,"hacl(ws3_1,ws6_2,tcp,445)","LEAF",1
+286,"RULE 5 (multi-hop access)","AND",0
+287,"hacl(ws3_2,ws6_2,tcp,445)","LEAF",1
+288,"RULE 5 (multi-hop access)","AND",0
+289,"hacl(ws5_2,ws6_2,tcp,445)","LEAF",1
+290,"RULE 5 (multi-hop access)","AND",0
+291,"hacl(ws5_3,ws6_2,tcp,445)","LEAF",1
+292,"RULE 5 (multi-hop access)","AND",0
+293,"hacl(ws6_1,ws6_2,tcp,445)","LEAF",1
+294,"RULE 5 (multi-hop access)","AND",0
+295,"hacl(ws6_3,ws6_2,tcp,445)","LEAF",1
+296,"execCode(ws6_3,root)","OR",0
+297,"RULE 2 (remote exploit of a server program)","AND",0
+298,"netAccess(ws6_3,tcp,445)","OR",0
+299,"RULE 5 (multi-hop access)","AND",0
+300,"hacl(srv1_1,ws6_3,tcp,445)","LEAF",1
+301,"RULE 5 (multi-hop access)","AND",0
+302,"hacl(srv1_2,ws6_3,tcp,445)","LEAF",1
+303,"RULE 5 (multi-hop access)","AND",0
+304,"hacl(srv1_3,ws6_3,tcp,445)","LEAF",1
+305,"RULE 5 (multi-hop access)","AND",0
+306,"hacl(srv2_2,ws6_3,tcp,445)","LEAF",1
+307,"RULE 5 (multi-hop access)","AND",0
+308,"hacl(srv2_3,ws6_3,tcp,445)","LEAF",1
+309,"RULE 5 (multi-hop access)","AND",0
+310,"hacl(ws1_1,ws6_3,tcp,445)","LEAF",1
+311,"RULE 5 (multi-hop access)","AND",0
+312,"hacl(ws1_2,ws6_3,tcp,445)","LEAF",1
+313,"RULE 5 (multi-hop access)","AND",0
+314,"hacl(ws1_3,ws6_3,tcp,445)","LEAF",1
+315,"RULE 5 (multi-hop access)","AND",0
+316,"hacl(ws3_1,ws6_3,tcp,445)","LEAF",1
+317,"RULE 5 (multi-hop access)","AND",0
+318,"hacl(ws3_2,ws6_3,tcp,445)","LEAF",1
+319,"RULE 5 (multi-hop access)","AND",0
+320,"hacl(ws5_2,ws6_3,tcp,445)","LEAF",1
+321,"RULE 5 (multi-hop access)","AND",0
+322,"hacl(ws5_3,ws6_3,tcp,445)","LEAF",1
+323,"RULE 5 (multi-hop access)","AND",0
+324,"hacl(ws6_1,ws6_3,tcp,445)","LEAF",1
+325,"RULE 5 (multi-hop access)","AND",0
+326,"hacl(ws6_2,ws6_3,tcp,445)","LEAF",1
+327,"RULE 5 (multi-hop access)","AND",0
+328,"hacl(ws8_3,ws6_3,tcp,445)","LEAF",1
+329,"execCode(ws8_3,root)","OR",0
+330,"RULE 2 (remote exploit of a server program)","AND",0
+331,"netAccess(ws8_3,tcp,445)","OR",0
+332,"RULE 5 (multi-hop access)","AND",0
+333,"hacl(srv1_1,ws8_3,tcp,445)","LEAF",1
+334,"RULE 5 (multi-hop access)","AND",0
+335,"hacl(srv1_2,ws8_3,tcp,445)","LEAF",1
+336,"RULE 5 (multi-hop access)","AND",0
+337,"hacl(srv1_3,ws8_3,tcp,445)","LEAF",1
+338,"RULE 5 (multi-hop access)","AND",0
+339,"hacl(srv2_2,ws8_3,tcp,445)","LEAF",1
+340,"RULE 5 (multi-hop access)","AND",0
+341,"hacl(srv2_3,ws8_3,tcp,445)","LEAF",1
+342,"RULE 5 (multi-hop access)","AND",0
+343,"hacl(ws1_1,ws8_3,tcp,445)","LEAF",1
+344,"RULE 5 (multi-hop access)","AND",0
+345,"hacl(ws1_2,ws8_3,tcp,445)","LEAF",1
+346,"RULE 5 (multi-hop access)","AND",0
+347,"hacl(ws1_3,ws8_3,tcp,445)","LEAF",1
+348,"RULE 5 (multi-hop access)","AND",0
+349,"hacl(ws3_1,ws8_3,tcp,445)","LEAF",1
+350,"RULE 5 (multi-hop access)","AND",0
+351,"hacl(ws3_2,ws8_3,tcp,445)","LEAF",1
+352,"RULE 5 (multi-hop access)","AND",0
+353,"hacl(ws5_2,ws8_3,tcp,445)","LEAF",1
+354,"RULE 5 (multi-hop access)","AND",0
+355,"hacl(ws5_3,ws8_3,tcp,445)","LEAF",1
+356,"RULE 5 (multi-hop access)","AND",0
+357,"hacl(ws6_1,ws8_3,tcp,445)","LEAF",1
+358,"RULE 5 (multi-hop access)","AND",0
+359,"hacl(ws6_2,ws8_3,tcp,445)","LEAF",1
+360,"RULE 5 (multi-hop access)","AND",0
+361,"hacl(ws6_3,ws8_3,tcp,445)","LEAF",1
+362,"networkServiceInfo(ws8_3,smb,tcp,445,root)","LEAF",1
+363,"vulExists(ws8_3,'CVE-smb-ws8_3',smb,remoteExploit,privEscalation)","LEAF",1
+364,"networkServiceInfo(ws6_3,smb,tcp,445,root)","LEAF",1
+365,"vulExists(ws6_3,'CVE-smb-ws6_3',smb,remoteExploit,privEscalation)","LEAF",1
+366,"RULE 5 (multi-hop access)","AND",0
+367,"hacl(ws8_3,ws6_2,tcp,445)","LEAF",1
+368,"networkServiceInfo(ws6_2,smb,tcp,445,root)","LEAF",1
+369,"vulExists(ws6_2,'CVE-smb-ws6_2',smb,remoteExploit,privEscalation)","LEAF",1
+370,"RULE 5 (multi-hop access)","AND",0
+371,"hacl(ws6_3,ws6_1,tcp,445)","LEAF",1
+372,"RULE 5 (multi-hop access)","AND",0
+373,"hacl(ws8_3,ws6_1,tcp,445)","LEAF",1
+374,"networkServiceInfo(ws6_1,smb,tcp,445,root)","LEAF",1
+375,"vulExists(ws6_1,'CVE-smb-ws6_1',smb,remoteExploit,privEscalation)","LEAF",1
+376,"RULE 5 (multi-hop access)","AND",0
+377,"hacl(ws6_2,ws5_3,tcp,445)","LEAF",1
+378,"RULE 5 (multi-hop access)","AND",0
+379,"hacl(ws6_3,ws5_3,tcp,445)","LEAF",1
+380,"RULE 5 (multi-hop access)","AND",0
+381,"hacl(ws8_3,ws5_3,tcp,445)","LEAF",1
+382,"networkServiceInfo(ws5_3,smb,tcp,445,root)","LEAF",1
+383,"vulExists(ws5_3,'CVE-smb-ws5_3',smb,remoteExploit,privEscalation)","LEAF",1
+384,"RULE 5 (multi-hop access)","AND",0
+385,"hacl(ws6_1,ws5_2,tcp,445)","LEAF",1
+386,"RULE 5 (multi-hop access)","AND",0
+387,"hacl(ws6_2,ws5_2,tcp,445)","LEAF",1
+388,"RULE 5 (multi-hop access)","AND",0
+389,"hacl(ws6_3,ws5_2,tcp,445)","LEAF",1
+390,"RULE 5 (multi-hop access)","AND",0
+391,"hacl(ws8_3,ws5_2,tcp,445)","LEAF",1
+392,"networkServiceInfo(ws5_2,smb,tcp,445,root)","LEAF",1
+393,"vulExists(ws5_2,'CVE-smb-ws5_2',smb,remoteExploit,privEscalation)","LEAF",1
+394,"RULE 5 (multi-hop access)","AND",0
+395,"hacl(ws5_3,ws3_2,tcp,445)","LEAF",1
+396,"RULE 5 (multi-hop access)","AND",0
+397,"hacl(ws6_1,ws3_2,tcp,445)","LEAF",1
+398,"RULE 5 (multi-hop access)","AND",0
+399,"hacl(ws6_2,ws3_2,tcp,445)","LEAF",1
+400,"RULE 5 (multi-hop access)","AND",0
+401,"hacl(ws6_3,ws3_2,tcp,445)","LEAF",1
+402,"RULE 5 (multi-hop access)","AND",0
+403,"hacl(ws8_3,ws3_2,tcp,445)","LEAF",1
+404,"networkServiceInfo(ws3_2,smb,tcp,445,root)","LEAF",1
+405,"vulExists(ws3_2,'CVE-smb-ws3_2',smb,remoteExploit,privEscalation)","LEAF",1
+406,"RULE 5 (multi-hop access)","AND",0
+407,"hacl(ws5_2,ws3_1,tcp,445)","LEAF",1
+408,"RULE 5 (multi-hop access)","AND",0
+409,"hacl(ws5_3,ws3_1,tcp,445)","LEAF",1
+410,"RULE 5 (multi-hop access)","AND",0
+411,"hacl(ws6_1,ws3_1,tcp,445)","LEAF",1
+412,"RULE 5 (multi-hop access)","AND",0
+413,"hacl(ws6_2,ws3_1,tcp,445)","LEAF",1
+414,"RULE 5 (multi-hop access)","AND",0
+415,"hacl(ws6_3,ws3_1,tcp,445)","LEAF",1
+416,"RULE 5 (multi-hop access)","AND",0
+417,"hacl(ws8_3,ws3_1,tcp,445)","LEAF",1
+418,"networkServiceInfo(ws3_1,smb,tcp,445,root)","LEAF",1
+419,"vulExists(ws3_1,'CVE-smb-ws3_1',smb,remoteExploit,privEscalation)","LEAF",1
+420,"RULE 5 (multi-hop access)","AND",0
+421,"hacl(ws3_2,ws1_3,tcp,445)","LEAF",1
+422,"RULE 5 (multi-hop access)","AND",0
+423,"hacl(ws5_2,ws1_3,tcp,445)","LEAF",1
+424,"RULE 5 (multi-hop access)","AND",0
+425,"hacl(ws5_3,ws1_3,tcp,445)","LEAF",1
+426,"RULE 5 (multi-hop access)","AND",0
+427,"hacl(ws6_1,ws1_3,tcp,445)","LEAF",1
+428,"RULE 5 (multi-hop access)","AND",0
+429,"hacl(ws6_2,ws1_3,tcp,445)","LEAF",1
+430,"RULE 5 (multi-hop access)","AND",0
+431,"hacl(ws6_3,ws1_3,tcp,445)","LEAF",1
+432,"RULE 5 (multi-hop access)","AND",0
+433,"hacl(ws8_3,ws1_3,tcp,445)","LEAF",1
+434,"networkServiceInfo(ws1_3,smb,tcp,445,root)","LEAF",1
+435,"vulExists(ws1_3,'CVE-smb-ws1_3',smb,remoteExploit,privEscalation)","LEAF",1
+436,"RULE 5 (multi-hop access)","AND",0
+437,"hacl(ws3_1,ws1_2,tcp,445)","LEAF",1
+438,"RULE 5 (multi-hop access)","AND",0
+439,"hacl(ws3_2,ws1_2,tcp,445)","LEAF",1
+440,"RULE 5 (multi-hop access)","AND",0
+441,"hacl(ws5_2,ws1_2,tcp,445)","LEAF",1
+442,"RULE 5 (multi-hop access)","AND",0
+443,"hacl(ws5_3,ws1_2,tcp,445)","LEAF",1
+444,"RULE 5 (multi-hop access)","AND",0
+445,"hacl(ws6_1,ws1_2,tcp,445)","LEAF",1
+446,"RULE 5 (multi-hop access)","AND",0
+447,"hacl(ws6_2,ws1_2,tcp,445)","LEAF",1
+448,"RULE 5 (multi-hop access)","AND",0
+449,"hacl(ws6_3,ws1_2,tcp,445)","LEAF",1
+450,"RULE 5 (multi-hop access)","AND",0
+451,"hacl(ws8_3,ws1_2,tcp,445)","LEAF",1
+452,"networkServiceInfo(ws1_2,smb,tcp,445,root)","LEAF",1
+453,"vulExists(ws1_2,'CVE-smb-ws1_2',smb,remoteExploit,privEscalation)","LEAF",1
+454,"RULE 5 (multi-hop access)","AND",0
+455,"hacl(ws1_3,ws1_1,tcp,445)","LEAF",1
+456,"RULE 5 (multi-hop access)","AND",0
+457,"hacl(ws3_1,ws1_1,tcp,445)","LEAF",1
+458,"RULE 5 (multi-hop access)","AND",0
+459,"hacl(ws3_2,ws1_1,tcp,445)","LEAF",1
+460,"RULE 5 (multi-hop access)","AND",0
+461,"hacl(ws5_2,ws1_1,tcp,445)","LEAF",1
+462,"RULE 5 (multi-hop access)","AND",0
+463,"hacl(ws5_3,ws1_1,tcp,445)","LEAF",1
+464,"RULE 5 (multi-hop access)","AND",0
+465,"hacl(ws6_1,ws1_1,tcp,445)","LEAF",1
+466,"RULE 5 (multi-hop access)","AND",0
+467,"hacl(ws6_2,ws1_1,tcp,445)","LEAF",1
+468,"RULE 5 (multi-hop access)","AND",0
+469,"hacl(ws6_3,ws1_1,tcp,445)","LEAF",1
+470,"RULE 5 (multi-hop access)","AND",0
+471,"hacl(ws8_3,ws1_1,tcp,445)","LEAF",1
+472,"networkServiceInfo(ws1_1,smb,tcp,445,root)","LEAF",1
+473,"vulExists(ws1_1,'CVE-smb-ws1_1',smb,remoteExploit,privEscalation)","LEAF",1
+474,"RULE 5 (multi-hop access)","AND",0
+475,"hacl(ws1_2,srv2_3,tcp,5432)","LEAF",1
+476,"RULE 5 (multi-hop access)","AND",0
+477,"hacl(ws1_3,srv2_3,tcp,5432)","LEAF",1
+478,"RULE 5 (multi-hop access)","AND",0
+479,"hacl(ws3_1,srv2_3,tcp,5432)","LEAF",1
+480,"RULE 5 (multi-hop access)","AND",0
+481,"hacl(ws3_2,srv2_3,tcp,5432)","LEAF",1
+482,"RULE 5 (multi-hop access)","AND",0
+483,"hacl(ws5_2,srv2_3,tcp,5432)","LEAF",1
+484,"RULE 5 (multi-hop access)","AND",0
+485,"hacl(ws5_3,srv2_3,tcp,5432)","LEAF",1
+486,"RULE 5 (multi-hop access)","AND",0
+487,"hacl(ws6_1,srv2_3,tcp,5432)","LEAF",1
+488,"RULE 5 (multi-hop access)","AND",0
+489,"hacl(ws6_2,srv2_3,tcp,5432)","LEAF",1
+490,"RULE 5 (multi-hop access)","AND",0
+491,"hacl(ws6_3,srv2_3,tcp,5432)","LEAF",1
+492,"RULE 5 (multi-hop access)","AND",0
+493,"hacl(ws8_3,srv2_3,tcp,5432)","LEAF",1
+494,"networkServiceInfo(srv2_3,db,tcp,5432,root)","LEAF",1
+495,"vulExists(srv2_3,'CVE-db-srv2_3',db,remoteExploit,privEscalation)","LEAF",1
+496,"RULE 5 (multi-hop access)","AND",0
+497,"hacl(web1,srv2_2,tcp,5432)","LEAF",1
+498,"RULE 5 (multi-hop access)","AND",0
+499,"hacl(web2,srv2_2,tcp,5432)","LEAF",1
+500,"RULE 5 (multi-hop access)","AND",0
+501,"hacl(ws1_1,srv2_2,tcp,5432)","LEAF",1
+502,"RULE 5 (multi-hop access)","AND",0
+503,"hacl(ws1_2,srv2_2,tcp,5432)","LEAF",1
+504,"RULE 5 (multi-hop access)","AND",0
+505,"hacl(ws1_3,srv2_2,tcp,5432)","LEAF",1
+506,"RULE 5 (multi-hop access)","AND",0
+507,"hacl(ws3_1,srv2_2,tcp,5432)","LEAF",1
+508,"RULE 5 (multi-hop access)","AND",0
+509,"hacl(ws3_2,srv2_2,tcp,5432)","LEAF",1
+510,"RULE 5 (multi-hop access)","AND",0
+511,"hacl(ws5_2,srv2_2,tcp,5432)","LEAF",1
+512,"RULE 5 (multi-hop access)","AND",0
+513,"hacl(ws5_3,srv2_2,tcp,5432)","LEAF",1
+514,"RULE 5 (multi-hop access)","AND",0
+515,"hacl(ws6_1,srv2_2,tcp,5432)","LEAF",1
+516,"RULE 5 (multi-hop access)","AND",0
+517,"hacl(ws6_2,srv2_2,tcp,5432)","LEAF",1
+518,"RULE 5 (multi-hop access)","AND",0
+519,"hacl(ws6_3,srv2_2,tcp,5432)","LEAF",1
+520,"RULE 5 (multi-hop access)","AND",0
+521,"hacl(ws8_3,srv2_2,tcp,5432)","LEAF",1
+522,"networkServiceInfo(srv2_2,db,tcp,5432,root)","LEAF",1
+523,"vulExists(srv2_2,'CVE-db-srv2_2',db,remoteExploit,privEscalation)","LEAF",1
+524,"RULE 5 (multi-hop access)","AND",0
+525,"hacl(srv2_3,srv1_3,tcp,5432)","LEAF",1
+526,"RULE 5 (multi-hop access)","AND",0
+527,"hacl(web1,srv1_3,tcp,5432)","LEAF",1
+528,"RULE 5 (multi-hop access)","AND",0
+529,"hacl(web2,srv1_3,tcp,5432)","LEAF",1
+530,"RULE 5 (multi-hop access)","AND",0
+531,"hacl(ws1_1,srv1_3,tcp,5432)","LEAF",1
+532,"RULE 5 (multi-hop access)","AND",0
+533,"hacl(ws1_2,srv1_3,tcp,5432)","LEAF",1
+534,"RULE 5 (multi-hop access)","AND",0
+535,"hacl(ws1_3,srv1_3,tcp,5432)","LEAF",1
+536,"RULE 5 (multi-hop access)","AND",0
+537,"hacl(ws3_1,srv1_3,tcp,5432)","LEAF",1
+538,"RULE 5 (multi-hop access)","AND",0
+539,"hacl(ws3_2,srv1_3,tcp,5432)","LEAF",1
+540,"RULE 5 (multi-hop access)","AND",0
+541,"hacl(ws5_2,srv1_3,tcp,5432)","LEAF",1
+542,"RULE 5 (multi-hop access)","AND",0
+543,"hacl(ws5_3,srv1_3,tcp,5432)","LEAF",1
+544,"RULE 5 (multi-hop access)","AND",0
+545,"hacl(ws6_1,srv1_3,tcp,5432)","LEAF",1
+546,"RULE 5 (multi-hop access)","AND",0
+547,"hacl(ws6_2,srv1_3,tcp,5432)","LEAF",1
+548,"RULE 5 (multi-hop access)","AND",0
+549,"hacl(ws6_3,srv1_3,tcp,5432)","LEAF",1
+550,"RULE 5 (multi-hop access)","AND",0
+551,"hacl(ws8_3,srv1_3,tcp,5432)","LEAF",1
+552,"networkServiceInfo(srv1_3,db,tcp,5432,root)","LEAF",1
+553,"vulExists(srv1_3,'CVE-db-srv1_3',db,remoteExploit,privEscalation)","LEAF",1
+554,"RULE 5 (multi-hop access)","AND",0
+555,"hacl(srv2_2,srv1_2,tcp,22)","LEAF",1
+556,"RULE 5 (multi-hop access)","AND",0
+557,"hacl(srv2_3,srv1_2,tcp,22)","LEAF",1
+558,"RULE 5 (multi-hop access)","AND",0
+559,"hacl(ws1_1,srv1_2,tcp,22)","LEAF",1
+560,"RULE 5 (multi-hop access)","AND",0
+561,"hacl(ws1_2,srv1_2,tcp,22)","LEAF",1
+562,"RULE 5 (multi-hop access)","AND",0
+563,"hacl(ws1_3,srv1_2,tcp,22)","LEAF",1
+564,"RULE 5 (multi-hop access)","AND",0
+565,"hacl(ws3_1,srv1_2,tcp,22)","LEAF",1
+566,"RULE 5 (multi-hop access)","AND",0
+567,"hacl(ws3_2,srv1_2,tcp,22)","LEAF",1
+568,"RULE 5 (multi-hop access)","AND",0
+569,"hacl(ws5_2,srv1_2,tcp,22)","LEAF",1
+570,"RULE 5 (multi-hop access)","AND",0
+571,"hacl(ws5_3,srv1_2,tcp,22)","LEAF",1
+572,"RULE 5 (multi-hop access)","AND",0
+573,"hacl(ws6_1,srv1_2,tcp,22)","LEAF",1
+574,"RULE 5 (multi-hop access)","AND",0
+575,"hacl(ws6_2,srv1_2,tcp,22)","LEAF",1
+576,"RULE 5 (multi-hop access)","AND",0
+577,"hacl(ws6_3,srv1_2,tcp,22)","LEAF",1
+578,"RULE 5 (multi-hop access)","AND",0
+579,"hacl(ws8_3,srv1_2,tcp,22)","LEAF",1
+580,"networkServiceInfo(srv1_2,ssh,tcp,22,root)","LEAF",1
+581,"vulExists(srv1_2,'CVE-ssh-srv1_2',ssh,remoteExploit,privEscalation)","LEAF",1
+582,"RULE 5 (multi-hop access)","AND",0
+583,"hacl(srv1_3,srv1_1,tcp,5432)","LEAF",1
+584,"RULE 5 (multi-hop access)","AND",0
+585,"hacl(srv2_2,srv1_1,tcp,5432)","LEAF",1
+586,"RULE 5 (multi-hop access)","AND",0
+587,"hacl(srv2_3,srv1_1,tcp,5432)","LEAF",1
+588,"RULE 5 (multi-hop access)","AND",0
+589,"hacl(web1,srv1_1,tcp,5432)","LEAF",1
+590,"RULE 5 (multi-hop access)","AND",0
+591,"hacl(web2,srv1_1,tcp,5432)","LEAF",1
+592,"RULE 5 (multi-hop access)","AND",0
+593,"hacl(ws1_1,srv1_1,tcp,5432)","LEAF",1
+594,"RULE 5 (multi-hop access)","AND",0
+595,"hacl(ws1_2,srv1_1,tcp,5432)","LEAF",1
+596,"RULE 5 (multi-hop access)","AND",0
+597,"hacl(ws1_3,srv1_1,tcp,5432)","LEAF",1
+598,"RULE 5 (multi-hop access)","AND",0
+599,"hacl(ws3_1,srv1_1,tcp,5432)","LEAF",1
+600,"RULE 5 (multi-hop access)","AND",0
+601,"hacl(ws3_2,srv1_1,tcp,5432)","LEAF",1
+602,"RULE 5 (multi-hop access)","AND",0
+603,"hacl(ws5_2,srv1_1,tcp,5432)","LEAF",1
+604,"RULE 5 (multi-hop access)","AND",0
+605,"hacl(ws5_3,srv1_1,tcp,5432)","LEAF",1
+606,"RULE 5 (multi-hop access)","AND",0
+607,"hacl(ws6_1,srv1_1,tcp,5432)","LEAF",1
+608,"RULE 5 (multi-hop access)","AND",0
+609,"hacl(ws6_2,srv1_1,tcp,5432)","LEAF",1
+610,"RULE 5 (multi-hop access)","AND",0
+611,"hacl(ws6_3,srv1_1,tcp,5432)","LEAF",1
+612,"RULE 5 (multi-hop access)","AND",0
+613,"hacl(ws8_3,srv1_1,tcp,5432)","LEAF",1
+614,"networkServiceInfo(srv1_1,db,tcp,5432,root)","LEAF",1
+615,"vulExists(srv1_1,'CVE-db-srv1_1',db,remoteExploit,privEscalation)","LEAF",1
