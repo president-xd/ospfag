@@ -3,6 +3,118 @@
  "inputs": {
   "nvd": [
    {
+    "file": "data/raw/nvd/nvdcve-2.0-2002_2026-11-29.json.gz",
+    "sha256": "f15e1ded843f02f6d506b61270d21e9afd092e19c93c4a611e34c8ebab9024a6",
+    "feed_timestamp": "2026-11-12T03:02:58.8381505",
+    "cves": 6771,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2003_2026-11-29.json.gz",
+    "sha256": "d23483e89b1406872b1406546d060905fdc2fe483e05c5288160a493704925c1",
+    "feed_timestamp": "2026-10-21T03:05:30.3600411",
+    "cves": 1555,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2004_2026-11-29.json.gz",
+    "sha256": "8dbd1651a3b5e42e785732322a09daf5ccdd3fea27429221e546ca00ea2944c5",
+    "feed_timestamp": "2026-11-25T03:03:53.5582346",
+    "cves": 2707,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2005_2026-11-29.json.gz",
+    "sha256": "380190361c509d26704ce988756bf64281abf055920e11a98158d31b18516331",
+    "feed_timestamp": "2026-10-21T03:05:24.5920158",
+    "cves": 4770,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2006_2026-11-29.json.gz",
+    "sha256": "bfb7f255160fc3532a380fa8821a9c64914f4e088977366a9359521298c34bd4",
+    "feed_timestamp": "2026-11-24T03:03:00.406976",
+    "cves": 7145,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2007_2026-11-29.json.gz",
+    "sha256": "7eea8dc7f0a12ec0570f671fbdeb3acb727bee489abcd8522c4120c415da072e",
+    "feed_timestamp": "2026-11-07T03:03:40.7275217",
+    "cves": 6580,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2008_2026-11-29.json.gz",
+    "sha256": "ae226cd881378a652f929d48de546b1e369623faf874dee9b71ec05b54f2333e",
+    "feed_timestamp": "2026-10-21T03:05:10.0713103",
+    "cves": 7179,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2009_2026-11-29.json.gz",
+    "sha256": "14fa2f01392bc72ba38ea191523957f953a13a5894b0169bad56093a0579e2db",
+    "feed_timestamp": "2026-11-05T03:03:45.0583238",
+    "cves": 5054,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2010_2026-11-29.json.gz",
+    "sha256": "78462f43ed5f4a92881050c3913e015fc388c8f2e319315d5659b2a0d3fb0d57",
+    "feed_timestamp": "2026-11-19T03:04:51.5216343",
+    "cves": 5251,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2011_2026-11-29.json.gz",
+    "sha256": "7ee63e5a74eb60d1e8c70ab8da7022dd9051b953f65497fb8c0cb468d812fb9e",
+    "feed_timestamp": "2026-11-25T03:03:48.9313446",
+    "cves": 4900,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2012_2026-11-29.json.gz",
+    "sha256": "ed8ce61abd26bb7ce027b303f4eab74fd7b050921f0c8c3e4c5716b17502f05b",
+    "feed_timestamp": "2026-11-28T03:04:19.1295179",
+    "cves": 5946,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2013_2026-11-29.json.gz",
+    "sha256": "a505d04db4e6c24a93ba372e69b5abc9f6186c453015c7e3a957975229448138",
+    "feed_timestamp": "2026-11-18T03:04:47.3804212",
+    "cves": 6836,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2014_2026-11-29.json.gz",
+    "sha256": "0ac663f2d98cea9e213b0ad5b2e2dca0cc6db62adc93d976e3fcad02e6ab22b3",
+    "feed_timestamp": "2026-11-06T03:03:38.3599747",
+    "cves": 9011,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2015_2026-11-29.json.gz",
+    "sha256": "a5c632306b9e5dfffc38690af0397f291c1b8a4ce74a16232a5db5cca7c881cb",
+    "feed_timestamp": "2026-11-25T03:03:36.5217852",
+    "cves": 8787,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2016_2026-11-29.json.gz",
+    "sha256": "93b25534a5a64797692c8971fbc10e800c74a67652000e4bf57213342d2ece90",
+    "feed_timestamp": "2026-11-19T03:04:35.8813558",
+    "cves": 10658,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
+    "file": "data/raw/nvd/nvdcve-2.0-2017_2026-11-29.json.gz",
+    "sha256": "c3de3cc374824b9339d079d9a6d8af452656fbb52d266facd1b9e9465701064e",
+    "feed_timestamp": "2026-11-28T03:04:08.3484273",
+    "cves": 17114,
+    "check": "uncompressed SHA-256 and size match the .meta file"
+   },
+   {
     "file": "data/raw/nvd/nvdcve-2.0-2018_2026-11-28.json.gz",
     "sha256": "f3cd4246de7f3f53c5578eff0d81075b1fb07542d952ca1b751fbe8adf53be77",
     "feed_timestamp": "2026-11-28T03:03:57.0050856",
@@ -127,78 +239,102 @@
  "caveat": "EPSS is the probability that exploitation activity against a CVE is observed in the wild in the next 30 days, estimated over the whole Internet. It is not the probability that one attacker's attempt against one reachable service succeeds, which is what the model's p means. It mixes attacker interest and exploit availability with exploitability, it is low for unfashionable but easy bugs, and it changes daily. CVSS exploitability is closer in meaning (how easy one attempt is) but is coarse and ignores whether a working exploit exists. Use either rule as a ranking signal, report results under both, and do not read absolute attack probabilities from them.",
  "counts": {
   "http": {
-   "matched_product": 221,
+   "matched_product": 543,
    "rejected_by_filter": {
-    "has a CVSS v3.1, v3.0 or v4.0 metric": 0,
-    "attack vector NETWORK": 31,
-    "no privileges and no user interaction needed": 22,
-    "confidentiality and integrity impact HIGH": 124,
+    "has a CVSS v3.1, v3.0 or v4.0 metric": 276,
+    "attack vector NETWORK": 35,
+    "no privileges and no user interaction needed": 24,
+    "confidentiality and integrity impact HIGH": 153,
     "has an EPSS score in the snapshot": 0
    },
-   "eligible": 44,
-   "eligible_in_kev": 5,
+   "eligible": 55,
+   "eligible_in_kev": 7,
    "listed": 20,
-   "listed_in_kev": 5
+   "listed_in_kev": 7
   },
   "db": {
-   "matched_product": 1384,
+   "matched_product": 2498,
    "rejected_by_filter": {
-    "has a CVSS v3.1, v3.0 or v4.0 metric": 0,
-    "attack vector NETWORK": 147,
-    "no privileges and no user interaction needed": 1141,
-    "confidentiality and integrity impact HIGH": 88,
+    "has a CVSS v3.1, v3.0 or v4.0 metric": 904,
+    "attack vector NETWORK": 199,
+    "no privileges and no user interaction needed": 1270,
+    "confidentiality and integrity impact HIGH": 111,
     "has an EPSS score in the snapshot": 0
    },
-   "eligible": 8,
+   "eligible": 14,
    "eligible_in_kev": 0,
-   "listed": 8,
+   "listed": 14,
    "listed_in_kev": 0
   },
   "login": {
-   "matched_product": 203,
+   "matched_product": 312,
    "rejected_by_filter": {
-    "has a CVSS v3.1, v3.0 or v4.0 metric": 0,
+    "has a CVSS v3.1, v3.0 or v4.0 metric": 89,
     "attack vector NETWORK": 49,
-    "no privileges and no user interaction needed": 26,
-    "confidentiality and integrity impact HIGH": 43,
+    "no privileges and no user interaction needed": 29,
+    "confidentiality and integrity impact HIGH": 47,
     "has an EPSS score in the snapshot": 0
    },
-   "eligible": 85,
+   "eligible": 98,
    "eligible_in_kev": 1,
    "listed": 20,
    "listed_in_kev": 1
   },
   "ssh": {
-   "matched_product": 28,
+   "matched_product": 69,
    "rejected_by_filter": {
-    "has a CVSS v3.1, v3.0 or v4.0 metric": 0,
-    "attack vector NETWORK": 5,
-    "no privileges and no user interaction needed": 8,
-    "confidentiality and integrity impact HIGH": 13,
+    "has a CVSS v3.1, v3.0 or v4.0 metric": 19,
+    "attack vector NETWORK": 11,
+    "no privileges and no user interaction needed": 12,
+    "confidentiality and integrity impact HIGH": 20,
     "has an EPSS score in the snapshot": 0
    },
-   "eligible": 2,
+   "eligible": 7,
    "eligible_in_kev": 1,
-   "listed": 2,
+   "listed": 7,
    "listed_in_kev": 1
   },
   "smb": {
-   "matched_product": 138,
+   "matched_product": 318,
    "rejected_by_filter": {
-    "has a CVSS v3.1, v3.0 or v4.0 metric": 0,
-    "attack vector NETWORK": 21,
-    "no privileges and no user interaction needed": 81,
-    "confidentiality and integrity impact HIGH": 26,
+    "has a CVSS v3.1, v3.0 or v4.0 metric": 125,
+    "attack vector NETWORK": 29,
+    "no privileges and no user interaction needed": 91,
+    "confidentiality and integrity impact HIGH": 56,
     "has an EPSS score in the snapshot": 0
    },
-   "eligible": 10,
-   "eligible_in_kev": 1,
-   "listed": 10,
-   "listed_in_kev": 1
+   "eligible": 17,
+   "eligible_in_kev": 2,
+   "listed": 17,
+   "listed_in_kev": 2
   }
  },
  "services": {
   "http": [
+   {
+    "id": "CVE-2015-1635",
+    "product": "Microsoft IIS (HTTP.sys)",
+    "published": "2015-04-14",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.99999,
+     "percentile": 0.99999,
+     "date": "2026-11-28"
+    },
+    "in_kev": true,
+    "kev_date_added": "2022-02-10",
+    "p": {
+     "epss": 0.99999,
+     "cvss": 1.0
+    },
+    "summary": "HTTP.sys in Microsoft Windows 7 SP1, Windows Server 2008 R2 SP1, Windows 8, Windows 8.1, and Windows Server 2012 Gold and R2 allows remote attackers to execute arbitrary code via crafted HTTP requests..."
+   },
    {
     "id": "CVE-2021-40438",
     "product": "Apache HTTP Server",
@@ -296,6 +432,30 @@
     "summary": "HTTP Protocol Stack Remote Code Execution Vulnerability"
    },
    {
+    "id": "CVE-2017-7269",
+    "product": "Microsoft IIS",
+    "published": "2017-03-27",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.99823,
+     "percentile": 0.99977,
+     "date": "2026-11-28"
+    },
+    "in_kev": true,
+    "kev_date_added": "2021-11-03",
+    "p": {
+     "epss": 0.99823,
+     "cvss": 1.0
+    },
+    "summary": "Buffer overflow in the ScStoragePathFromUrl function in the WebDAV service in Internet Information Services (IIS) 6.0 in Microsoft Windows Server 2003 R2 allows remote attackers to execute arbitrary c..."
+   },
+   {
     "id": "CVE-2024-38475",
     "product": "Apache HTTP Server",
     "published": "2024-07-01",
@@ -368,6 +528,54 @@
     "summary": "Apache HTTP server 2.4.32 to 2.4.44 mod_proxy_uwsgi info disclosure and possible RCE"
    },
    {
+    "id": "CVE-2009-3555",
+    "product": "Apache HTTP Server",
+    "published": "2009-11-09",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.87264,
+     "percentile": 0.99834,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.87264,
+     "cvss": 1.0
+    },
+    "summary": "The TLS protocol, and the SSL protocol 3.0 and possibly earlier, as used in Microsoft Internet Information Services (IIS) 7.0, mod_ssl in the Apache HTTP Server 2.2.14 and earlier, OpenSSL before 0.9...."
+   },
+   {
+    "id": "CVE-2017-15715",
+    "product": "Apache HTTP Server",
+    "published": "2018-03-26",
+    "cvss": {
+     "version": "3.0",
+     "base_score": 8.1,
+     "vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.8616,
+     "percentile": 0.99818,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.8616,
+     "cvss": 0.5641
+    },
+    "summary": "In Apache httpd 2.4.0 to 2.4.29, the expression specified in <FilesMatch> could match '$' to a newline character in a malicious filename, rather than matching only the end of the filename. This could ..."
+   },
+   {
     "id": "CVE-2021-26691",
     "product": "Apache HTTP Server",
     "published": "2021-06-10",
@@ -390,6 +598,30 @@
      "cvss": 1.0
     },
     "summary": "In Apache HTTP Server versions 2.4.0 to 2.4.46 a specially crafted SessionHeader sent by an origin server could cause a heap overflow"
+   },
+   {
+    "id": "CVE-2016-5387",
+    "product": "Apache HTTP Server",
+    "published": "2016-07-19",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 8.1,
+     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.55724,
+     "percentile": 0.99279,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.55724,
+     "cvss": 0.5641
+    },
+    "summary": "The Apache HTTP Server through 2.4.23 follows RFC 3875 section 4.1.18 and therefore does not protect applications from the presence of untrusted client data in the HTTP_PROXY environment variable, whi..."
    },
    {
     "id": "CVE-2022-21907",
@@ -488,6 +720,30 @@
     "summary": "ap_escape_quotes() may write beyond the end of a buffer when given malicious input. No included modules pass untrusted data to these functions, but third-party / external modules may. This issue affec..."
    },
    {
+    "id": "CVE-2017-7679",
+    "product": "Apache HTTP Server",
+    "published": "2017-06-20",
+    "cvss": {
+     "version": "3.0",
+     "base_score": 9.8,
+     "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.39341,
+     "percentile": 0.98948,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.39341,
+     "cvss": 1.0
+    },
+    "summary": "In Apache httpd 2.2.x before 2.2.33 and 2.4.x before 2.4.26, mod_mime can read one byte past the end of a buffer when sending a malicious Content-Type response header."
+   },
+   {
     "id": "CVE-2026-119618",
     "product": "Apache HTTP Server",
     "published": "2026-11-11",
@@ -534,153 +790,57 @@
      "cvss": 0.5641
     },
     "summary": "When NGINX Plus or NGINX Open Source is configured to use HTTP/2 for client connections and proxy client requests to a backend, a specially crafted request can result in use-after-free in the worker p..."
-   },
-   {
-    "id": "CVE-2022-22720",
-    "product": "Apache HTTP Server",
-    "published": "2022-03-14",
-    "cvss": {
-     "version": "3.1",
-     "base_score": 9.8,
-     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "LOW",
-     "exploitability": 3.9
-    },
-    "epss": {
-     "score": 0.18496,
-     "percentile": 0.97829,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.18496,
-     "cvss": 1.0
-    },
-    "summary": "Apache HTTP Server 2.4.52 and earlier fails to close inbound connection when errors are encountered discarding the request body, exposing the server to HTTP Request Smuggling"
-   },
-   {
-    "id": "CVE-2026-123634",
-    "product": "nginx",
-    "published": "2026-11-18",
-    "cvss": {
-     "version": "3.1",
-     "base_score": 8.1,
-     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "HIGH",
-     "exploitability": 2.2
-    },
-    "epss": {
-     "score": 0.18333,
-     "percentile": 0.9781,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.18333,
-     "cvss": 0.5641
-    },
-    "summary": "This issue occurs when NGINX Plus or NGINX Open Source is configured as a proxy, the proxied server name includes variables, and a Server Side Includes (SSI) or mirror directive sends a subrequest to ..."
-   },
-   {
-    "id": "CVE-2018-8231",
-    "product": "Microsoft IIS (HTTP.sys)",
-    "published": "2018-06-14",
-    "cvss": {
-     "version": "3.0",
-     "base_score": 8.1,
-     "vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "HIGH",
-     "exploitability": 2.2
-    },
-    "epss": {
-     "score": 0.16676,
-     "percentile": 0.97643,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.16676,
-     "cvss": 0.5641
-    },
-    "summary": "A remote code execution vulnerability exists when HTTP Protocol Stack (Http.sys) improperly handles objects in memory, aka \"HTTP Protocol Stack Remote Code Execution Vulnerability.\" This affects Windo..."
-   },
-   {
-    "id": "CVE-2026-121810",
-    "product": "nginx",
-    "published": "2026-11-18",
-    "cvss": {
-     "version": "3.1",
-     "base_score": 8.1,
-     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "HIGH",
-     "exploitability": 2.2
-    },
-    "epss": {
-     "score": 0.1637,
-     "percentile": 0.97591,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.1637,
-     "cvss": 0.5641
-    },
-    "summary": "Description: This issue affects NGINX Plus and NGINX Open Source configurations that use HTTP/3. A remote, unauthenticated attacker can cause a use-after-free condition in the NGINX worker process, le..."
-   },
-   {
-    "id": "CVE-2018-1312",
-    "product": "Apache HTTP Server",
-    "published": "2018-03-26",
-    "cvss": {
-     "version": "3.1",
-     "base_score": 9.8,
-     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "LOW",
-     "exploitability": 3.9
-    },
-    "epss": {
-     "score": 0.15785,
-     "percentile": 0.97502,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.15785,
-     "cvss": 1.0
-    },
-    "summary": "In Apache httpd 2.2.0 to 2.4.29, when generating an HTTP Digest authentication challenge, the nonce sent to prevent reply attacks was not correctly generated using a pseudo-random seed. In a cluster o..."
-   },
-   {
-    "id": "CVE-2026-113425",
-    "product": "nginx",
-    "published": "2026-11-18",
-    "cvss": {
-     "version": "3.1",
-     "base_score": 8.1,
-     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "HIGH",
-     "exploitability": 2.2
-    },
-    "epss": {
-     "score": 0.14872,
-     "percentile": 0.97345,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.14872,
-     "cvss": 0.5641
-    },
-    "summary": "When NGINX Plus or NGINX Open Source is configured as a mail proxy, undisclosed traffic can cause a use-after-free in an nginx worker process. Additionally, attackers can execute code on systems with ..."
    }
   ],
   "db": [
+   {
+    "id": "CVE-2016-6662",
+    "product": "MySQL",
+    "published": "2016-09-20",
+    "cvss": {
+     "version": "3.0",
+     "base_score": 9.8,
+     "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.6773,
+     "percentile": 0.995,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.6773,
+     "cvss": 1.0
+    },
+    "summary": "Oracle MySQL through 5.5.52, 5.6.x through 5.6.33, and 5.7.x through 5.7.15; MariaDB before 5.5.51, 10.0.x before 10.0.27, and 10.1.x before 10.1.17; and Percona Server before 5.5.51-38.1, 5.6.x befor..."
+   },
+   {
+    "id": "CVE-2017-7546",
+    "product": "PostgreSQL",
+    "published": "2017-08-16",
+    "cvss": {
+     "version": "3.0",
+     "base_score": 9.8,
+     "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.61566,
+     "percentile": 0.9938,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.61566,
+     "cvss": 1.0
+    },
+    "summary": "PostgreSQL versions before 9.2.22, 9.3.18, 9.4.13, 9.5.8 and 9.6.4 are vulnerable to incorrect authentication flaw allowing remote attackers to gain access to database accounts with an empty password."
+   },
    {
     "id": "CVE-2018-8273",
     "product": "Microsoft SQL Server",
@@ -706,6 +866,54 @@
     "summary": "A buffer overflow vulnerability exists in the Microsoft SQL Server that could allow remote code execution on an affected system, aka \"Microsoft SQL Server Remote Code Execution Vulnerability.\" This af..."
    },
    {
+    "id": "CVE-2009-2502",
+    "product": "Microsoft SQL Server",
+    "published": "2009-10-14",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 8.1,
+     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.22025,
+     "percentile": 0.98182,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.22025,
+     "cvss": 0.5641
+    },
+    "summary": "Buffer overflow in GDI+ in Microsoft Internet Explorer 6 SP1, Windows XP SP2 and SP3, Office XP SP3, Office 2003 SP3, 2007 Microsoft Office System SP1 and SP2, Office Project 2002 SP1, Visio 2002 SP2,..."
+   },
+   {
+    "id": "CVE-2016-0639",
+    "product": "MySQL",
+    "published": "2016-04-21",
+    "cvss": {
+     "version": "3.0",
+     "base_score": 9.8,
+     "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.10229,
+     "percentile": 0.96413,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.10229,
+     "cvss": 1.0
+    },
+    "summary": "Unspecified vulnerability in Oracle MySQL 5.6.29 and earlier and 5.7.11 and earlier allows remote attackers to affect confidentiality, integrity, and availability via vectors related to Pluggable Auth..."
+   },
+   {
     "id": "CVE-2020-15180",
     "product": "MariaDB",
     "published": "2021-05-27",
@@ -728,6 +936,54 @@
      "cvss": 0.5641
     },
     "summary": "A flaw was found in the mysql-wsrep component of mariadb. Lack of input sanitization in `wsrep_sst_method` allows for command injection that can be exploited by a remote attacker to execute arbitrary ..."
+   },
+   {
+    "id": "CVE-2015-3166",
+    "product": "PostgreSQL",
+    "published": "2019-11-20",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.04611,
+     "percentile": 0.92458,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.04611,
+     "cvss": 1.0
+    },
+    "summary": "The snprintf implementation in PostgreSQL before 9.0.20, 9.1.x before 9.1.16, 9.2.x before 9.2.11, 9.3.x before 9.3.7, and 9.4.x before 9.4.2 does not properly handle system-call errors, which allows ..."
+   },
+   {
+    "id": "CVE-2015-0244",
+    "product": "PostgreSQL",
+    "published": "2020-01-27",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.04245,
+     "percentile": 0.91816,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.04245,
+     "cvss": 1.0
+    },
+    "summary": "PostgreSQL before 9.0.19, 9.1.x before 9.1.15, 9.2.x before 9.2.10, 9.3.x before 9.3.6, and 9.4.x before 9.4.1 does not properly handle errors while reading a protocol message, which allows remote att..."
    },
    {
     "id": "CVE-2018-3259",
@@ -972,6 +1228,30 @@
     "summary": "In the /HNAP1/SetRouterSettings message, the RemotePort parameter is vulnerable, and the vulnerability affects D-Link DIR-818LW Rev.A 2.05.B03 and DIR-822 B1 202KRb06 devices. In the SetRouterSettings..."
    },
    {
+    "id": "CVE-2013-10069",
+    "product": "telnet service",
+    "published": "2025-08-05",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.41553,
+     "percentile": 0.99001,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.41553,
+     "cvss": 1.0
+    },
+    "summary": "The web interface of multiple D-Link routers, including DIR-600 rev B (≤2.14b01) and DIR-300 rev B (≤2.13), contains an unauthenticated OS command injection vulnerability in command.php, which imprope..."
+   },
+   {
     "id": "CVE-2021-31251",
     "product": "telnet service",
     "published": "2021-06-04",
@@ -1188,6 +1468,78 @@
     "summary": "An issue was discovered on D-Link DIR-823G devices with firmware through 1.02B03. A command Injection vulnerability allows attackers to execute arbitrary OS commands via a crafted /HNAP1 request. This..."
    },
    {
+    "id": "CVE-2001-1291",
+    "product": "telnet service",
+    "published": "2001-07-12",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.08898,
+     "percentile": 0.95976,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.08898,
+     "cvss": 1.0
+    },
+    "summary": "The telnet server for 3Com hardware such as PS40 SuperStack II does not delay or disconnect remote attackers who provide an incorrect username or password, which makes it easier to break into the serv..."
+   },
+   {
+    "id": "CVE-2016-10178",
+    "product": "telnet service",
+    "published": "2017-01-30",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.07507,
+     "percentile": 0.95252,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.07507,
+     "cvss": 1.0
+    },
+    "summary": "An issue was discovered on the D-Link DWR-932B router. HELODBG on port 39889 (UDP) launches the \"/sbin/telnetd -l /bin/sh\" command."
+   },
+   {
+    "id": "CVE-2001-1339",
+    "product": "telnet service",
+    "published": "2001-05-24",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.07488,
+     "percentile": 0.95239,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.07488,
+     "cvss": 1.0
+    },
+    "summary": "Beck IPC GmbH IPC@CHIP telnet service does not delay or disconnect users from the service when bad passwords are entered, which makes it easier for remote attackers to conduct brute force password gue..."
+   },
+   {
     "id": "CVE-2018-19988",
     "product": "telnet service",
     "published": "2019-05-13",
@@ -1212,6 +1564,30 @@
     "summary": "In the /HNAP1/SetClientInfoDemo message, the AudioMute and AudioEnable parameters are vulnerable, and the vulnerabilities affect D-Link DIR-868L Rev.B 2.05B02 devices. In the SetClientInfoDemo.php sou..."
    },
    {
+    "id": "CVE-2017-6351",
+    "product": "telnet service",
+    "published": "2017-03-06",
+    "cvss": {
+     "version": "3.0",
+     "base_score": 8.1,
+     "vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.07117,
+     "percentile": 0.95015,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.07117,
+     "cvss": 0.5641
+    },
+    "summary": "The WePresent WiPG-1500 device with firmware 1.0.3.7 has a manufacturer account that has a hardcoded username / password. Once the device is set to DEBUG mode, an attacker can connect to the device us..."
+   },
+   {
     "id": "CVE-2018-19989",
     "product": "telnet service",
     "published": "2019-05-13",
@@ -1234,126 +1610,6 @@
      "cvss": 1.0
     },
     "summary": "In the /HNAP1/SetQoSSettings message, the uplink parameter is vulnerable, and the vulnerability affects D-Link DIR-822 Rev.B 202KRb06 and DIR-822 Rev.C 3.10B06 devices. In the SetQoSSettings.php sourc..."
-   },
-   {
-    "id": "CVE-2020-15798",
-    "product": "telnet service",
-    "published": "2021-02-09",
-    "cvss": {
-     "version": "3.1",
-     "base_score": 9.8,
-     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "LOW",
-     "exploitability": 3.9
-    },
-    "epss": {
-     "score": 0.05262,
-     "percentile": 0.93333,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.05262,
-     "cvss": 1.0
-    },
-    "summary": "A vulnerability has been identified in SIMATIC HMI Comfort Panels (incl. SIPLUS variants) (All versions < V16 Update 3a), SIMATIC HMI KTP Mobile Panels (All versions < V16 Update 3a), SINAMICS GH150 (..."
-   },
-   {
-    "id": "CVE-2021-28152",
-    "product": "telnet service",
-    "published": "2021-05-06",
-    "cvss": {
-     "version": "3.1",
-     "base_score": 9.8,
-     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "LOW",
-     "exploitability": 3.9
-    },
-    "epss": {
-     "score": 0.05185,
-     "percentile": 0.93245,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.05185,
-     "cvss": 1.0
-    },
-    "summary": "Hongdian H8922 3.0.5 devices have an undocumented feature that allows access to a shell as a superuser. To connect, the telnet service is used on port 5188 with the default credentials of root:superzx..."
-   },
-   {
-    "id": "CVE-2018-19990",
-    "product": "telnet service",
-    "published": "2019-05-13",
-    "cvss": {
-     "version": "3.0",
-     "base_score": 9.8,
-     "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "LOW",
-     "exploitability": 3.9
-    },
-    "epss": {
-     "score": 0.05123,
-     "percentile": 0.93172,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.05123,
-     "cvss": 1.0
-    },
-    "summary": "In the /HNAP1/SetWiFiVerifyAlpha message, the WPSPIN parameter is vulnerable, and the vulnerability affects D-Link DIR-822 B1 202KRb06 devices. In the SetWiFiVerifyAlpha.php source code, the WPSPIN pa..."
-   },
-   {
-    "id": "CVE-2025-22939",
-    "product": "telnet service",
-    "published": "2025-03-31",
-    "cvss": {
-     "version": "3.1",
-     "base_score": 9.8,
-     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "LOW",
-     "exploitability": 3.9
-    },
-    "epss": {
-     "score": 0.04883,
-     "percentile": 0.92854,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.04883,
-     "cvss": 1.0
-    },
-    "summary": "A command injection vulnerability in the telnet service of Adtran 411 ONT L80.00.0011.M2 allows attackers to escalate privileges to root and execute arbitrary commands."
-   },
-   {
-    "id": "CVE-2026-5030",
-    "product": "telnet service",
-    "published": "2026-03-29",
-    "cvss": {
-     "version": "3.1",
-     "base_score": 9.8,
-     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-     "attack_complexity": "LOW",
-     "exploitability": 3.9
-    },
-    "epss": {
-     "score": 0.04306,
-     "percentile": 0.91935,
-     "date": "2026-11-28"
-    },
-    "in_kev": false,
-    "kev_date_added": null,
-    "p": {
-     "epss": 0.04306,
-     "cvss": 1.0
-    },
-    "summary": "A vulnerability has been found in Totolink NR1800X 9.1.0u.6279_B20210910. This issue affects the function NTPSyncWithHost of the file /cgi-bin/cstecgi.cgi of the component Telnet Service. The manipula..."
    }
   ],
   "ssh": [
@@ -1404,6 +1660,126 @@
      "cvss": 0.5641
     },
     "summary": "A security regression (CVE-2006-5051) was discovered in OpenSSH's server (sshd). There is a race condition which can lead sshd to handle some signals in an unsafe manner. An unauthenticated, remote at..."
+   },
+   {
+    "id": "CVE-2016-0778",
+    "product": "OpenSSH",
+    "published": "2016-01-14",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 8.1,
+     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.20898,
+     "percentile": 0.98092,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.20898,
+     "cvss": 0.5641
+    },
+    "summary": "The (1) roaming_read and (2) roaming_write functions in roaming_common.c in the client in OpenSSH 5.x, 6.x, and 7.x before 7.1p2, when certain proxy and forward options are enabled, do not properly ma..."
+   },
+   {
+    "id": "CVE-2002-0639",
+    "product": "OpenSSH",
+    "published": "2002-07-03",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.18288,
+     "percentile": 0.97805,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.18288,
+     "cvss": 1.0
+    },
+    "summary": "Integer overflow in sshd in OpenSSH 2.9.9 through 3.3 allows remote attackers to execute arbitrary code during challenge response authentication (ChallengeResponseAuthentication) when OpenSSH is using..."
+   },
+   {
+    "id": "CVE-2002-0083",
+    "product": "OpenSSH",
+    "published": "2002-03-15",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.14688,
+     "percentile": 0.97318,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.14688,
+     "cvss": 1.0
+    },
+    "summary": "Off-by-one error in the channel code of OpenSSH 2.0 through 3.0.2 allows local users or remote malicious servers to gain privileges."
+   },
+   {
+    "id": "CVE-2016-1908",
+    "product": "OpenSSH",
+    "published": "2017-04-11",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.13736,
+     "percentile": 0.97175,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.13736,
+     "cvss": 1.0
+    },
+    "summary": "The client in OpenSSH before 7.2 mishandles failed cookie generation for untrusted X11 forwarding and relies on the local X11 server for access-control decisions, which allows remote X11 clients to tr..."
+   },
+   {
+    "id": "CVE-2015-5600",
+    "product": "OpenSSH",
+    "published": "2015-08-03",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 8.1,
+     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.09377,
+     "percentile": 0.96143,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.09377,
+     "cvss": 0.5641
+    },
+    "summary": "The kbdint_next_device function in auth2-chall.c in sshd in OpenSSH through 6.9 does not properly restrict the processing of keyboard-interactive devices within a single connection, which makes it eas..."
    }
   ],
   "smb": [
@@ -1430,6 +1806,126 @@
      "cvss": 1.0
     },
     "summary": "A remote code execution vulnerability exists in the way that the Microsoft Server Message Block 3.1.1 (SMBv3) protocol handles certain requests, aka 'Windows SMBv3 Client/Server Remote Code Execution ..."
+   },
+   {
+    "id": "CVE-2017-7494",
+    "product": "Samba",
+    "published": "2017-05-30",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.99448,
+     "percentile": 0.99967,
+     "date": "2026-11-28"
+    },
+    "in_kev": true,
+    "kev_date_added": "2023-03-30",
+    "p": {
+     "epss": 0.99448,
+     "cvss": 1.0
+    },
+    "summary": "Samba since version 3.5.0 and before 4.6.4, 4.5.10 and 4.4.14 is vulnerable to remote code execution vulnerability, allowing a malicious client to upload a shared library to a writable share, and then..."
+   },
+   {
+    "id": "CVE-2008-4835",
+    "product": "Windows SMB",
+    "published": "2009-01-14",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.44925,
+     "percentile": 0.99078,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.44925,
+     "cvss": 1.0
+    },
+    "summary": "SMB in the Server service in Microsoft Windows 2000 SP4, XP SP2 and SP3, Server 2003 SP1 and SP2, Vista Gold and SP1, and Server 2008 allows remote attackers to execute arbitrary code via malformed va..."
+   },
+   {
+    "id": "CVE-2017-0272",
+    "product": "Windows SMB",
+    "published": "2017-05-12",
+    "cvss": {
+     "version": "3.0",
+     "base_score": 8.1,
+     "vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.17121,
+     "percentile": 0.97693,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.17121,
+     "cvss": 0.5641
+    },
+    "summary": "The Microsoft Server Message Block 1.0 (SMBv1) server on Microsoft Windows Server 2008 SP2 and R2 SP1, Windows 7 SP1, Windows 8.1, Windows Server 2012 Gold and R2, Windows RT 8.1, Windows 10 Gold, 151..."
+   },
+   {
+    "id": "CVE-2017-12150",
+    "product": "Samba",
+    "published": "2018-07-26",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 7.4,
+     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.13065,
+     "percentile": 0.97036,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.13065,
+     "cvss": 0.5641
+    },
+    "summary": "It was found that samba before 4.4.16, 4.5.x before 4.5.14, and 4.6.x before 4.6.8 did not enforce \"SMB signing\" when certain configuration options were enabled. A remote attacker could launch a man-i..."
+   },
+   {
+    "id": "CVE-2017-14746",
+    "product": "Samba",
+    "published": "2017-11-27",
+    "cvss": {
+     "version": "3.1",
+     "base_score": 9.8,
+     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+     "attack_complexity": "LOW",
+     "exploitability": 3.9
+    },
+    "epss": {
+     "score": 0.09876,
+     "percentile": 0.96304,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.09876,
+     "cvss": 1.0
+    },
+    "summary": "Use-after-free vulnerability in Samba 4.x before 4.7.3 allows remote attackers to execute arbitrary code via a crafted SMB1 request."
    },
    {
     "id": "CVE-2019-0786",
@@ -1478,6 +1974,30 @@
      "cvss": 0.5641
     },
     "summary": "A flaw was found in the Samba printing subsystem. Samba passes the client-controlled job description string to the command configured with the \"print command\" setting via the \"%J\" substitution charact..."
+   },
+   {
+    "id": "CVE-2017-12151",
+    "product": "Samba",
+    "published": "2018-07-27",
+    "cvss": {
+     "version": "3.0",
+     "base_score": 7.4,
+     "vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.04104,
+     "percentile": 0.91539,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.04104,
+     "cvss": 0.5641
+    },
+    "summary": "A flaw was found in the way samba client before samba 4.4.16, samba 4.5.14 and samba 4.6.8 used encryption with the max protocol set as SMB3. The connection could lose the requirement for signing and ..."
    },
    {
     "id": "CVE-2019-10197",
@@ -1550,6 +2070,30 @@
      "cvss": 1.0
     },
     "summary": "A path traversal vulnerability was identified in Samba when processing client pipe names connecting to Unix domain sockets within a private directory. Samba typically uses this mechanism to connect SM..."
+   },
+   {
+    "id": "CVE-2016-2113",
+    "product": "Samba",
+    "published": "2016-04-25",
+    "cvss": {
+     "version": "3.0",
+     "base_score": 7.4,
+     "vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+     "attack_complexity": "HIGH",
+     "exploitability": 2.2
+    },
+    "epss": {
+     "score": 0.02657,
+     "percentile": 0.86435,
+     "date": "2026-11-28"
+    },
+    "in_kev": false,
+    "kev_date_added": null,
+    "p": {
+     "epss": 0.02657,
+     "cvss": 0.5641
+    },
+    "summary": "Samba 4.x before 4.2.11, 4.3.x before 4.3.8, and 4.4.x before 4.4.2 does not verify X.509 certificates from TLS servers, which allows man-in-the-middle attackers to spoof LDAPS and HTTPS servers and o..."
    },
    {
     "id": "CVE-2026-4408",
