@@ -1,0 +1,78 @@
+bl-mulval bench, 62 networks, 3 timing runs each
+image ospfag-mulval:1:
+base_image=ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+xsb_url=https://sourceforge.net/projects/xsb/files/xsb/3.8%20%28Three-Buck%20Chuck%29/XSB38.tar.gz/download
+xsb_sha256=7cbcc8a178bf386cf0a5c950d9e3977edcbc787fd02f5296f00084c45bbfc1fc
+xsb_version=XSB Version 3.8.0
+mulval_repo=https://github.com/risksense/mulval.git
+mulval_commit=07d279ff03ab86fc14442e56a7e5c045f47a7bbc
+build_pkg=bison 2:3.8.2+dfsg-1ubuntu0.22.04.1
+build_pkg=default-jdk-headless 2:1.11-72build2
+build_pkg=flex 2.6.4-8build2
+build_pkg=g++-9 9.5.0-1ubuntu1~22.04.1
+build_pkg=gcc-9 9.5.0-1ubuntu1~22.04.1
+build_pkg=make 4.3-4.1build1
+runtime_pkg=default-jre-headless 2:1.11-72build2
+
+we_i: hosts 4, hacl 4, ours C0 {} | MulVAL {} | AGREE | hosts ours 1 MulVAL 1 | graph 0V/0A | MulVAL runs [0.318531, 0.186658, 0.181216] s | ours builds [0.0001547, 9.54e-5, 9.03e-5] s
+we_ii: hosts 4, hacl 4, ours C0 {} | MulVAL {} | AGREE | hosts ours 1 MulVAL 1 | graph 0V/0A | MulVAL runs [0.181571, 0.188677, 0.184906] s | ours builds [0.0002099, 0.0001181, 0.0001062] s
+rand0: hosts 5, hacl 28, ours C0 {h0_0, h2_0, h3_0} | MulVAL {h0_0, h2_0, h3_0} | AGREE | hosts ours 3 MulVAL 3 | graph 34V/39A | MulVAL runs [0.287485, 0.27783, 0.287544] s | ours builds [0.0002434, 0.0002491, 0.0002711] s
+rand1: hosts 8, hacl 67, ours C0 {h0_0, h1_0, h1_1, h2_0, h3_1} | MulVAL {h0_0, h1_0, h1_1, h2_0, h3_1} | AGREE | hosts ours 5 MulVAL 5 | graph 98V/129A | MulVAL runs [0.281913, 0.308135, 0.284572] s | ours builds [0.0006133, 0.0004474, 0.0005451] s
+rand2: hosts 7, hacl 8, ours C0 {h1_1} | MulVAL {h1_1} | AGREE | hosts ours 1 MulVAL 1 | graph 8V/7A | MulVAL runs [0.288069, 0.258337, 0.27549] s | ours builds [0.0002688, 0.0001442, 0.0001135] s
+rand3: hosts 8, hacl 48, ours C0 {h3_1, h4_0, h4_1} | MulVAL {h3_1, h4_0, h4_1} | AGREE | hosts ours 3 MulVAL 3 | graph 30V/33A | MulVAL runs [0.314513, 0.302806, 0.267012] s | ours builds [0.0002166, 0.0001398, 0.0001225] s
+rand4: hosts 6, hacl 24, ours C0 {h1_0, h3_0} | MulVAL {h1_0, h3_0} | AGREE | hosts ours 2 MulVAL 2 | graph 40V/50A | MulVAL runs [0.267104, 0.300516, 0.293635] s | ours builds [0.0001475, 8.08e-5, 7.85e-5] s
+rand5: hosts 4, hacl 12, ours C0 {h0_0} | MulVAL {h0_0} | AGREE | hosts ours 1 MulVAL 1 | graph 24V/28A | MulVAL runs [0.259316, 0.259986, 0.273118] s | ours builds [0.0002192, 0.0001458, 0.0001323] s
+rand6: hosts 3, hacl 3, ours C0 {} | MulVAL {} | AGREE | hosts ours 0 MulVAL 0 | graph 0V/0A | MulVAL runs [0.185195, 0.186171, 0.182954] s | ours builds [0.0001138, 7.39e-5, 5.22e-5] s
+rand7: hosts 4, hacl 21, ours C0 {h0_0, h1_0, h2_0} | MulVAL {h0_0, h1_0, h2_0} | AGREE | hosts ours 3 MulVAL 3 | graph 60V/78A | MulVAL runs [0.284949, 0.280521, 0.277613] s | ours builds [0.0003681, 0.0001487, 0.0001387] s
+rand8: hosts 4, hacl 18, ours C0 {h0_0, h1_0} | MulVAL {h0_0, h1_0} | AGREE | hosts ours 2 MulVAL 2 | graph 35V/40A | MulVAL runs [0.268472, 0.277156, 0.288161] s | ours builds [0.0001631, 8.93e-5, 7.42e-5] s
+rand9: hosts 2, hacl 1, ours C0 {} | MulVAL {} | AGREE | hosts ours 0 MulVAL 0 | graph 0V/0A | MulVAL runs [0.184616, 0.221235, 0.178354] s | ours builds [0.0001317, 8.68e-5, 7.06e-5] s
+rand10: hosts 9, hacl 72, ours C0 {h0_1, h2_0, h2_1, h3_0, h4_0} | MulVAL {h0_1, h2_0, h2_1, h3_0, h4_0} | AGREE | hosts ours 5 MulVAL 5 | graph 104V/133A | MulVAL runs [0.302653, 0.286647, 0.275296] s | ours builds [0.0003521, 0.0002965, 0.0002789] s
+rand11: hosts 3, hacl 8, ours C0 {h0_0, h1_0} | MulVAL {h0_0, h1_0} | AGREE | hosts ours 2 MulVAL 2 | graph 27V/30A | MulVAL runs [0.27604, 0.296093, 0.258824] s | ours builds [0.0001477, 9.25e-5, 8.13e-5] s
+rand12: hosts 3, hacl 0, ours C0 {} | MulVAL {} | AGREE | hosts ours 0 MulVAL 0 | graph 0V/0A | MulVAL runs [0.208458, 0.220397, 0.190749] s | ours builds [6.32e-5, 4.11e-5, 2.9e-5] s
+rand13: hosts 5, hacl 24, ours C0 {h2_0, h2_1} | MulVAL {h2_0, h2_1} | AGREE | hosts ours 2 MulVAL 2 | graph 27V/30A | MulVAL runs [0.267883, 0.279915, 0.28001] s | ours builds [0.0001549, 0.0001191, 5.86e-5] s
+rand14: hosts 9, hacl 70, ours C0 {h0_0, h2_1, h3_0, h4_0, h4_1} | MulVAL {h0_0, h2_1, h3_0, h4_0, h4_1} | AGREE | hosts ours 5 MulVAL 5 | graph 118V/152A | MulVAL runs [0.296892, 0.309507, 0.317245] s | ours builds [0.0003912, 0.0004059, 0.0003322] s
+rand15: hosts 8, hacl 28, ours C0 {h1_0, h1_1, h2_1, h3_0} | MulVAL {h1_0, h1_1, h2_1, h3_0} | AGREE | hosts ours 4 MulVAL 4 | graph 53V/64A | MulVAL runs [0.274473, 0.305215, 0.306993] s | ours builds [0.0001759, 0.0001299, 0.0001091] s
+rand16: hosts 6, hacl 40, ours C0 {h0_1, h1_0, h1_1, h2_0} | MulVAL {h0_1, h1_0, h1_1, h2_0} | AGREE | hosts ours 4 MulVAL 4 | graph 84V/113A | MulVAL runs [0.29546, 0.285058, 0.289853] s | ours builds [0.0003713, 0.0002801, 0.0002549] s
+rand17: hosts 4, hacl 12, ours C0 {h0_1} | MulVAL {h0_1} | AGREE | hosts ours 1 MulVAL 1 | graph 17V/19A | MulVAL runs [0.267558, 0.276663, 0.311138] s | ours builds [0.0001932, 0.0001798, 0.0001395] s
+rand18: hosts 7, hacl 45, ours C0 {h1_1, h2_0} | MulVAL {h1_1, h2_0} | AGREE | hosts ours 2 MulVAL 2 | graph 27V/30A | MulVAL runs [0.282337, 0.264731, 0.286782] s | ours builds [0.0002268, 0.0001362, 0.0001321] s
+rand19: hosts 6, hacl 18, ours C0 {h0_0} | MulVAL {h0_0} | AGREE | hosts ours 1 MulVAL 1 | graph 8V/7A | MulVAL runs [0.255984, 0.268031, 0.280507] s | ours builds [0.0001275, 7.69e-5, 6.48e-5] s
+rand20: hosts 5, hacl 11, ours C0 {h0_0, h0_1} | MulVAL {h0_0, h0_1} | AGREE | hosts ours 2 MulVAL 2 | graph 31V/38A | MulVAL runs [0.261629, 0.27806, 0.266001] s | ours builds [0.000237, 0.0001458, 0.0001152] s
+rand21: hosts 2, hacl 2, ours C0 {} | MulVAL {} | AGREE | hosts ours 0 MulVAL 0 | graph 0V/0A | MulVAL runs [0.190895, 0.183639, 0.183319] s | ours builds [6.18e-5, 3.11e-5, 2.54e-5] s
+rand22: hosts 7, hacl 54, ours C0 {h0_0, h2_0, h3_0, h3_1, h4_0} | MulVAL {h0_0, h2_0, h3_0, h3_1, h4_0} | AGREE | hosts ours 5 MulVAL 5 | graph 118V/152A | MulVAL runs [0.313962, 0.284188, 0.296996] s | ours builds [0.0004262, 0.0003889, 0.0003215] s
+rand23: hosts 3, hacl 12, ours C0 {h0_0, h1_0} | MulVAL {h0_0, h1_0} | AGREE | hosts ours 2 MulVAL 2 | graph 40V/51A | MulVAL runs [0.274619, 0.26478, 0.270989] s | ours builds [0.0001605, 0.0001769, 0.0001246] s
+rand24: hosts 3, hacl 8, ours C0 {h0_0, h0_1} | MulVAL {h0_0, h0_1} | AGREE | hosts ours 2 MulVAL 2 | graph 27V/30A | MulVAL runs [0.272552, 0.266119, 0.261849] s | ours builds [0.0001373, 0.0001274, 9.45e-5] s
+rand25: hosts 5, hacl 10, ours C0 {} | MulVAL {} | AGREE | hosts ours 0 MulVAL 0 | graph 0V/0A | MulVAL runs [0.187877, 0.187625, 0.179798] s | ours builds [0.0001742, 9.93e-5, 8.15e-5] s
+rand26: hosts 4, hacl 13, ours C0 {h0_0, h2_0} | MulVAL {h0_0, h2_0} | AGREE | hosts ours 2 MulVAL 2 | graph 19V/20A | MulVAL runs [0.289177, 0.265493, 0.257572] s | ours builds [0.0001489, 0.0001187, 9.56e-5] s
+rand27: hosts 4, hacl 12, ours C0 {h0_0} | MulVAL {h0_0} | AGREE | hosts ours 1 MulVAL 1 | graph 8V/7A | MulVAL runs [0.260582, 0.25077, 0.385526] s | ours builds [0.0001409, 8.01e-5, 6.53e-5] s
+rand28: hosts 5, hacl 32, ours C0 {h0_0, h1_0, h1_1, h2_1} | MulVAL {h0_0, h1_0, h1_1, h2_1} | AGREE | hosts ours 4 MulVAL 4 | graph 97V/131A | MulVAL runs [0.317365, 0.31556, 0.290799] s | ours builds [0.0002457, 0.0002223, 0.0001934] s
+rand29: hosts 5, hacl 22, ours C0 {h0_0, h2_0} | MulVAL {h0_0, h2_0} | AGREE | hosts ours 2 MulVAL 2 | graph 27V/30A | MulVAL runs [0.277871, 0.285793, 0.264553] s | ours builds [0.0003301, 0.0002605, 0.0002426] s
+rand30: hosts 3, hacl 10, ours C0 {h1_0} | MulVAL {h1_0} | AGREE | hosts ours 1 MulVAL 1 | graph 24V/29A | MulVAL runs [0.26715, 0.297954, 0.312639] s | ours builds [0.0001626, 8.93e-5, 7.88e-5] s
+rand31: hosts 3, hacl 8, ours C0 {h0_0, h1_1} | MulVAL {h0_0, h1_1} | AGREE | hosts ours 2 MulVAL 2 | graph 27V/30A | MulVAL runs [0.278754, 0.272493, 0.288664] s | ours builds [0.0001855, 8.34e-5, 9.72e-5] s
+rand32: hosts 3, hacl 8, ours C0 {h0_0} | MulVAL {h0_0} | AGREE | hosts ours 1 MulVAL 1 | graph 17V/19A | MulVAL runs [0.251911, 0.271211, 0.261115] s | ours builds [0.0001213, 8.4e-5, 0.0001008] s
+rand33: hosts 8, hacl 53, ours C0 {h0_1, h2_0, h3_1} | MulVAL {h0_1, h2_0, h3_1} | AGREE | hosts ours 3 MulVAL 3 | graph 74V/99A | MulVAL runs [0.293171, 0.271925, 0.309394] s | ours builds [0.0006216, 0.0005401, 0.0005211] s
+rand34: hosts 2, hacl 4, ours C0 {h1_0} | MulVAL {h1_0} | AGREE | hosts ours 1 MulVAL 1 | graph 24V/28A | MulVAL runs [0.261405, 0.276958, 0.25236] s | ours builds [0.0001804, 0.0001086, 7.98e-5] s
+rand35: hosts 3, hacl 2, ours C0 {h1_0} | MulVAL {h1_0} | AGREE | hosts ours 1 MulVAL 1 | graph 8V/7A | MulVAL runs [0.260903, 0.26567, 0.295372] s | ours builds [0.0001493, 0.0001097, 6.45e-5] s
+rand36: hosts 8, hacl 69, ours C0 {h1_0, h1_1, h3_1, h4_0} | MulVAL {h1_0, h1_1, h3_1, h4_0} | AGREE | hosts ours 4 MulVAL 4 | graph 89V/112A | MulVAL runs [0.283383, 0.287475, 0.29013] s | ours builds [0.0004031, 0.0003386, 0.0003094] s
+rand37: hosts 3, hacl 4, ours C0 {h1_1} | MulVAL {h1_1} | AGREE | hosts ours 1 MulVAL 1 | graph 8V/7A | MulVAL runs [0.254533, 0.263126, 0.260166] s | ours builds [0.0002026, 0.0001161, 0.0001302] s
+rand38: hosts 6, hacl 15, ours C0 {h2_0} | MulVAL {h2_0} | AGREE | hosts ours 1 MulVAL 1 | graph 8V/7A | MulVAL runs [0.259586, 0.262898, 0.274729] s | ours builds [0.000177, 0.0001169, 8.99e-5] s
+rand39: hosts 3, hacl 4, ours C0 {h1_0, h1_1} | MulVAL {h1_0, h1_1} | AGREE | hosts ours 2 MulVAL 2 | graph 19V/20A | MulVAL runs [0.253392, 0.276793, 0.283041] s | ours builds [0.0001698, 9.97e-5, 8.18e-5] s
+ent0_planted: hosts 22, hacl 555, ours C0 {} | MulVAL {} | AGREE | hosts ours 1 MulVAL 1 | graph 0V/0A | MulVAL runs [0.274671, 0.271528, 0.279898] s | ours builds [0.0007244, 0.0007442, 0.000658] s
+ent0_policy: hosts 22, hacl 555, ours C0 {} | MulVAL {} | AGREE | hosts ours 1 MulVAL 1 | graph 0V/0A | MulVAL runs [0.297035, 0.2791, 0.265851] s | ours builds [0.0007702, 0.0006806, 0.0007265] s
+ent0_random: hosts 22, hacl 654, ours C0 {srv2_2} | MulVAL {srv2_2} | AGREE | hosts ours 4 MulVAL 4 | graph 47V/55A | MulVAL runs [0.373951, 0.376991, 0.374979] s | ours builds [0.0008597, 0.0006743, 0.0006704] s
+ent1_planted: hosts 22, hacl 555, ours C0 {} | MulVAL {} | AGREE | hosts ours 2 MulVAL 2 | graph 0V/0A | MulVAL runs [0.283588, 0.26679, 0.306303] s | ours builds [0.0006383, 0.0006174, 0.0005124] s
+ent1_policy: hosts 22, hacl 555, ours C0 {} | MulVAL {} | AGREE | hosts ours 2 MulVAL 2 | graph 0V/0A | MulVAL runs [0.281375, 0.271121, 0.271559] s | ours builds [0.0005775, 0.0005717, 0.0005346] s
+ent1_random: hosts 22, hacl 666, ours C0 {srv1_1} | MulVAL {srv1_1} | AGREE | hosts ours 3 MulVAL 3 | graph 34V/39A | MulVAL runs [0.412029, 0.398557, 0.414066] s | ours builds [0.0005797, 0.0005103, 0.0006112] s
+ent2_planted: hosts 22, hacl 555, ours C0 {} | MulVAL {} | AGREE | hosts ours 1 MulVAL 1 | graph 0V/0A | MulVAL runs [0.297314, 0.305697, 0.310471] s | ours builds [0.0004166, 0.0003455, 0.0002774] s
+ent2_policy: hosts 22, hacl 555, ours C0 {} | MulVAL {} | AGREE | hosts ours 1 MulVAL 1 | graph 0V/0A | MulVAL runs [0.310079, 0.28818, 0.342384] s | ours builds [0.0004965, 0.0004081, 0.0003788] s
+ent2_random: hosts 22, hacl 636, ours C0 {} | MulVAL {} | AGREE | hosts ours 1 MulVAL 1 | graph 0V/0A | MulVAL runs [0.336988, 0.321003, 0.304106] s | ours builds [0.0005108, 0.0004261, 0.0004298] s
+ent8_0: hosts 34, hacl 1263, ours C0 {srv1_1, srv1_2, srv2_1, srv2_2, srv2_3} | MulVAL {srv1_1, srv1_2, srv2_1, srv2_2, srv2_3} | AGREE | hosts ours 12 MulVAL 12 | graph 299V/405A | MulVAL runs [0.547735, 0.538473, 0.560771] s | ours builds [0.0019836, 0.0020585, 0.0023494] s
+ent8_1: hosts 34, hacl 1263, ours C0 {srv1_1, srv1_3, srv2_1, srv2_2, srv2_3} | MulVAL {srv1_1, srv1_3, srv2_1, srv2_2, srv2_3} | AGREE | hosts ours 15 MulVAL 15 | graph 420V/576A | MulVAL runs [0.54422, 0.583512, 0.549803] s | ours builds [0.0022639, 0.0023191, 0.0019223] s
+ent_s1_a8: hosts 34, hacl 1263, ours C0 {srv1_1, srv1_3, srv2_1, srv2_2, srv2_3} | MulVAL {srv1_1, srv1_3, srv2_1, srv2_2, srv2_3} | AGREE | hosts ours 15 MulVAL 15 | graph 420V/576A | MulVAL runs [0.568414, 0.551009, 0.583169] s | ours builds [0.0020979, 0.0017867, 0.0014675] s
+pilot: hosts 46, hacl 2259, ours C0 {srv1_1, srv1_2, srv2_1, srv2_2, srv2_3} | MulVAL {srv1_1, srv1_2, srv2_1, srv2_2, srv2_3} | AGREE | hosts ours 25 MulVAL 25 | graph 1278V/1824A | MulVAL runs [0.799831, 0.771089, 0.882721] s | ours builds [0.0037501, 0.0026665, 0.0026569] s
+gen_s1_a004: hosts 22, hacl 555, ours C0 {srv1_1, srv1_2, srv2_1, srv2_2, srv2_3} | MulVAL {srv1_1, srv1_2, srv2_1, srv2_2, srv2_3} | AGREE | hosts ours 14 MulVAL 14 | graph 457V/631A | MulVAL runs [0.459876, 0.457351, 0.470296] s | ours builds [0.000927, 0.0006872, 0.0006805] s
+gen_s1_a008: hosts 34, hacl 1263, ours C0 {srv1_1, srv1_2, srv1_3, srv2_2, srv2_3} | MulVAL {srv1_1, srv1_2, srv1_3, srv2_2, srv2_3} | AGREE | hosts ours 18 MulVAL 18 | graph 615V/858A | MulVAL runs [0.622012, 0.708039, 0.615827] s | ours builds [0.0014954, 0.0015927, 0.0012393] s
+gen_s1_a016: hosts 58, hacl 3543, ours C0 {srv1_1, srv1_2, srv2_2, srv2_3} | MulVAL {srv1_1, srv1_2, srv2_2, srv2_3} | AGREE | hosts ours 23 MulVAL 23 | graph 936V/1322A | MulVAL runs [1.055988, 1.088864, 1.089062] s | ours builds [0.0047228, 0.0050286, 0.0033578] s
+gen_s1_a032: hosts 106, hacl 11559, ours C0 {srv2_1, srv2_3} | MulVAL {srv2_1, srv2_3} | AGREE | hosts ours 32 MulVAL 32 | graph 1921V/2768A | MulVAL runs [2.47036, 2.270373, 2.400648] s | ours builds [0.0114171, 0.0087711, 0.0082311] s
+gen_s1_a064: hosts 202, hacl 41415, ours C0 {srv1_1, srv1_2, srv2_2, srv2_3} | MulVAL {srv1_1, srv1_2, srv2_2, srv2_3} | AGREE | hosts ours 86 MulVAL 86 | graph 14573V/21555A | MulVAL runs [7.903943, 8.240674, 7.932804] s | ours builds [0.0866472, 0.0711247, 0.0805511] s
+gen_s1_a128: hosts 394, hacl 156423, ours C0 {srv1_1, srv1_3, srv2_1, srv2_3} | MulVAL {srv1_1, srv1_3, srv2_1, srv2_3} | AGREE | hosts ours 144 MulVAL 144 | graph 40797V/60690A | MulVAL runs [29.303354, 28.479441, 26.230344] s | ours builds [0.3550907, 0.3313556, 0.3356294] s
+gen_s1_a256: hosts 778, hacl 607623, ours C0 {srv1_1, srv1_2, srv1_3, srv2_2, srv2_3} | MulVAL {srv1_1, srv1_2, srv1_3, srv2_2, srv2_3} | AGREE | hosts ours 343 MulVAL 343 | graph 236380V/353360A | MulVAL runs [109.634045, 105.530182, 110.971491] s | ours builds [1.9370564, 3.7894953, 3.7807627999999998] s
