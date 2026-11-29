@@ -1,0 +1,1124 @@
+{
+ "name": "Topology Zoo Geant2010 seed=2 acl=policy p=epss",
+ "source": {
+  "dataset": "zoo",
+  "network": "Geant2010",
+  "file": "data/raw/topology-zoo/graphml_2026-11-28.tar.gz",
+  "sha256": "7fba0617df71911a30df116478d1fc75758963c7b2569dd81818f47cf5b814c1",
+  "member": "graphml/Geant2010.graphml",
+  "cost_rule": "cost = max(1, round(d)) clipped to 65535, where d is the great-circle distance in km between the two nodes' coordinates (haversine, R = 6371 km); the same cost in both directions. Links touching a node without coordinates (map junctions or external nodes) get the median of the network's distance costs. Parallel links are merged into one; self-loops are dropped.",
+  "routers_in_map": 37,
+  "map_notes": {
+   "edges_in_file": 58,
+   "parallel_edges_merged": 2,
+   "self_loops_dropped": 0,
+   "nodes_without_coordinates": 0,
+   "links_with_median_cost": 0,
+   "median_cost": 530,
+   "costs_clipped": 0,
+   "nodes_dropped_outside_largest_component": 0
+  },
+  "seed": 2,
+  "acl_mode": "policy",
+  "p_rule": "epss",
+  "vuln_catalog_sha256": "24d59d1ae6bb1bb49de8364804d9a8aacbc976b63423425de0b8d4103829622d",
+  "edge_router": "R31",
+  "generator": "ospfag-ingest topology (rules of src/ospfag/generate.py)"
+ },
+ "routers": [
+  {
+   "id": "R0",
+   "label": "NL"
+  },
+  {
+   "id": "R1",
+   "label": "BE"
+  },
+  {
+   "id": "R2",
+   "label": "DK"
+  },
+  {
+   "id": "R3",
+   "label": "PL",
+   "weakness": {
+    "id": "weak-mgmt-R3",
+    "p": 0.459
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R4",
+   "label": "DE"
+  },
+  {
+   "id": "R5",
+   "label": "CZ"
+  },
+  {
+   "id": "R6",
+   "label": "LU",
+   "weakness": {
+    "id": "weak-mgmt-R6",
+    "p": 0.527
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R7",
+   "label": "FR"
+  },
+  {
+   "id": "R8",
+   "label": "CH"
+  },
+  {
+   "id": "R9",
+   "label": "IT"
+  },
+  {
+   "id": "R10",
+   "label": "BG"
+  },
+  {
+   "id": "R11",
+   "label": "RO"
+  },
+  {
+   "id": "R12",
+   "label": "TR"
+  },
+  {
+   "id": "R13",
+   "label": "GR"
+  },
+  {
+   "id": "R14",
+   "label": "CY",
+   "weakness": {
+    "id": "weak-mgmt-R14",
+    "p": 0.335
+   },
+   "mgmt_from": [
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R15",
+   "label": "IL"
+  },
+  {
+   "id": "R16",
+   "label": "MT",
+   "weakness": {
+    "id": "weak-mgmt-R16",
+    "p": 0.346
+   },
+   "mgmt_from": [
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R17",
+   "label": "MK",
+   "weakness": {
+    "id": "weak-mgmt-R17",
+    "p": 0.436
+   },
+   "mgmt_from": [
+    "DMZ",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R18",
+   "label": "ME"
+  },
+  {
+   "id": "R19",
+   "label": "HU"
+  },
+  {
+   "id": "R20",
+   "label": "SK"
+  },
+  {
+   "id": "R21",
+   "label": "PT"
+  },
+  {
+   "id": "R22",
+   "label": "ES"
+  },
+  {
+   "id": "R23",
+   "label": "RS"
+  },
+  {
+   "id": "R24",
+   "label": "HR"
+  },
+  {
+   "id": "R25",
+   "label": "SL"
+  },
+  {
+   "id": "R26",
+   "label": "AT"
+  },
+  {
+   "id": "R27",
+   "label": "LT"
+  },
+  {
+   "id": "R28",
+   "label": "RU",
+   "weakness": {
+    "id": "weak-mgmt-R28",
+    "p": 0.44
+   },
+   "mgmt_from": [
+    "INFRA",
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R29",
+   "label": "IS"
+  },
+  {
+   "id": "R30",
+   "label": "IE"
+  },
+  {
+   "id": "R31",
+   "label": "UK",
+   "weakness": {
+    "id": "weak-mgmt-R31",
+    "p": 0.585
+   },
+   "mgmt_from": [
+    "DMZ",
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R32",
+   "label": "NO"
+  },
+  {
+   "id": "R33",
+   "label": "SE"
+  },
+  {
+   "id": "R34",
+   "label": "FI"
+  },
+  {
+   "id": "R35",
+   "label": "EE"
+  },
+  {
+   "id": "R36",
+   "label": "LV",
+   "weakness": {
+    "id": "weak-mgmt-R36",
+    "p": 0.554
+   },
+   "mgmt_from": [
+    "DMZ",
+    "INFRA"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "a": "R0",
+   "b": "R1",
+   "cost_ab": 173,
+   "cost_ba": 173,
+   "prefix": "10.255.0.0/29"
+  },
+  {
+   "a": "R0",
+   "b": "R2",
+   "cost_ab": 621,
+   "cost_ba": 621,
+   "prefix": "10.255.0.8/29"
+  },
+  {
+   "a": "R0",
+   "b": "R4",
+   "cost_ab": 364,
+   "cost_ba": 364,
+   "prefix": "10.255.0.16/29"
+  },
+  {
+   "a": "R1",
+   "b": "R31",
+   "cost_ab": 320,
+   "cost_ba": 320,
+   "prefix": "10.255.0.24/29"
+  },
+  {
+   "a": "R2",
+   "b": "R4",
+   "cost_ab": 671,
+   "cost_ba": 671,
+   "prefix": "10.255.0.32/29"
+  },
+  {
+   "a": "R2",
+   "b": "R28",
+   "cost_ab": 1561,
+   "cost_ba": 1561,
+   "prefix": "10.255.0.40/29"
+  },
+  {
+   "a": "R2",
+   "b": "R29",
+   "cost_ab": 2104,
+   "cost_ba": 2104,
+   "prefix": "10.255.0.48/29"
+  },
+  {
+   "a": "R2",
+   "b": "R32",
+   "cost_ab": 718,
+   "cost_ba": 718,
+   "prefix": "10.255.0.56/29"
+  },
+  {
+   "a": "R2",
+   "b": "R33",
+   "cost_ab": 522,
+   "cost_ba": 522,
+   "prefix": "10.255.0.64/29"
+  },
+  {
+   "a": "R2",
+   "b": "R35",
+   "cost_ab": 837,
+   "cost_ba": 837,
+   "prefix": "10.255.0.72/29"
+  },
+  {
+   "a": "R3",
+   "b": "R4",
+   "cost_ab": 630,
+   "cost_ba": 630,
+   "prefix": "10.255.0.80/29"
+  },
+  {
+   "a": "R3",
+   "b": "R5",
+   "cost_ab": 314,
+   "cost_ba": 314,
+   "prefix": "10.255.0.88/29"
+  },
+  {
+   "a": "R3",
+   "b": "R27",
+   "cost_ab": 533,
+   "cost_ba": 533,
+   "prefix": "10.255.0.96/29"
+  },
+  {
+   "a": "R4",
+   "b": "R5",
+   "cost_ab": 409,
+   "cost_ba": 409,
+   "prefix": "10.255.0.104/29"
+  },
+  {
+   "a": "R4",
+   "b": "R6",
+   "cost_ab": 191,
+   "cost_ba": 191,
+   "prefix": "10.255.0.112/29"
+  },
+  {
+   "a": "R4",
+   "b": "R8",
+   "cost_ab": 364,
+   "cost_ba": 364,
+   "prefix": "10.255.0.120/29"
+  },
+  {
+   "a": "R4",
+   "b": "R15",
+   "cost_ab": 2987,
+   "cost_ba": 2987,
+   "prefix": "10.255.0.128/29"
+  },
+  {
+   "a": "R4",
+   "b": "R26",
+   "cost_ab": 598,
+   "cost_ba": 598,
+   "prefix": "10.255.0.136/29"
+  },
+  {
+   "a": "R4",
+   "b": "R28",
+   "cost_ab": 2021,
+   "cost_ba": 2021,
+   "prefix": "10.255.0.144/29"
+  },
+  {
+   "a": "R5",
+   "b": "R20",
+   "cost_ab": 291,
+   "cost_ba": 291,
+   "prefix": "10.255.0.152/29"
+  },
+  {
+   "a": "R6",
+   "b": "R7",
+   "cost_ab": 287,
+   "cost_ba": 287,
+   "prefix": "10.255.0.160/29"
+  },
+  {
+   "a": "R7",
+   "b": "R8",
+   "cost_ab": 435,
+   "cost_ba": 435,
+   "prefix": "10.255.0.168/29"
+  },
+  {
+   "a": "R7",
+   "b": "R22",
+   "cost_ab": 1052,
+   "cost_ba": 1052,
+   "prefix": "10.255.0.176/29"
+  },
+  {
+   "a": "R7",
+   "b": "R31",
+   "cost_ab": 344,
+   "cost_ba": 344,
+   "prefix": "10.255.0.184/29"
+  },
+  {
+   "a": "R8",
+   "b": "R9",
+   "cost_ab": 213,
+   "cost_ba": 213,
+   "prefix": "10.255.0.192/29"
+  },
+  {
+   "a": "R8",
+   "b": "R22",
+   "cost_ab": 1152,
+   "cost_ba": 1152,
+   "prefix": "10.255.0.200/29"
+  },
+  {
+   "a": "R9",
+   "b": "R13",
+   "cost_ab": 1461,
+   "cost_ba": 1461,
+   "prefix": "10.255.0.208/29"
+  },
+  {
+   "a": "R9",
+   "b": "R14",
+   "cost_ab": 2335,
+   "cost_ba": 2335,
+   "prefix": "10.255.0.216/29"
+  },
+  {
+   "a": "R9",
+   "b": "R16",
+   "cost_ab": 1150,
+   "cost_ba": 1150,
+   "prefix": "10.255.0.224/29"
+  },
+  {
+   "a": "R9",
+   "b": "R22",
+   "cost_ab": 1188,
+   "cost_ba": 1188,
+   "prefix": "10.255.0.232/29"
+  },
+  {
+   "a": "R9",
+   "b": "R26",
+   "cost_ab": 625,
+   "cost_ba": 625,
+   "prefix": "10.255.0.240/29"
+  },
+  {
+   "a": "R10",
+   "b": "R11",
+   "cost_ab": 296,
+   "cost_ba": 296,
+   "prefix": "10.255.0.248/29"
+  },
+  {
+   "a": "R10",
+   "b": "R12",
+   "cost_ab": 1054,
+   "cost_ba": 1054,
+   "prefix": "10.255.1.0/29"
+  },
+  {
+   "a": "R10",
+   "b": "R13",
+   "cost_ab": 526,
+   "cost_ba": 526,
+   "prefix": "10.255.1.8/29"
+  },
+  {
+   "a": "R10",
+   "b": "R17",
+   "cost_ab": 174,
+   "cost_ba": 174,
+   "prefix": "10.255.1.16/29"
+  },
+  {
+   "a": "R10",
+   "b": "R19",
+   "cost_ab": 631,
+   "cost_ba": 631,
+   "prefix": "10.255.1.24/29"
+  },
+  {
+   "a": "R11",
+   "b": "R12",
+   "cost_ab": 943,
+   "cost_ba": 943,
+   "prefix": "10.255.1.32/29"
+  },
+  {
+   "a": "R11",
+   "b": "R19",
+   "cost_ab": 643,
+   "cost_ba": 643,
+   "prefix": "10.255.1.40/29"
+  },
+  {
+   "a": "R13",
+   "b": "R14",
+   "cost_ab": 916,
+   "cost_ba": 916,
+   "prefix": "10.255.1.48/29"
+  },
+  {
+   "a": "R13",
+   "b": "R26",
+   "cost_ab": 1283,
+   "cost_ba": 1283,
+   "prefix": "10.255.1.56/29"
+  },
+  {
+   "a": "R15",
+   "b": "R31",
+   "cost_ab": 3603,
+   "cost_ba": 3603,
+   "prefix": "10.255.1.64/29"
+  },
+  {
+   "a": "R18",
+   "b": "R24",
+   "cost_ab": 458,
+   "cost_ba": 458,
+   "prefix": "10.255.1.72/29"
+  },
+  {
+   "a": "R19",
+   "b": "R20",
+   "cost_ab": 161,
+   "cost_ba": 161,
+   "prefix": "10.255.1.80/29"
+  },
+  {
+   "a": "R19",
+   "b": "R23",
+   "cost_ab": 319,
+   "cost_ba": 319,
+   "prefix": "10.255.1.88/29"
+  },
+  {
+   "a": "R19",
+   "b": "R24",
+   "cost_ab": 299,
+   "cost_ba": 299,
+   "prefix": "10.255.1.96/29"
+  },
+  {
+   "a": "R20",
+   "b": "R26",
+   "cost_ab": 55,
+   "cost_ba": 55,
+   "prefix": "10.255.1.104/29"
+  },
+  {
+   "a": "R21",
+   "b": "R22",
+   "cost_ab": 502,
+   "cost_ba": 502,
+   "prefix": "10.255.1.112/29"
+  },
+  {
+   "a": "R21",
+   "b": "R31",
+   "cost_ab": 1586,
+   "cost_ba": 1586,
+   "prefix": "10.255.1.120/29"
+  },
+  {
+   "a": "R24",
+   "b": "R25",
+   "cost_ab": 117,
+   "cost_ba": 117,
+   "prefix": "10.255.1.128/29"
+  },
+  {
+   "a": "R25",
+   "b": "R26",
+   "cost_ab": 278,
+   "cost_ba": 278,
+   "prefix": "10.255.1.136/29"
+  },
+  {
+   "a": "R27",
+   "b": "R36",
+   "cost_ab": 228,
+   "cost_ba": 228,
+   "prefix": "10.255.1.144/29"
+  },
+  {
+   "a": "R29",
+   "b": "R31",
+   "cost_ab": 1887,
+   "cost_ba": 1887,
+   "prefix": "10.255.1.152/29"
+  },
+  {
+   "a": "R30",
+   "b": "R31",
+   "cost_ab": 464,
+   "cost_ba": 464,
+   "prefix": "10.255.1.160/29"
+  },
+  {
+   "a": "R32",
+   "b": "R33",
+   "cost_ab": 530,
+   "cost_ba": 530,
+   "prefix": "10.255.1.168/29"
+  },
+  {
+   "a": "R33",
+   "b": "R34",
+   "cost_ab": 265,
+   "cost_ba": 265,
+   "prefix": "10.255.1.176/29"
+  },
+  {
+   "a": "R35",
+   "b": "R36",
+   "cost_ab": 280,
+   "cost_ba": 280,
+   "prefix": "10.255.1.184/29"
+  }
+ ],
+ "subnets": [
+  {
+   "id": "inet",
+   "zone": "INET",
+   "router": "R31",
+   "prefix": "198.51.100.0/24"
+  },
+  {
+   "id": "dmz",
+   "zone": "DMZ",
+   "router": "R31",
+   "prefix": "10.0.1.0/24"
+  },
+  {
+   "id": "office1",
+   "zone": "OFFICE",
+   "router": "R10",
+   "prefix": "10.0.2.0/24"
+  },
+  {
+   "id": "office2",
+   "zone": "OFFICE",
+   "router": "R18",
+   "prefix": "10.0.3.0/24"
+  },
+  {
+   "id": "office3",
+   "zone": "OFFICE",
+   "router": "R26",
+   "prefix": "10.0.4.0/24"
+  },
+  {
+   "id": "office4",
+   "zone": "OFFICE",
+   "router": "R36",
+   "prefix": "10.0.5.0/24"
+  },
+  {
+   "id": "dc1",
+   "zone": "DC",
+   "router": "R25",
+   "prefix": "10.0.6.0/24"
+  },
+  {
+   "id": "dc2",
+   "zone": "DC",
+   "router": "R35",
+   "prefix": "10.0.7.0/24"
+  }
+ ],
+ "hosts": [
+  {
+   "id": "X",
+   "subnet": "inet",
+   "services": []
+  },
+  {
+   "id": "web1",
+   "subnet": "dmz",
+   "services": [
+    {
+     "name": "http",
+     "vuln": {
+      "id": "CVE-2021-23017",
+      "p": 0.53461
+     }
+    }
+   ]
+  },
+  {
+   "id": "web2",
+   "subnet": "dmz",
+   "services": [
+    {
+     "name": "http",
+     "vuln": {
+      "id": "CVE-2026-121810",
+      "p": 0.1637
+     }
+    }
+   ]
+  },
+  {
+   "id": "web3",
+   "subnet": "dmz",
+   "services": [
+    {
+     "name": "http",
+     "vuln": {
+      "id": "CVE-2022-21907",
+      "p": 0.54719
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws1_1",
+   "subnet": "office1",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws1_2",
+   "subnet": "office1",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws1_3",
+   "subnet": "office1",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws2_1",
+   "subnet": "office2",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2025-55234",
+      "p": 0.01485
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws2_2",
+   "subnet": "office2",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws2_3",
+   "subnet": "office2",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2023-3961",
+      "p": 0.03052
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws3_1",
+   "subnet": "office3",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2024-43447",
+      "p": 0.01272
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws3_2",
+   "subnet": "office3",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2024-43447",
+      "p": 0.01272
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws3_3",
+   "subnet": "office3",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws4_1",
+   "subnet": "office4",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2026-4408",
+      "p": 0.0175
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws4_2",
+   "subnet": "office4",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2024-43447",
+      "p": 0.01272
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws4_3",
+   "subnet": "office4",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv1_1",
+   "subnet": "dc1",
+   "services": [
+    {
+     "name": "db",
+     "vuln": {
+      "id": "CVE-2026-44172",
+      "p": 0.01015
+     }
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": {
+      "id": "CVE-2026-123158",
+      "p": 0.89631
+     }
+    }
+   ]
+  },
+  {
+   "id": "srv1_2",
+   "subnet": "dc1",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": {
+      "id": "CVE-2026-123158",
+      "p": 0.89631
+     }
+    }
+   ]
+  },
+  {
+   "id": "srv1_3",
+   "subnet": "dc1",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv2_1",
+   "subnet": "dc2",
+   "services": [
+    {
+     "name": "db",
+     "vuln": {
+      "id": "CVE-2026-44170",
+      "p": 0.01704
+     }
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv2_2",
+   "subnet": "dc2",
+   "services": [
+    {
+     "name": "db",
+     "vuln": {
+      "id": "CVE-2026-49261",
+      "p": 0.01691
+     }
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv2_3",
+   "subnet": "dc2",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  }
+ ],
+ "acls": [
+  {
+   "router": "R25",
+   "src_zone": "INET",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R25",
+   "src_zone": "INFRA",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R25",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "login"
+  },
+  {
+   "router": "R25",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "ssh"
+  },
+  {
+   "router": "R25",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "smb"
+  },
+  {
+   "router": "R25",
+   "src_zone": "OFFICE",
+   "dst_zone": "DC",
+   "service": "smb"
+  },
+  {
+   "router": "R35",
+   "src_zone": "INET",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R35",
+   "src_zone": "INFRA",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R35",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "login"
+  },
+  {
+   "router": "R35",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "ssh"
+  },
+  {
+   "router": "R35",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "smb"
+  },
+  {
+   "router": "R35",
+   "src_zone": "OFFICE",
+   "dst_zone": "DC",
+   "service": "smb"
+  },
+  {
+   "router": "R31",
+   "src_zone": "INET",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R31",
+   "src_zone": "INET",
+   "dst_zone": "OFFICE",
+   "service": "*"
+  },
+  {
+   "router": "R31",
+   "src_zone": "DMZ",
+   "dst_zone": "OFFICE",
+   "service": "*"
+  }
+ ],
+ "sessions": [
+  {
+   "client": "ws3_1",
+   "server": "srv1_3",
+   "service": "login",
+   "cleartext": true
+  },
+  {
+   "client": "ws3_1",
+   "server": "srv2_3",
+   "service": "login",
+   "cleartext": true
+  },
+  {
+   "client": "ws3_2",
+   "server": "srv2_3",
+   "service": "login",
+   "cleartext": true
+  },
+  {
+   "client": "ws4_2",
+   "server": "srv2_3",
+   "service": "login",
+   "cleartext": true
+  }
+ ],
+ "attacker": "X",
+ "goals": [
+  "srv1_1",
+  "srv1_2",
+  "srv1_3",
+  "srv2_1",
+  "srv2_2",
+  "srv2_3"
+ ],
+ "params": {
+  "lie_p": 0.95,
+  "reroute_p": 0.99,
+  "sniff_p": 0.7,
+  "login_p": 0.95
+ }
+}
