@@ -1,0 +1,323 @@
+{
+ "entries": [
+  {
+   "key": "repetita/rf1221",
+   "source": "repetita",
+   "url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf1221_real_hard.graph",
+   "final_url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf1221_real_hard.graph",
+   "file": "data/raw/repetita/rf1221_real_hard_2026-11-28.graph",
+   "downloaded_utc": "2026-11-28T22:54:27Z",
+   "bytes": 12217,
+   "sha256": "273c9646cf08bd391984d84922094bf39bada19c787cc06f3a9e203c42185ee5",
+   "note": "pinned to a git commit"
+  },
+  {
+   "key": "repetita/rf1239",
+   "source": "repetita",
+   "url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf1239_real_hard.graph",
+   "final_url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf1239_real_hard.graph",
+   "file": "data/raw/repetita/rf1239_real_hard_2026-11-28.graph",
+   "downloaded_utc": "2026-11-28T22:54:28Z",
+   "bytes": 68363,
+   "sha256": "f3dc0a45e37843fa01ddfd0cd53c62aae3c3a866b780fcfabc0e283997521210",
+   "note": "pinned to a git commit"
+  },
+  {
+   "key": "repetita/rf1755",
+   "source": "repetita",
+   "url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf1755_real_hard.graph",
+   "final_url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf1755_real_hard.graph",
+   "file": "data/raw/repetita/rf1755_real_hard_2026-11-28.graph",
+   "downloaded_utc": "2026-11-28T22:54:29Z",
+   "bytes": 11999,
+   "sha256": "98f6227ddd64db4532c95970bd7a86ee4424da2dad6fb7e2fc37c28c40e2611e",
+   "note": "pinned to a git commit"
+  },
+  {
+   "key": "repetita/rf3257",
+   "source": "repetita",
+   "url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf3257_real_hard.graph",
+   "final_url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf3257_real_hard.graph",
+   "file": "data/raw/repetita/rf3257_real_hard_2026-11-28.graph",
+   "downloaded_utc": "2026-11-28T22:54:30Z",
+   "bytes": 23908,
+   "sha256": "0b33424b75e407eab0c489a7263724ed5998d561d7260ba911666f9d44e86b39",
+   "note": "pinned to a git commit"
+  },
+  {
+   "key": "repetita/rf3967",
+   "source": "repetita",
+   "url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf3967_real_hard.graph",
+   "final_url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf3967_real_hard.graph",
+   "file": "data/raw/repetita/rf3967_real_hard_2026-11-28.graph",
+   "downloaded_utc": "2026-11-28T22:54:31Z",
+   "bytes": 10532,
+   "sha256": "b97ebe2e47f6806ecd65f88e479cf341a8fe619d0b459c8f1195ac3dc60ed0dd",
+   "note": "pinned to a git commit"
+  },
+  {
+   "key": "repetita/rf6461",
+   "source": "repetita",
+   "url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf6461_real_hard.graph",
+   "final_url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/data/2016RocketFuelUCL/rf6461_real_hard.graph",
+   "file": "data/raw/repetita/rf6461_real_hard_2026-11-28.graph",
+   "downloaded_utc": "2026-11-28T22:54:32Z",
+   "bytes": 25246,
+   "sha256": "2d211e4af45f7da94c9922773151fd47a2f3332fc1ad04d5c5473df9e2321cfa",
+   "note": "pinned to a git commit"
+  },
+  {
+   "key": "repetita/README",
+   "source": "repetita",
+   "url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/README.md",
+   "final_url": "https://raw.githubusercontent.com/svissicchio/Repetita/9426854a948663a363b8afaad1417e95b188ec4d/README.md",
+   "file": "data/raw/repetita/README_2026-11-28.md",
+   "downloaded_utc": "2026-11-28T22:54:34Z",
+   "bytes": 12674,
+   "sha256": "ab0b4745464f6e85956e1d51b5f1dc7c252d893dd0c82e50840c8e37858a12bd",
+   "note": "pinned to a git commit"
+  },
+  {
+   "key": "zoo/graphml",
+   "source": "topology-zoo",
+   "url": "https://raw.githubusercontent.com/mroughan/InternetTopologyZoo/51118849b99534f01010d885d66321433a7eef9e/graphml.tar.gz",
+   "final_url": "https://raw.githubusercontent.com/mroughan/InternetTopologyZoo/51118849b99534f01010d885d66321433a7eef9e/graphml.tar.gz",
+   "file": "data/raw/topology-zoo/graphml_2026-11-28.tar.gz",
+   "downloaded_utc": "2026-11-28T22:54:36Z",
+   "bytes": 502729,
+   "sha256": "7fba0617df71911a30df116478d1fc75758963c7b2569dd81818f47cf5b814c1",
+   "note": "pinned to a git commit"
+  },
+  {
+   "key": "zoo/LICENSE",
+   "source": "topology-zoo",
+   "url": "https://raw.githubusercontent.com/mroughan/InternetTopologyZoo/51118849b99534f01010d885d66321433a7eef9e/LICENSE",
+   "final_url": "https://raw.githubusercontent.com/mroughan/InternetTopologyZoo/51118849b99534f01010d885d66321433a7eef9e/LICENSE",
+   "file": "data/raw/topology-zoo/LICENSE_2026-11-28.txt",
+   "downloaded_utc": "2026-11-28T22:54:37Z",
+   "bytes": 14528,
+   "sha256": "ea6250adc8affe14f68e97532da2ae64224d31e13363c9c89040810cbd8c06c9",
+   "note": "pinned to a git commit"
+  },
+  {
+   "key": "kev",
+   "source": "kev",
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "final_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "file": "data/raw/kev/known_exploited_vulnerabilities_2026-11-28.json",
+   "downloaded_utc": "2026-11-28T22:54:40Z",
+   "bytes": 1903958,
+   "sha256": "05be4bfcfd70004c57756f02231e308e4273cd0c0ae513695c91bf45de483b3d",
+   "note": ""
+  },
+  {
+   "key": "epss/current",
+   "source": "epss",
+   "url": "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz",
+   "final_url": "https://epss.empiricalsecurity.com/epss_scores-2026-11-28.csv.gz",
+   "file": "data/raw/epss/epss_scores-2026-11-28_2026-11-28.csv.gz",
+   "downloaded_utc": "2026-11-28T22:54:47Z",
+   "bytes": 2872544,
+   "sha256": "e83714ebd4f50fd8b42a9a86fd3d61e6ea43208bc09001dcf68a6546fa0864c3",
+   "note": ""
+  },
+  {
+   "key": "nvd/2018.meta",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.meta",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.meta",
+   "file": "data/raw/nvd/nvdcve-2.0-2018_2026-11-28.meta",
+   "downloaded_utc": "2026-11-28T22:54:48Z",
+   "bytes": 166,
+   "sha256": "7b193cd8312e17c791b7989ef50f113887c9822087ccdf3af0e23509908d280c",
+   "note": ""
+  },
+  {
+   "key": "nvd/2018",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.json.gz",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2018.json.gz",
+   "file": "data/raw/nvd/nvdcve-2.0-2018_2026-11-28.json.gz",
+   "downloaded_utc": "2026-11-28T22:54:54Z",
+   "bytes": 8275232,
+   "sha256": "f3cd4246de7f3f53c5578eff0d81075b1fb07542d952ca1b751fbe8adf53be77",
+   "note": "gzSize matches nvdcve-2.0-2018_2026-11-28.meta"
+  },
+  {
+   "key": "nvd/2019.meta",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.meta",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.meta",
+   "file": "data/raw/nvd/nvdcve-2.0-2019_2026-11-28.meta",
+   "downloaded_utc": "2026-11-28T22:54:55Z",
+   "bytes": 168,
+   "sha256": "24c13c5134906698182a5422395b57f719e04baced747c26f4ad4d638252dd3c",
+   "note": ""
+  },
+  {
+   "key": "nvd/2019",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.json.gz",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2019.json.gz",
+   "file": "data/raw/nvd/nvdcve-2.0-2019_2026-11-28.json.gz",
+   "downloaded_utc": "2026-11-28T22:55:01Z",
+   "bytes": 10203789,
+   "sha256": "3bf1f9b74f8f65be927f7da418c44efa5fc381527f90aa3ed3c3243798622aae",
+   "note": "gzSize matches nvdcve-2.0-2019_2026-11-28.meta"
+  },
+  {
+   "key": "nvd/2020.meta",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.meta",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.meta",
+   "file": "data/raw/nvd/nvdcve-2.0-2020_2026-11-28.meta",
+   "downloaded_utc": "2026-11-28T22:55:03Z",
+   "bytes": 168,
+   "sha256": "9e196ad2ab318f3edf7063dbffc9b349f5beb9b0a53a67af6ff56a2a58f35e36",
+   "note": ""
+  },
+  {
+   "key": "nvd/2020",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.json.gz",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2020.json.gz",
+   "file": "data/raw/nvd/nvdcve-2.0-2020_2026-11-28.json.gz",
+   "downloaded_utc": "2026-11-28T22:55:13Z",
+   "bytes": 14018415,
+   "sha256": "6e9b5d320acda981f79bf69e86503dbeacaa4c8079b0948582b7de933d33485c",
+   "note": "gzSize matches nvdcve-2.0-2020_2026-11-28.meta"
+  },
+  {
+   "key": "nvd/2021.meta",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.meta",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.meta",
+   "file": "data/raw/nvd/nvdcve-2.0-2021_2026-11-28.meta",
+   "downloaded_utc": "2026-11-28T22:55:14Z",
+   "bytes": 168,
+   "sha256": "c70b9856aa3b5c9c1844f127cc7c1ebf54da1ad0840990f988600cf059bf37b5",
+   "note": ""
+  },
+  {
+   "key": "nvd/2021",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.json.gz",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2021.json.gz",
+   "file": "data/raw/nvd/nvdcve-2.0-2021_2026-11-28.json.gz",
+   "downloaded_utc": "2026-11-28T22:55:25Z",
+   "bytes": 16873283,
+   "sha256": "e3ed2223fa8ee43916dc52f4ccb4b760ed7992829a025333f076c5d2394bfcb1",
+   "note": "gzSize matches nvdcve-2.0-2021_2026-11-28.meta"
+  },
+  {
+   "key": "nvd/2022.meta",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.meta",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.meta",
+   "file": "data/raw/nvd/nvdcve-2.0-2022_2026-11-28.meta",
+   "downloaded_utc": "2026-11-28T22:55:26Z",
+   "bytes": 168,
+   "sha256": "4060b9a008736626a43f40a6db27a0c1a63cbd055726a3caa34b6a84db78b929",
+   "note": ""
+  },
+  {
+   "key": "nvd/2022",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.json.gz",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2022.json.gz",
+   "file": "data/raw/nvd/nvdcve-2.0-2022_2026-11-28.json.gz",
+   "downloaded_utc": "2026-11-28T22:55:37Z",
+   "bytes": 18469331,
+   "sha256": "bba856e384ba6f7a7f271b2f96f4dada3185b72905645e9c9347e1677d590a62",
+   "note": "gzSize matches nvdcve-2.0-2022_2026-11-28.meta"
+  },
+  {
+   "key": "nvd/2023.meta",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.meta",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.meta",
+   "file": "data/raw/nvd/nvdcve-2.0-2023_2026-11-28.meta",
+   "downloaded_utc": "2026-11-28T22:55:39Z",
+   "bytes": 168,
+   "sha256": "d6a719d4a124a409d3b3622763afedc126e1d08d81ed469d585a2a69fa857a45",
+   "note": ""
+  },
+  {
+   "key": "nvd/2023",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.json.gz",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2023.json.gz",
+   "file": "data/raw/nvd/nvdcve-2.0-2023_2026-11-28.json.gz",
+   "downloaded_utc": "2026-11-28T22:55:51Z",
+   "bytes": 20336932,
+   "sha256": "4b45cdbbe8eff70ecd073f531099da019882a3a617d3bf6615c4f19954020e46",
+   "note": "gzSize matches nvdcve-2.0-2023_2026-11-28.meta"
+  },
+  {
+   "key": "nvd/2024.meta",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.meta",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.meta",
+   "file": "data/raw/nvd/nvdcve-2.0-2024_2026-11-28.meta",
+   "downloaded_utc": "2026-11-28T22:55:52Z",
+   "bytes": 168,
+   "sha256": "6a812cd2b13cfb1ffd1968be1febba67e3a9ecb65e1436bda4313eb22b029407",
+   "note": ""
+  },
+  {
+   "key": "nvd/2024",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.json.gz",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2024.json.gz",
+   "file": "data/raw/nvd/nvdcve-2.0-2024_2026-11-28.json.gz",
+   "downloaded_utc": "2026-11-28T22:56:07Z",
+   "bytes": 25204421,
+   "sha256": "279fb1e521edceb3aa4dd0d6b9c4549088a88a7ce1f49d27c07ef7e4e4bfccdd",
+   "note": "gzSize matches nvdcve-2.0-2024_2026-11-28.meta"
+  },
+  {
+   "key": "nvd/2025.meta",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.meta",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.meta",
+   "file": "data/raw/nvd/nvdcve-2.0-2025_2026-11-28.meta",
+   "downloaded_utc": "2026-11-28T22:56:09Z",
+   "bytes": 168,
+   "sha256": "4fa66d0f4299a1c812d8e2b07398e8e163ccbc46474ab397634448156dc8636f",
+   "note": ""
+  },
+  {
+   "key": "nvd/2025",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.json.gz",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2025.json.gz",
+   "file": "data/raw/nvd/nvdcve-2.0-2025_2026-11-28.json.gz",
+   "downloaded_utc": "2026-11-28T22:56:22Z",
+   "bytes": 25916245,
+   "sha256": "34a5482ace28b573539797a846efbec8fe083eceb3cbc0a3f8a2b0b83297d647",
+   "note": "gzSize matches nvdcve-2.0-2025_2026-11-28.meta"
+  },
+  {
+   "key": "nvd/2026.meta",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.meta",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.meta",
+   "file": "data/raw/nvd/nvdcve-2.0-2026_2026-11-28.meta",
+   "downloaded_utc": "2026-11-28T22:56:24Z",
+   "bytes": 168,
+   "sha256": "33b0fc7e52e7debfa1924abda11d18368bb2d8baee011cbf4d7b526cee55f47e",
+   "note": ""
+  },
+  {
+   "key": "nvd/2026",
+   "source": "nvd",
+   "url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.json.gz",
+   "final_url": "https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-2026.json.gz",
+   "file": "data/raw/nvd/nvdcve-2.0-2026_2026-11-28.json.gz",
+   "downloaded_utc": "2026-11-28T22:56:50Z",
+   "bytes": 49554088,
+   "sha256": "7d334aa35dd800816734e69eb030ab336cb6ccb9b1864053c4a2dd659e11bbfd",
+   "note": "gzSize matches nvdcve-2.0-2026_2026-11-28.meta"
+  }
+ ]
+}
