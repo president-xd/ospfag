@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+<rect x="0.0" y="0.0" width="640.0" height="420.0" rx="0" fill="#ffffff" fill-opacity="1"></rect>
+<text x="8.0" y="16.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1b" text-anchor="start" font-weight="bold">Time per what-if scenario (same events)</text>
+<line x1="62.0" y1="346.0" x2="626.0" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="349.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">0.1</text>
+<line x1="62.0" y1="240.7" x2="626.0" y2="240.7" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="244.2" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">1</text>
+<line x1="62.0" y1="135.3" x2="626.0" y2="135.3" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="138.8" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">10</text>
+<line x1="62.0" y1="30.0" x2="626.0" y2="30.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="33.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">100</text>
+<line x1="62.0" y1="30.0" x2="62.0" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="62.0" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">10</text>
+<line x1="196.5" y1="30.0" x2="196.5" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="196.5" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">30</text>
+<line x1="344.0" y1="30.0" x2="344.0" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="344.0" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">100</text>
+<line x1="478.5" y1="30.0" x2="478.5" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="478.5" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">300</text>
+<line x1="626.0" y1="30.0" x2="626.0" y2="346.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="626.0" y="361.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">1000</text>
+<line x1="62.0" y1="346.0" x2="626.0" y2="346.0" stroke="#c9c8c1" stroke-width="1"/>
+<line x1="62.0" y1="30.0" x2="62.0" y2="346.0" stroke="#c9c8c1" stroke-width="1"/>
+<text x="344.0" y="380.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle">routers (log scale)</text>
+<text x="14.0" y="188.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle" transform="rotate(-90 14.0 188.0)">milliseconds (median, log scale)</text>
+<polyline points="73.7,204.2 127.0,110.4 183.6,97.9 251.5,93.7 326.9,36.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="204.2" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Python reference: 11 routers, 2.22 ms</title></circle>
+<circle cx="127.0" cy="110.4" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Python reference: 17 routers, 17.24 ms</title></circle>
+<circle cx="183.6" cy="97.9" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Python reference: 27 routers, 22.67 ms</title></circle>
+<circle cx="251.5" cy="93.7" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Python reference: 47 routers, 24.85 ms</title></circle>
+<circle cx="326.9" cy="36.2" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Python reference: 87 routers, 87.33 ms</title></circle>
+<polyline points="73.7,333.3 127.0,310.2 183.6,295.2 251.5,288.0 326.9,235.0 406.8,162.9 489.1,125.1" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="333.3" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Rust version: 11 routers, 0.13 ms</title></circle>
+<circle cx="127.0" cy="310.2" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Rust version: 17 routers, 0.22 ms</title></circle>
+<circle cx="183.6" cy="295.2" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Rust version: 27 routers, 0.30 ms</title></circle>
+<circle cx="251.5" cy="288.0" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Rust version: 47 routers, 0.36 ms</title></circle>
+<circle cx="326.9" cy="235.0" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Rust version: 87 routers, 1.13 ms</title></circle>
+<circle cx="406.8" cy="162.9" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Rust version: 167 routers, 5.47 ms</title></circle>
+<circle cx="489.1" cy="125.1" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>Rust version: 327 routers, 12.52 ms</title></circle>
+<line x1="70.0" y1="408.5" x2="84.0" y2="408.5" stroke="#2a78d6" stroke-width="2"/>
+<text x="87.0" y="412.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">Python reference</text>
+<line x1="199.0" y1="408.5" x2="213.0" y2="408.5" stroke="#eb6834" stroke-width="2"/>
+<text x="216.0" y="412.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">Rust version</text>
+</svg>
