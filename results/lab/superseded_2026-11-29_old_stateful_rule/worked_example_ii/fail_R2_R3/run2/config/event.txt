@@ -1,0 +1,2 @@
+R2: ip link set eth1 down
+R3: ip link set eth2 down
