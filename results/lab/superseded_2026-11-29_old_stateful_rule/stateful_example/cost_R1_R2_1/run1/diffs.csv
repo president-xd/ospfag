@@ -1,0 +1,7 @@
+kind,key,field,predicted,observed,category,note
+reach,a>b:http,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,a>b:db,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,a>b:login,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,a>b:ssh,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,a>b:smb,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+session,1:Ha>Hb:http,onpath,R1 R2 R3 R4,R1 R2 R3,model bug,persistent (re-check gave R1 R2 R3); lab converged and self-checks passed
