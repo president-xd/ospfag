@@ -1,0 +1,26 @@
+01:09:10 === pilot_s3_a12_planted.json scenario=prefix A7 dc2 run=2 ports=16 tries=3 conntrack=Model
+01:09:13 created 57 networks (plain bridge, no NAT, no host address)
+01:09:30 started 22 routers and sidecars
+01:09:35 started 16 probe hosts
+01:09:40 FRR configured, filters installed
+01:09:41   [build] poll 1 t=0.8s routers not Full/expected: 22 stable polls: 0
+01:09:49   [build] poll 5 t=8.8s routers not Full/expected: 22 stable polls: 0
+01:09:57   [build] poll 9 t=16.8s routers not Full/expected: 0 stable polls: 1
+01:09:59   [build] poll 10 t=18.8s routers not Full/expected: 0 stable polls: 2
+01:10:03   [build] poll 12 t=22.9s routers not Full/expected: 0 stable polls: 1
+01:10:07   [build] poll 14 t=26.8s routers not Full/expected: 0 stable polls: 1
+01:10:09   [build] poll 15 t=28.8s routers not Full/expected: 0 stable polls: 2
+01:10:11   [build] poll 16 t=30.8s routers not Full/expected: 0 stable polls: 3
+01:10:11 converged (build) after 30.8 s, 16 polls
+01:10:13 applied event: prefix A7 dc2
+01:10:13   [after prefix A7 dc2] poll 1 t=0.8s routers not Full/expected: 0 stable polls: 0
+01:10:15   [after prefix A7 dc2] poll 2 t=2.8s routers not Full/expected: 0 stable polls: 1
+01:10:19   [after prefix A7 dc2] poll 4 t=6.8s routers not Full/expected: 0 stable polls: 1
+01:10:21   [after prefix A7 dc2] poll 5 t=8.7s routers not Full/expected: 0 stable polls: 2
+01:10:23   [after prefix A7 dc2] poll 6 t=10.8s routers not Full/expected: 0 stable polls: 3
+01:10:23 converged (after prefix A7 dc2) after 10.8 s, 6 polls
+01:10:27 docker stats: {"router":{"count":22,"mean_mib":18.62,"max_mib":19.77,"total_mib":409.6},"sidecar":{"count":22,"mean_mib":0.28,"max_mib":0.62,"total_mib":6.1},"probe":{"count":16,"mean_mib":0.55,"max_mib":0.63,"total_mib":8.7}}
+01:13:02 probed 1296 (src, dst, port) checks x 16 source ports in 155.7 s
+01:13:14 captured 4 sessions on 22 routers in 11.9 s
+01:13:19 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 248.8 s
+01:13:44 teardown: removed 60 containers, 57 networks
