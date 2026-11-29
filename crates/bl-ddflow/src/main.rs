@@ -7,9 +7,12 @@
 //!       correctness on the golden networks (C0..C2) and timing on generated networks (C2);
 //!       writes DIR/events.csv, DIR/runs.csv, DIR/summary.md, DIR/summary.json
 //!
+//! Both commands take --sem sum|max (default sum): the cost rule DD computes and is compared with
+//! (sum: our solver's sum values; max: its max values, the lower bound LB).
+//!
 //! Events are permanent link changes (`Analyzer::apply_permanent`): failures, restorations, cost
 //! changes and cost restorations, as a random walk or a targeted walk (see `Walk`). The input
-//! change for DD and for our stand-alone sum solver is the rule-set difference `live_rules()`
+//! change for DD and for our stand-alone solver is the rule-set difference `live_rules()`
 //! before vs after the event.
 
 mod dd;
@@ -20,7 +23,24 @@ use ospfag::solver::{knuth, DynamicSolver, Rule, Sem};
 use serde_json::json;
 use std::fmt::Write as _;
 use std::path::Path;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Instant;
+
+/// The cost rule of this run: false = sum, true = max (set once from --sem).
+static MAX: AtomicBool = AtomicBool::new(false);
+
+fn max_sem() -> bool {
+    MAX.load(Ordering::Relaxed)
+}
+
+fn sem() -> Sem {
+    if max_sem() { Sem::Max } else { Sem::Sum }
+}
+
+/// Index of the analyzer's solver for this run's cost rule.
+fn si() -> usize {
+    max_sem() as usize
+}
 
 fn arg(args: &[String], name: &str) -> Option<String> {
     args.iter().position(|a| a == name).and_then(|i| args.get(i + 1).cloned())
@@ -241,7 +261,7 @@ fn dd_bad(dd: &dd::Dd, a: &Analyzer, ex: &mut Vec<String>, what: &str) -> usize 
         Ok(m) => {
             let n = a.facts.len() as u32;
             let extra = m.keys().filter(|&&f| f >= n).count();
-            let want = &a.solvers[0].val;
+            let want = &a.solvers[si()].val;
             diff_count(&|f| *m.get(&f).unwrap_or(&INF), extra, want, a, ex, what)
         }
     }
@@ -250,7 +270,7 @@ fn dd_bad(dd: &dd::Dd, a: &Analyzer, ex: &mut Vec<String>, what: &str) -> usize 
 fn knuth_values(a: &Analyzer) -> (Vec<i64>, f64) {
     let rules: Vec<Rule> = a.live_rules().into_iter().map(|(_, h, b, w)| Rule { head: h, body: b, w }).collect();
     let t = Instant::now();
-    let v = knuth(a.facts.len(), &rules, &[(a.attacker_fact(), 0)], Sem::Sum);
+    let v = knuth(a.facts.len(), &rules, &[(a.attacker_fact(), 0)], sem());
     (v, t.elapsed().as_secs_f64())
 }
 
@@ -277,7 +297,7 @@ fn run(set: &str, name: &str, net: &Network, level: &str, n_events: usize, seed:
 
         // our incremental solver, stand-alone, fed exactly what DD is fed
         let t = Instant::now();
-        let mut s = DynamicSolver::new(Sem::Sum);
+        let mut s = DynamicSolver::new(sem());
         for f in &a.facts {
             s.add_fact(f.is_privilege());
         }
@@ -291,7 +311,7 @@ fn run(set: &str, name: &str, net: &Network, level: &str, n_events: usize, seed:
 
         let (kv, knuth_scratch_s) = knuth_values(&a);
 
-        let mut d = dd::Dd::new(worker);
+        let mut d = dd::Dd::new(worker, max_sem());
         let t = Instant::now();
         d.init.insert((att, 0));
         for r in &cur {
@@ -301,7 +321,7 @@ fn run(set: &str, name: &str, net: &Network, level: &str, n_events: usize, seed:
         let dd_scratch_s = t.elapsed().as_secs_f64();
         d.absorb();
 
-        let want = a.solvers[0].val.clone();
+        let want = a.solvers[si()].val.clone();
         let dd_scratch_bad = dd_bad(&d, &a, &mut ex, "build DD");
         let ours_scratch_bad = diff_count(&|f| s.val[f as usize], 0, &want, &a, &mut ex, "build stand-alone");
         let knuth_scratch_bad = diff_count(&|f| kv[f as usize], 0, &want, &a, &mut ex, "build Knuth");
@@ -358,7 +378,7 @@ fn run(set: &str, name: &str, net: &Network, level: &str, n_events: usize, seed:
             let dd_updates = d.absorb();
 
             let what = format!("event {idx} ({})", ev.desc);
-            let want = &a.solvers[0].val;
+            let want = &a.solvers[si()].val;
             let dd_bad_n = dd_bad(&d, &a, &mut ex, &what);
             let ours_bad = diff_count(&|f| s.val[f as usize], 0, want, &a, &mut ex, &what);
             let (kv, knuth_s) = knuth_values(&a);
@@ -660,7 +680,7 @@ fn cmd_bench(args: &[String]) -> Result<(), String> {
     // summary
     let mut md = String::new();
     let mut js_sizes = Vec::new();
-    let _ = writeln!(md, "# BL7: Differential Dataflow vs. our incremental solver\n");
+    let _ = writeln!(md, "# BL7: Differential Dataflow vs. our incremental solver ({} rule)\n", if max_sem() { "max" } else { "sum" });
     let _ = writeln!(
         md,
         "differential-dataflow 0.26.1, timely 0.32.0, one worker thread. Times in milliseconds. \
@@ -699,7 +719,7 @@ fn cmd_bench(args: &[String]) -> Result<(), String> {
          `Stats.seconds` (routing, reach re-checks, rule refresh, both solvers). *Knuth* is a from-scratch \
          recomputation of the new rule set.\n"
     );
-    let _ = writeln!(md, "| walk | routers | access | nets | events | events with removals / any rule change | rules | +/- rules per event (median / max) | values changed (median / max) | DD update | ours (sum solver) | DD / ours | engine solvers | engine total | Knuth from scratch |");
+    let _ = writeln!(md, "| walk | routers | access | nets | events | events with removals / any rule change | rules | +/- rules per event (median / max) | values changed (median / max) | DD update | ours (our solver, same rule) | DD / ours | engine solvers | engine total | Knuth from scratch |");
     let _ = writeln!(md, "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
     let gens: Vec<&RunOut> = runs.iter().filter(|r| r.set == "gen").collect();
     let of_size = |n: usize| -> Vec<&RunOut> { gens.iter().copied().filter(|r| r.name.starts_with(&format!("ent_a{n}_"))).collect() };
@@ -797,7 +817,7 @@ fn cmd_bench(args: &[String]) -> Result<(), String> {
          so this table is the like-for-like one. *network + DD* is `engine_network_s + dd_s`: the engine with DD in \
          place of our solvers (sum values only; the max values would come on top).\n"
     );
-    let _ = writeln!(md, "| routers | events | with removals | +/- rules (median / max) | values changed (median / max) | DD update | ours (sum solver) | DD / ours | engine solvers | engine total | network + DD |");
+    let _ = writeln!(md, "| routers | events | with removals | +/- rules (median / max) | values changed (median / max) | DD update | ours (our solver, same rule) | DD / ours | engine solvers | engine total | network + DD |");
     let _ = writeln!(md, "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|");
     let mut js_changed = Vec::new();
     for &n in &sizes {
@@ -889,7 +909,7 @@ fn cmd_bench(args: &[String]) -> Result<(), String> {
         let rs = of_size(n);
         if !rs.is_empty() {
             let _ = writeln!(md, "\n## By event kind ({} routers, events that change a rule, both walks)\n", rs[0].routers);
-            let _ = writeln!(md, "| kind | events | rules removed (median) | rules added (median) | values changed (median) | DD update | ours (sum solver) | engine total |");
+            let _ = writeln!(md, "| kind | events | rules removed (median) | rules added (median) | values changed (median) | DD update | ours (our solver, same rule) | engine total |");
             let _ = writeln!(md, "|---|---:|---:|---:|---:|---:|---:|---:|");
             for k in ["fail", "restore", "cost", "cost_restore"] {
                 let ev: Vec<&EvRow> = rs.iter().flat_map(|r| r.rows.iter()).filter(|e| e.kind == k && e.removed + e.added > 0).collect();
@@ -937,7 +957,18 @@ fn cmd_bench(args: &[String]) -> Result<(), String> {
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(i) = args.iter().position(|a| a == "--sem") {
+        match args.get(i + 1).map(String::as_str) {
+            Some("sum") => {}
+            Some("max") => MAX.store(true, Ordering::Relaxed),
+            _ => {
+                eprintln!("error: --sem must be sum or max");
+                std::process::exit(2);
+            }
+        }
+        args.drain(i..i + 2);
+    }
     let r = match args.first().map(String::as_str) {
         Some("check") => cmd_check(&args[1..]),
         Some("bench") => cmd_bench(&args[1..]),
