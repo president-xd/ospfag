@@ -1,0 +1,721 @@
+size,mode,vuln_frac,seed,goal,user_connections,C2_ub,C3_ub,C3_outage,C3_scenario,C3quiet_ub,C4_ub,C4_outage,C4_scenario,C4quiet_ub
+8,policy,0.1,0,srv1_1,458,1.663243,1.663243,0,,1.663243,1.663243,0,,1.663243
+8,policy,0.1,0,srv1_2,458,,,,,,,,,
+8,policy,0.1,0,srv1_3,458,2.293732,2.293732,0,,2.293732,1.714542,89,"A3: advertise more-specific prefix of dc1, then stop lying",2.293732
+8,policy,0.1,0,srv2_1,458,,,,,,,,,
+8,policy,0.1,0,srv2_2,458,2.262902,2.262902,0,,2.262902,1.700781,88,A5: advertise more-specific prefix of office3,2.262902
+8,policy,0.1,0,srv2_3,458,2.262902,2.262902,0,,2.262902,1.700781,88,A5: advertise more-specific prefix of office3,2.262902
+8,policy,0.1,1,srv1_1,458,,,,,,,,,
+8,policy,0.1,1,srv1_2,458,,2.73733,0,C2: cost C2->C1 = 1,2.73733,2.104341,89,"A8: advertise more-specific prefix of dc1, then stop lying",2.73733
+8,policy,0.1,1,srv1_3,458,2.053042,2.053042,0,C2: cost C2->C1 = 1,2.053042,2.053042,0,C2: cost C2->C1 = 1,2.053042
+8,policy,0.1,1,srv2_1,458,3.317151,2.73733,0,C2: cost C2->C3 = 1,2.73733,2.104341,89,"A8: advertise more-specific prefix of dc2, then stop lying",2.73733
+8,policy,0.1,1,srv2_2,458,3.428376,2.73733,0,C2: cost C2->C3 = 1,2.73733,2.104341,89,"A8: advertise more-specific prefix of dc2, then stop lying",2.73733
+8,policy,0.1,1,srv2_3,458,3.428376,2.73733,0,C2: cost C2->C3 = 1,2.73733,2.104341,89,"A8: advertise more-specific prefix of dc2, then stop lying",2.73733
+8,policy,0.1,2,srv1_1,458,,,,,,,,,
+8,policy,0.1,2,srv1_2,458,3.678482,3.678482,0,,3.678482,2.558596,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.678482
+8,policy,0.1,2,srv1_3,458,3.678482,3.678482,0,,3.678482,2.558596,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.678482
+8,policy,0.1,2,srv2_1,458,2.444639,2.444639,0,,2.444639,2.444639,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.444639
+8,policy,0.1,2,srv2_2,458,3.678482,3.678482,0,,3.678482,2.558596,89,"E1: advertise more-specific prefix of dc2, then stop lying",3.678482
+8,policy,0.1,2,srv2_3,458,,,,,,,,,
+8,policy,0.1,3,srv1_1,458,2.630275,2.455843,0,D2: cost D2->C4 = 1,2.455843,1.732241,89,"A4: advertise more-specific prefix of dc1, then stop lying",2.455843
+8,policy,0.1,3,srv1_2,458,2.630275,2.455843,0,D2: cost D2->C4 = 1,2.455843,1.732241,89,"A4: advertise more-specific prefix of dc1, then stop lying",2.455843
+8,policy,0.1,3,srv1_3,458,2.40455,2.40455,0,,2.40455,1.732241,89,"A4: advertise more-specific prefix of dc1, then stop lying",2.40455
+8,policy,0.1,3,srv2_1,458,2.40455,2.40455,0,,2.40455,1.732241,89,"A4: advertise more-specific prefix of dc2, then stop lying",2.40455
+8,policy,0.1,3,srv2_2,458,2.604763,2.604763,0,,2.604763,1.732241,89,"A4: advertise more-specific prefix of dc2, then stop lying",2.604763
+8,policy,0.1,3,srv2_3,458,2.756817,2.455843,0,D2: cost D2->C2 = 1,2.455843,1.732241,89,"A4: advertise more-specific prefix of dc2, then stop lying",2.455843
+8,policy,0.1,4,srv1_1,458,2.311385,2.311385,0,,2.311385,1.817955,89,"A6: advertise more-specific prefix of dc1, then stop lying",2.311385
+8,policy,0.1,4,srv1_2,458,2.634159,2.634159,0,,2.634159,1.817955,89,"A6: advertise more-specific prefix of dc1, then stop lying",2.634159
+8,policy,0.1,4,srv1_3,458,2.836683,2.809504,0,C2: cost C2->DC1 = 1,2.809504,1.817955,89,"A6: advertise more-specific prefix of dc1, then stop lying",2.809504
+8,policy,0.1,4,srv2_1,458,2.89367,2.89367,0,,2.89367,1.817955,89,"A6: advertise more-specific prefix of dc2, then stop lying",2.89367
+8,policy,0.1,4,srv2_2,458,2.836683,2.836683,0,,2.836683,1.817955,89,"A6: advertise more-specific prefix of dc2, then stop lying",2.836683
+8,policy,0.1,4,srv2_3,458,1.766656,1.766656,0,,1.766656,1.766656,0,,1.766656
+8,policy,0.1,5,srv1_1,458,1.726613,1.726613,0,,1.726613,1.726613,89,"E1: advertise more-specific prefix of dc1, then stop lying",1.726613
+8,policy,0.1,5,srv1_2,458,1.645071,1.645071,0,,1.645071,1.645071,0,,1.645071
+8,policy,0.1,5,srv1_3,458,3.22976,1.777906,0,A5: cost A5->D1 = 1,1.777906,1.777906,0,A5: cost A5->D1 = 1,1.777906
+8,policy,0.1,5,srv2_1,458,,,,,,,,,
+8,policy,0.1,5,srv2_2,458,2.507501,2.507501,0,,2.507501,1.777912,89,"A5: advertise more-specific prefix of dc2, then stop lying",2.507501
+8,policy,0.1,5,srv2_3,458,2.660561,2.558794,0,C3: cost C3->DC2 = 1,2.558794,1.777912,89,"A5: advertise more-specific prefix of dc2, then stop lying",2.558794
+8,policy,0.1,6,srv1_1,458,,,,,,,,,
+8,policy,0.1,6,srv1_2,458,2.487958,2.487958,0,,2.487958,1.891079,89,"A5: advertise more-specific prefix of dc1, then stop lying",2.487958
+8,policy,0.1,6,srv1_3,458,2.487958,2.487958,0,,2.487958,1.891079,89,"A5: advertise more-specific prefix of dc1, then stop lying",2.487958
+8,policy,0.1,6,srv2_1,458,1.917535,1.917535,0,,1.917535,1.917535,0,,1.917535
+8,policy,0.1,6,srv2_2,458,1.839782,1.839782,0,,1.839782,1.839782,0,,1.839782
+8,policy,0.1,6,srv2_3,458,0.881895,0.881895,0,,0.881895,0.881895,0,,0.881895
+8,policy,0.1,7,srv1_1,458,1.816517,1.816517,0,,1.816517,1.816517,0,,1.816517
+8,policy,0.1,7,srv1_2,458,1.816517,1.816517,0,,1.816517,1.816517,0,,1.816517
+8,policy,0.1,7,srv1_3,458,1.816517,1.816517,0,,1.816517,1.816517,0,,1.816517
+8,policy,0.1,7,srv2_1,458,2.965373,2.965373,0,,2.965373,1.867816,89,"DC1: advertise more-specific prefix of dc2, then stop lying",2.965373
+8,policy,0.1,7,srv2_2,458,2.965373,2.965373,0,,2.965373,1.867816,89,"DC1: advertise more-specific prefix of dc2, then stop lying",2.965373
+8,policy,0.1,7,srv2_3,458,,,,,,,,,
+8,policy,0.1,8,srv1_1,458,,,,,,,,,
+8,policy,0.1,8,srv1_2,458,2.083455,2.083455,0,,2.083455,2.083455,0,,2.083455
+8,policy,0.1,8,srv1_3,458,2.888734,2.888734,0,,2.888734,1.800597,89,"A8: advertise more-specific prefix of dc1, then stop lying",2.888734
+8,policy,0.1,8,srv2_1,458,1.749298,1.749298,0,,1.749298,1.749298,0,,1.749298
+8,policy,0.1,8,srv2_2,458,2.378534,2.378534,0,A3: cost A3->D2 = 1,2.378534,1.800597,89,"A8: advertise more-specific prefix of dc2, then stop lying",2.378534
+8,policy,0.1,8,srv2_3,458,,2.429827,0,A2: cost A2->D2 = 1,2.429827,1.800597,89,"A8: advertise more-specific prefix of dc2, then stop lying",2.429827
+8,policy,0.1,9,srv1_1,458,,,,,,,,,
+8,policy,0.1,9,srv1_2,458,3.231204,3.231204,0,,3.231204,1.871914,89,"A7: advertise more-specific prefix of dc1, then stop lying",3.231204
+8,policy,0.1,9,srv1_3,458,3.231204,3.231204,0,,3.231204,1.871914,89,"A7: advertise more-specific prefix of dc1, then stop lying",3.231204
+8,policy,0.1,9,srv2_1,458,2.57564,2.57564,0,,2.57564,2.527765,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.57564
+8,policy,0.1,9,srv2_2,458,2.683367,2.683367,0,,2.683367,1.871914,89,"A7: advertise more-specific prefix of dc2, then stop lying",2.683367
+8,policy,0.1,9,srv2_3,458,1.820615,1.820615,0,,1.820615,1.820615,89,"E1: advertise more-specific prefix of dc2, then stop lying",1.820615
+8,policy,0.4,0,srv1_1,458,2.182439,2.182439,0,,2.182439,1.714542,89,"A1: advertise more-specific prefix of dc1, then stop lying",2.182439
+8,policy,0.4,0,srv1_2,458,1.731611,1.731611,0,,1.731611,1.714542,89,"A1: advertise more-specific prefix of dc1, then stop lying",1.731611
+8,policy,0.4,0,srv1_3,458,1.537123,1.537123,0,,1.537123,1.537123,0,,1.537123
+8,policy,0.4,0,srv2_1,458,,,,,,,,,
+8,policy,0.4,0,srv2_2,458,2.378638,2.378638,0,,2.378638,1.714542,89,"A1: advertise more-specific prefix of dc2, then stop lying",2.378638
+8,policy,0.4,0,srv2_3,458,1.663243,1.663243,0,,1.663243,1.663243,0,,1.663243
+8,policy,0.4,1,srv1_1,458,1.333708,1.333708,0,,1.333708,1.333708,0,,1.333708
+8,policy,0.4,1,srv1_2,458,1.59914,1.59914,0,,1.59914,1.59914,0,,1.59914
+8,policy,0.4,1,srv1_3,458,1.316774,1.316774,0,,1.316774,1.316774,0,,1.316774
+8,policy,0.4,1,srv2_1,458,2.566395,2.566395,0,,2.566395,1.942771,89,A1: advertise more-specific prefix of dc1,2.566395
+8,policy,0.4,1,srv2_2,458,1.980507,1.980507,0,,1.980507,1.942771,89,A1: advertise more-specific prefix of dc1,1.980507
+8,policy,0.4,1,srv2_3,458,2.317705,2.317705,0,,2.317705,1.942771,89,A1: advertise more-specific prefix of dc1,2.317705
+8,policy,0.4,2,srv1_1,458,1.171998,1.171998,0,,1.171998,1.171998,0,,1.171998
+8,policy,0.4,2,srv1_2,458,2.054308,2.054308,0,,2.054308,2.054308,0,,2.054308
+8,policy,0.4,2,srv1_3,458,2.790555,2.790555,0,,2.790555,2.105608,89,"A3: advertise more-specific prefix of dc1, then stop lying",2.790555
+8,policy,0.4,2,srv2_1,458,0.826684,0.826684,0,,0.826684,0.826684,0,,0.826684
+8,policy,0.4,2,srv2_2,458,1.680003,1.680003,0,,1.680003,1.680003,0,,1.680003
+8,policy,0.4,2,srv2_3,458,1.119717,1.119717,0,,1.119717,1.119717,0,,1.119717
+8,policy,0.4,3,srv1_1,458,2.196099,2.196099,0,,2.196099,2.196099,0,,2.196099
+8,policy,0.4,3,srv1_2,458,1.549554,1.549554,0,,1.549554,1.549554,0,,1.549554
+8,policy,0.4,3,srv1_3,458,2.998583,2.998583,0,,2.998583,1.667578,89,"DC2: advertise more-specific prefix of dc1, then stop lying",2.998583
+8,policy,0.4,3,srv2_1,458,1.616279,1.616279,0,,1.616279,1.616279,0,,1.616279
+8,policy,0.4,3,srv2_2,458,1.616279,1.616279,0,,1.616279,1.616279,0,,1.616279
+8,policy,0.4,3,srv2_3,458,1.629904,1.629904,0,,1.629904,1.629904,0,,1.629904
+8,policy,0.4,4,srv1_1,458,2.075455,2.075455,0,,2.075455,1.817955,89,"A3: advertise more-specific prefix of dc1, then stop lying",2.075455
+8,policy,0.4,4,srv1_2,458,1.573119,1.573119,0,,1.573119,1.573119,0,,1.573119
+8,policy,0.4,4,srv1_3,458,1.511838,1.511838,0,,1.511838,1.511838,0,,1.511838
+8,policy,0.4,4,srv2_1,458,1.471858,1.471858,0,,1.471858,1.471858,0,,1.471858
+8,policy,0.4,4,srv2_2,458,1.577461,1.577461,0,,1.577461,1.577461,0,,1.577461
+8,policy,0.4,4,srv2_3,458,2.565166,2.565166,0,,2.565166,1.817955,89,"A3: advertise more-specific prefix of dc2, then stop lying",2.565166
+8,policy,0.4,5,srv1_1,458,1.657286,1.657286,0,A2: cost A2->D1 = 1,1.657286,1.657286,0,A2: cost A2->D1 = 1,1.657286
+8,policy,0.4,5,srv1_2,458,1.551192,1.551192,0,,1.551192,1.551192,0,,1.551192
+8,policy,0.4,5,srv1_3,458,1.647847,1.647847,0,,1.647847,1.647847,0,,1.647847
+8,policy,0.4,5,srv2_1,458,1.566155,1.566155,0,,1.566155,1.566155,0,,1.566155
+8,policy,0.4,5,srv2_2,458,1.050314,1.050314,0,,1.050314,1.050314,0,,1.050314
+8,policy,0.4,5,srv2_3,458,1.424283,1.424283,0,,1.424283,1.424283,0,,1.424283
+8,policy,0.4,6,srv1_1,458,1.801816,1.801816,0,,1.801816,1.801816,89,"D2: advertise more-specific prefix of dc1, then stop lying",1.801816
+8,policy,0.4,6,srv1_2,458,2.523313,2.523313,0,,2.523313,2.523313,0,,2.523313
+8,policy,0.4,6,srv1_3,458,2.633112,2.633112,0,,2.633112,2.024697,89,"A5: advertise more-specific prefix of dc1, then stop lying",2.633112
+8,policy,0.4,6,srv2_1,458,1.873314,1.873314,0,,1.873314,1.873314,89,"D2: advertise more-specific prefix of dc2, then stop lying",1.873314
+8,policy,0.4,6,srv2_2,458,1.639903,1.639903,0,,1.639903,1.639903,0,,1.639903
+8,policy,0.4,6,srv2_3,458,,,,,,,,,
+8,policy,0.4,7,srv1_1,458,1.595776,1.595776,0,,1.595776,1.485623,89,"C4: advertise more-specific prefix of dc1, then stop lying",1.595776
+8,policy,0.4,7,srv1_2,458,0.428515,0.428515,0,,0.428515,0.428515,0,,0.428515
+8,policy,0.4,7,srv1_3,458,1.183541,1.183541,0,,1.183541,1.183541,0,,1.183541
+8,policy,0.4,7,srv2_1,458,1.434326,1.434326,0,,1.434326,1.434326,0,,1.434326
+8,policy,0.4,7,srv2_2,458,0.504353,0.504353,0,,0.504353,0.504353,0,,0.504353
+8,policy,0.4,7,srv2_3,458,1.434326,1.434326,0,,1.434326,1.434326,0,,1.434326
+8,policy,0.4,8,srv1_1,458,3.507995,3.507995,0,,3.507995,3.094753,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.507995
+8,policy,0.4,8,srv1_2,458,3.507995,3.507995,0,,3.507995,3.094753,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.507995
+8,policy,0.4,8,srv1_3,458,3.507995,3.507995,0,,3.507995,3.094753,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.507995
+8,policy,0.4,8,srv2_1,458,2.097628,2.097628,0,,2.097628,2.097628,0,,2.097628
+8,policy,0.4,8,srv2_2,458,3.672692,3.205069,0,A3: cost A3->D2 = 1,3.205069,3.094753,89,"E1: advertise more-specific prefix of dc2, then stop lying",3.205069
+8,policy,0.4,8,srv2_3,458,3.38804,3.205069,0,A3: cost A3->D2 = 1,3.205069,3.094753,89,"E1: advertise more-specific prefix of dc2, then stop lying",3.205069
+8,policy,0.4,9,srv1_1,458,2.002876,2.002876,0,,2.002876,2.002876,0,,2.002876
+8,policy,0.4,9,srv1_2,458,,,,,,,,,
+8,policy,0.4,9,srv1_3,458,,,,,,,,,
+8,policy,0.4,9,srv2_1,458,2.722369,2.722369,0,,2.722369,2.054175,89,"DC1: advertise more-specific prefix of dc2, then stop lying",2.722369
+8,policy,0.4,9,srv2_2,458,3.413465,3.413465,0,,3.413465,2.054175,89,"DC1: advertise more-specific prefix of dc2, then stop lying",3.413465
+8,policy,0.4,9,srv2_3,458,2.397869,2.397869,0,,2.397869,2.054175,89,"DC1: advertise more-specific prefix of dc2, then stop lying",2.397869
+8,planted,0.1,0,srv1_1,458,1.663243,1.663243,0,,1.663243,1.663243,0,,1.663243
+8,planted,0.1,0,srv1_2,458,,,,,,,,,
+8,planted,0.1,0,srv1_3,458,2.260856,2.260856,0,,2.260856,1.681666,89,"E1: advertise more-specific prefix of dc1, then stop lying",2.260856
+8,planted,0.1,0,srv2_1,458,,,,,,,,,
+8,planted,0.1,0,srv2_2,458,2.262902,2.262902,0,,2.262902,1.700781,88,A5: advertise more-specific prefix of office3,2.262902
+8,planted,0.1,0,srv2_3,458,2.262902,2.262902,0,,2.262902,1.700781,88,A5: advertise more-specific prefix of office3,2.262902
+8,planted,0.1,1,srv1_1,458,,,,,,,,,
+8,planted,0.1,1,srv1_2,458,,2.73733,0,C2: cost C2->C1 = 1,2.73733,2.104341,89,"A8: advertise more-specific prefix of dc1, then stop lying",2.73733
+8,planted,0.1,1,srv1_3,458,2.053042,2.053042,0,C2: cost C2->C1 = 1,2.053042,2.053042,0,C2: cost C2->C1 = 1,2.053042
+8,planted,0.1,1,srv2_1,458,3.066431,2.48661,0,C2: cost C2->C3 = 1,2.48661,1.853621,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.48661
+8,planted,0.1,1,srv2_2,458,3.177656,2.48661,0,C2: cost C2->C3 = 1,2.48661,1.853621,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.48661
+8,planted,0.1,1,srv2_3,458,3.177656,2.48661,0,C2: cost C2->C3 = 1,2.48661,1.853621,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.48661
+8,planted,0.1,2,srv1_1,458,,,,,,,,,
+8,planted,0.1,2,srv1_2,458,3.103339,3.103339,0,,3.103339,1.983453,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.103339
+8,planted,0.1,2,srv1_3,458,3.103339,3.103339,0,,3.103339,1.983453,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.103339
+8,planted,0.1,2,srv2_1,458,2.444639,2.444639,0,C2: cost C2->DC2 = 1,2.444639,2.444639,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.444639
+8,planted,0.1,2,srv2_2,458,3.678482,3.154632,0,C2: cost C2->DC2 = 1,3.154632,2.558596,89,"E1: advertise more-specific prefix of dc2, then stop lying",3.154632
+8,planted,0.1,2,srv2_3,458,,,,,,,,,
+8,planted,0.1,3,srv1_1,458,2.630275,2.455843,0,D2: cost D2->C4 = 1,2.455843,1.732241,89,"A4: advertise more-specific prefix of dc1, then stop lying",2.455843
+8,planted,0.1,3,srv1_2,458,2.630275,2.455843,0,D2: cost D2->C4 = 1,2.455843,1.732241,89,"A4: advertise more-specific prefix of dc1, then stop lying",2.455843
+8,planted,0.1,3,srv1_3,458,2.40455,2.40455,0,,2.40455,1.732241,89,"A4: advertise more-specific prefix of dc1, then stop lying",2.40455
+8,planted,0.1,3,srv2_1,458,2.40455,2.40455,0,,2.40455,1.732241,89,"A4: advertise more-specific prefix of dc2, then stop lying",2.40455
+8,planted,0.1,3,srv2_2,458,2.604763,2.604763,0,,2.604763,1.732241,89,"A4: advertise more-specific prefix of dc2, then stop lying",2.604763
+8,planted,0.1,3,srv2_3,458,2.756817,2.455843,0,D2: cost D2->C2 = 1,2.455843,1.732241,89,"A4: advertise more-specific prefix of dc2, then stop lying",2.455843
+8,planted,0.1,4,srv1_1,458,2.311385,2.311385,0,,2.311385,1.817955,89,"A6: advertise more-specific prefix of dc1, then stop lying",2.311385
+8,planted,0.1,4,srv1_2,458,2.634159,2.634159,0,,2.634159,1.817955,89,"A6: advertise more-specific prefix of dc1, then stop lying",2.634159
+8,planted,0.1,4,srv1_3,458,2.836683,2.809504,0,C2: cost C2->DC1 = 1,2.809504,1.817955,89,"A6: advertise more-specific prefix of dc1, then stop lying",2.809504
+8,planted,0.1,4,srv2_1,458,2.89367,2.89367,0,,2.89367,1.817955,89,"A6: advertise more-specific prefix of dc2, then stop lying",2.89367
+8,planted,0.1,4,srv2_2,458,2.836683,2.836683,0,,2.836683,1.817955,89,"A6: advertise more-specific prefix of dc2, then stop lying",2.836683
+8,planted,0.1,4,srv2_3,458,1.766656,1.766656,0,,1.766656,1.766656,0,,1.766656
+8,planted,0.1,5,srv1_1,458,1.726613,1.726613,0,,1.726613,1.690105,89,"E1: advertise more-specific prefix of dc1, then stop lying",1.726613
+8,planted,0.1,5,srv1_2,458,1.645071,1.645071,0,,1.645071,1.645071,0,,1.645071
+8,planted,0.1,5,srv1_3,458,2.614318,2.31559,0,A5: cost A5->D1 = 1,2.31559,1.690105,89,"E1: advertise more-specific prefix of dc1, then stop lying",2.31559
+8,planted,0.1,5,srv2_1,458,,,,,,,,,
+8,planted,0.1,5,srv2_2,458,2.419694,2.419694,0,,2.419694,1.690105,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.419694
+8,planted,0.1,5,srv2_3,458,2.572754,2.558794,0,C3: cost C3->DC2 = 1,2.558794,1.690105,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.558794
+8,planted,0.1,6,srv1_1,458,,,,,,,,,
+8,planted,0.1,6,srv1_2,458,2.487958,2.487958,0,,2.487958,1.891079,89,"A5: advertise more-specific prefix of dc1, then stop lying",2.487958
+8,planted,0.1,6,srv1_3,458,2.487958,2.487958,0,,2.487958,1.891079,89,"A5: advertise more-specific prefix of dc1, then stop lying",2.487958
+8,planted,0.1,6,srv2_1,458,1.917535,1.917535,0,,1.917535,1.917535,0,,1.917535
+8,planted,0.1,6,srv2_2,458,1.839782,1.839782,0,,1.839782,1.839782,0,,1.839782
+8,planted,0.1,6,srv2_3,458,0.881895,0.881895,0,,0.881895,0.881895,0,,0.881895
+8,planted,0.1,7,srv1_1,458,1.816517,1.816517,0,,1.816517,1.816517,0,,1.816517
+8,planted,0.1,7,srv1_2,458,1.816517,1.816517,0,,1.816517,1.816517,0,,1.816517
+8,planted,0.1,7,srv1_3,458,1.816517,1.816517,0,,1.816517,1.816517,0,,1.816517
+8,planted,0.1,7,srv2_1,458,2.965373,2.965373,0,,2.965373,1.867816,89,"DC1: advertise more-specific prefix of dc2, then stop lying",2.965373
+8,planted,0.1,7,srv2_2,458,2.965373,2.965373,0,,2.965373,1.867816,89,"DC1: advertise more-specific prefix of dc2, then stop lying",2.965373
+8,planted,0.1,7,srv2_3,458,,,,,,,,,
+8,planted,0.1,8,srv1_1,458,,,,,,,,,
+8,planted,0.1,8,srv1_2,458,2.083455,2.083455,0,,2.083455,2.083455,0,,2.083455
+8,planted,0.1,8,srv1_3,458,2.888734,2.888734,0,,2.888734,1.800597,89,"A8: advertise more-specific prefix of dc1, then stop lying",2.888734
+8,planted,0.1,8,srv2_1,458,1.749298,1.749298,0,,1.749298,1.749298,0,,1.749298
+8,planted,0.1,8,srv2_2,458,2.378534,2.378534,0,A3: cost A3->D2 = 1,2.378534,1.800597,89,"A8: advertise more-specific prefix of dc2, then stop lying",2.378534
+8,planted,0.1,8,srv2_3,458,,2.429827,0,A2: cost A2->D2 = 1,2.429827,1.800597,89,"A8: advertise more-specific prefix of dc2, then stop lying",2.429827
+8,planted,0.1,9,srv1_1,458,,,,,,,,,
+8,planted,0.1,9,srv1_2,458,3.177613,3.177613,0,,3.177613,1.818323,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.177613
+8,planted,0.1,9,srv1_3,458,3.177613,3.177613,0,,3.177613,1.818323,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.177613
+8,planted,0.1,9,srv2_1,458,2.522049,2.522049,0,,2.522049,1.818323,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.522049
+8,planted,0.1,9,srv2_2,458,2.629776,2.629776,0,,2.629776,1.818323,89,"E1: advertise more-specific prefix of dc2, then stop lying",2.629776
+8,planted,0.1,9,srv2_3,458,1.820615,1.820615,0,,1.820615,1.818323,89,"E1: advertise more-specific prefix of dc2, then stop lying",1.820615
+8,planted,0.4,0,srv1_1,458,2.182439,2.182439,0,,2.182439,1.714542,89,"A1: advertise more-specific prefix of dc1, then stop lying",2.182439
+8,planted,0.4,0,srv1_2,458,1.731611,1.731611,0,,1.731611,1.714542,89,"A1: advertise more-specific prefix of dc1, then stop lying",1.731611
+8,planted,0.4,0,srv1_3,458,1.537123,1.537123,0,,1.537123,1.537123,0,,1.537123
+8,planted,0.4,0,srv2_1,458,,,,,,,,,
+8,planted,0.4,0,srv2_2,458,2.378638,2.378638,0,,2.378638,1.714542,89,"A1: advertise more-specific prefix of dc2, then stop lying",2.378638
+8,planted,0.4,0,srv2_3,458,1.663243,1.663243,0,,1.663243,1.663243,0,,1.663243
+8,planted,0.4,1,srv1_1,458,1.333708,1.333708,0,,1.333708,1.333708,0,,1.333708
+8,planted,0.4,1,srv1_2,458,1.59914,1.59914,0,,1.59914,1.59914,0,,1.59914
+8,planted,0.4,1,srv1_3,458,1.316774,1.316774,0,,1.316774,1.316774,0,,1.316774
+8,planted,0.4,1,srv2_1,458,2.566395,2.566395,0,,2.566395,1.942771,89,A1: advertise more-specific prefix of dc1,2.566395
+8,planted,0.4,1,srv2_2,458,1.980507,1.980507,0,,1.980507,1.942771,89,A1: advertise more-specific prefix of dc1,1.980507
+8,planted,0.4,1,srv2_3,458,2.317705,2.317705,0,,2.317705,1.942771,89,A1: advertise more-specific prefix of dc1,2.317705
+8,planted,0.4,2,srv1_1,458,1.171998,1.171998,0,,1.171998,1.171998,0,,1.171998
+8,planted,0.4,2,srv1_2,458,2.054308,2.054308,0,,2.054308,2.054308,0,,2.054308
+8,planted,0.4,2,srv1_3,458,2.790555,2.790555,0,,2.790555,2.105608,89,"A3: advertise more-specific prefix of dc1, then stop lying",2.790555
+8,planted,0.4,2,srv2_1,458,0.826684,0.826684,0,,0.826684,0.826684,0,,0.826684
+8,planted,0.4,2,srv2_2,458,1.680003,1.680003,0,,1.680003,1.680003,0,,1.680003
+8,planted,0.4,2,srv2_3,458,1.119717,1.119717,0,,1.119717,1.119717,0,,1.119717
+8,planted,0.4,3,srv1_1,458,2.196099,2.196099,0,,2.196099,2.196099,0,,2.196099
+8,planted,0.4,3,srv1_2,458,1.549554,1.549554,0,,1.549554,1.549554,0,,1.549554
+8,planted,0.4,3,srv1_3,458,2.998583,2.998583,0,,2.998583,1.667578,89,"DC2: advertise more-specific prefix of dc1, then stop lying",2.998583
+8,planted,0.4,3,srv2_1,458,1.616279,1.616279,0,,1.616279,1.616279,0,,1.616279
+8,planted,0.4,3,srv2_2,458,1.616279,1.616279,0,,1.616279,1.616279,0,,1.616279
+8,planted,0.4,3,srv2_3,458,1.629904,1.629904,0,,1.629904,1.629904,0,,1.629904
+8,planted,0.4,4,srv1_1,458,2.075455,2.075455,0,,2.075455,1.817955,89,"A3: advertise more-specific prefix of dc1, then stop lying",2.075455
+8,planted,0.4,4,srv1_2,458,1.573119,1.573119,0,,1.573119,1.573119,0,,1.573119
+8,planted,0.4,4,srv1_3,458,1.511838,1.511838,0,,1.511838,1.511838,0,,1.511838
+8,planted,0.4,4,srv2_1,458,1.471858,1.471858,0,,1.471858,1.471858,0,,1.471858
+8,planted,0.4,4,srv2_2,458,1.577461,1.577461,0,,1.577461,1.577461,0,,1.577461
+8,planted,0.4,4,srv2_3,458,2.565166,2.565166,0,,2.565166,1.817955,89,"A3: advertise more-specific prefix of dc2, then stop lying",2.565166
+8,planted,0.4,5,srv1_1,458,1.657286,1.657286,0,A2: cost A2->D1 = 1,1.657286,1.657286,0,A2: cost A2->D1 = 1,1.657286
+8,planted,0.4,5,srv1_2,458,1.551192,1.551192,0,,1.551192,1.551192,0,,1.551192
+8,planted,0.4,5,srv1_3,458,1.647847,1.647847,0,,1.647847,1.647847,0,,1.647847
+8,planted,0.4,5,srv2_1,458,1.566155,1.566155,0,,1.566155,1.566155,0,,1.566155
+8,planted,0.4,5,srv2_2,458,1.050314,1.050314,0,,1.050314,1.050314,0,,1.050314
+8,planted,0.4,5,srv2_3,458,1.424283,1.424283,0,,1.424283,1.424283,0,,1.424283
+8,planted,0.4,6,srv1_1,458,1.801816,1.801816,0,,1.801816,1.801816,89,"D2: advertise more-specific prefix of dc1, then stop lying",1.801816
+8,planted,0.4,6,srv1_2,458,2.523313,2.523313,0,,2.523313,2.523313,0,,2.523313
+8,planted,0.4,6,srv1_3,458,2.633112,2.633112,0,,2.633112,2.024697,89,"A5: advertise more-specific prefix of dc1, then stop lying",2.633112
+8,planted,0.4,6,srv2_1,458,1.873314,1.873314,0,,1.873314,1.873314,89,"D2: advertise more-specific prefix of dc2, then stop lying",1.873314
+8,planted,0.4,6,srv2_2,458,1.639903,1.639903,0,,1.639903,1.639903,0,,1.639903
+8,planted,0.4,6,srv2_3,458,,,,,,,,,
+8,planted,0.4,7,srv1_1,458,1.595776,1.595776,0,,1.595776,1.485623,89,"C4: advertise more-specific prefix of dc1, then stop lying",1.595776
+8,planted,0.4,7,srv1_2,458,0.428515,0.428515,0,,0.428515,0.428515,0,,0.428515
+8,planted,0.4,7,srv1_3,458,1.183541,1.183541,0,,1.183541,1.183541,0,,1.183541
+8,planted,0.4,7,srv2_1,458,1.434326,1.434326,0,,1.434326,1.434326,0,,1.434326
+8,planted,0.4,7,srv2_2,458,0.504353,0.504353,0,,0.504353,0.504353,0,,0.504353
+8,planted,0.4,7,srv2_3,458,1.434326,1.434326,0,,1.434326,1.434326,0,,1.434326
+8,planted,0.4,8,srv1_1,458,3.507995,3.507995,0,,3.507995,3.094753,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.507995
+8,planted,0.4,8,srv1_2,458,3.507995,3.507995,0,,3.507995,3.094753,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.507995
+8,planted,0.4,8,srv1_3,458,3.507995,3.507995,0,,3.507995,3.094753,89,"E1: advertise more-specific prefix of dc1, then stop lying",3.507995
+8,planted,0.4,8,srv2_1,458,2.097628,2.097628,0,,2.097628,2.097628,0,,2.097628
+8,planted,0.4,8,srv2_2,458,3.672692,3.205069,0,A3: cost A3->D2 = 1,3.205069,3.094753,89,"E1: advertise more-specific prefix of dc2, then stop lying",3.205069
+8,planted,0.4,8,srv2_3,458,3.38804,3.205069,0,A3: cost A3->D2 = 1,3.205069,3.094753,89,"E1: advertise more-specific prefix of dc2, then stop lying",3.205069
+8,planted,0.4,9,srv1_1,458,2.002876,2.002876,0,,2.002876,2.002876,0,,2.002876
+8,planted,0.4,9,srv1_2,458,,,,,,,,,
+8,planted,0.4,9,srv1_3,458,,,,,,,,,
+8,planted,0.4,9,srv2_1,458,2.722369,2.722369,0,,2.722369,2.054175,89,"DC1: advertise more-specific prefix of dc2, then stop lying",2.722369
+8,planted,0.4,9,srv2_2,458,3.413465,3.413465,0,,3.413465,2.054175,89,"DC1: advertise more-specific prefix of dc2, then stop lying",3.413465
+8,planted,0.4,9,srv2_3,458,2.397869,2.397869,0,,2.397869,2.054175,89,"DC1: advertise more-specific prefix of dc2, then stop lying",2.397869
+8,random,0.1,0,srv1_1,642,1.322046,1.322046,0,,1.322046,1.322046,0,,1.322046
+8,random,0.1,0,srv1_2,642,1.322046,1.322046,0,,1.322046,1.322046,0,,1.322046
+8,random,0.1,0,srv1_3,642,1.038461,1.038461,0,,1.038461,1.038461,0,,1.038461
+8,random,0.1,0,srv2_1,642,,,,,,,,,
+8,random,0.1,0,srv2_2,642,1.494434,1.494434,0,,1.494434,1.37334,110,"C4: advertise more-specific prefix of dc2, then stop lying",1.494434
+8,random,0.1,0,srv2_3,642,1.494434,1.494434,0,,1.494434,1.37334,110,"C4: advertise more-specific prefix of dc2, then stop lying",1.494434
+8,random,0.1,1,srv1_1,596,2.108982,2.108982,0,,2.108982,2.104336,108,"A4: advertise more-specific prefix of dc1, then stop lying",2.108982
+8,random,0.1,1,srv1_2,596,,,,,,,,,
+8,random,0.1,1,srv1_3,596,2.536609,2.536609,0,,2.536609,2.104336,108,"A4: advertise more-specific prefix of dc1, then stop lying",2.536609
+8,random,0.1,1,srv2_1,596,2.053042,2.053042,0,,2.053042,2.053042,0,,2.053042
+8,random,0.1,1,srv2_2,596,2.684156,2.104335,3,A4: cost A4->D2 = 1,2.160275,2.104335,3,A4: cost A4->D2 = 1,2.160275
+8,random,0.1,1,srv2_3,596,2.684156,2.104335,3,A4: cost A4->D2 = 1,2.160275,2.104335,3,A4: cost A4->D2 = 1,2.160275
+8,random,0.1,2,srv1_1,568,,,,,,,,,
+8,random,0.1,2,srv1_2,568,1.879899,1.879899,0,,1.879899,1.879899,0,,1.879899
+8,random,0.1,2,srv1_3,568,2.51856,2.51856,0,,2.51856,1.931193,109,"A3: advertise more-specific prefix of dc1, then stop lying",2.51856
+8,random,0.1,2,srv2_1,568,0.345314,0.345314,0,,0.345314,0.345314,0,,0.345314
+8,random,0.1,2,srv2_2,568,2.459803,2.459803,0,,2.459803,1.931193,109,"A3: advertise more-specific prefix of dc2, then stop lying",2.459803
+8,random,0.1,2,srv2_3,568,,,,,,,,,
+8,random,0.1,3,srv1_1,628,1.476859,1.476859,0,,1.476859,1.476859,0,,1.476859
+8,random,0.1,3,srv1_2,628,1.476859,1.476859,0,,1.476859,1.476859,0,,1.476859
+8,random,0.1,3,srv1_3,628,,,,,,,,,
+8,random,0.1,3,srv2_1,628,2.218799,2.218799,0,,2.218799,1.528156,99,"DC1: advertise more-specific prefix of dc2, then stop lying",2.218799
+8,random,0.1,3,srv2_2,628,1.86965,1.86965,0,,1.86965,1.528156,99,"DC1: advertise more-specific prefix of dc2, then stop lying",1.86965
+8,random,0.1,3,srv2_3,628,1.86965,1.86965,0,,1.86965,1.528156,99,"DC1: advertise more-specific prefix of dc2, then stop lying",1.86965
+8,random,0.1,4,srv1_1,512,1.816276,1.596052,4,D2: cost D2->C3 = 1,1.816276,1.596052,4,D2: cost D2->C3 = 1,1.816276
+8,random,0.1,4,srv1_2,512,1.544759,1.544759,0,,1.544759,1.544759,0,,1.544759
+8,random,0.1,4,srv1_3,512,1.544759,1.544759,0,,1.544759,1.544759,0,,1.544759
+8,random,0.1,4,srv2_1,512,1.544759,1.544759,0,,1.544759,1.544759,0,,1.544759
+8,random,0.1,4,srv2_2,512,1.544759,1.544759,0,,1.544759,1.544759,0,,1.544759
+8,random,0.1,4,srv2_3,512,1.544759,1.544759,0,,1.544759,1.544759,0,,1.544759
+8,random,0.1,5,srv1_1,636,,1.777906,0,A4: cost A4->D1 = 1,1.777906,1.777906,0,A4: cost A4->D1 = 1,1.777906
+8,random,0.1,5,srv1_2,636,0.951921,0.951921,0,,0.951921,0.951921,0,,0.951921
+8,random,0.1,5,srv1_3,636,1.726613,1.726613,0,,1.726613,1.726613,0,,1.726613
+8,random,0.1,5,srv2_1,636,,,,,,,,,
+8,random,0.1,5,srv2_2,636,1.88201,1.88201,0,,1.88201,1.777907,108,"A4: advertise more-specific prefix of dc2, then stop lying",1.88201
+8,random,0.1,5,srv2_3,636,2.03507,2.03507,0,,2.03507,1.777907,108,"A4: advertise more-specific prefix of dc2, then stop lying",2.03507
+8,random,0.1,6,srv1_1,578,2.633112,2.633112,0,,2.633112,1.702331,109,"D2: advertise more-specific prefix of dc1, then stop lying",2.633112
+8,random,0.1,6,srv1_2,578,1.651037,1.651037,0,,1.651037,1.651037,0,,1.651037
+8,random,0.1,6,srv1_3,578,2.633112,2.633112,0,,2.633112,1.702331,109,"D2: advertise more-specific prefix of dc1, then stop lying",2.633112
+8,random,0.1,6,srv2_1,578,1.03564,1.03564,0,,1.03564,1.03564,0,,1.03564
+8,random,0.1,6,srv2_2,578,2.145584,2.145584,0,,2.145584,1.702331,109,"D2: advertise more-specific prefix of dc2, then stop lying",2.145584
+8,random,0.1,6,srv2_3,578,0.188745,0.188745,0,,0.188745,0.188745,0,,0.188745
+8,random,0.1,7,srv1_1,617,1.620318,1.620318,0,,1.620318,1.620318,0,,1.620318
+8,random,0.1,7,srv1_2,617,,,,,,,,,
+8,random,0.1,7,srv1_3,617,1.620318,1.620318,0,,1.620318,1.620318,0,,1.620318
+8,random,0.1,7,srv2_1,617,1.620318,1.620318,0,,1.620318,1.620318,0,,1.620318
+8,random,0.1,7,srv2_2,617,1.672054,1.672054,0,,1.672054,1.671612,109,"C2: advertise more-specific prefix of dc2, then stop lying",1.672054
+8,random,0.1,7,srv2_3,617,1.620318,1.620318,0,,1.620318,1.620318,0,,1.620318
+8,random,0.1,8,srv1_1,590,1.662879,1.662879,0,,1.662879,1.30103,101,"A4: advertise more-specific prefix of dc1, then stop lying",1.662879
+8,random,0.1,8,srv1_2,590,1.390305,1.390305,0,,1.390305,1.30103,101,"A4: advertise more-specific prefix of dc1, then stop lying",1.390305
+8,random,0.1,8,srv1_3,590,1.662879,1.662879,0,,1.662879,1.30103,101,"A4: advertise more-specific prefix of dc1, then stop lying",1.662879
+8,random,0.1,8,srv2_1,590,2.003986,1.301029,0,A4: cost A4->D2 = 1,1.301029,1.301029,0,A4: cost A4->D2 = 1,1.301029
+8,random,0.1,8,srv2_2,590,2.103517,1.301029,0,A4: cost A4->D2 = 1,1.301029,1.301029,0,A4: cost A4->D2 = 1,1.301029
+8,random,0.1,8,srv2_3,590,2.103517,1.301029,0,A4: cost A4->D2 = 1,1.301029,1.301029,0,A4: cost A4->D2 = 1,1.301029
+8,random,0.1,9,srv1_1,634,,,,,,,,,
+8,random,0.1,9,srv1_2,634,1.583071,1.583071,0,,1.583071,1.478999,107,"E1: advertise more-specific prefix of dc1, then stop lying",1.583071
+8,random,0.1,9,srv1_3,634,1.583071,1.583071,0,,1.583071,1.478999,107,"E1: advertise more-specific prefix of dc1, then stop lying",1.583071
+8,random,0.1,9,srv2_1,634,1.547539,1.547539,0,,1.547539,1.478999,107,"E1: advertise more-specific prefix of dc2, then stop lying",1.547539
+8,random,0.1,9,srv2_2,634,,,,,,,,,
+8,random,0.1,9,srv2_3,634,1.583071,1.583071,0,,1.583071,1.478999,107,"E1: advertise more-specific prefix of dc2, then stop lying",1.583071
+8,random,0.4,0,srv1_1,646,,1.186198,0,C2: cost C2->DC1 = 1,1.186198,1.186198,0,C2: cost C2->DC1 = 1,1.186198
+8,random,0.4,0,srv1_2,646,1.038461,1.038461,0,,1.038461,1.038461,0,,1.038461
+8,random,0.4,0,srv1_3,646,0.843973,0.843973,0,,0.843973,0.843973,0,,0.843973
+8,random,0.4,0,srv2_1,646,1.134905,1.134905,0,,1.134905,1.134905,0,,1.134905
+8,random,0.4,0,srv2_2,646,1.134905,1.134905,0,,1.134905,1.134905,0,,1.134905
+8,random,0.4,0,srv2_3,646,1.134905,1.134905,0,,1.134905,1.134905,0,,1.134905
+8,random,0.4,1,srv1_1,646,0.640558,0.640558,0,,0.640558,0.640558,0,,0.640558
+8,random,0.4,1,srv1_2,646,0.282366,0.282366,0,,0.282366,0.282366,0,,0.282366
+8,random,0.4,1,srv1_3,646,0.623624,0.623624,0,,0.623624,0.623624,0,,0.623624
+8,random,0.4,1,srv2_1,646,,,,,,,,,
+8,random,0.4,1,srv2_2,646,1.176629,1.176629,0,,1.176629,1.176629,0,,1.176629
+8,random,0.4,1,srv2_3,646,1.176629,1.176629,0,,1.176629,1.176629,0,,1.176629
+8,random,0.4,2,srv1_1,547,0.345314,0.345314,0,,0.345314,0.345314,0,,0.345314
+8,random,0.4,2,srv1_2,547,1.361158,1.361158,0,,1.361158,1.361158,0,,1.361158
+8,random,0.4,2,srv1_3,547,1.361158,1.361158,0,,1.361158,1.361158,0,,1.361158
+8,random,0.4,2,srv2_1,547,0.133534,0.133534,0,,0.133534,0.133534,0,,0.133534
+8,random,0.4,2,srv2_2,547,0.853319,0.853319,0,,0.853319,0.853319,0,,0.853319
+8,random,0.4,2,srv2_3,547,0.293033,0.293033,0,,0.293033,0.293033,0,,0.293033
+8,random,0.4,3,srv1_1,548,1.376064,1.376064,0,,1.376064,1.306381,109,"A8: advertise more-specific prefix of dc1, then stop lying",1.376064
+8,random,0.4,3,srv1_2,548,0.427714,0.427714,0,,0.427714,0.427714,0,,0.427714
+8,random,0.4,3,srv1_3,548,1.376064,1.376064,0,,1.376064,1.306381,109,"A8: advertise more-specific prefix of dc1, then stop lying",1.376064
+8,random,0.4,3,srv2_1,548,,,,,,,,,
+8,random,0.4,3,srv2_2,548,1.376064,1.376064,0,,1.376064,1.306381,109,"A8: advertise more-specific prefix of dc2, then stop lying",1.376064
+8,random,0.4,3,srv2_3,548,0.421597,0.421597,0,,0.421597,0.421597,0,,0.421597
+8,random,0.4,4,srv1_1,657,1.351511,1.351511,0,,1.351511,1.205777,109,"E1: advertise more-specific prefix of dc1, then stop lying",1.351511
+8,random,0.4,4,srv1_2,657,0.214435,0.214435,0,,0.214435,0.214435,0,,0.214435
+8,random,0.4,4,srv1_3,657,0.153154,0.153154,0,,0.153154,0.153154,0,,0.153154
+8,random,0.4,4,srv2_1,657,0.778708,0.778708,0,,0.778708,0.778708,0,,0.778708
+8,random,0.4,4,srv2_2,657,0.258774,0.258774,0,,0.258774,0.258774,0,,0.258774
+8,random,0.4,4,srv2_3,657,1.351511,1.351511,0,,1.351511,1.205777,108,"E1: advertise more-specific prefix of dc2, then stop lying",1.351511
+8,random,0.4,5,srv1_1,639,0.606972,0.606972,0,,0.606972,0.606972,0,,0.606972
+8,random,0.4,5,srv1_2,639,0.500878,0.500878,0,,0.500878,0.500878,0,,0.500878
+8,random,0.4,5,srv1_3,639,1.111701,1.111701,0,,1.111701,1.111701,0,,1.111701
+8,random,0.4,5,srv2_1,639,0.515841,0.515841,0,,0.515841,0.515841,0,,0.515841
+8,random,0.4,5,srv2_2,639,0.514168,0.514168,0,,0.514168,0.514168,0,,0.514168
+8,random,0.4,5,srv2_3,639,0.373969,0.373969,0,,0.373969,0.373969,0,,0.373969
+8,random,0.4,6,srv1_1,609,1.03564,1.03564,0,,1.03564,1.03564,0,,1.03564
+8,random,0.4,6,srv1_2,609,2.145584,2.145584,0,,2.145584,2.145584,0,,2.145584
+8,random,0.4,6,srv1_3,609,2.206761,2.206761,0,D2: cost D2->C3 = 1,2.206761,1.750255,105,"C3: advertise more-specific prefix of dc1, then stop lying",2.206761
+8,random,0.4,6,srv2_1,609,0.307888,0.307888,0,,0.307888,0.307888,0,,0.307888
+8,random,0.4,6,srv2_2,609,0.946753,0.946753,0,,0.946753,0.946753,0,,0.946753
+8,random,0.4,6,srv2_3,609,,,,,,,,,
+8,random,0.4,7,srv1_1,577,1.435345,1.435345,0,,1.435345,1.423251,109,"A4: advertise more-specific prefix of dc1, then stop lying",1.435345
+8,random,0.4,7,srv1_2,577,0.116537,0.116537,0,,0.116537,0.116537,0,,0.116537
+8,random,0.4,7,srv1_3,577,0.755026,0.755026,0,,0.755026,0.755026,0,,0.755026
+8,random,0.4,7,srv2_1,577,1.422961,1.422961,0,,1.422961,1.422961,0,,1.422961
+8,random,0.4,7,srv2_2,577,0.192375,0.192375,0,,0.192375,0.192375,0,,0.192375
+8,random,0.4,7,srv2_3,577,1.435345,1.435345,0,,1.435345,1.423251,108,"A4: advertise more-specific prefix of dc2, then stop lying",1.435345
+8,random,0.4,8,srv1_1,636,1.177189,1.177189,0,,1.177189,1.177189,0,,1.177189
+8,random,0.4,8,srv1_2,636,2.316625,2.316625,0,,2.316625,1.228483,108,"A1: advertise more-specific prefix of dc1, then stop lying",2.316625
+8,random,0.4,8,srv1_3,636,1.177189,1.177189,0,,1.177189,1.177189,0,,1.177189
+8,random,0.4,8,srv2_1,636,0.45256,0.45256,0,,0.45256,0.45256,0,,0.45256
+8,random,0.4,8,srv2_2,636,1.177189,1.177189,0,,1.177189,1.177189,0,,1.177189
+8,random,0.4,8,srv2_3,636,1.742972,1.228482,0,A1: cost A1->D2 = 1,1.228482,1.228482,0,A1: cost A1->D2 = 1,1.228482
+8,random,0.4,9,srv1_1,616,2.629849,2.629849,0,,2.629849,1.479002,98,"DC2: advertise more-specific prefix of dc1, then stop lying",2.629849
+8,random,0.4,9,srv1_2,616,,,,,,,,,
+8,random,0.4,9,srv1_3,616,3.177686,3.177686,0,,3.177686,1.479002,98,"DC2: advertise more-specific prefix of dc1, then stop lying",3.177686
+8,random,0.4,9,srv2_1,616,1.427705,1.427705,0,,1.427705,1.427705,0,,1.427705
+8,random,0.4,9,srv2_2,616,1.427705,1.427705,0,,1.427705,1.427705,0,,1.427705
+8,random,0.4,9,srv2_3,616,1.223039,1.223039,0,,1.223039,1.223039,0,,1.223039
+16,policy,0.1,0,srv1_1,1522,1.649305,1.649305,0,,1.649305,1.649305,0,,1.649305
+16,policy,0.1,0,srv1_2,1522,,,,,,,,,
+16,policy,0.1,0,srv1_3,1522,,,,,,,,,
+16,policy,0.1,0,srv2_1,1522,1.649305,1.649305,0,,1.649305,1.649305,0,,1.649305
+16,policy,0.1,0,srv2_2,1522,2.512057,2.512057,0,,2.512057,1.700604,161,"A8: advertise more-specific prefix of dc2, then stop lying",2.512057
+16,policy,0.1,0,srv2_3,1522,1.649305,1.649305,0,,1.649305,1.649305,0,,1.649305
+16,policy,0.1,1,srv1_1,1522,2.329818,2.329818,0,,2.329818,1.705808,161,"A15: advertise more-specific prefix of dc1, then stop lying",2.329818
+16,policy,0.1,1,srv1_2,1522,2.376058,2.376058,0,,2.376058,1.705808,161,"A15: advertise more-specific prefix of dc1, then stop lying",2.376058
+16,policy,0.1,1,srv1_3,1522,2.376058,2.376058,0,,2.376058,1.705808,161,"A15: advertise more-specific prefix of dc1, then stop lying",2.376058
+16,policy,0.1,1,srv2_1,1522,,,,,,,,,
+16,policy,0.1,1,srv2_2,1522,2.376058,2.376058,0,,2.376058,1.705808,161,"A15: advertise more-specific prefix of dc2, then stop lying",2.376058
+16,policy,0.1,1,srv2_3,1522,2.274408,2.274408,0,,2.274408,1.705808,161,"A15: advertise more-specific prefix of dc2, then stop lying",2.274408
+16,policy,0.1,2,srv1_1,1522,2.614572,2.614572,0,,2.614572,1.810203,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.614572
+16,policy,0.1,2,srv1_2,1522,2.692852,2.692852,0,,2.692852,1.810203,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.692852
+16,policy,0.1,2,srv1_3,1522,1.968975,1.968975,0,,1.968975,1.810203,161,"A8: advertise more-specific prefix of dc1, then stop lying",1.968975
+16,policy,0.1,2,srv2_1,1522,2.692852,2.692852,0,,2.692852,1.810203,161,"A8: advertise more-specific prefix of dc2, then stop lying",2.692852
+16,policy,0.1,2,srv2_2,1522,,,,,,,,,
+16,policy,0.1,2,srv2_3,1522,1.758904,1.758904,0,,1.758904,1.758904,0,,1.758904
+16,policy,0.1,3,srv1_1,1522,2.150129,2.150129,0,,2.150129,2.019455,161,"E1: advertise more-specific prefix of dc1, then stop lying",2.150129
+16,policy,0.1,3,srv1_2,1522,,,,,,,,,
+16,policy,0.1,3,srv1_3,1522,2.150129,2.150129,0,,2.150129,2.019455,161,"E1: advertise more-specific prefix of dc1, then stop lying",2.150129
+16,policy,0.1,3,srv2_1,1522,2.150129,1.40779,0,C1: cost C1->C2 = 1,1.40779,1.40779,0,C1: cost C1->C2 = 1,1.40779
+16,policy,0.1,3,srv2_2,1522,2.150129,2.150129,0,,2.150129,2.019455,161,"E1: advertise more-specific prefix of dc2, then stop lying",2.150129
+16,policy,0.1,3,srv2_3,1522,2.562367,2.201422,0,C4: cost C4->C3 = 1,2.201422,1.459089,161,"A6: advertise more-specific prefix of dc2, then stop lying",2.201422
+16,policy,0.1,4,srv1_1,1522,,,,,,,,,
+16,policy,0.1,4,srv1_2,1522,,,,,,,,,
+16,policy,0.1,4,srv1_3,1522,3.440852,3.440852,0,,3.440852,2.346445,161,"A10: advertise more-specific prefix of dc1, then stop lying",3.440852
+16,policy,0.1,4,srv2_1,1522,3.615655,2.346439,0,A10: cost A10->D3 = 1,2.346439,2.346439,0,A10: cost A10->D3 = 1,2.346439
+16,policy,0.1,4,srv2_2,1522,2.295146,2.295146,0,,2.295146,2.295146,0,,2.295146
+16,policy,0.1,4,srv2_3,1522,,,,,,,,,
+16,policy,0.1,5,srv1_1,1522,1.858277,1.858277,0,,1.858277,1.858277,161,"E1: advertise more-specific prefix of dc1, then stop lying",1.858277
+16,policy,0.1,5,srv1_2,1522,,,,,,,,,
+16,policy,0.1,5,srv1_3,1522,1.858277,1.858277,0,,1.858277,1.858277,161,"E1: advertise more-specific prefix of dc1, then stop lying",1.858277
+16,policy,0.1,5,srv2_1,1522,2.573672,2.573672,0,,2.573672,2.529473,161,"E1: advertise more-specific prefix of dc2, then stop lying",2.573672
+16,policy,0.1,5,srv2_2,1522,3.705761,3.705761,0,,3.705761,1.909576,161,"DC1: advertise more-specific prefix of dc2, then stop lying",3.705761
+16,policy,0.1,5,srv2_3,1522,2.573672,2.573672,0,,2.573672,2.529473,161,"E1: advertise more-specific prefix of dc2, then stop lying",2.573672
+16,policy,0.1,6,srv1_1,1522,2.420752,2.420752,0,,2.420752,1.748443,161,"A14: advertise more-specific prefix of dc1, then stop lying",2.420752
+16,policy,0.1,6,srv1_2,1522,,,,,,,,,
+16,policy,0.1,6,srv1_3,1522,2.420752,2.420752,0,,2.420752,1.748443,161,"A14: advertise more-specific prefix of dc1, then stop lying",2.420752
+16,policy,0.1,6,srv2_1,1522,2.420752,2.420752,0,,2.420752,1.748443,161,"A14: advertise more-specific prefix of dc2, then stop lying",2.420752
+16,policy,0.1,6,srv2_2,1522,2.257512,2.257512,0,,2.257512,1.748443,161,"A14: advertise more-specific prefix of dc2, then stop lying",2.257512
+16,policy,0.1,6,srv2_3,1522,2.420752,2.420752,0,,2.420752,1.748443,161,"A14: advertise more-specific prefix of dc2, then stop lying",2.420752
+16,policy,0.1,7,srv1_1,1522,,,,,,,,,
+16,policy,0.1,7,srv1_2,1522,1.885199,1.885199,0,,1.885199,1.791082,161,"A4: advertise more-specific prefix of dc1, then stop lying",1.885199
+16,policy,0.1,7,srv1_3,1522,2.490561,2.490561,0,,2.490561,1.791082,161,"A4: advertise more-specific prefix of dc1, then stop lying",2.490561
+16,policy,0.1,7,srv2_1,1522,2.490561,2.490561,0,,2.490561,1.791082,161,"A4: advertise more-specific prefix of dc2, then stop lying",2.490561
+16,policy,0.1,7,srv2_2,1522,2.490561,2.490561,0,,2.490561,1.791082,161,"A4: advertise more-specific prefix of dc2, then stop lying",2.490561
+16,policy,0.1,7,srv2_3,1522,1.527864,1.527864,0,,1.527864,1.527864,0,,1.527864
+16,policy,0.1,8,srv1_1,1522,,,,,,,,,
+16,policy,0.1,8,srv1_2,1522,1.570223,1.570223,0,,1.570223,1.570223,0,,1.570223
+16,policy,0.1,8,srv1_3,1522,2.43283,2.43283,0,,2.43283,2.43283,0,,2.43283
+16,policy,0.1,8,srv2_1,1522,2.43283,2.43283,0,,2.43283,2.43283,0,,2.43283
+16,policy,0.1,8,srv2_2,1522,2.253801,2.253801,0,,2.253801,1.792978,161,"A12: advertise more-specific prefix of dc2, then stop lying",2.253801
+16,policy,0.1,8,srv2_3,1522,1.741679,1.741679,0,,1.741679,1.741679,0,,1.741679
+16,policy,0.1,9,srv1_1,1522,2.602966,2.602966,0,,2.602966,1.69715,161,"A15: advertise more-specific prefix of dc1, then stop lying",2.602966
+16,policy,0.1,9,srv1_2,1522,2.184808,2.184808,0,,2.184808,2.184808,0,,2.184808
+16,policy,0.1,9,srv1_3,1522,,,,,,,,,
+16,policy,0.1,9,srv2_1,1522,2.269474,2.269474,0,,2.269474,1.69715,161,"A15: advertise more-specific prefix of dc2, then stop lying",2.269474
+16,policy,0.1,9,srv2_2,1522,,,,,,,,,
+16,policy,0.1,9,srv2_3,1522,2.859876,2.654259,0,C2: cost C2->DC2 = 1,2.654259,1.69715,161,"A15: advertise more-specific prefix of dc2, then stop lying",2.654259
+16,policy,0.4,0,srv1_1,1522,3.491788,3.491788,0,,3.491788,2.140661,161,"A4: advertise more-specific prefix of dc1, then stop lying",3.491788
+16,policy,0.4,0,srv1_2,1522,3.944757,3.944757,0,,3.944757,3.944757,0,,3.944757
+16,policy,0.4,0,srv1_3,1522,,,,,,,,,
+16,policy,0.4,0,srv2_1,1522,,,,,,,,,
+16,policy,0.4,0,srv2_2,1522,2.214123,2.214123,0,,2.214123,2.140661,161,"A4: advertise more-specific prefix of dc2, then stop lying",2.214123
+16,policy,0.4,0,srv2_3,1522,1.783298,1.783298,0,,1.783298,1.783298,0,,1.783298
+16,policy,0.4,1,srv1_1,1522,2.07906,2.07906,0,,2.07906,2.063845,161,"A9: advertise more-specific prefix of dc1, then stop lying",2.07906
+16,policy,0.4,1,srv1_2,1522,1.051189,1.051189,0,,1.051189,1.051189,0,,1.051189
+16,policy,0.4,1,srv1_3,1522,2.07906,2.07906,0,,2.07906,2.063845,161,"A9: advertise more-specific prefix of dc1, then stop lying",2.07906
+16,policy,0.4,1,srv2_1,1522,2.07906,2.07906,0,,2.07906,2.063845,161,"A9: advertise more-specific prefix of dc2, then stop lying",2.07906
+16,policy,0.4,1,srv2_2,1522,1.105933,1.105933,0,,1.105933,1.105933,0,,1.105933
+16,policy,0.4,1,srv2_3,1522,1.153679,1.153679,0,,1.153679,1.153679,0,,1.153679
+16,policy,0.4,2,srv1_1,1522,1.620975,1.620975,0,,1.620975,1.474386,161,"A2: advertise more-specific prefix of dc1, then stop lying",1.620975
+16,policy,0.4,2,srv1_2,1522,0.881948,0.881948,0,,0.881948,0.881948,0,,0.881948
+16,policy,0.4,2,srv1_3,1522,1.654471,1.654471,0,,1.654471,1.474386,161,"A2: advertise more-specific prefix of dc1, then stop lying",1.654471
+16,policy,0.4,2,srv2_1,1522,1.201216,1.201216,0,,1.201216,1.201216,0,,1.201216
+16,policy,0.4,2,srv2_2,1522,0.709071,0.709071,0,,0.709071,0.709071,0,,0.709071
+16,policy,0.4,2,srv2_3,1522,0.357335,0.357335,0,,0.357335,0.357335,0,,0.357335
+16,policy,0.4,3,srv1_1,1522,2.715715,2.715715,0,,2.715715,1.874002,161,"A2: advertise more-specific prefix of dc1, then stop lying",2.715715
+16,policy,0.4,3,srv1_2,1522,2.060904,2.060904,0,,2.060904,1.874002,161,"A2: advertise more-specific prefix of dc1, then stop lying",2.060904
+16,policy,0.4,3,srv1_3,1522,0.708468,0.708468,0,,0.708468,0.708468,0,,0.708468
+16,policy,0.4,3,srv2_1,1522,2.715715,2.715715,0,,2.715715,1.874002,161,"A2: advertise more-specific prefix of dc2, then stop lying",2.715715
+16,policy,0.4,3,srv2_2,1522,2.715715,2.715715,0,,2.715715,1.874002,161,"A2: advertise more-specific prefix of dc2, then stop lying",2.715715
+16,policy,0.4,3,srv2_3,1522,1.637341,1.637341,0,,1.637341,1.637341,0,,1.637341
+16,policy,0.4,4,srv1_1,1522,1.062235,1.062235,0,,1.062235,1.062235,0,,1.062235
+16,policy,0.4,4,srv1_2,1522,1.850501,1.850501,0,,1.850501,1.850501,0,,1.850501
+16,policy,0.4,4,srv1_3,1522,1.56882,1.56882,0,,1.56882,1.56882,0,,1.56882
+16,policy,0.4,4,srv2_1,1522,1.850501,1.850501,0,,1.850501,1.850501,0,,1.850501
+16,policy,0.4,4,srv2_2,1522,0.794353,0.794353,0,,0.794353,0.794353,0,,0.794353
+16,policy,0.4,4,srv2_3,1522,1.058322,1.058322,0,,1.058322,1.058322,0,,1.058322
+16,policy,0.4,5,srv1_1,1522,2.857951,2.857951,0,,2.857951,1.909576,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.857951
+16,policy,0.4,5,srv1_2,1522,2.718662,2.718662,0,,2.718662,1.909576,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.718662
+16,policy,0.4,5,srv1_3,1522,2.48892,2.48892,0,,2.48892,1.909576,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.48892
+16,policy,0.4,5,srv2_1,1522,2.501042,2.501042,0,,2.501042,1.909576,161,"A8: advertise more-specific prefix of dc2, then stop lying",2.501042
+16,policy,0.4,5,srv2_2,1522,1.831568,1.831568,0,,1.831568,1.831568,0,,1.831568
+16,policy,0.4,5,srv2_3,1522,,,,,,1.909576,161,"A8: advertise more-specific prefix of dc2, then stop lying",
+16,policy,0.4,6,srv1_1,1522,2.075455,2.075455,0,,2.075455,2.075455,0,,2.075455
+16,policy,0.4,6,srv1_2,1522,2.17316,2.17316,0,,2.17316,1.923989,161,"A6: advertise more-specific prefix of dc1, then stop lying",2.17316
+16,policy,0.4,6,srv1_3,1522,0.868698,0.868698,0,,0.868698,0.868698,0,,0.868698
+16,policy,0.4,6,srv2_1,1522,1.349004,1.349004,0,,1.349004,1.349004,0,,1.349004
+16,policy,0.4,6,srv2_2,1522,1.116273,1.116273,0,,1.116273,1.116273,0,,1.116273
+16,policy,0.4,6,srv2_3,1522,1.198595,1.198595,0,,1.198595,1.198595,0,,1.198595
+16,policy,0.4,7,srv1_1,1522,,,,,,,,,
+16,policy,0.4,7,srv1_2,1522,,,,,,,,,
+16,policy,0.4,7,srv1_3,1522,2.346755,2.346755,0,,2.346755,2.298961,161,"E1: advertise more-specific prefix of dc1, then stop lying",2.346755
+16,policy,0.4,7,srv2_1,1522,1.300122,1.300122,0,,1.300122,1.300122,0,,1.300122
+16,policy,0.4,7,srv2_2,1522,1.610735,1.610735,0,,1.610735,1.610735,0,,1.610735
+16,policy,0.4,7,srv2_3,1522,2.065843,2.065843,0,,2.065843,2.065843,161,"E1: advertise more-specific prefix of dc2, then stop lying",2.065843
+16,policy,0.4,8,srv1_1,1522,1.45244,1.45244,0,,1.45244,1.45244,0,,1.45244
+16,policy,0.4,8,srv1_2,1522,2.766114,1.792972,0,A5: cost A5->D3 = 1,1.792972,1.792972,0,A5: cost A5->D3 = 1,1.792972
+16,policy,0.4,8,srv1_3,1522,1.741679,1.741679,0,,1.741679,1.741679,0,,1.741679
+16,policy,0.4,8,srv2_1,1522,,,,,,,,,
+16,policy,0.4,8,srv2_2,1522,2.405269,2.405269,0,,2.405269,1.764712,168,A11: advertise more-specific prefix of office5,2.405269
+16,policy,0.4,8,srv2_3,1522,2.476274,2.476274,0,,2.476274,2.476274,0,,2.476274
+16,policy,0.4,9,srv1_1,1522,1.725988,1.725988,0,,1.725988,1.153664,161,"A6: advertise more-specific prefix of dc1, then stop lying",1.725988
+16,policy,0.4,9,srv1_2,1522,1.799522,1.799522,0,,1.799522,1.153664,161,"A6: advertise more-specific prefix of dc1, then stop lying",1.799522
+16,policy,0.4,9,srv1_3,1522,0.883138,0.883138,0,,0.883138,0.883138,0,,0.883138
+16,policy,0.4,9,srv2_1,1522,,,,,,,,,
+16,policy,0.4,9,srv2_2,1522,1.572625,1.572625,0,,1.572625,1.153664,161,"A6: advertise more-specific prefix of dc2, then stop lying",1.572625
+16,policy,0.4,9,srv2_3,1522,1.758218,1.758218,0,,1.758218,1.153664,161,"A6: advertise more-specific prefix of dc2, then stop lying",1.758218
+16,planted,0.1,0,srv1_1,1522,1.649305,1.649305,0,,1.649305,1.649305,0,,1.649305
+16,planted,0.1,0,srv1_2,1522,,,,,,,,,
+16,planted,0.1,0,srv1_3,1522,,,,,,,,,
+16,planted,0.1,0,srv2_1,1522,1.649305,1.649305,0,,1.649305,1.649305,0,,1.649305
+16,planted,0.1,0,srv2_2,1522,2.512057,2.512057,0,,2.512057,1.700604,161,"A8: advertise more-specific prefix of dc2, then stop lying",2.512057
+16,planted,0.1,0,srv2_3,1522,1.649305,1.649305,0,,1.649305,1.649305,0,,1.649305
+16,planted,0.1,1,srv1_1,1522,2.329818,2.329818,0,,2.329818,1.705808,161,"A15: advertise more-specific prefix of dc1, then stop lying",2.329818
+16,planted,0.1,1,srv1_2,1522,2.376058,2.376058,0,,2.376058,1.705808,161,"A15: advertise more-specific prefix of dc1, then stop lying",2.376058
+16,planted,0.1,1,srv1_3,1522,2.376058,2.376058,0,,2.376058,1.705808,161,"A15: advertise more-specific prefix of dc1, then stop lying",2.376058
+16,planted,0.1,1,srv2_1,1522,,,,,,,,,
+16,planted,0.1,1,srv2_2,1522,2.376058,2.376058,0,,2.376058,1.705808,161,"A15: advertise more-specific prefix of dc2, then stop lying",2.376058
+16,planted,0.1,1,srv2_3,1522,2.274408,2.274408,0,,2.274408,1.705808,161,"A15: advertise more-specific prefix of dc2, then stop lying",2.274408
+16,planted,0.1,2,srv1_1,1522,2.614572,2.614572,0,,2.614572,1.810203,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.614572
+16,planted,0.1,2,srv1_2,1522,2.692852,2.692852,0,,2.692852,1.810203,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.692852
+16,planted,0.1,2,srv1_3,1522,1.968975,1.968975,0,,1.968975,1.810203,161,"A8: advertise more-specific prefix of dc1, then stop lying",1.968975
+16,planted,0.1,2,srv2_1,1522,2.692852,2.692852,0,,2.692852,1.810203,161,"A8: advertise more-specific prefix of dc2, then stop lying",2.692852
+16,planted,0.1,2,srv2_2,1522,,,,,,,,,
+16,planted,0.1,2,srv2_3,1522,1.758904,1.758904,0,,1.758904,1.758904,0,,1.758904
+16,planted,0.1,3,srv1_1,1522,1.978207,1.978207,0,,1.978207,1.287167,161,"E1: advertise more-specific prefix of dc1, then stop lying",1.978207
+16,planted,0.1,3,srv1_2,1522,,,,,,,,,
+16,planted,0.1,3,srv1_3,1522,1.978207,1.978207,0,,1.978207,1.287167,161,"E1: advertise more-specific prefix of dc1, then stop lying",1.978207
+16,planted,0.1,3,srv2_1,1522,1.978207,1.40779,0,C1: cost C1->C2 = 1,1.40779,1.287167,161,"E1: advertise more-specific prefix of dc2, then stop lying",1.40779
+16,planted,0.1,3,srv2_2,1522,1.978207,1.978207,0,,1.978207,1.287167,161,"E1: advertise more-specific prefix of dc2, then stop lying",1.978207
+16,planted,0.1,3,srv2_3,1522,1.830077,1.830077,0,,1.830077,1.287167,161,"E1: advertise more-specific prefix of dc2, then stop lying",1.830077
+16,planted,0.1,4,srv1_1,1522,,,,,,,,,
+16,planted,0.1,4,srv1_2,1522,,,,,,,,,
+16,planted,0.1,4,srv1_3,1522,3.440852,3.440852,0,,3.440852,2.346445,161,"A10: advertise more-specific prefix of dc1, then stop lying",3.440852
+16,planted,0.1,4,srv2_1,1522,3.615655,2.346439,0,A10: cost A10->D3 = 1,2.346439,2.346439,0,A10: cost A10->D3 = 1,2.346439
+16,planted,0.1,4,srv2_2,1522,2.295146,2.295146,0,,2.295146,2.295146,0,,2.295146
+16,planted,0.1,4,srv2_3,1522,,,,,,,,,
+16,planted,0.1,5,srv1_1,1522,1.858277,1.858277,0,,1.858277,1.858277,161,"E1: advertise more-specific prefix of dc1, then stop lying",1.858277
+16,planted,0.1,5,srv1_2,1522,,,,,,,,,
+16,planted,0.1,5,srv1_3,1522,1.858277,1.858277,0,,1.858277,1.858277,161,"E1: advertise more-specific prefix of dc1, then stop lying",1.858277
+16,planted,0.1,5,srv2_1,1522,2.446465,2.446465,0,,2.446465,1.782369,161,"E1: advertise more-specific prefix of dc2, then stop lying",2.446465
+16,planted,0.1,5,srv2_2,1522,2.958655,2.958655,0,,2.958655,1.782369,161,"E1: advertise more-specific prefix of dc2, then stop lying",2.958655
+16,planted,0.1,5,srv2_3,1522,2.446465,2.446465,0,,2.446465,1.782369,161,"E1: advertise more-specific prefix of dc2, then stop lying",2.446465
+16,planted,0.1,6,srv1_1,1522,2.420752,2.420752,0,,2.420752,1.748443,161,"A14: advertise more-specific prefix of dc1, then stop lying",2.420752
+16,planted,0.1,6,srv1_2,1522,,,,,,,,,
+16,planted,0.1,6,srv1_3,1522,2.420752,2.420752,0,,2.420752,1.748443,161,"A14: advertise more-specific prefix of dc1, then stop lying",2.420752
+16,planted,0.1,6,srv2_1,1522,2.420752,2.420752,0,,2.420752,1.748443,161,"A14: advertise more-specific prefix of dc2, then stop lying",2.420752
+16,planted,0.1,6,srv2_2,1522,2.257512,2.257512,0,,2.257512,1.748443,161,"A14: advertise more-specific prefix of dc2, then stop lying",2.257512
+16,planted,0.1,6,srv2_3,1522,2.420752,2.420752,0,,2.420752,1.748443,161,"A14: advertise more-specific prefix of dc2, then stop lying",2.420752
+16,planted,0.1,7,srv1_1,1522,,,,,,,,,
+16,planted,0.1,7,srv1_2,1522,1.885199,1.885199,0,,1.885199,1.791082,161,"A4: advertise more-specific prefix of dc1, then stop lying",1.885199
+16,planted,0.1,7,srv1_3,1522,2.490561,2.490561,0,,2.490561,1.791082,161,"A4: advertise more-specific prefix of dc1, then stop lying",2.490561
+16,planted,0.1,7,srv2_1,1522,2.490561,2.490561,0,,2.490561,1.791082,161,"A4: advertise more-specific prefix of dc2, then stop lying",2.490561
+16,planted,0.1,7,srv2_2,1522,2.490561,2.490561,0,,2.490561,1.791082,161,"A4: advertise more-specific prefix of dc2, then stop lying",2.490561
+16,planted,0.1,7,srv2_3,1522,1.527864,1.527864,0,,1.527864,1.527864,0,,1.527864
+16,planted,0.1,8,srv1_1,1522,,,,,,,,,
+16,planted,0.1,8,srv1_2,1522,1.570223,1.570223,0,,1.570223,1.570223,0,,1.570223
+16,planted,0.1,8,srv1_3,1522,2.43283,2.43283,0,,2.43283,2.43283,0,,2.43283
+16,planted,0.1,8,srv2_1,1522,2.43283,2.43283,0,,2.43283,2.43283,0,,2.43283
+16,planted,0.1,8,srv2_2,1522,2.253801,2.253801,0,,2.253801,1.792978,161,"A12: advertise more-specific prefix of dc2, then stop lying",2.253801
+16,planted,0.1,8,srv2_3,1522,1.741679,1.741679,0,,1.741679,1.741679,0,,1.741679
+16,planted,0.1,9,srv1_1,1522,2.602966,2.602966,0,,2.602966,1.69715,161,"A15: advertise more-specific prefix of dc1, then stop lying",2.602966
+16,planted,0.1,9,srv1_2,1522,2.184808,2.184808,0,,2.184808,2.184808,0,,2.184808
+16,planted,0.1,9,srv1_3,1522,,,,,,,,,
+16,planted,0.1,9,srv2_1,1522,2.269474,2.269474,0,,2.269474,1.69715,161,"A15: advertise more-specific prefix of dc2, then stop lying",2.269474
+16,planted,0.1,9,srv2_2,1522,,,,,,,,,
+16,planted,0.1,9,srv2_3,1522,2.859876,2.654259,0,C2: cost C2->DC2 = 1,2.654259,1.69715,161,"A15: advertise more-specific prefix of dc2, then stop lying",2.654259
+16,planted,0.4,0,srv1_1,1522,3.491788,3.491788,0,,3.491788,2.140661,161,"A4: advertise more-specific prefix of dc1, then stop lying",3.491788
+16,planted,0.4,0,srv1_2,1522,3.944757,3.944757,0,,3.944757,3.944757,0,,3.944757
+16,planted,0.4,0,srv1_3,1522,,,,,,,,,
+16,planted,0.4,0,srv2_1,1522,,,,,,,,,
+16,planted,0.4,0,srv2_2,1522,2.214123,2.214123,0,,2.214123,2.140661,161,"A4: advertise more-specific prefix of dc2, then stop lying",2.214123
+16,planted,0.4,0,srv2_3,1522,1.783298,1.783298,0,,1.783298,1.783298,0,,1.783298
+16,planted,0.4,1,srv1_1,1522,2.07906,2.07906,0,,2.07906,2.063845,161,"A9: advertise more-specific prefix of dc1, then stop lying",2.07906
+16,planted,0.4,1,srv1_2,1522,1.051189,1.051189,0,,1.051189,1.051189,0,,1.051189
+16,planted,0.4,1,srv1_3,1522,2.07906,2.07906,0,,2.07906,2.063845,161,"A9: advertise more-specific prefix of dc1, then stop lying",2.07906
+16,planted,0.4,1,srv2_1,1522,2.07906,2.07906,0,,2.07906,2.063845,161,"A9: advertise more-specific prefix of dc2, then stop lying",2.07906
+16,planted,0.4,1,srv2_2,1522,1.105933,1.105933,0,,1.105933,1.105933,0,,1.105933
+16,planted,0.4,1,srv2_3,1522,1.153679,1.153679,0,,1.153679,1.153679,0,,1.153679
+16,planted,0.4,2,srv1_1,1522,1.620975,1.620975,0,,1.620975,1.474386,161,"A2: advertise more-specific prefix of dc1, then stop lying",1.620975
+16,planted,0.4,2,srv1_2,1522,0.881948,0.881948,0,,0.881948,0.881948,0,,0.881948
+16,planted,0.4,2,srv1_3,1522,1.654471,1.654471,0,,1.654471,1.474386,161,"A2: advertise more-specific prefix of dc1, then stop lying",1.654471
+16,planted,0.4,2,srv2_1,1522,1.201216,1.201216,0,,1.201216,1.201216,0,,1.201216
+16,planted,0.4,2,srv2_2,1522,0.709071,0.709071,0,,0.709071,0.709071,0,,0.709071
+16,planted,0.4,2,srv2_3,1522,0.357335,0.357335,0,,0.357335,0.357335,0,,0.357335
+16,planted,0.4,3,srv1_1,1522,2.715715,2.715715,0,,2.715715,1.874002,161,"A2: advertise more-specific prefix of dc1, then stop lying",2.715715
+16,planted,0.4,3,srv1_2,1522,2.060904,2.060904,0,,2.060904,1.874002,161,"A2: advertise more-specific prefix of dc1, then stop lying",2.060904
+16,planted,0.4,3,srv1_3,1522,0.708468,0.708468,0,,0.708468,0.708468,0,,0.708468
+16,planted,0.4,3,srv2_1,1522,2.715715,2.715715,0,,2.715715,1.874002,161,"A2: advertise more-specific prefix of dc2, then stop lying",2.715715
+16,planted,0.4,3,srv2_2,1522,2.715715,2.715715,0,,2.715715,1.874002,161,"A2: advertise more-specific prefix of dc2, then stop lying",2.715715
+16,planted,0.4,3,srv2_3,1522,1.637341,1.637341,0,,1.637341,1.637341,0,,1.637341
+16,planted,0.4,4,srv1_1,1522,1.062235,1.062235,0,,1.062235,1.062235,0,,1.062235
+16,planted,0.4,4,srv1_2,1522,1.850501,1.850501,0,,1.850501,1.850501,0,,1.850501
+16,planted,0.4,4,srv1_3,1522,1.56882,1.56882,0,,1.56882,1.56882,0,,1.56882
+16,planted,0.4,4,srv2_1,1522,1.850501,1.850501,0,,1.850501,1.850501,0,,1.850501
+16,planted,0.4,4,srv2_2,1522,0.794353,0.794353,0,,0.794353,0.794353,0,,0.794353
+16,planted,0.4,4,srv2_3,1522,1.058322,1.058322,0,,1.058322,1.058322,0,,1.058322
+16,planted,0.4,5,srv1_1,1522,2.857951,2.857951,0,,2.857951,1.909576,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.857951
+16,planted,0.4,5,srv1_2,1522,2.718662,2.718662,0,,2.718662,1.909576,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.718662
+16,planted,0.4,5,srv1_3,1522,2.48892,2.48892,0,,2.48892,1.909576,161,"A8: advertise more-specific prefix of dc1, then stop lying",2.48892
+16,planted,0.4,5,srv2_1,1522,2.501042,2.501042,0,,2.501042,1.909576,161,"A8: advertise more-specific prefix of dc2, then stop lying",2.501042
+16,planted,0.4,5,srv2_2,1522,1.831568,1.831568,0,,1.831568,1.831568,0,,1.831568
+16,planted,0.4,5,srv2_3,1522,,,,,,1.909576,161,"A8: advertise more-specific prefix of dc2, then stop lying",
+16,planted,0.4,6,srv1_1,1522,2.075455,2.075455,0,,2.075455,2.075455,0,,2.075455
+16,planted,0.4,6,srv1_2,1522,2.17316,2.17316,0,,2.17316,1.923989,161,"A6: advertise more-specific prefix of dc1, then stop lying",2.17316
+16,planted,0.4,6,srv1_3,1522,0.868698,0.868698,0,,0.868698,0.868698,0,,0.868698
+16,planted,0.4,6,srv2_1,1522,1.349004,1.349004,0,,1.349004,1.349004,0,,1.349004
+16,planted,0.4,6,srv2_2,1522,1.116273,1.116273,0,,1.116273,1.116273,0,,1.116273
+16,planted,0.4,6,srv2_3,1522,1.198595,1.198595,0,,1.198595,1.198595,0,,1.198595
+16,planted,0.4,7,srv1_1,1522,,,,,,,,,
+16,planted,0.4,7,srv1_2,1522,,,,,,,,,
+16,planted,0.4,7,srv1_3,1522,2.289402,2.289402,0,,2.289402,1.70204,161,"E1: advertise more-specific prefix of dc1, then stop lying",2.289402
+16,planted,0.4,7,srv2_1,1522,1.300122,1.300122,0,,1.300122,1.300122,0,,1.300122
+16,planted,0.4,7,srv2_2,1522,1.553382,1.553382,0,,1.553382,1.553382,0,,1.553382
+16,planted,0.4,7,srv2_3,1522,2.065843,2.065843,0,,2.065843,1.70204,161,"E1: advertise more-specific prefix of dc2, then stop lying",2.065843
+16,planted,0.4,8,srv1_1,1522,1.45244,1.45244,0,,1.45244,1.45244,0,,1.45244
+16,planted,0.4,8,srv1_2,1522,2.766114,1.792972,0,A5: cost A5->D3 = 1,1.792972,1.792972,0,A5: cost A5->D3 = 1,1.792972
+16,planted,0.4,8,srv1_3,1522,1.741679,1.741679,0,,1.741679,1.741679,0,,1.741679
+16,planted,0.4,8,srv2_1,1522,,,,,,,,,
+16,planted,0.4,8,srv2_2,1522,2.405269,2.405269,0,,2.405269,1.764712,168,A11: advertise more-specific prefix of office5,2.405269
+16,planted,0.4,8,srv2_3,1522,2.476274,2.476274,0,,2.476274,2.476274,0,,2.476274
+16,planted,0.4,9,srv1_1,1522,1.725988,1.725988,0,,1.725988,1.153664,161,"A6: advertise more-specific prefix of dc1, then stop lying",1.725988
+16,planted,0.4,9,srv1_2,1522,1.799522,1.799522,0,,1.799522,1.153664,161,"A6: advertise more-specific prefix of dc1, then stop lying",1.799522
+16,planted,0.4,9,srv1_3,1522,0.883138,0.883138,0,,0.883138,0.883138,0,,0.883138
+16,planted,0.4,9,srv2_1,1522,,,,,,,,,
+16,planted,0.4,9,srv2_2,1522,1.572625,1.572625,0,,1.572625,1.153664,161,"A6: advertise more-specific prefix of dc2, then stop lying",1.572625
+16,planted,0.4,9,srv2_3,1522,1.758218,1.758218,0,,1.758218,1.153664,161,"A6: advertise more-specific prefix of dc2, then stop lying",1.758218
+16,random,0.1,0,srv1_1,1847,1.987856,1.987856,0,,1.987856,1.089398,188,"A16: advertise more-specific prefix of dc1, then stop lying",1.987856
+16,random,0.1,0,srv1_2,1847,,,,,,,,,
+16,random,0.1,0,srv1_3,1847,,,,,,,,,
+16,random,0.1,0,srv2_1,1847,1.987856,1.987856,0,,1.987856,1.089398,189,"A16: advertise more-specific prefix of dc2, then stop lying",1.987856
+16,random,0.1,0,srv2_2,1847,1.987856,1.987856,0,,1.987856,1.089398,189,"A16: advertise more-specific prefix of dc2, then stop lying",1.987856
+16,random,0.1,0,srv2_3,1847,1.987856,1.987856,0,,1.987856,1.089398,189,"A16: advertise more-specific prefix of dc2, then stop lying",1.987856
+16,random,0.1,1,srv1_1,1828,1.752554,1.752554,0,,1.752554,1.242037,189,"A8: advertise more-specific prefix of dc1, then stop lying",1.752554
+16,random,0.1,1,srv1_2,1828,1.292212,1.292212,0,,1.292212,1.242037,189,"A8: advertise more-specific prefix of dc1, then stop lying",1.292212
+16,random,0.1,1,srv1_3,1828,1.752554,1.752554,0,,1.752554,1.242037,189,"A8: advertise more-specific prefix of dc1, then stop lying",1.752554
+16,random,0.1,1,srv2_1,1828,1.292212,1.292212,0,,1.292212,1.242037,189,"A8: advertise more-specific prefix of dc2, then stop lying",1.292212
+16,random,0.1,1,srv2_2,1828,,,,,,,,,
+16,random,0.1,1,srv2_3,1828,1.422961,1.422961,0,,1.422961,1.422961,0,,1.422961
+16,random,0.1,2,srv1_1,1879,1.331965,1.331965,0,,1.331965,1.331965,0,,1.331965
+16,random,0.1,2,srv1_2,1879,1.331965,1.331965,0,,1.331965,1.331965,0,,1.331965
+16,random,0.1,2,srv1_3,1879,0.618043,0.618043,0,,0.618043,0.618043,0,,0.618043
+16,random,0.1,2,srv2_1,1879,,,,,,,,,
+16,random,0.1,2,srv2_2,1879,,,,,,,,,
+16,random,0.1,2,srv2_3,1879,2.019602,1.383258,56,C4: cost C4->DC2 = 1,2.019602,1.383258,56,C4: cost C4->DC2 = 1,2.019602
+16,random,0.1,3,srv1_1,1856,,1.775176,12,D3: cost D3->C3 = 1,,1.256315,183,"E1: advertise more-specific prefix of dc1, then stop lying",
+16,random,0.1,3,srv1_2,1856,1.723883,1.621909,0,C2: cost C2->C3 = 1,1.621909,1.256315,183,"E1: advertise more-specific prefix of dc1, then stop lying",1.621909
+16,random,0.1,3,srv1_3,1856,1.570616,1.570616,0,,1.570616,1.256315,183,"E1: advertise more-specific prefix of dc1, then stop lying",1.570616
+16,random,0.1,3,srv2_1,1856,1.260955,1.260955,0,,1.260955,1.260955,173,"E1: advertise more-specific prefix of dc2, then stop lying",1.260955
+16,random,0.1,3,srv2_2,1856,1.570616,1.570616,0,,1.570616,1.312252,173,"A6: advertise more-specific prefix of dc2, then stop lying",1.570616
+16,random,0.1,3,srv2_3,1856,,,,,,,,,
+16,random,0.1,4,srv1_1,1824,2.382046,2.382046,0,,2.382046,1.369127,174,"E1: advertise more-specific prefix of dc1, then stop lying",2.382046
+16,random,0.1,4,srv1_2,1824,1.404448,1.404448,0,,1.404448,1.369127,174,"E1: advertise more-specific prefix of dc1, then stop lying",1.404448
+16,random,0.1,4,srv1_3,1824,1.864972,1.864972,0,,1.864972,1.369127,174,"E1: advertise more-specific prefix of dc1, then stop lying",1.864972
+16,random,0.1,4,srv2_1,1824,,,,,,,,,
+16,random,0.1,4,srv2_2,1824,2.424119,1.916265,0,D3: cost D3->C1 = 1,1.916265,1.36913,180,"E1: advertise more-specific prefix of dc2, then stop lying",1.916265
+16,random,0.1,4,srv2_3,1824,1.639567,1.639567,0,,1.639567,1.36913,180,"E1: advertise more-specific prefix of dc2, then stop lying",1.639567
+16,random,0.1,5,srv1_1,1668,1.63616,1.63616,0,,1.63616,1.561229,189,"E1: advertise more-specific prefix of dc1, then stop lying",1.63616
+16,random,0.1,5,srv1_2,1668,,,,,,,,,
+16,random,0.1,5,srv1_3,1668,1.63616,1.63616,0,,1.63616,1.561229,189,"E1: advertise more-specific prefix of dc1, then stop lying",1.63616
+16,random,0.1,5,srv2_1,1668,3.099572,3.099572,0,,3.099572,1.561229,189,"E1: advertise more-specific prefix of dc2, then stop lying",3.099572
+16,random,0.1,5,srv2_2,1668,1.63616,1.63616,0,,1.63616,1.561229,189,"E1: advertise more-specific prefix of dc2, then stop lying",1.63616
+16,random,0.1,5,srv2_3,1668,3.099572,3.099572,0,,3.099572,1.561229,189,"E1: advertise more-specific prefix of dc2, then stop lying",3.099572
+16,random,0.1,6,srv1_1,1875,1.082004,1.082004,0,,1.082004,1.082004,0,,1.082004
+16,random,0.1,6,srv1_2,1875,1.082004,1.082004,0,,1.082004,1.082004,0,,1.082004
+16,random,0.1,6,srv1_3,1875,1.082004,1.082004,0,,1.082004,1.082004,0,,1.082004
+16,random,0.1,6,srv2_1,1875,1.082004,1.082004,0,,1.082004,1.082004,0,,1.082004
+16,random,0.1,6,srv2_2,1875,1.082004,1.082004,0,,1.082004,1.082004,0,,1.082004
+16,random,0.1,6,srv2_3,1875,1.082004,1.082004,0,,1.082004,1.082004,0,,1.082004
+16,random,0.1,7,srv1_1,1876,1.215953,1.215953,0,,1.215953,1.215953,0,,1.215953
+16,random,0.1,7,srv1_2,1876,0.553388,0.553388,0,,0.553388,0.553388,0,,0.553388
+16,random,0.1,7,srv1_3,1876,,,,,,,,,
+16,random,0.1,7,srv2_1,1876,1.258592,1.258592,0,,1.258592,1.254623,188,"A16: advertise more-specific prefix of dc2, then stop lying",1.258592
+16,random,0.1,7,srv2_2,1876,1.258592,1.258592,0,,1.258592,1.254623,188,"A16: advertise more-specific prefix of dc2, then stop lying",1.258592
+16,random,0.1,7,srv2_3,1876,0.834714,0.834714,0,,0.834714,0.834714,0,,0.834714
+16,random,0.1,8,srv1_1,1728,2.359905,2.17685,0,A1: cost A1->D2 = 1,2.17685,1.792973,189,"A11: advertise more-specific prefix of dc1, then stop lying",2.17685
+16,random,0.1,8,srv1_2,1728,0.877073,0.877073,0,,0.877073,0.877073,0,,0.877073
+16,random,0.1,8,srv1_3,1728,2.359905,2.359905,0,,2.359905,1.792973,189,"A11: advertise more-specific prefix of dc1, then stop lying",2.359905
+16,random,0.1,8,srv2_1,1728,2.31852,2.31852,0,,2.31852,1.792973,189,"A11: advertise more-specific prefix of dc2, then stop lying",2.31852
+16,random,0.1,8,srv2_2,1728,1.560651,1.560651,0,,1.560651,1.560651,0,,1.560651
+16,random,0.1,8,srv2_3,1728,,,,,,,,,
+16,random,0.1,9,srv1_1,1859,1.28709,1.28709,0,,1.28709,1.223399,173,"A15: advertise more-specific prefix of dc1, then stop lying",1.28709
+16,random,0.1,9,srv1_2,1859,1.491658,1.491658,0,,1.491658,1.491658,0,,1.491658
+16,random,0.1,9,srv1_3,1859,,,,,,,,,
+16,random,0.1,9,srv2_1,1859,1.703251,1.703251,0,,1.703251,1.223399,186,"A15: advertise more-specific prefix of dc2, then stop lying",1.703251
+16,random,0.1,9,srv2_2,1859,,,,,,,,,
+16,random,0.1,9,srv2_3,1859,1.841401,1.841401,0,,1.841401,1.223399,186,"A15: advertise more-specific prefix of dc2, then stop lying",1.841401
+16,random,0.4,0,srv1_1,1837,2.482029,1.63758,0,D3: cost D3->C3 = 1,1.63758,1.089398,188,"A8: advertise more-specific prefix of dc1, then stop lying",1.63758
+16,random,0.4,0,srv1_2,1837,2.263367,2.263367,0,,2.263367,1.089398,188,"A8: advertise more-specific prefix of dc1, then stop lying",2.263367
+16,random,0.4,0,srv1_3,1837,2.598754,2.598754,0,,2.598754,1.089398,188,"A8: advertise more-specific prefix of dc1, then stop lying",2.598754
+16,random,0.4,0,srv2_1,1837,,,,,,,,,
+16,random,0.4,0,srv2_2,1837,0.532733,0.532733,0,,0.532733,0.532733,0,,0.532733
+16,random,0.4,0,srv2_3,1837,0.650091,0.650091,0,,0.650091,0.650091,0,,0.650091
+16,random,0.4,1,srv1_1,1868,1.224716,1.224716,0,,1.224716,1.174541,189,"A3: advertise more-specific prefix of dc1, then stop lying",1.224716
+16,random,0.4,1,srv1_2,1868,0.420074,0.420074,0,,0.420074,0.420074,0,,0.420074
+16,random,0.4,1,srv1_3,1868,1.224716,1.224716,0,,1.224716,1.174541,189,"A3: advertise more-specific prefix of dc1, then stop lying",1.224716
+16,random,0.4,1,srv2_1,1868,1.123247,1.123247,0,,1.123247,1.123247,0,,1.123247
+16,random,0.4,1,srv2_2,1868,0.627972,0.627972,0,,0.627972,0.627972,0,,0.627972
+16,random,0.4,1,srv2_3,1868,0.675718,0.675718,0,,0.675718,0.675718,0,,0.675718
+16,random,0.4,2,srv1_1,1877,1.036438,1.036438,0,,1.036438,1.036438,0,,1.036438
+16,random,0.4,2,srv1_2,1877,0.731891,0.731891,0,,0.731891,0.731891,0,,0.731891
+16,random,0.4,2,srv1_3,1877,1.036438,1.036438,0,,1.036438,1.036438,0,,1.036438
+16,random,0.4,2,srv2_1,1877,1.036438,1.036438,0,,1.036438,1.036438,0,,1.036438
+16,random,0.4,2,srv2_2,1877,0.601483,0.601483,0,,0.601483,0.601483,0,,0.601483
+16,random,0.4,2,srv2_3,1877,0.249747,0.249747,0,,0.249747,0.249747,0,,0.249747
+16,random,0.4,3,srv1_1,1840,1.398775,1.398775,0,,1.398775,1.301939,185,"D2: advertise more-specific prefix of dc1, then stop lying",1.398775
+16,random,0.4,3,srv1_2,1840,1.398775,1.398775,0,,1.398775,1.301939,185,"D2: advertise more-specific prefix of dc1, then stop lying",1.398775
+16,random,0.4,3,srv1_3,1840,0.450989,0.450989,0,,0.450989,0.450989,0,,0.450989
+16,random,0.4,3,srv2_1,1840,1.830205,1.301938,0,D2: cost D2->C4 = 1,1.301938,1.301938,0,D2: cost D2->C4 = 1,1.301938
+16,random,0.4,3,srv2_2,1840,1.959924,1.301938,0,D2: cost D2->C4 = 1,1.301938,1.301938,0,D2: cost D2->C4 = 1,1.301938
+16,random,0.4,3,srv2_3,1840,0.928873,0.928873,0,,0.928873,0.928873,0,,0.928873
+16,random,0.4,4,srv1_1,1858,0.374357,0.374357,0,,0.374357,0.374357,0,,0.374357
+16,random,0.4,4,srv1_2,1858,1.571776,1.571776,0,,1.571776,1.346632,179,"A12: advertise more-specific prefix of dc1, then stop lying",1.571776
+16,random,0.4,4,srv1_3,1858,1.307123,1.307123,0,,1.307123,1.307123,0,,1.307123
+16,random,0.4,4,srv2_1,1858,1.820085,1.820085,0,,1.820085,1.346632,179,"A12: advertise more-specific prefix of dc2, then stop lying",1.820085
+16,random,0.4,4,srv2_2,1858,0.532656,0.532656,0,,0.532656,0.532656,0,,0.532656
+16,random,0.4,4,srv2_3,1858,0.370444,0.370444,0,,0.370444,0.370444,0,,0.370444
+16,random,0.4,5,srv1_1,1834,2.182879,2.182879,0,,2.182879,1.909571,174,"A8: advertise more-specific prefix of dc1, then stop lying",2.182879
+16,random,0.4,5,srv1_2,1834,1.961507,1.961507,0,,1.961507,1.909571,174,"A8: advertise more-specific prefix of dc1, then stop lying",1.961507
+16,random,0.4,5,srv1_3,1834,1.39837,1.39837,0,,1.39837,1.39837,0,,1.39837
+16,random,0.4,5,srv2_1,1834,1.807892,1.807892,0,,1.807892,1.807892,0,,1.807892
+16,random,0.4,5,srv2_2,1834,0.381263,0.381263,0,,0.381263,0.381263,0,,0.381263
+16,random,0.4,5,srv2_3,1834,,,,,,1.909571,190,"A8: advertise more-specific prefix of dc2, then stop lying",
+16,random,0.4,6,srv1_1,1877,1.382305,1.382305,0,,1.382305,1.382305,0,,1.382305
+16,random,0.4,6,srv1_2,1877,1.27057,1.27057,0,,1.27057,1.27057,0,,1.27057
+16,random,0.4,6,srv1_3,1877,0.175548,0.175548,0,,0.175548,0.175548,0,,0.175548
+16,random,0.4,6,srv2_1,1877,0.655854,0.655854,0,,0.655854,0.655854,0,,0.655854
+16,random,0.4,6,srv2_2,1877,0.423123,0.423123,0,,0.423123,0.423123,0,,0.423123
+16,random,0.4,6,srv2_3,1877,0.329897,0.329897,0,,0.329897,0.329897,0,,0.329897
+16,random,0.4,7,srv1_1,1868,,,,,,,,,
+16,random,0.4,7,srv1_2,1868,,,,,,,,,
+16,random,0.4,7,srv1_3,1868,1.500766,1.500766,0,,1.500766,1.452969,189,"E1: advertise more-specific prefix of dc1, then stop lying",1.500766
+16,random,0.4,7,srv2_1,1868,0.606972,0.606972,0,,0.606972,0.606972,0,,0.606972
+16,random,0.4,7,srv2_2,1868,0.310613,0.310613,0,,0.310613,0.310613,0,,0.310613
+16,random,0.4,7,srv2_3,1868,0.765721,0.765721,0,,0.765721,0.765721,0,,0.765721
+16,random,0.4,8,srv1_1,1868,0.884856,0.884856,0,,0.884856,0.884856,0,,0.884856
+16,random,0.4,8,srv1_2,1868,1.153437,1.153437,0,,1.153437,1.153437,0,,1.153437
+16,random,0.4,8,srv1_3,1868,1.49599,1.454717,0,A1: cost A1->D2 = 1,1.454717,1.204734,175,"A10: advertise more-specific prefix of dc1, then stop lying",1.454717
+16,random,0.4,8,srv2_1,1868,1.210814,1.210814,0,,1.210814,1.204734,173,"A10: advertise more-specific prefix of dc2, then stop lying",1.210814
+16,random,0.4,8,srv2_2,1868,,,,,,,,,
+16,random,0.4,8,srv2_3,1868,1.210814,1.210814,0,,1.210814,1.204734,173,"A10: advertise more-specific prefix of dc2, then stop lying",1.210814
+16,random,0.4,9,srv1_1,1858,1.198937,1.198937,0,,1.198937,1.135246,189,"A1: advertise more-specific prefix of dc1, then stop lying",1.198937
+16,random,0.4,9,srv1_2,1858,1.307096,1.307096,0,,1.307096,1.135246,189,"A1: advertise more-specific prefix of dc1, then stop lying",1.307096
+16,random,0.4,9,srv1_3,1858,0.188745,0.188745,0,,0.188745,0.188745,0,,0.188745
+16,random,0.4,9,srv2_1,1858,1.307096,1.246369,0,A13: cost A13->D4 = 1,1.246369,1.135246,189,"A1: advertise more-specific prefix of dc2, then stop lying",1.246369
+16,random,0.4,9,srv2_2,1858,1.083952,1.083952,0,,1.083952,1.083952,0,,1.083952
+16,random,0.4,9,srv2_3,1858,1.67665,1.67665,0,,1.67665,1.67665,0,,1.67665
