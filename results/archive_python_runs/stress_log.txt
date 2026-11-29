@@ -1,0 +1,11 @@
+seed 0: 10000 changes checked, 0 differences (13s)
+seed 1: 20000 changes checked, 0 differences (29s)
+seed 2: 30000 changes checked, 0 differences (41s)
+seed 3: 40000 changes checked, 0 differences (50s)
+seed 4: 50000 changes checked, 0 differences (61s)
+seed 5: 60000 changes checked, 0 differences (68s)
+seed 6: 70000 changes checked, 0 differences (79s)
+seed 7: 80000 changes checked, 0 differences (90s)
+seed 8: 90000 changes checked, 0 differences (98s)
+seed 9: 100000 changes checked, 0 differences (108s)
+100000 random changes checked against full recomputation: 0 differences
