@@ -220,6 +220,32 @@ networks (127 with stateful routers, where it differs from the legacy rule in 24
 44 on-path and 25 re-route results), and `tests/stateful.rs` checks the two lab cases. The N2
 gadget has no stateful routers, so Section 7 is unaffected.
 
+**Stateful sets (the method the code now uses; the listing above is kept as the reference).** The
+results above depend on the paths only through their stateful sets $\mathrm{st}(p)$. Write
+$\Sigma(u)$ for the set of $\mathrm{st}$ values of the unblocked paths from $u$ to the destination
+and $\Pi(u)$ for those of the unblocked prefixes from the source to $u$. Without a free router the
+successor graph of each direction is acyclic (Lemma 1.4, and Lemma 1.27 with several areas), so
+$\Sigma(u) = \{\mathrm{st}(\{u\}) \cup x : x \in \Sigma(v),\ v \text{ a successor}\}$ for unblocked
+$u$ is a dynamic program over that DAG, and similarly for $\Pi$ in topological order. Then
+$\mathrm{fwd} = [\Sigma_f(s_g) \ne \emptyset]$, $\mathrm{ok} = [M \ne \emptyset]$ with $M =
+\Sigma_f(s_g) \cap \Sigma_r(t_g)$, $u \in \mathrm{onpath}$ iff $x \cup y \in M$ for some $x \in
+\Pi_f(u)$, $y \in \Sigma_f(u)$, and must-reach uses the same recursion over every path (blocked or
+not; two values are enough to decide whether all are equal). Each statement is the path-listing
+definition rewritten over the sets, because a path's set is the union of its prefix's and its
+suffix's sets. With a free router $c$, a simple path through $c$ is a prefix $P$ (a next-hop path
+ending at $c$), a neighbour $v$ of $c$ and a suffix $S$ from $v$ that must avoid $P$ and $c$. $S$ can
+meet $P$ only in $Z_v$, the routers that are both reachable from $v$ and on prefixes towards $c$,
+and $P \cap Z_v$ is a tail of $P$; prefixes that avoid $Z_v$ are combined with all suffixes, and
+the tails inside $Z_v$ are listed, each with the suffixes that avoid it. $Z_v$ is empty unless $c$
+sends traffic back towards the source, so the cost is polynomial in the network and exponential only
+in the number of stateful routers on the paths of one connection (at most $2^k$ sets) and in the
+size of $Z_v$. Keys are recorded for every router reached (the same set the listing reads). If a
+successor graph had a cycle (impossible for OSPF routes), the code falls back to the listing.
+`tests/stateful_sets.rs` checks both methods against each other on about 19,000 groups of 400
+dense random meshes with many stateful routers, every router a possible re-route point, and a
+grid; a 20 x 20 grid (about $3.5 \cdot 10^{10}$ shortest paths per direction between its corners) is
+evaluated in well under a second.
+
 The *result* of evaluating $g$ in $\rho$ is
 $\mathrm{Res}(g, \rho) = (\mathrm{fwd}, \mathrm{ret}, \mathrm{ok}, \mathrm{onpath}, \mathrm{free\_ok}, K(g, \rho))$,
 with the key set of Definition 1.11. Its *signature* is
@@ -402,13 +428,71 @@ the better of its σ1 and σ0' results.
 ### 1.9 Assumptions
 
 A0 (no overflow) is new. A1 holds by construction: link costs are in $\{1,\dots,65535\}$ (loader
-check), step weights are $\ge 1$ (`weight`), and `add_rule` asserts $w > 0$. A2 (single area) and A3
-(one consistent LSDB) are built into Definition 1.3. A4 (monotone privileges within a scenario) is
+check), step weights are $\ge 1$ (`weight`), and `add_rule` asserts $w > 0$. A2 (single area) is
+lifted by Section 1.10 (several areas, no virtual links); A3 (one consistent LSDB per area) is built
+into Definitions 1.3 and 1.26. A4 (monotone privileges within a scenario) is
 the fixed-point semantics. A5 is Definition 1.18 (floors) and Definition 1.20. A6 (small $k$): the
 engine uses $k = 1$; Section 7 explains why. A7 (independence) is needed only to read $-\ln p$ sums
 as probabilities and is not used in any proof. A8 (known topology) is implicit. A9 (may-reach) and
 A10 (both directions) are Definition 1.9; the must-reach check (`ReachCalc::must`) is used only for
 lab predictions and never in the attack graph.
+
+### 1.10 Several OSPF areas
+
+**Definition 1.26 (areas, targets, routes).** Every link $\ell$ has an area $A(\ell)$ (default 0, the
+backbone) and every subnet $s$ an area $A(s)$ (default: the lowest area of its router's links). The
+areas of a router $u$, $\mathcal{A}(u)$, are those of its links (up or not) and subnets ($\{0\}$ if
+none). A router with $|\mathcal{A}(u)| > 1$ is an *area border router* (ABR); the loader rejects an
+ABR that is not in area 0 (that would need a virtual link). A *target* is a pair $(d, a)$ with $a \in
+\mathcal{A}(d)$: the addresses of router $d$ in area $a$. A subnet's target is $(\rho(s), A(s))$; a
+router's own addresses (management, router-sourced traffic, prefix lies) are its *home* target
+$(d, \min \mathcal{A}(d))$. $G_a$ is the routing graph of the usable links of area $a$ and $d_a$ its
+shortest-path distance (infinite unless both ends are in $a$). For a router $u$ and target $t = (d,
+x)$, $u \ne d$ (RFC 2328, Sections 16.1 and 16.2, without virtual links and transit areas):
+
+1. *intra-area*: if $x \in \mathcal{A}(u)$ and $d_x(u, d) < \infty$, the route has cost $d_x(u, d)$
+   and next hops $\mathrm{NH}_x(u, d)$ (Definition 1.3 in $G_x$), whatever any other route costs;
+2. an ABR $b$ *advertises* $t$ into each of its areas other than the area its route is associated
+   with: its intra-area route (associated with $x$), or else its inter-area route of step 3
+   (associated with the backbone), the latter only into non-backbone areas;
+3. *ABR, inter-area*: otherwise, if $u$ is an ABR, the route uses backbone advertisements only:
+   cost $\min_b d_0(u, b) + d_x(b, d)$ over ABRs $b \ne u$ with an intra-area route to $t$ ($x \ne 0$);
+4. *other routers*: otherwise $u$ is in one area $a$, and the cost is $\min_b d_a(u, b) +
+   \mathrm{cost}(b, t)$ over the ABRs $b \ne u$ of area $a$ that advertise $t$ into $a$;
+5. equal costs merge: $\mathrm{NH}(u, t)$ is the union of $\mathrm{NH}_a(u, b)$ over the minimising
+   ABRs $b$ (in step 3, $a = 0$).
+
+A single-area network has exactly one target per router, and the definition is Definition 1.3.
+
+**Lemma 1.27 (next-hop graph with areas).** For every target $t$ the graph $\{(u, v) : v \in
+\mathrm{NH}(u, t)\}$ is acyclic.
+
+*Proof.* Split the routers that have a route to $t$ into three phases. *Intra* routers route by
+step 1. *Backbone* routers are the ABRs routing by step 3 and the routers of area 0 only routing by
+step 4. *Area* routers are the remaining ones: routers of one area $a \ne 0$ routing by step 4.
+(i) A next hop of an intra router lies on a shortest path inside $x$ to $d$, so it is intra, and
+$d_x(\cdot, d)$ strictly falls (Lemma 1.4). (ii) A backbone router's next hops are in $G_0$, so each is
+intra or a backbone router; and every backbone router minimises $d_0(\cdot, b) + d_x(b, d)$ over the
+same set of ABRs $b$ (those with an intra-area route, which are exactly what is advertised into the
+backbone, since inter-area routes are not), so along a next hop this cost strictly falls, as in
+Lemma 1.4. (iii) An area router $u$ of area $a$ routing through ABR $b$ has next hops $v$ in area
+$a$: if $v$ is an area router, $b$ is also a candidate of $v$, so $\mathrm{cost}(v, t) \le d_a(v, b) +
+\mathrm{cost}(b, t) = \mathrm{cost}(u, t) - c(u \to v)$; otherwise $v$ is an ABR of $a$, hence intra or
+backbone. So a walk moves through the phases only in the order area, backbone, intra, and inside
+each phase a cost strictly falls. No cycle exists. $\square$
+
+*How the rest of the model uses it.* A traffic group carries the target of its destination
+($\mathrm{dt}$) and of its source address ($\mathrm{st}$, the return direction); Definitions 1.9 and
+1.10 and the stateful rule follow $\mathrm{NH}(\cdot, \mathrm{dt})$ forwards and $\mathrm{NH}(\cdot,
+\mathrm{st})$ backwards and stop at the router of the target. Index keys are per (router, target).
+A prefix lie puts the more-specific prefixes in the liar's home area; by longest-prefix match every
+router with a route to that target sends the victim's traffic to the liar. The incremental update
+recomputes, per area, the distance rows of the sources a changed link can affect (Lemma 2.2 in
+$G_a$), then the route-table rows from the area distances, and replaces only rows that differ;
+`tests/areas.rs` compares it with a full computation after every change, and the full computation
+with an independent implementation written from RFC 2328 (link-state databases, summary-LSAs,
+Floyd-Warshall) on 400 random multi-area networks. The real-router lab compares it with FRRouting
+and BIRD (Section 8, G5).
 
 ---
 
@@ -1356,19 +1440,28 @@ does not prove, hardness of the integer version of N3.
   the report says. Not treated here.
 * **G1 (T3 in the code).** The code uses $\varepsilon = 1$ at scale $10^6$, an approximation of the
   lexicographic order (Remark 5.6).
-* **G2 (routing layer).** The $n^2 + |\mathrm{NH}|$ terms of Proposition 2.5 are gone from the code
-  (`routing::update_in_place`, see the implementation note after Proposition 2.5). What remains is a
-  full Dijkstra run per flagged source and the $O(n |\Delta| + m \log m)$ scan, so the routing layer
-  still pays more than the size of its output change; a dynamic shortest-path tree would remove the
-  Dijkstra term. Measured (scaling experiment, time profile): routing is 13% of the what-if time at
-  87 routers and 28% at 327, reach re-checks 60 to 75%, so a dynamic tree would gain at most about
-  1.4x at that size.
+* **G2 (routing layer). Closed for the Dijkstra term.** The $n^2 + |\mathrm{NH}|$ terms of
+  Proposition 2.5 are gone from the code (`routing::update_in_place`, see the implementation note
+  after Proposition 2.5), and a flagged source no longer runs a full Dijkstra: its distance row is
+  updated by the dynamic shortest-path method of Ramalingam and Reps for positive costs
+  (`routing::dynamic_sssp`): routers whose last shortest-path link from an unaffected router was
+  removed or changed are found in order of old distance, reset to their best distance over links
+  from unaffected routers, and a Dijkstra continues from them and from the far ends of cost
+  decreases. Its correctness is the standard argument (a router not marked keeps a tight link from
+  an unaffected router, so its distance cannot rise; every lowered distance is propagated by the
+  final Dijkstra); `tests/routing.rs` compares it with a fresh computation after 60,000 batches of
+  up to six random changes (a test that also caught a first version which missed a cost decrease
+  next to a removal). The remaining routing work is the $O(n |\Delta|)$ scan for flagged sources
+  and the next-hop rows.
 * **G3 (implementation terms).** The clean N1 form needs the changes of Corollary 4.9(iv); rule
   removal is linear in index-list lengths ($R_\delta$).
 * **G4 (UB tie-breaking).** UB of an incremental state and of a fresh build can differ when
   derivations tie (Remark 4.7); LB and TREE cannot.
-* **G5 (model scope).** A0 (no overflow), A2 (single area), A3 (consistent LSDB, which the partition
-  attack breaks), point-to-point links only. The forwarding model is the definition used here; its
+* **G5 (model scope).** A0 (no overflow), A3 (consistent LSDB per area, which the partition attack
+  breaks), point-to-point links only; several areas without virtual links, transit areas, stub or
+  NSSA areas, route summarisation or external routes (Section 1.10). An ABR's status comes from its
+  configuration (RFC 2328); FRRouting's default Cisco-style ABR (RFC 3509) differs only when an ABR
+  has no full adjacency left in the backbone. The forwarding model is the definition used here; its
   agreement with real routers (FRRouting and BIRD, alone and mixed) and with Batfish is an empirical
   question, not a theorem.
 * **G7 (bracket tightness, empirical).** `ospfag-exp exact` computes the true one-stage pay-once
