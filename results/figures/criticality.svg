@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="380" viewBox="0 0 700 380">
+<rect x="0.0" y="0.0" width="700.0" height="380.0" rx="0" fill="#ffffff" fill-opacity="1"></rect>
+<text x="8.0" y="16.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1b" text-anchor="start" font-weight="bold">Router danger ranking against other rankings</text>
+<line x1="62.0" y1="336.0" x2="686.0" y2="336.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="339.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">-1</text>
+<line x1="62.0" y1="259.5" x2="686.0" y2="259.5" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="263.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">-0.5</text>
+<line x1="62.0" y1="183.0" x2="686.0" y2="183.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="186.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">0</text>
+<line x1="62.0" y1="106.5" x2="686.0" y2="106.5" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="110.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">0.5</text>
+<line x1="62.0" y1="30.0" x2="686.0" y2="30.0" stroke="#e6e5e0" stroke-width="0.8"/>
+<text x="56.0" y="33.5" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">1</text>
+<text x="124.4" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">C3 vs C1</text>
+<text x="249.2" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">C3 vs betw.</text>
+<text x="374.0" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">C1 vs betw.</text>
+<text x="498.8" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">C4 vs C3</text>
+<text x="623.6" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">C4 vs betw.</text>
+<line x1="62.0" y1="336.0" x2="686.0" y2="336.0" stroke="#c9c8c1" stroke-width="1"/>
+<line x1="62.0" y1="30.0" x2="62.0" y2="336.0" stroke="#c9c8c1" stroke-width="1"/>
+<text x="374.0" y="370.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle">rank correlation pair (one value per network)</text>
+<text x="14.0" y="183.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle" transform="rotate(-90 14.0 183.0)">Spearman rank correlation</text>
+<line x1="62.0" y1="183.0" x2="686.0" y2="183.0" stroke="#9a9a94" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="124.4" y1="30.0" x2="124.4" y2="32.9" stroke="#2a78d6" stroke-width="1.2"/>
+<line x1="124.4" y1="46.4" x2="124.4" y2="63.0" stroke="#2a78d6" stroke-width="1.2"/>
+<line x1="115.9" y1="30.0" x2="132.9" y2="30.0" stroke="#2a78d6" stroke-width="1.2"/>
+<line x1="115.9" y1="63.0" x2="132.9" y2="63.0" stroke="#2a78d6" stroke-width="1.2"/>
+<rect x="107.4" y="32.9" width="34.0" height="13.5" rx="2" fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="1.2"><title>median 0.96, quartiles 0.89 to 0.98, n = 30</title></rect>
+<line x1="107.4" y1="36.5" x2="141.4" y2="36.5" stroke="#1d1d1b" stroke-width="1.6"/>
+<circle cx="124.4" cy="126.7" r="2" fill="#2a78d6" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.37</title></circle>
+<circle cx="124.4" cy="124.3" r="2" fill="#2a78d6" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.38</title></circle>
+<circle cx="124.4" cy="117.1" r="2" fill="#2a78d6" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.43</title></circle>
+<text x="144.4" y="40.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">0.96</text>
+<line x1="249.2" y1="53.9" x2="249.2" y2="94.8" stroke="#eb6834" stroke-width="1.2"/>
+<line x1="249.2" y1="126.8" x2="249.2" y2="168.2" stroke="#eb6834" stroke-width="1.2"/>
+<line x1="240.7" y1="53.9" x2="257.7" y2="53.9" stroke="#eb6834" stroke-width="1.2"/>
+<line x1="240.7" y1="168.2" x2="257.7" y2="168.2" stroke="#eb6834" stroke-width="1.2"/>
+<rect x="232.2" y="94.8" width="34.0" height="32.1" rx="2" fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="1.2"><title>median 0.51, quartiles 0.37 to 0.58, n = 30</title></rect>
+<line x1="232.2" y1="105.0" x2="266.2" y2="105.0" stroke="#1d1d1b" stroke-width="1.6"/>
+<circle cx="249.2" cy="206.3" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.15</title></circle>
+<circle cx="249.2" cy="187.6" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.03</title></circle>
+<circle cx="249.2" cy="184.2" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.01</title></circle>
+<text x="269.2" y="108.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">0.51</text>
+<line x1="374.0" y1="69.9" x2="374.0" y2="101.3" stroke="#1baf7a" stroke-width="1.2"/>
+<line x1="374.0" y1="137.0" x2="374.0" y2="188.0" stroke="#1baf7a" stroke-width="1.2"/>
+<line x1="365.5" y1="69.9" x2="382.5" y2="69.9" stroke="#1baf7a" stroke-width="1.2"/>
+<line x1="365.5" y1="188.0" x2="382.5" y2="188.0" stroke="#1baf7a" stroke-width="1.2"/>
+<rect x="357.0" y="101.3" width="34.0" height="35.7" rx="2" fill="#1baf7a" fill-opacity="0.35" stroke="#1baf7a" stroke-width="1.2"><title>median 0.40, quartiles 0.30 to 0.53, n = 30</title></rect>
+<line x1="357.0" y1="121.4" x2="391.0" y2="121.4" stroke="#1d1d1b" stroke-width="1.6"/>
+<circle cx="374.0" cy="212.1" r="2" fill="#1baf7a" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.19</title></circle>
+<circle cx="374.0" cy="208.1" r="2" fill="#1baf7a" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.16</title></circle>
+<text x="394.0" y="124.9" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">0.40</text>
+<line x1="498.8" y1="155.2" x2="498.8" y2="204.9" stroke="#eda100" stroke-width="1.2"/>
+<line x1="498.8" y1="272.5" x2="498.8" y2="288.8" stroke="#eda100" stroke-width="1.2"/>
+<line x1="490.3" y1="155.2" x2="507.3" y2="155.2" stroke="#eda100" stroke-width="1.2"/>
+<line x1="490.3" y1="288.8" x2="507.3" y2="288.8" stroke="#eda100" stroke-width="1.2"/>
+<rect x="481.8" y="204.9" width="34.0" height="67.6" rx="2" fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="1.2"><title>median -0.31, quartiles -0.58 to -0.14, n = 19</title></rect>
+<line x1="481.8" y1="230.1" x2="515.8" y2="230.1" stroke="#1d1d1b" stroke-width="1.6"/>
+<text x="518.8" y="233.6" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">-0.31</text>
+<line x1="623.6" y1="316.4" x2="623.6" y2="320.6" stroke="#e87ba4" stroke-width="1.2"/>
+<line x1="623.6" y1="325.0" x2="623.6" y2="331.4" stroke="#e87ba4" stroke-width="1.2"/>
+<line x1="615.1" y1="316.4" x2="632.1" y2="316.4" stroke="#e87ba4" stroke-width="1.2"/>
+<line x1="615.1" y1="331.4" x2="632.1" y2="331.4" stroke="#e87ba4" stroke-width="1.2"/>
+<rect x="606.6" y="320.6" width="34.0" height="4.4" rx="2" fill="#e87ba4" fill-opacity="0.35" stroke="#e87ba4" stroke-width="1.2"><title>median -0.92, quartiles -0.93 to -0.90, n = 19</title></rect>
+<line x1="606.6" y1="323.9" x2="640.6" y2="323.9" stroke="#1d1d1b" stroke-width="1.6"/>
+<circle cx="623.6" cy="312.0" r="2" fill="#e87ba4" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.84</title></circle>
+<text x="643.6" y="327.4" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">-0.92</text>
+</svg>
