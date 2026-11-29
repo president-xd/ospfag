@@ -42,6 +42,8 @@ const HASH_POLICY: &str = "3";
 const HASH_FIELDS: &str = "55";
 /// Dummy interface that carries a prefix lie.
 pub const LIE_IF: &str = "lie0";
+/// Dummy interface with a router's management address (networks with several areas only).
+pub const MGMT_IF: &str = "mgmt0";
 
 fn strs(v: &[String]) -> Vec<&str> {
     v.iter().map(|s| s.as_str()).collect()
@@ -137,15 +139,18 @@ impl Lab {
         let p = &self.p;
         let mut ifs = Vec::new();
         for l in p.links.iter().filter(|l| l.has(r) && !l.withdrawn.contains(r)) {
-            ifs.push(BirdIf { name: self.ifn(l.ip(r)).to_string(), cost: Some(l.cost(r)) });
+            ifs.push(BirdIf { name: self.ifn(l.ip(r)).to_string(), cost: Some(l.cost(r)), area: l.area });
         }
         for (s, x) in &p.net.subnets {
             if x.router == r {
-                ifs.push(BirdIf { name: self.ifn(&p.gw[s]).to_string(), cost: None });
+                ifs.push(BirdIf { name: self.ifn(&p.gw[s]).to_string(), cost: None, area: x.area });
             }
         }
+        if p.multi_area {
+            ifs.push(BirdIf { name: MGMT_IF.to_string(), cost: None, area: p.home[r] });
+        }
         if matches!(&p.lie, Some((lr, _)) if lr == r) {
-            ifs.push(BirdIf { name: LIE_IF.to_string(), cost: None });
+            ifs.push(BirdIf { name: LIE_IF.to_string(), cost: None, area: p.home[r] });
         }
         bird::conf(&p.rid[r], &ifs)
     }
@@ -312,6 +317,11 @@ impl Lab {
             "exec", &name, "sh", "-c",
             "ip route del default 2>/dev/null; for f in /proc/sys/net/ipv4/conf/*/rp_filter; do echo 0 > $f; done",
         ])?;
+        if self.p.multi_area {
+            let sh = format!("ip link add {MGMT_IF} type dummy && ip addr add {}/32 dev {MGMT_IF} && ip link set {MGMT_IF} up",
+                             self.p.rid[r]);
+            docker(&["exec", &name, "sh", "-c", &sh])?;
+        }
         Ok(out)
     }
 
@@ -325,7 +335,7 @@ impl Lab {
                 out.push(format!("interface {}", self.ifn(l.ip(r))));
                 out.push(format!(" description link {}-{}", l.a, l.b));
                 if !l.withdrawn.contains(r) {
-                    out.push(" ip ospf area 0".into());
+                    out.push(format!(" ip ospf area {}", l.area));
                 }
                 out.push(" ip ospf network point-to-point".into());
                 out.push(format!(" ip ospf cost {}", l.cost(r)));
@@ -335,8 +345,12 @@ impl Lab {
             for (s, x) in &p.net.subnets {
                 if x.router == r {
                     out.extend([format!("interface {}", self.ifn(&p.gw[s])), format!(" description subnet {s}"),
-                                " ip ospf area 0".into(), " ip ospf passive".into(), "exit".into(), "!".into()]);
+                                format!(" ip ospf area {}", x.area), " ip ospf passive".into(), "exit".into(), "!".into()]);
                 }
+            }
+            if p.multi_area {
+                out.extend([format!("interface {MGMT_IF}"), " description management address".into(),
+                            format!(" ip ospf area {}", p.home[r]), " ip ospf passive".into(), "exit".into(), "!".into()]);
             }
         }
         out.extend(["router ospf".into(), format!(" ospf router-id {}", p.rid[r]), "exit".into(), "!".into(), "".into()]);
@@ -454,8 +468,9 @@ impl Lab {
                 let ifn = self.ifn(self.p.links[i].ip(a)).to_string();
                 match self.imp(a) {
                     Impl::Frr => {
-                        self.vtysh_if(a, &ifn, "no ip ospf area 0")?;
-                        done.push(format!("{a}: interface {ifn}: no ip ospf area 0"));
+                        let cmd = format!("no ip ospf area {}", self.p.links[i].area);
+                        self.vtysh_if(a, &ifn, &cmd)?;
+                        done.push(format!("{a}: interface {ifn}: {cmd}"));
                     }
                     Impl::Bird => done.push(self.bird_reload(a)?),
                 }
@@ -488,9 +503,11 @@ impl Lab {
         self.p.lie = Some((r.to_string(), s.to_string()));
         let ospf_cmd = match self.imp(r) {
             Impl::Frr => {
-                self.vtysh_if(r, LIE_IF, "ip ospf area 0")?;
+                // the lie's prefixes are in the liar's home area (as in the model)
+                let cmd = format!("ip ospf area {}", self.p.home[r]);
+                self.vtysh_if(r, LIE_IF, &cmd)?;
                 self.vtysh_if(r, LIE_IF, "ip ospf passive")?;
-                format!("{r}: interface {LIE_IF}: ip ospf area 0; ip ospf passive")
+                format!("{r}: interface {LIE_IF}: {cmd}; ip ospf passive")
             }
             Impl::Bird => self.bird_reload(r)?,
         };
@@ -545,8 +562,9 @@ impl Lab {
                 let ifn = self.ifn(self.p.links[i].ip(a)).to_string();
                 match self.imp(a) {
                     Impl::Frr => {
-                        self.vtysh_if(a, &ifn, "ip ospf area 0")?;
-                        done.push(format!("{a}: interface {ifn}: ip ospf area 0"));
+                        let cmd = format!("ip ospf area {}", self.p.links[i].area);
+                        self.vtysh_if(a, &ifn, &cmd)?;
+                        done.push(format!("{a}: interface {ifn}: {cmd}"));
                     }
                     Impl::Bird => done.push(self.bird_reload(a)?),
                 }
@@ -766,6 +784,9 @@ impl Lab {
     /// Router address facing the source: its .254 if the source subnet is its own, else the address
     /// on the interface of r's (lowest) real next hop towards the source subnet.
     pub fn mgmt_address(&self, r: &str, src: &str, snap: &Snap) -> (String, String) {
+        if self.p.multi_area {
+            return (self.p.rid[r].clone(), format!("management address on {MGMT_IF} (home area {})", self.p.home[r]));
+        }
         if self.p.subnet_router(src) == r {
             return (self.p.gw[src].clone(), format!("subnet {src}"));
         }
