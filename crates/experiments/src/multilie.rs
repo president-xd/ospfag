@@ -6,7 +6,7 @@
 //! floors, and network facts recomputed. Per goal we report whether it is reachable with 0, 1 and 2
 //! lies and its lower bound LB (the max rule, which the staged semantics bounds exactly) at each.
 
-use crate::util::{list, median, num, results, write_csv, write_meta, Row};
+use crate::util::{list, median, num, read_csv, results, write_csv, write_meta, Row};
 use ospfag::engine::{Analyzer, Fact};
 use ospfag::generate::{enterprise, Opts};
 use ospfag::model::{from_value, to_cost, Network, INF};
@@ -83,41 +83,73 @@ fn col(i: usize) -> String {
     if i == 1 { "lb_1_lie".into() } else { format!("lb_{i}_lies") }
 }
 
+/// Every network is written to its own file `parts/<size>_<mode>_<seed>.csv` and skipped when that
+/// file exists, so a run can be resumed and split over processes: `--workers N --worker I` takes the
+/// networks whose position in the list is I modulo N. `goals.csv` and the summary are written once
+/// every network has its file.
 pub fn run(args: &[String]) -> Result<(), String> {
     let seeds: u64 = num(args, "--seeds", 10)?;
     let k: usize = num(args, "--max-lies", 2)?;
     let sizes: Vec<usize> = list(args, "--sizes", vec![4, 8])?;
+    let workers: usize = num(args, "--workers", 1)?;
+    let worker: usize = num(args, "--worker", 0)?;
+    if workers == 0 || worker >= workers {
+        return Err("--worker must be below --workers".into());
+    }
     let out = results().join(if k == 2 { "multilie".to_string() } else { format!("multilie_k{k}") });
+    let parts = out.join("parts");
+    std::fs::create_dir_all(&parts).map_err(|e| e.to_string())?;
     write_meta(&out, json!({"seeds": seeds, "sizes": sizes, "modes": ["planted", "policy"], "vuln_frac": 0.1, "n_sessions": 8,
-                            "weak_frac": 0.4, "max_lies": k}))?;
+                            "weak_frac": 0.4, "max_lies": k, "workers": workers}))?;
     let t0 = Instant::now();
-    let mut rows = Vec::new();
+    let mut jobs = Vec::new();
     for &size in &sizes {
         for mode in ["planted", "policy"] {
             for seed in 0..seeds {
-                let o = Opts { seed, n_access: size, acl_mode: mode.into(), vuln_frac: 0.1, n_sessions: 8, weak_frac: 0.4,
-                               ..Default::default() };
-                let net = from_value(&enterprise(&o)?)?;
-                let goals = net.goals.clone();
-                let a = stage(&net, &[BTreeMap::new(), BTreeMap::new()]);
-                let mut best = vec![vec![INF; goals.len()]; k + 1];
-                let mut built = 1usize;
-                let t = Instant::now();
-                search(&net, &a, &goals, k, &mut best, 0, &mut built);
-                for (i, g) in goals.iter().enumerate() {
-                    let c = |v: i64| if v == INF { String::new() } else { to_cost(v).to_string() };
-                    let mut row = Row::new();
-                    row.set("size", size).set("mode", mode).set("seed", seed).set("goal", g).set("routers", net.routers.len());
-                    for (j, b) in best.iter().enumerate() {
-                        row.set(&col(j), c(b[i]));
-                    }
-                    row.set("stages_built", built).set("seconds", t.elapsed().as_secs_f64());
-                    rows.push(row);
-                }
-                println!("size {size} {mode} seed {seed}: {built} stages in {:.1}s ({:.0}s)", t.elapsed().as_secs_f64(),
-                         t0.elapsed().as_secs_f64());
+                jobs.push((size, mode, seed));
             }
         }
+    }
+    let file = |size: usize, mode: &str, seed: u64| parts.join(format!("{size}_{mode}_{seed}.csv"));
+    for (j, &(size, mode, seed)) in jobs.iter().enumerate() {
+        if j % workers != worker || file(size, mode, seed).exists() {
+            continue;
+        }
+        let o = Opts { seed, n_access: size, acl_mode: mode.into(), vuln_frac: 0.1, n_sessions: 8, weak_frac: 0.4,
+                       ..Default::default() };
+        let net = from_value(&enterprise(&o)?)?;
+        let goals = net.goals.clone();
+        let a = stage(&net, &[BTreeMap::new(), BTreeMap::new()]);
+        let mut best = vec![vec![INF; goals.len()]; k + 1];
+        let mut built = 1usize;
+        let t = Instant::now();
+        search(&net, &a, &goals, k, &mut best, 0, &mut built);
+        let mut rows = Vec::new();
+        for (i, g) in goals.iter().enumerate() {
+            let c = |v: i64| if v == INF { String::new() } else { to_cost(v).to_string() };
+            let mut row = Row::new();
+            row.set("size", size).set("mode", mode).set("seed", seed).set("goal", g).set("routers", net.routers.len());
+            for (j, b) in best.iter().enumerate() {
+                row.set(&col(j), c(b[i]));
+            }
+            row.set("stages_built", built).set("seconds", t.elapsed().as_secs_f64());
+            rows.push(row);
+        }
+        // write to a temporary name first, so an interrupted run leaves no partial file behind
+        let tmp = parts.join(format!("{size}_{mode}_{seed}.tmp"));
+        write_csv(&tmp, &rows)?;
+        std::fs::rename(&tmp, file(size, mode, seed)).map_err(|e| e.to_string())?;
+        println!("size {size} {mode} seed {seed}: {built} stages in {:.1}s ({:.0}s)", t.elapsed().as_secs_f64(),
+                 t0.elapsed().as_secs_f64());
+    }
+    let missing = jobs.iter().filter(|&&(s, m, d)| !file(s, m, d).exists()).count();
+    if missing > 0 {
+        println!("{missing} of {} networks not done yet; goals.csv is written when all are", jobs.len());
+        return Ok(());
+    }
+    let mut rows = Vec::new();
+    for &(size, mode, seed) in &jobs {
+        rows.extend(read_csv(&file(size, mode, seed)).ok_or_else(|| format!("cannot read part {size}_{mode}_{seed}"))?);
     }
     write_csv(&out.join("goals.csv"), &rows)?;
     let md = summary(&rows, k);
