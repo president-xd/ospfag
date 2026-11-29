@@ -1,0 +1,27 @@
+14:41:01 === areas_s3_a8_planted.json scenario=withdraw D2 C4 run=1 ports=16 tries=3 conntrack=strict model=per-connection
+14:41:04 created 43 networks (plain bridge, no NAT, no host address)
+14:41:21 started 17 routers and sidecars
+14:41:25 started 12 probe hosts
+14:41:34 routers configured, filters installed
+14:41:35   [build] poll 1 t=1.4s routers not Full/expected: 17 stable polls: 0
+14:41:43   [build] poll 5 t=9.3s routers not Full/expected: 17 stable polls: 0
+14:41:53   [build] poll 10 t=18.8s routers not Full/expected: 0 stable polls: 0
+14:41:57   [build] poll 12 t=23.2s routers not Full/expected: 0 stable polls: 1
+14:41:59   [build] poll 13 t=25.2s routers not Full/expected: 0 stable polls: 2
+14:42:01   [build] poll 14 t=26.9s routers not Full/expected: 0 stable polls: 3
+14:42:01 converged (build) after 26.9 s, 14 polls
+14:42:01 applied event: withdraw D2 C4
+14:42:02   [after withdraw D2 C4] poll 1 t=0.9s routers not Full/expected: 1 stable polls: 0
+14:42:10   [after withdraw D2 C4] poll 5 t=8.9s routers not Full/expected: 1 stable polls: 0
+14:42:20   [after withdraw D2 C4] poll 10 t=18.8s routers not Full/expected: 1 stable polls: 0
+14:42:30   [after withdraw D2 C4] poll 15 t=28.8s routers not Full/expected: 1 stable polls: 0
+14:42:40   [after withdraw D2 C4] poll 20 t=38.7s routers not Full/expected: 1 stable polls: 0
+14:42:42   [after withdraw D2 C4] poll 21 t=40.8s routers not Full/expected: 0 stable polls: 1
+14:42:44   [after withdraw D2 C4] poll 22 t=42.8s routers not Full/expected: 0 stable polls: 2
+14:42:46   [after withdraw D2 C4] poll 23 t=44.8s routers not Full/expected: 0 stable polls: 3
+14:42:46 converged (after withdraw D2 C4) after 44.8 s, 23 polls
+14:44:43 probed 756 (src, dst, port) checks x 16 source ports in 117.0 s
+14:44:59 captured 4 sessions on 17 routers in 15.7 s
+14:45:04 phase 1 (withdraw D2 C4): 0 differences
+14:45:04 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 242.6 s
+14:45:24 teardown: removed 46 containers, 43 networks
