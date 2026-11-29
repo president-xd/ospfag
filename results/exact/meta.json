@@ -1,0 +1,22 @@
+{
+  "machine": {
+    "date_utc": "2026-11-29T06:57:04Z",
+    "os": "windows",
+    "arch": "x86_64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threads": 12,
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "build": "release",
+    "single_threaded": true
+  },
+  "params": {
+    "random_networks": 200,
+    "company_seeds": 10,
+    "company_sizes": [
+      4,
+      8
+    ],
+    "level": "C2",
+    "solver": "good_lp + microlp (child process, 120 s limit) and an independent branch and bound"
+  }
+}
