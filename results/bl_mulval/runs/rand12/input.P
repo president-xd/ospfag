@@ -1,0 +1,4 @@
+/* MulVAL input exported by bl-mulval at level C0 from: random-12 */
+attackerLocated('h0_1').
+attackGoal(execCode('h0_0', _)).
+attackGoal(execCode('h1_0', _)).
