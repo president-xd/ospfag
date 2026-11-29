@@ -1,0 +1,1 @@
+D2: wrote /etc/bird/bird.conf; birdc configure
