@@ -7,6 +7,8 @@
 //!   routers  NET                                   router criticality (C1, C3, C4)
 //!   trace    NET --level L --events EV --out OUT   apply events, dump every fact value
 //!   bench    NET --events EV [--full K] --out OUT  what-if timings and exactness against full rebuilds
+//!   whatif   NET --config SPEC... [--level L]      configuration what-ifs (vulnerability, deny rule,
+//!                                                  management source, weakness), checked against a rebuild
 //!
 //! Tests: crates/ospfag/tests (including the saved answers of the retired Python reference).
 
@@ -117,6 +119,45 @@ fn cmd_trace(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn cmd_whatif(args: &[String]) -> Result<(), String> {
+    let net = model::load(&args[0])?;
+    let level = arg(args, "--level").unwrap_or_else(|| "C2".into());
+    let specs = args_all(args, "--config");
+    if specs.is_empty() {
+        return Err("give at least one --config SPEC".into());
+    }
+    let t = Instant::now();
+    let mut a = Analyzer::new(&net, &level);
+    println!("Network: {} (level {level}, built in {:.3} s)", net.name, t.elapsed().as_secs_f64());
+    let base = a.goal_results();
+    let show = |r: &Option<GoalRes>| match r {
+        Some(r) => format!("[{:.3}, {:.3}]", r.lb as f64 / 1e6, r.ub as f64 / 1e6),
+        None => "unreachable".into(),
+    };
+    for spec in &specs {
+        let c = model::parse_config(spec)?;
+        let t0 = Instant::now();
+        let w = a.whatif_config(&c, true, true)?;
+        let whatif_s = t0.elapsed().as_secs_f64();
+        let mut n2 = a.net.clone();
+        n2.apply_config(&c)?;
+        let t1 = Instant::now();
+        let b = Analyzer::new(&n2, &level);
+        let full_s = t1.elapsed().as_secs_f64();
+        let exact = w.values.unwrap() == [b.canon_values(0), b.canon_values(1)];
+        println!("{spec}: what-if {:.4} s, rebuild {:.4} s, equal to the rebuild: {exact}", whatif_s, full_s);
+        for ((g, before), (_, after)) in base.iter().zip(w.goals.iter()) {
+            if before.as_ref().map(|r| (r.lb, r.ub)) != after.as_ref().map(|r| (r.lb, r.ub)) {
+                println!("  {g}: {} -> {}", show(before), show(after));
+            }
+        }
+        if !exact {
+            return Err(format!("{spec}: the what-if differs from a rebuild"));
+        }
+    }
+    Ok(())
+}
+
 fn cmd_bench(args: &[String]) -> Result<(), String> {
     let net = model::load(&args[0])?;
     let events = read_events(&arg(args, "--events").ok_or("--events is required")?)?;
@@ -199,6 +240,12 @@ fn cmd_generate(args: &[String]) -> Result<(), String> {
         vuln_frac: num("--vuln-frac", 0.4)?,
         n_sessions: num("--sessions", 4.0)? as usize,
         asym_frac: num("--asym-frac", 0.15)?,
+        cleartext_frac: num("--cleartext-frac", 1.0)?,
+        lie_p: num("--lie-p", 0.95)?,
+        reroute_p: num("--reroute-p", 0.99)?,
+        sniff_p: num("--sniff-p", 0.7)?,
+        login_p: num("--login-p", 0.95)?,
+        stateful: arg(args, "--stateful").unwrap_or_else(|| "none".into()),
     };
     let d = ospfag::generate::enterprise(&o)?;
     let out = arg(args, "-o").or_else(|| arg(args, "--out")).ok_or("-o OUT is required")?;
@@ -236,6 +283,7 @@ fn main() {
         "routers" => cmd_routers(rest),
         "trace" => cmd_trace(rest),
         "bench" => cmd_bench(rest),
+        "whatif" => cmd_whatif(rest),
         c => Err(format!("unknown command {c}")),
     };
     if let Err(e) = r {
