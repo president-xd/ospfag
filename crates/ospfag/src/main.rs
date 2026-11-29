@@ -7,14 +7,17 @@
 //!   routers  NET                                   router criticality (C1, C3, C4)
 //!   trace    NET --level L --events EV --out OUT   apply events, dump every fact value
 //!   bench    NET --events EV [--full K] --out OUT  what-if timings and exactness against full rebuilds
-//!   whatif   NET --config SPEC... [--level L]      configuration what-ifs (vulnerability, deny rule,
-//!                                                  management source, weakness), checked against a rebuild
+//!   whatif   NET --config SPEC... [--level L] [--all-routers]
+//!                                                  configuration what-ifs (vulnerability, deny rule,
+//!                                                  management source, weakness), checked against a rebuild;
+//!                                                  --all-routers prepares every router, so a weakness can
+//!                                                  also be added or removed in place ("weak R ID P", "unweak R")
 //!
 //! Tests: crates/ospfag/tests (including the saved answers of the retired Python reference).
 
 use ospfag::model;
 
-use ospfag::engine::{ladder, staged_full_values, Analyzer, GoalRes, Stats};
+use ospfag::engine::{attacker_values, ladder, staged_full_values, Analyzer, GoalRes, Stats};
 use ospfag::model::{change_from_json, Change};
 use serde_json::{json, Map, Value};
 use std::time::Instant;
@@ -126,9 +129,11 @@ fn cmd_whatif(args: &[String]) -> Result<(), String> {
     if specs.is_empty() {
         return Err("give at least one --config SPEC".into());
     }
+    let all = args.iter().any(|x| x == "--all-routers");
     let t = Instant::now();
-    let mut a = Analyzer::new(&net, &level);
-    println!("Network: {} (level {level}, built in {:.3} s)", net.name, t.elapsed().as_secs_f64());
+    let mut a = if all { Analyzer::new_all(&net, &level) } else { Analyzer::new(&net, &level) };
+    println!("Network: {} (level {level}{}, built in {:.3} s)", net.name, if all { ", every router prepared" } else { "" },
+             t.elapsed().as_secs_f64());
     let base = a.goal_results();
     let show = |r: &Option<GoalRes>| match r {
         Some(r) => format!("[{:.3}, {:.3}]", r.lb as f64 / 1e6, r.ub as f64 / 1e6),
@@ -144,7 +149,15 @@ fn cmd_whatif(args: &[String]) -> Result<(), String> {
         let t1 = Instant::now();
         let b = Analyzer::new(&n2, &level);
         let full_s = t1.elapsed().as_secs_f64();
-        let exact = w.values.unwrap() == [b.canon_values(0), b.canon_values(1)];
+        let v = w.values.unwrap();
+        let exact = if all {
+            // the prepared build also holds network facts of routers without a weakness
+            (0..2).all(|s| attacker_values(&v[s]) == attacker_values(&b.canon_values(s)))
+                && w.goals.iter().map(|(g, r)| (g.clone(), r.as_ref().map(|r| (r.lb, r.ub)))).eq(
+                    b.goal_results().iter().map(|(g, r)| (g.clone(), r.as_ref().map(|r| (r.lb, r.ub)))))
+        } else {
+            v == [b.canon_values(0), b.canon_values(1)]
+        };
         println!("{spec}: what-if {:.4} s, rebuild {:.4} s, equal to the rebuild: {exact}", whatif_s, full_s);
         for ((g, before), (_, after)) in base.iter().zip(w.goals.iter()) {
             if before.as_ref().map(|r| (r.lb, r.ub)) != after.as_ref().map(|r| (r.lb, r.ub)) {
@@ -246,6 +259,7 @@ fn cmd_generate(args: &[String]) -> Result<(), String> {
         sniff_p: num("--sniff-p", 0.7)?,
         login_p: num("--login-p", 0.95)?,
         stateful: arg(args, "--stateful").unwrap_or_else(|| "none".into()),
+        areas: args.iter().any(|x| x == "--areas"),
     };
     let d = ospfag::generate::enterprise(&o)?;
     let out = arg(args, "-o").or_else(|| arg(args, "--out")).ok_or("-o OUT is required")?;
