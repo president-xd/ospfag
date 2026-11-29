@@ -1,0 +1,17 @@
+01:58:16 === pilot.json scenario=baseline run=1 ports=4 tries=1
+01:58:19 created 57 networks (plain bridge, no NAT, no host address)
+01:58:34 started 22 routers and sidecars
+01:58:38 started 16 probe hosts
+01:58:43 FRR configured, filters installed
+01:58:44   [build] poll 1 t=0.7s routers not Full/expected: 22 stable polls: 0
+01:58:52   [build] poll 5 t=8.7s routers not Full/expected: 21 stable polls: 0
+01:59:02   [build] poll 10 t=18.7s routers not Full/expected: 1 stable polls: 0
+01:59:06   [build] poll 12 t=22.8s routers not Full/expected: 0 stable polls: 1
+01:59:08   [build] poll 13 t=24.8s routers not Full/expected: 0 stable polls: 2
+01:59:10   [build] poll 14 t=26.7s routers not Full/expected: 0 stable polls: 3
+01:59:10 converged (build) after 26.7 s, 14 polls
+01:59:13 docker stats: {"router": {"count": 22, "mean_mib": 18.67, "max_mib": 19.52, "total_mib": 410.8}, "sidecar": {"count": 22, "mean_mib": 5.29, "max_mib": 5.39, "total_mib": 116.4}, "probe": {"count": 16, "mean_mib": 5.39, "max_mib": 5.39, "total_mib": 86.2}}
+02:00:09 probed 1360 (src, dst, port) checks x 4 source ports in 55.2 s
+02:00:19 captured 4 sessions on 22 routers
+02:00:23 run done: 0 differences {'model bug': 0, 'lab problem': 0, 'timing': 0} in 126.7 s
+02:00:47 teardown: removed 60 containers, 57 networks
