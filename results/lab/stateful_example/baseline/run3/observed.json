@@ -1,0 +1,604 @@
+{
+  "routes": {
+    "R1": {
+      "b": [
+        "R4"
+      ],
+      "c": [
+        "R4"
+      ]
+    },
+    "R2": {
+      "a": [
+        "R1"
+      ],
+      "b": [
+        "R3"
+      ],
+      "c": [
+        "R5"
+      ]
+    },
+    "R3": {
+      "a": [
+        "R2"
+      ],
+      "c": [
+        "R2"
+      ]
+    },
+    "R4": {
+      "a": [
+        "R1"
+      ],
+      "b": [
+        "R3"
+      ],
+      "c": [
+        "R3"
+      ]
+    },
+    "R5": {
+      "a": [
+        "R2"
+      ],
+      "b": [
+        "R2"
+      ]
+    }
+  },
+  "reach": {
+    "a>b:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "a>b:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "a>b:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "a>b:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "a>b:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "a>c:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "a>c:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "a>c:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "a>c:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "a>c:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "b>a:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "noanswer": 16
+      }
+    },
+    "b>a:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "noanswer": 16
+      }
+    },
+    "b>a:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "noanswer": 16
+      }
+    },
+    "b>a:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "noanswer": 16
+      }
+    },
+    "b>a:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "noanswer": 16
+      }
+    },
+    "b>c:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:c"
+      ],
+      "answers": {
+        "host:c": 16
+      },
+      "errors": {}
+    },
+    "b>c:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:c"
+      ],
+      "answers": {
+        "host:c": 16
+      },
+      "errors": {}
+    },
+    "b>c:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:c"
+      ],
+      "answers": {
+        "host:c": 16
+      },
+      "errors": {}
+    },
+    "b>c:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:c"
+      ],
+      "answers": {
+        "host:c": 16
+      },
+      "errors": {}
+    },
+    "b>c:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:c"
+      ],
+      "answers": {
+        "host:c": 16
+      },
+      "errors": {}
+    },
+    "c>a:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:a"
+      ],
+      "answers": {
+        "host:a": 16
+      },
+      "errors": {}
+    },
+    "c>a:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:a"
+      ],
+      "answers": {
+        "host:a": 16
+      },
+      "errors": {}
+    },
+    "c>a:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:a"
+      ],
+      "answers": {
+        "host:a": 16
+      },
+      "errors": {}
+    },
+    "c>a:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:a"
+      ],
+      "answers": {
+        "host:a": 16
+      },
+      "errors": {}
+    },
+    "c>a:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:a"
+      ],
+      "answers": {
+        "host:a": 16
+      },
+      "errors": {}
+    },
+    "c>b:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:b"
+      ],
+      "answers": {
+        "host:b": 16
+      },
+      "errors": {}
+    },
+    "c>b:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:b"
+      ],
+      "answers": {
+        "host:b": 16
+      },
+      "errors": {}
+    },
+    "c>b:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:b"
+      ],
+      "answers": {
+        "host:b": 16
+      },
+      "errors": {}
+    },
+    "c>b:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:b"
+      ],
+      "answers": {
+        "host:b": 16
+      },
+      "errors": {}
+    },
+    "c>b:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:b"
+      ],
+      "answers": {
+        "host:b": 16
+      },
+      "errors": {}
+    }
+  },
+  "mgmt": {
+    "a>R2:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "10.255.12.3",
+      "address_choice": "link R1-R2"
+    },
+    "a>R3:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "10.255.23.3",
+      "address_choice": "link R2-R3"
+    },
+    "b>R2:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "10.255.23.2",
+      "address_choice": "link R2-R3"
+    },
+    "b>R3:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "10.3.0.254",
+      "address_choice": "subnet b"
+    },
+    "c>R2:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:R2"
+      ],
+      "answers": {
+        "router:R2": 16
+      },
+      "errors": {},
+      "address": "10.255.25.2",
+      "address_choice": "link R2-R5"
+    },
+    "c>R3:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "10.255.23.3",
+      "address_choice": "link R2-R3"
+    }
+  },
+  "sessions": {
+    "0:Hc>Ha:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:a"
+      ],
+      "answers": {
+        "host:a": 16
+      },
+      "errors": {},
+      "onpath": [
+        "R1",
+        "R2",
+        "R5"
+      ],
+      "onpath_by": {
+        "host:a": [
+          "R1",
+          "R2",
+          "R5"
+        ]
+      },
+      "saw_any": [
+        "R1",
+        "R2",
+        "R5"
+      ]
+    },
+    "1:Ha>Hb:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "onpath": [],
+      "onpath_by": {},
+      "saw_any": [
+        "R1",
+        "R3",
+        "R4"
+      ]
+    },
+    "2:Hb>Ha:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "noanswer": 16
+      },
+      "onpath": [],
+      "onpath_by": {},
+      "saw_any": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    }
+  },
+  "sanity": {
+    "routers": {},
+    "probes": {},
+    "cost_mismatch": false,
+    "filter_mismatch": false,
+    "listener_missing": false,
+    "conntrack_mismatch": false,
+    "lie_mismatch": false,
+    "hash_mismatch": false
+  },
+  "routes_stable": true,
+  "network": "lab stateful example: R2 is stateful, costs make paths asymmetric",
+  "file": "stateful_example.json",
+  "scenario": "baseline",
+  "run": 3,
+  "converged": true,
+  "convergence": [
+    {
+      "phase": "build",
+      "converged": true,
+      "seconds": 26.3,
+      "polls": 14
+    }
+  ],
+  "event_commands": null,
+  "stateful_routers": [
+    "R2"
+  ],
+  "images": {
+    "frr": "quay.io/frrouting/frr:10.4.1",
+    "netshoot": "nicolaka/netshoot:v0.14"
+  },
+  "params": {
+    "source_ports": 16,
+    "tries": 3,
+    "timeout_s": 3.0,
+    "internal_networks": false,
+    "conntrack": "strict",
+    "model_stateful_rule": "per-connection"
+  },
+  "started_utc": "2026-11-29 01:38:35",
+  "rechecks": {}
+}
