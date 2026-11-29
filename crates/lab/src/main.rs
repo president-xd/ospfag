@@ -8,6 +8,9 @@
 //!   ospfag-lab stats [--out FILE]     memory of every running ospfag-lab- container (docker stats)
 //!   ospfag-lab table NET_STEM [--results DIR]   rewrite results/lab/<NET_STEM>/table.md
 //!   ospfag-lab teardown               remove every ospfag-lab- container and network
+//!   ospfag-lab exploit NET.json [--router-impl frr|bird|mixed] [--results DIR]
+//!                                     a real exploit (CVE-2021-41773 on httpd 2.4.49) and a pivot from
+//!                                     the compromised server, through the real routers (see exploit.rs)
 //!
 //! SPEC is "baseline" or a change in the model's syntax: "cost A B N" | "fail A B" | "withdraw A B" |
 //! "prefix R S", or a sequence of them separated by ";", where "retreat" undoes the last event
@@ -19,6 +22,7 @@
 
 mod bird;
 mod compare;
+mod exploit;
 mod lab;
 mod plan;
 mod util;
@@ -40,6 +44,7 @@ const USAGE: &str = "usage:
   ospfag-lab stats [--out FILE]
   ospfag-lab table NET_STEM [--results DIR]
   ospfag-lab teardown
+  ospfag-lab exploit NET.json [--router-impl frr|bird|mixed] [--results DIR]
 SPEC: baseline | \"cost A B N\" | \"fail A B\" | \"withdraw A B\" | \"prefix R S\", or a sequence such as \"prefix R S; retreat\"";
 
 struct Args {
@@ -386,6 +391,11 @@ fn main() {
             cmd_run(&a)
         }),
         Some("teardown") => lab_lock().and_then(|_lock| lab::teardown(false)),
+        Some("exploit") if v.len() >= 2 => lab_lock().and_then(|_lock| {
+            let get = |k: &str| v.iter().position(|x| x == k).and_then(|i| v.get(i + 1)).cloned();
+            let results = get("--results").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("results").join("lab"));
+            exploit::run(Path::new(&v[1]), &get("--router-impl").unwrap_or_else(|| "frr".into()), &results)
+        }),
         Some("stats") => lab::stats().and_then(|st| {
             if let Some(i) = v.iter().position(|x| x == "--out") {
                 write_json(Path::new(v.get(i + 1).ok_or("--out needs a value")?), &st)?;
