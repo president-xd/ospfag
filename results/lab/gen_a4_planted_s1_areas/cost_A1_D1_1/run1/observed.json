@@ -1,0 +1,4217 @@
+{
+  "routes": {
+    "A1": {
+      "dc1": [
+        "D1"
+      ],
+      "dc2": [
+        "D2"
+      ],
+      "dmz": [
+        "D2"
+      ],
+      "inet": [
+        "D2"
+      ],
+      "office2": [
+        "D1"
+      ],
+      "office3": [
+        "D2"
+      ],
+      "office4": [
+        "D2"
+      ]
+    },
+    "A2": {
+      "dc1": [
+        "D1"
+      ],
+      "dc2": [
+        "D1"
+      ],
+      "dmz": [
+        "D1"
+      ],
+      "inet": [
+        "D1"
+      ],
+      "office1": [
+        "D1"
+      ],
+      "office3": [
+        "D1"
+      ],
+      "office4": [
+        "D1"
+      ]
+    },
+    "A3": {
+      "dc1": [
+        "D2"
+      ],
+      "dc2": [
+        "D2"
+      ],
+      "dmz": [
+        "D2"
+      ],
+      "inet": [
+        "D2"
+      ],
+      "office1": [
+        "D2"
+      ],
+      "office2": [
+        "D2"
+      ],
+      "office4": [
+        "D2"
+      ]
+    },
+    "A4": {
+      "dc1": [
+        "D2"
+      ],
+      "dc2": [
+        "D2"
+      ],
+      "dmz": [
+        "D2"
+      ],
+      "inet": [
+        "D2"
+      ],
+      "office1": [
+        "D2"
+      ],
+      "office2": [
+        "D2"
+      ],
+      "office3": [
+        "D2"
+      ]
+    },
+    "C1": {
+      "dc1": [
+        "C2"
+      ],
+      "dc2": [
+        "DC2"
+      ],
+      "dmz": [
+        "E1"
+      ],
+      "inet": [
+        "E1"
+      ],
+      "office1": [
+        "D2"
+      ],
+      "office2": [
+        "C2"
+      ],
+      "office3": [
+        "D2"
+      ],
+      "office4": [
+        "D2"
+      ]
+    },
+    "C2": {
+      "dc1": [
+        "DC1"
+      ],
+      "dc2": [
+        "C1"
+      ],
+      "dmz": [
+        "C1"
+      ],
+      "inet": [
+        "C1"
+      ],
+      "office1": [
+        "C1"
+      ],
+      "office2": [
+        "D1"
+      ],
+      "office3": [
+        "C1"
+      ],
+      "office4": [
+        "C1"
+      ]
+    },
+    "D1": {
+      "dc1": [
+        "C2"
+      ],
+      "dc2": [
+        "C2"
+      ],
+      "dmz": [
+        "C2"
+      ],
+      "inet": [
+        "C2"
+      ],
+      "office1": [
+        "A3",
+        "A4"
+      ],
+      "office2": [
+        "A2"
+      ],
+      "office3": [
+        "A3"
+      ],
+      "office4": [
+        "A4"
+      ]
+    },
+    "D2": {
+      "dc1": [
+        "C1"
+      ],
+      "dc2": [
+        "C1"
+      ],
+      "dmz": [
+        "C1"
+      ],
+      "inet": [
+        "C1"
+      ],
+      "office1": [
+        "A1"
+      ],
+      "office2": [
+        "A2"
+      ],
+      "office3": [
+        "A3"
+      ],
+      "office4": [
+        "A4"
+      ]
+    },
+    "DC1": {
+      "dc2": [
+        "C2"
+      ],
+      "dmz": [
+        "C2"
+      ],
+      "inet": [
+        "C2"
+      ],
+      "office1": [
+        "C2"
+      ],
+      "office2": [
+        "C2"
+      ],
+      "office3": [
+        "C2"
+      ],
+      "office4": [
+        "C2"
+      ]
+    },
+    "DC2": {
+      "dc1": [
+        "C1"
+      ],
+      "dmz": [
+        "C1"
+      ],
+      "inet": [
+        "C1"
+      ],
+      "office1": [
+        "C1"
+      ],
+      "office2": [
+        "C1"
+      ],
+      "office3": [
+        "C1"
+      ],
+      "office4": [
+        "C1"
+      ]
+    },
+    "E1": {
+      "dc1": [
+        "C1"
+      ],
+      "dc2": [
+        "C1"
+      ],
+      "office1": [
+        "C1"
+      ],
+      "office2": [
+        "C1"
+      ],
+      "office3": [
+        "C1"
+      ],
+      "office4": [
+        "C1"
+      ]
+    }
+  },
+  "reach": {
+    "dc1>dc2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "dc1>dc2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "dc1>dc2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "dc1>dc2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "dc1>dc2:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "dc1>dmz:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc1>dmz:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc1>dmz:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc1>dmz:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc1>dmz:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc1>inet:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc1>inet:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc1>inet:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc1>inet:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc1>inet:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc1>office1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc1>office1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc1>office1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc1>office1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc1>office1:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc1>office2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc1>office2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc1>office2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc1>office2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc1>office2:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc1>office3:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc1>office3:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc1>office3:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc1>office3:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc1>office3:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc1>office4:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dc1>office4:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dc1>office4:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dc1>office4:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dc1>office4:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dc2>dc1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "dc2>dc1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "dc2>dc1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "dc2>dc1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "dc2>dc1:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "dc2>dmz:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc2>dmz:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc2>dmz:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc2>dmz:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc2>dmz:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "dc2>inet:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc2>inet:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc2>inet:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc2>inet:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc2>inet:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dc2>office1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc2>office1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc2>office1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc2>office1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc2>office1:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "dc2>office2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc2>office2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc2>office2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc2>office2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc2>office2:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "dc2>office3:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc2>office3:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc2>office3:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc2>office3:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc2>office3:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "dc2>office4:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dc2>office4:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dc2>office4:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dc2>office4:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dc2>office4:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "dmz>dc1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "dmz>dc1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "dmz>dc1:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>dc1:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>dc1:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>dc2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "dmz>dc2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "dmz>dc2:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>dc2:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>dc2:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>inet:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {}
+    },
+    "dmz>inet:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {}
+    },
+    "dmz>inet:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {}
+    },
+    "dmz>inet:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {}
+    },
+    "dmz>inet:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:inet"
+      ],
+      "answers": {
+        "host:inet": 16
+      },
+      "errors": {}
+    },
+    "dmz>office1:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office1:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office1:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office1:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office1:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office2:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office2:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office2:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office2:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office2:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office3:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office3:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office3:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office3:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office3:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office4:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office4:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office4:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office4:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "dmz>office4:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc1:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc1:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc1:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc1:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc1:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc2:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc2:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc2:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc2:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dc2:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>dmz:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "inet>dmz:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "inet>dmz:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "inet>dmz:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "inet>dmz:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dmz"
+      ],
+      "answers": {
+        "host:dmz": 16
+      },
+      "errors": {}
+    },
+    "inet>office1:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office1:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office1:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office1:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office1:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office2:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office2:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office2:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office2:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office2:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office3:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office3:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office3:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office3:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office3:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office4:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office4:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office4:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office4:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "inet>office4:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>dc1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office1>dc1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office1>dc1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office1>dc1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office1>dc1:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>dc2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office1>dc2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office1>dc2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office1>dc2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office1>dc2:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>dmz:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>dmz:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>dmz:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>dmz:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>dmz:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>inet:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>inet:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>inet:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>inet:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>inet:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office1>office2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office1>office2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office1>office2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office1>office2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office1>office2:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office1>office3:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office1>office3:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office1>office3:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office1>office3:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office1>office3:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office1>office4:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office1>office4:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office1>office4:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office1>office4:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office1>office4:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office2>dc1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office2>dc1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office2>dc1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office2>dc1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office2>dc1:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>dc2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office2>dc2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office2>dc2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office2>dc2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office2>dc2:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>dmz:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>dmz:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>dmz:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>dmz:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>dmz:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>inet:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>inet:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>inet:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>inet:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>inet:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office2>office1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office2>office1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office2>office1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office2>office1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office2>office1:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office2>office3:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office2>office3:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office2>office3:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office2>office3:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office2>office3:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office2>office4:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office2>office4:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office2>office4:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office2>office4:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office2>office4:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office3>dc1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office3>dc1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office3>dc1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office3>dc1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office3>dc1:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>dc2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office3>dc2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office3>dc2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office3>dc2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office3>dc2:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>dmz:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>dmz:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>dmz:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>dmz:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>dmz:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>inet:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>inet:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>inet:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>inet:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>inet:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office3>office1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office3>office1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office3>office1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office3>office1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office3>office1:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office3>office2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office3>office2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office3>office2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office3>office2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office3>office2:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office3>office4:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office3>office4:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office3>office4:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office3>office4:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office3>office4:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office4"
+      ],
+      "answers": {
+        "host:office4": 16
+      },
+      "errors": {}
+    },
+    "office4>dc1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office4>dc1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office4>dc1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office4>dc1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {}
+    },
+    "office4>dc1:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>dc2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office4>dc2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office4>dc2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office4>dc2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {}
+    },
+    "office4>dc2:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>dmz:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>dmz:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>dmz:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>dmz:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>dmz:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>inet:http": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>inet:db": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>inet:login": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>inet:ssh": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>inet:smb": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      }
+    },
+    "office4>office1:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office4>office1:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office4>office1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office4>office1:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office4>office1:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office1"
+      ],
+      "answers": {
+        "host:office1": 16
+      },
+      "errors": {}
+    },
+    "office4>office2:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office4>office2:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office4>office2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office4>office2:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office4>office2:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office2"
+      ],
+      "answers": {
+        "host:office2": 16
+      },
+      "errors": {}
+    },
+    "office4>office3:http": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office4>office3:db": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office4>office3:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office4>office3:ssh": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    },
+    "office4>office3:smb": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:office3"
+      ],
+      "answers": {
+        "host:office3": 16
+      },
+      "errors": {}
+    }
+  },
+  "mgmt": {
+    "dc1>C1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.5",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "dc1>C2:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.6",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "dc1>E1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.11",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "dc2>C1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.5",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "dc2>C2:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.6",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "dc2>E1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.11",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "dmz>C1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.5",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "dmz>C2:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.6",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "dmz>E1:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:E1"
+      ],
+      "answers": {
+        "router:E1": 16
+      },
+      "errors": {},
+      "address": "1.0.0.11",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "inet>C1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.5",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "inet>C2:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.6",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "inet>E1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.11",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office1>C1:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:C1"
+      ],
+      "answers": {
+        "router:C1": 16
+      },
+      "errors": {},
+      "address": "1.0.0.5",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office1>C2:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:C2"
+      ],
+      "answers": {
+        "router:C2": 16
+      },
+      "errors": {},
+      "address": "1.0.0.6",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office1>E1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.11",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office2>C1:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:C1"
+      ],
+      "answers": {
+        "router:C1": 16
+      },
+      "errors": {},
+      "address": "1.0.0.5",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office2>C2:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:C2"
+      ],
+      "answers": {
+        "router:C2": 16
+      },
+      "errors": {},
+      "address": "1.0.0.6",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office2>E1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.11",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office3>C1:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:C1"
+      ],
+      "answers": {
+        "router:C1": 16
+      },
+      "errors": {},
+      "address": "1.0.0.5",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office3>C2:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:C2"
+      ],
+      "answers": {
+        "router:C2": 16
+      },
+      "errors": {},
+      "address": "1.0.0.6",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office3>E1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.11",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office4>C1:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:C1"
+      ],
+      "answers": {
+        "router:C1": 16
+      },
+      "errors": {},
+      "address": "1.0.0.5",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office4>C2:mgmt": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "router:C2"
+      ],
+      "answers": {
+        "router:C2": 16
+      },
+      "errors": {},
+      "address": "1.0.0.6",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    },
+    "office4>E1:mgmt": {
+      "may": false,
+      "must": false,
+      "ports_ok": 0,
+      "ports": 16,
+      "answered_by": [],
+      "answers": {},
+      "errors": {
+        "timeout": 16
+      },
+      "address": "1.0.0.11",
+      "address_choice": "management address on mgmt0 (home area 0)"
+    }
+  },
+  "sessions": {
+    "0:ws1_1>srv1_1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {},
+      "onpath": [
+        "A1",
+        "C2",
+        "D1",
+        "DC1"
+      ],
+      "onpath_by": {
+        "host:dc1": [
+          "A1",
+          "C2",
+          "D1",
+          "DC1"
+        ]
+      },
+      "saw_any": [
+        "A1",
+        "C2",
+        "D1",
+        "DC1"
+      ]
+    },
+    "1:ws1_3>srv2_1:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {},
+      "onpath": [
+        "A1",
+        "C1",
+        "D2",
+        "DC2"
+      ],
+      "onpath_by": {
+        "host:dc2": [
+          "A1",
+          "C1",
+          "D2",
+          "DC2"
+        ]
+      },
+      "saw_any": [
+        "A1",
+        "C1",
+        "D2",
+        "DC2"
+      ]
+    },
+    "2:ws2_1>srv1_2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc1"
+      ],
+      "answers": {
+        "host:dc1": 16
+      },
+      "errors": {},
+      "onpath": [
+        "A2",
+        "C2",
+        "D1",
+        "DC1"
+      ],
+      "onpath_by": {
+        "host:dc1": [
+          "A2",
+          "C2",
+          "D1",
+          "DC1"
+        ]
+      },
+      "saw_any": [
+        "A2",
+        "C2",
+        "D1",
+        "DC1"
+      ]
+    },
+    "3:ws4_1>srv2_2:login": {
+      "may": true,
+      "must": true,
+      "ports_ok": 16,
+      "ports": 16,
+      "answered_by": [
+        "host:dc2"
+      ],
+      "answers": {
+        "host:dc2": 16
+      },
+      "errors": {},
+      "onpath": [
+        "A4",
+        "C1",
+        "D2",
+        "DC2"
+      ],
+      "onpath_by": {
+        "host:dc2": [
+          "A4",
+          "C1",
+          "D2",
+          "DC2"
+        ]
+      },
+      "saw_any": [
+        "A4",
+        "C1",
+        "D2",
+        "DC2"
+      ]
+    }
+  },
+  "sanity": {
+    "routers": {},
+    "probes": {},
+    "cost_mismatch": false,
+    "filter_mismatch": false,
+    "listener_missing": false,
+    "conntrack_mismatch": false,
+    "lie_mismatch": false,
+    "hash_mismatch": false
+  },
+  "routes_stable": true,
+  "network": "enterprise seed=1 access=4 acl=planted areas",
+  "file": "gen_a4_planted_s1_areas.json",
+  "scenario": "cost A1 D1 1",
+  "phase": {
+    "index": 1,
+    "step": "cost A1 D1 1",
+    "active_events": [
+      "cost A1 D1 1"
+    ]
+  },
+  "run": 1,
+  "converged": true,
+  "convergence": [
+    {
+      "phase": "build",
+      "converged": true,
+      "seconds": 30.5,
+      "polls": 16
+    },
+    {
+      "phase": "after cost A1 D1 1",
+      "converged": true,
+      "seconds": 6.6,
+      "polls": 4
+    }
+  ],
+  "event_commands": [
+    "A1: interface eth1: ip ospf cost 1"
+  ],
+  "stateful_routers": [],
+  "router_impl": {
+    "A2": "frr",
+    "C1": "frr",
+    "A1": "frr",
+    "A3": "frr",
+    "DC2": "frr",
+    "A4": "frr",
+    "C2": "frr",
+    "DC1": "frr",
+    "D2": "frr",
+    "E1": "frr",
+    "D1": "frr"
+  },
+  "images": {
+    "frr": "quay.io/frrouting/frr:10.4.1",
+    "bird": "ospfag-bird:1",
+    "netshoot": "nicolaka/netshoot:v0.14"
+  },
+  "params": {
+    "source_ports": 16,
+    "tries": 3,
+    "timeout_s": 3.0,
+    "internal_networks": false,
+    "conntrack": "strict",
+    "model_stateful_rule": "per-connection",
+    "router_impl": "frr"
+  },
+  "started_utc": "2026-11-29 15:05:34",
+  "rechecks": {}
+}
