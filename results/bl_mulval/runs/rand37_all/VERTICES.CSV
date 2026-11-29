@@ -1,0 +1,8 @@
+1,"execCode(h1_1,root)","OR",0
+2,"RULE 2 (remote exploit of a server program)","AND",0
+3,"netAccess(h1_1,tcp,5432)","OR",0
+4,"RULE 6 (direct network access)","AND",0
+5,"hacl(h0_0,h1_1,tcp,5432)","LEAF",1
+6,"attackerLocated(h0_0)","LEAF",1
+7,"networkServiceInfo(h1_1,db,tcp,5432,root)","LEAF",1
+8,"vulExists(h1_1,'V11db',db,remoteExploit,privEscalation)","LEAF",1
