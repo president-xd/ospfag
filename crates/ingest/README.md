@@ -27,6 +27,7 @@ $env:CARGO_TARGET_DIR="target/ingest"; cargo build --release -p ospfag-ingest
 | `vulns` | `--per-service N` (default 20) | `data/vuln_catalog.json` |
 | `topology` | `--seeds 1,2` (default), `--p-rule epss\|cvss` (default `epss`), `--out DIR` (default `inputs/real`) | `inputs/real/*.json`, `inputs/real/INDEX.md` |
 | `check` | `FILE...` | nothing; one line per file |
+| `versions` | `NET.json --out OUT.json`, `--p-rule epss\|cvss` (default `epss`) | the network with the CVEs of each service's product and version |
 
 HTTP downloads use the system `curl.exe` (Windows 11 ships one with Schannel TLS). A Rust TLS stack would need a C compiler (ring) or `dlltool` (windows-sys 0.61 via schannel), and the default `windows-gnu` toolchain here has neither.
 
@@ -76,6 +77,24 @@ Each listed CVE has: id, product, publication date, CVSS version, base score, ve
 
 EPSS is the probability that exploitation activity against a CVE is seen in the wild in the next 30 days, across the whole Internet. It is not the probability that one attacker's attempt against one reachable service succeeds, which is what the model's p means. It mixes attacker interest and exploit availability with ease of exploitation, it is low for unfashionable but easy bugs, and it changes daily. CVSS exploitability is closer in meaning (how hard one attempt is) but coarse: under our filters it only separates easy from hard exploits, and it ignores whether a working exploit exists. Use either rule as a ranking signal, report results under both, and do not read absolute attack probabilities from them.
 
+## `versions`: CVEs of a known product and version
+
+A host service may name its software and version, as an NVD CPE vendor and product:
+
+```json
+{"name": "ssh", "product": "openbsd:openssh", "version": "8.5p1"}
+```
+
+`vulns` also writes `data/vuln_versions.json`: every CVE that passes the catalogue filters (not only the 20 listed per service), with the version ranges of its vulnerable CPE entries for the matched product (an exact version, with the CPE update part appended, for example `7.2` plus `p2`, or start and end bounds, including or excluding). `versions NET.json --out OUT.json` gives every service that has both `product` and `version` the eligible CVEs whose vendor:product is that product and whose range includes that version. The attacker uses the best of them, so the service gets the one with the highest p under the chosen rule (ties: in KEV first, then CVE id); a service whose version no eligible CVE covers gets no vulnerability. Services without product and version are left as they are. The analysis itself reads only `vuln`.
+
+Versions are compared piece by piece: numbers as numbers, letters as text, other characters only separate pieces (`7.2` < `7.2p1` < `7.2p2` < `7.10`). A CPE version of `*` with no bounds, or `-` (a product without versions, such as device firmware), covers every version. An entry that needs a second product (an AND node, for example an application on a given operating system) is matched on its vulnerable product alone, which can only add CVEs.
+
+`inputs/versions_example.json` is a generated company network whose services name real products and versions; `inputs/versions_example_cves.json` is the result (2026-11-28 snapshot, EPSS rule). For example, Apache httpd 2.4.49 gets CVE-2021-41773 (in KEV) out of 20 eligible CVEs, Samba 4.5.9 and 3.6.25 get CVE-2017-7494 (SambaCry, in KEV), OpenSSH 8.5p1 has 2 eligible CVEs, and PostgreSQL 16.4 and MariaDB 10.5.8 have none, so those services get no vulnerability:
+
+```powershell
+.\target\ingest\release\ospfag-ingest.exe versions inputs\versions_example.json --out inputs\versions_example_cves.json
+```
+
 ## `topology`: real-topology networks
 
 Maps used:
@@ -108,4 +127,4 @@ Each file is checked before it is written. `check` uses `ospfag::model::from_val
 - Zoo junction nodes (`hyperedge` nodes, label "None") are kept as routers. In GtsCe, Colt and Cogentco, 8, 4 and 11 nodes have no coordinates, and 17, 13 and 31 links get the median cost. The `login` catalogue is mostly embedded-device telnet bugs; the generated networks do not use it (see above).
 - The product rules use keywords. They are explicit and reproducible, but not a full software inventory: some CVEs are missed and a few loose fits remain (for example, mod_proxy SSRF bugs count under `http` because NVD rates them C:H/I:H).
 - Every NVD 2.0 yearly feed (2002 to 2026) is read. SambaCry (CVE-2017-7494) is listed. EternalBlue (CVE-2017-0144) is not: NVD's primary CVSS 3.1 vector for it says `PR:L` (low privileges required), and the catalogue keeps only `PR:N`. The filter follows NVD's rating even where it is debatable.
-- Matching is by product (the CPE vendor and product, checked against the description), not by version: the network files give services, not software versions, so a CVE stands for "a typical remotely exploitable bug of this service".
+- In the catalogue and in `topology`, matching is by product (the CPE vendor and product, checked against the description), not by version: those networks give services, not software versions, so a CVE stands for "a typical remotely exploitable bug of this service". A network whose services name their product and version gets version-exact CVEs from `versions` (above); the generated and real-map networks do not have real software inventories.
