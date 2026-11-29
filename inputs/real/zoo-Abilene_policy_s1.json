@@ -1,0 +1,693 @@
+{
+ "name": "Topology Zoo Abilene seed=1 acl=policy p=epss",
+ "source": {
+  "dataset": "zoo",
+  "network": "Abilene",
+  "file": "data/raw/topology-zoo/graphml_2026-11-28.tar.gz",
+  "sha256": "7fba0617df71911a30df116478d1fc75758963c7b2569dd81818f47cf5b814c1",
+  "member": "graphml/Abilene.graphml",
+  "cost_rule": "cost = max(1, round(d)) clipped to 65535, where d is the great-circle distance in km between the two nodes' coordinates (haversine, R = 6371 km); the same cost in both directions. Links touching a node without coordinates (map junctions or external nodes) get the median of the network's distance costs. Parallel links are merged into one; self-loops are dropped.",
+  "routers_in_map": 11,
+  "map_notes": {
+   "edges_in_file": 14,
+   "parallel_edges_merged": 0,
+   "self_loops_dropped": 0,
+   "nodes_without_coordinates": 0,
+   "links_with_median_cost": 0,
+   "median_cost": 1042,
+   "costs_clipped": 0,
+   "nodes_dropped_outside_largest_component": 0
+  },
+  "seed": 1,
+  "acl_mode": "policy",
+  "p_rule": "epss",
+  "vuln_catalog_sha256": "24d59d1ae6bb1bb49de8364804d9a8aacbc976b63423425de0b8d4103829622d",
+  "edge_router": "R6",
+  "generator": "ospfag-ingest topology (rules of src/ospfag/generate.py)"
+ },
+ "routers": [
+  {
+   "id": "R0",
+   "label": "New York"
+  },
+  {
+   "id": "R1",
+   "label": "Chicago",
+   "weakness": {
+    "id": "weak-mgmt-R1",
+    "p": 0.418
+   },
+   "mgmt_from": [
+    "DMZ"
+   ]
+  },
+  {
+   "id": "R2",
+   "label": "Washington DC"
+  },
+  {
+   "id": "R3",
+   "label": "Seattle",
+   "weakness": {
+    "id": "weak-mgmt-R3",
+    "p": 0.235
+   },
+   "mgmt_from": [
+    "OFFICE"
+   ]
+  },
+  {
+   "id": "R4",
+   "label": "Sunnyvale"
+  },
+  {
+   "id": "R5",
+   "label": "Los Angeles"
+  },
+  {
+   "id": "R6",
+   "label": "Denver",
+   "weakness": {
+    "id": "weak-mgmt-R6",
+    "p": 0.27
+   },
+   "mgmt_from": [
+    "DMZ"
+   ]
+  },
+  {
+   "id": "R7",
+   "label": "Kansas City"
+  },
+  {
+   "id": "R8",
+   "label": "Houston",
+   "weakness": {
+    "id": "weak-mgmt-R8",
+    "p": 0.252
+   },
+   "mgmt_from": [
+    "INFRA"
+   ]
+  },
+  {
+   "id": "R9",
+   "label": "Atlanta",
+   "weakness": {
+    "id": "weak-mgmt-R9",
+    "p": 0.218
+   },
+   "mgmt_from": [
+    "DMZ"
+   ]
+  },
+  {
+   "id": "R10",
+   "label": "Indianapolis"
+  }
+ ],
+ "links": [
+  {
+   "a": "R0",
+   "b": "R1",
+   "cost_ab": 1146,
+   "cost_ba": 1146,
+   "prefix": "10.255.0.0/29"
+  },
+  {
+   "a": "R0",
+   "b": "R2",
+   "cost_ab": 328,
+   "cost_ba": 328,
+   "prefix": "10.255.0.8/29"
+  },
+  {
+   "a": "R1",
+   "b": "R10",
+   "cost_ab": 263,
+   "cost_ba": 263,
+   "prefix": "10.255.0.16/29"
+  },
+  {
+   "a": "R2",
+   "b": "R9",
+   "cost_ab": 872,
+   "cost_ba": 872,
+   "prefix": "10.255.0.24/29"
+  },
+  {
+   "a": "R3",
+   "b": "R4",
+   "cost_ab": 1139,
+   "cost_ba": 1139,
+   "prefix": "10.255.0.32/29"
+  },
+  {
+   "a": "R3",
+   "b": "R6",
+   "cost_ab": 1641,
+   "cost_ba": 1641,
+   "prefix": "10.255.0.40/29"
+  },
+  {
+   "a": "R4",
+   "b": "R5",
+   "cost_ab": 503,
+   "cost_ba": 503,
+   "prefix": "10.255.0.48/29"
+  },
+  {
+   "a": "R4",
+   "b": "R6",
+   "cost_ab": 1504,
+   "cost_ba": 1504,
+   "prefix": "10.255.0.56/29"
+  },
+  {
+   "a": "R5",
+   "b": "R8",
+   "cost_ab": 2207,
+   "cost_ba": 2207,
+   "prefix": "10.255.0.64/29"
+  },
+  {
+   "a": "R6",
+   "b": "R7",
+   "cost_ab": 892,
+   "cost_ba": 892,
+   "prefix": "10.255.0.72/29"
+  },
+  {
+   "a": "R7",
+   "b": "R8",
+   "cost_ab": 1042,
+   "cost_ba": 1042,
+   "prefix": "10.255.0.80/29"
+  },
+  {
+   "a": "R7",
+   "b": "R10",
+   "cost_ab": 731,
+   "cost_ba": 731,
+   "prefix": "10.255.0.88/29"
+  },
+  {
+   "a": "R8",
+   "b": "R9",
+   "cost_ab": 1128,
+   "cost_ba": 1128,
+   "prefix": "10.255.0.96/29"
+  },
+  {
+   "a": "R9",
+   "b": "R10",
+   "cost_ab": 688,
+   "cost_ba": 688,
+   "prefix": "10.255.0.104/29"
+  }
+ ],
+ "subnets": [
+  {
+   "id": "inet",
+   "zone": "INET",
+   "router": "R6",
+   "prefix": "198.51.100.0/24"
+  },
+  {
+   "id": "dmz",
+   "zone": "DMZ",
+   "router": "R6",
+   "prefix": "10.0.1.0/24"
+  },
+  {
+   "id": "office1",
+   "zone": "OFFICE",
+   "router": "R1",
+   "prefix": "10.0.2.0/24"
+  },
+  {
+   "id": "office2",
+   "zone": "OFFICE",
+   "router": "R4",
+   "prefix": "10.0.3.0/24"
+  },
+  {
+   "id": "office3",
+   "zone": "OFFICE",
+   "router": "R8",
+   "prefix": "10.0.4.0/24"
+  },
+  {
+   "id": "office4",
+   "zone": "OFFICE",
+   "router": "R10",
+   "prefix": "10.0.5.0/24"
+  },
+  {
+   "id": "dc1",
+   "zone": "DC",
+   "router": "R0",
+   "prefix": "10.0.6.0/24"
+  },
+  {
+   "id": "dc2",
+   "zone": "DC",
+   "router": "R9",
+   "prefix": "10.0.7.0/24"
+  }
+ ],
+ "hosts": [
+  {
+   "id": "X",
+   "subnet": "inet",
+   "services": []
+  },
+  {
+   "id": "web1",
+   "subnet": "dmz",
+   "services": [
+    {
+     "name": "http",
+     "vuln": {
+      "id": "CVE-2021-42013",
+      "p": 0.99964
+     }
+    }
+   ]
+  },
+  {
+   "id": "web2",
+   "subnet": "dmz",
+   "services": [
+    {
+     "name": "http",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "web3",
+   "subnet": "dmz",
+   "services": [
+    {
+     "name": "http",
+     "vuln": {
+      "id": "CVE-2026-123007",
+      "p": 0.46134
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws1_1",
+   "subnet": "office1",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2023-3961",
+      "p": 0.03052
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws1_2",
+   "subnet": "office1",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2026-57089",
+      "p": 0.00665
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws1_3",
+   "subnet": "office1",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2020-0796",
+      "p": 0.9981
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws2_1",
+   "subnet": "office2",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws2_2",
+   "subnet": "office2",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws2_3",
+   "subnet": "office2",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws3_1",
+   "subnet": "office3",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2018-1139",
+      "p": 0.03105
+     }
+    }
+   ]
+  },
+  {
+   "id": "ws3_2",
+   "subnet": "office3",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws3_3",
+   "subnet": "office3",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws4_1",
+   "subnet": "office4",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws4_2",
+   "subnet": "office4",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "ws4_3",
+   "subnet": "office4",
+   "services": [
+    {
+     "name": "smb",
+     "vuln": {
+      "id": "CVE-2023-3961",
+      "p": 0.03052
+     }
+    }
+   ]
+  },
+  {
+   "id": "srv1_1",
+   "subnet": "dc1",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv1_2",
+   "subnet": "dc1",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": {
+      "id": "CVE-2026-123158",
+      "p": 0.89631
+     }
+    }
+   ]
+  },
+  {
+   "id": "srv1_3",
+   "subnet": "dc1",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": {
+      "id": "CVE-2026-123158",
+      "p": 0.89631
+     }
+    }
+   ]
+  },
+  {
+   "id": "srv2_1",
+   "subnet": "dc2",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": null
+    }
+   ]
+  },
+  {
+   "id": "srv2_2",
+   "subnet": "dc2",
+   "services": [
+    {
+     "name": "db",
+     "vuln": null
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": {
+      "id": "CVE-2024-6387",
+      "p": 0.60503
+     }
+    }
+   ]
+  },
+  {
+   "id": "srv2_3",
+   "subnet": "dc2",
+   "services": [
+    {
+     "name": "db",
+     "vuln": {
+      "id": "CVE-2026-49261",
+      "p": 0.01691
+     }
+    },
+    {
+     "name": "login",
+     "vuln": null
+    },
+    {
+     "name": "ssh",
+     "vuln": {
+      "id": "CVE-2024-6387",
+      "p": 0.60503
+     }
+    }
+   ]
+  }
+ ],
+ "acls": [
+  {
+   "router": "R0",
+   "src_zone": "INET",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R0",
+   "src_zone": "INFRA",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R0",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "login"
+  },
+  {
+   "router": "R0",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "ssh"
+  },
+  {
+   "router": "R0",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "smb"
+  },
+  {
+   "router": "R0",
+   "src_zone": "OFFICE",
+   "dst_zone": "DC",
+   "service": "smb"
+  },
+  {
+   "router": "R9",
+   "src_zone": "INET",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R9",
+   "src_zone": "INFRA",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R9",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "login"
+  },
+  {
+   "router": "R9",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "ssh"
+  },
+  {
+   "router": "R9",
+   "src_zone": "DMZ",
+   "dst_zone": "DC",
+   "service": "smb"
+  },
+  {
+   "router": "R9",
+   "src_zone": "OFFICE",
+   "dst_zone": "DC",
+   "service": "smb"
+  },
+  {
+   "router": "R6",
+   "src_zone": "INET",
+   "dst_zone": "DC",
+   "service": "*"
+  },
+  {
+   "router": "R6",
+   "src_zone": "INET",
+   "dst_zone": "OFFICE",
+   "service": "*"
+  },
+  {
+   "router": "R6",
+   "src_zone": "DMZ",
+   "dst_zone": "OFFICE",
+   "service": "*"
+  }
+ ],
+ "sessions": [
+  {
+   "client": "ws1_2",
+   "server": "srv1_2",
+   "service": "login",
+   "cleartext": true
+  },
+  {
+   "client": "ws3_1",
+   "server": "srv2_2",
+   "service": "login",
+   "cleartext": true
+  },
+  {
+   "client": "ws3_3",
+   "server": "srv1_3",
+   "service": "login",
+   "cleartext": true
+  },
+  {
+   "client": "ws4_1",
+   "server": "srv1_1",
+   "service": "login",
+   "cleartext": true
+  }
+ ],
+ "attacker": "X",
+ "goals": [
+  "srv1_1",
+  "srv1_2",
+  "srv1_3",
+  "srv2_1",
+  "srv2_2",
+  "srv2_3"
+ ],
+ "params": {
+  "lie_p": 0.95,
+  "reroute_p": 0.99,
+  "sniff_p": 0.7,
+  "login_p": 0.95
+ }
+}
