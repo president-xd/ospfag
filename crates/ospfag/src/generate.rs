@@ -10,6 +10,10 @@
 //! Stateful firewalls (connection tracking) can be switched on for the edge router ("edge"), the
 //! edge and data-centre routers ("edge+dc"), or the core routers ("core", transit firewalls that
 //! can see one direction of a connection only); the default "none" keeps every router stateless.
+//! With `areas`, the network uses several OSPF areas: the core, the edge and the data centres are
+//! the backbone (area 0); distribution router Di heads area i, and an access router's links (and so
+//! its subnet) are in the area of its main distribution router. A distribution router that is an
+//! access router's second uplink is then in that area too (an area border router of both).
 //! The same seed and settings always give the same bytes.
 
 use serde_json::{json, Value};
@@ -88,6 +92,8 @@ pub struct Opts {
     pub login_p: f64,
     /// Which routers are stateful firewalls: "none", "edge", "edge+dc" or "core" (draws no random number).
     pub stateful: String,
+    /// Several OSPF areas (one per distribution router); draws no random number.
+    pub areas: bool,
 }
 
 impl Default for Opts {
@@ -108,6 +114,7 @@ impl Default for Opts {
             sniff_p: 0.7,
             login_p: 0.95,
             stateful: "none".into(),
+            areas: false,
         }
     }
 }
@@ -139,40 +146,47 @@ pub fn enterprise(o: &Opts) -> Result<Value, String> {
     routers.push(edge.clone());
     let mut links: Vec<Value> = Vec::new();
     let mut seen = std::collections::HashSet::new();
-    let mut link = |rng: &mut Rng, a: &str, b: &str, cost: i64, links: &mut Vec<Value>| {
+    let mut link = |rng: &mut Rng, a: &str, b: &str, cost: i64, area: u32, links: &mut Vec<Value>| {
         let key = if a < b { (a.to_string(), b.to_string()) } else { (b.to_string(), a.to_string()) };
         if a == b || !seen.insert(key) {
             return;
         }
         let back = if rng.random() >= o.asym_frac { cost } else { cost + *rng.choice(&[5, 10, 20]) };
         let n = links.len();
-        links.push(json!({"a": a, "b": b, "cost_ab": cost, "cost_ba": back,
-                          "prefix": format!("10.255.{}.{}/29", n / 32, (n % 32) * 8)}));
+        let mut l = json!({"a": a, "b": b, "cost_ab": cost, "cost_ba": back,
+                           "prefix": format!("10.255.{}.{}/29", n / 32, (n % 32) * 8)});
+        if o.areas {
+            l["area"] = json!(area);
+        }
+        links.push(l);
     };
+    // area of distribution router Di (i from 1)
+    let dist_area = |d: &str| -> u32 { d[1..].parse().unwrap() };
     for i in 0..n_core {
-        link(&mut rng, &core[i], &core[(i + 1) % n_core], 10, &mut links);
+        link(&mut rng, &core[i], &core[(i + 1) % n_core], 10, 0, &mut links);
     }
     if n_core == 4 {
-        link(&mut rng, &core[0], &core[2], 20, &mut links);
+        link(&mut rng, &core[0], &core[2], 20, 0, &mut links);
     }
     for d in &dist {
         let ab = rng.sample(&core, 2);
         let c1 = *rng.choice(&[10, 20]);
-        link(&mut rng, d, &ab[0], c1, &mut links);
+        link(&mut rng, d, &ab[0], c1, 0, &mut links);
         let c2 = rng.randint(25, 50);
-        link(&mut rng, d, &ab[1], c2, &mut links);
+        link(&mut rng, d, &ab[1], c2, 0, &mut links);
     }
     for x in &acc {
         let ab = rng.sample(&dist, 2);
-        link(&mut rng, x, &ab[0], 10, &mut links);
+        let area = dist_area(&ab[0]);
+        link(&mut rng, x, &ab[0], 10, area, &mut links);
         let c2 = rng.randint(20, 60);
-        link(&mut rng, x, &ab[1], c2, &mut links);
+        link(&mut rng, x, &ab[1], c2, area, &mut links);
     }
     for x in dcs.iter().chain(std::iter::once(&edge)) {
         let ab = rng.sample(&core, 2);
-        link(&mut rng, x, &ab[0], 10, &mut links);
+        link(&mut rng, x, &ab[0], 10, 0, &mut links);
         let c2 = rng.randint(25, 40);
-        link(&mut rng, x, &ab[1], c2, &mut links);
+        link(&mut rng, x, &ab[1], c2, 0, &mut links);
     }
     let mut subnets: Vec<Value> = Vec::new();
     let mut hosts: Vec<Value> = Vec::new();
@@ -317,7 +331,7 @@ pub fn enterprise(o: &Opts) -> Result<Value, String> {
         })
         .collect();
     let d = json!({
-        "name": format!("enterprise seed={} access={} acl={}", o.seed, o.n_access, o.acl_mode),
+        "name": format!("enterprise seed={} access={} acl={}{}", o.seed, o.n_access, o.acl_mode, if o.areas { " areas" } else { "" }),
         "routers": rlist, "links": links, "subnets": subnets, "hosts": hosts, "acls": acls, "sessions": sessions,
         "attacker": "X", "goals": servers,
         "params": {"lie_p": o.lie_p, "reroute_p": o.reroute_p, "sniff_p": o.sniff_p, "login_p": o.login_p}});
