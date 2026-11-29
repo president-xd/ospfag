@@ -1,0 +1,19 @@
+kind,key,field,predicted,observed,category,note
+reach,b>a:http,ok,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:http,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:http,answered_by,host:a,,model bug,persistent (re-check gave ); lab converged and self-checks passed
+reach,b>a:db,ok,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:db,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:db,answered_by,host:a,,model bug,persistent (re-check gave ); lab converged and self-checks passed
+reach,b>a:login,ok,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:login,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:login,answered_by,host:a,,model bug,persistent (re-check gave ); lab converged and self-checks passed
+reach,b>a:ssh,ok,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:ssh,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:ssh,answered_by,host:a,,model bug,persistent (re-check gave ); lab converged and self-checks passed
+reach,b>a:smb,ok,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:smb,must,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+reach,b>a:smb,answered_by,host:a,,model bug,persistent (re-check gave ); lab converged and self-checks passed
+session,2:Hb>Ha:login,ok,true,false,model bug,persistent (re-check gave false); lab converged and self-checks passed
+session,2:Hb>Ha:login,onpath,R1 R2 R3,,model bug,persistent (re-check gave ); lab converged and self-checks passed
+session,2:Hb>Ha:login,answered_by,host:a,,model bug,persistent (re-check gave ); lab converged and self-checks passed
