@@ -1,0 +1,32 @@
+05:27:18 === pilot_s3_a12_planted.json scenario=prefix A7 dc2; retreat run=3 ports=16 tries=3 conntrack=strict model=per-connection
+05:27:20 created 57 networks (plain bridge, no NAT, no host address)
+05:27:32 started 22 routers and sidecars
+05:27:35 started 16 probe hosts
+05:27:40 routers configured, filters installed
+05:27:40   [build] poll 1 t=0.6s routers not Full/expected: 22 stable polls: 0
+05:27:48   [build] poll 5 t=8.6s routers not Full/expected: 21 stable polls: 0
+05:27:58   [build] poll 10 t=18.6s routers not Full/expected: 0 stable polls: 0
+05:28:02   [build] poll 12 t=22.7s routers not Full/expected: 0 stable polls: 1
+05:28:04   [build] poll 13 t=24.7s routers not Full/expected: 0 stable polls: 2
+05:28:06   [build] poll 14 t=26.7s routers not Full/expected: 0 stable polls: 3
+05:28:06 converged (build) after 26.7 s, 14 polls
+05:28:07 applied event: prefix A7 dc2
+05:28:08   [after prefix A7 dc2] poll 1 t=0.6s routers not Full/expected: 21 stable polls: 0
+05:28:16   [after prefix A7 dc2] poll 5 t=8.7s routers not Full/expected: 0 stable polls: 1
+05:28:18   [after prefix A7 dc2] poll 6 t=10.7s routers not Full/expected: 0 stable polls: 2
+05:28:20   [after prefix A7 dc2] poll 7 t=12.7s routers not Full/expected: 0 stable polls: 3
+05:28:20 converged (after prefix A7 dc2) after 12.7 s, 7 polls
+05:30:56 probed 1296 (src, dst, port) checks x 16 source ports in 155.6 s
+05:31:05 captured 4 sessions on 22 routers in 9.5 s
+05:31:08 phase 1 (prefix A7 dc2): 0 differences
+05:31:08 retreat from: prefix A7 dc2
+05:31:09   [after retreat] poll 1 t=0.6s routers not Full/expected: 0 stable polls: 0
+05:31:11   [after retreat] poll 2 t=2.7s routers not Full/expected: 0 stable polls: 1
+05:31:13   [after retreat] poll 3 t=4.7s routers not Full/expected: 0 stable polls: 2
+05:31:15   [after retreat] poll 4 t=6.6s routers not Full/expected: 0 stable polls: 3
+05:31:15 converged (after retreat) after 6.6 s, 4 polls
+05:33:51 probed 1296 (src, dst, port) checks x 16 source ports in 155.6 s
+05:34:00 captured 4 sessions on 22 routers in 9.4 s
+05:34:03 phase 2 (retreat): 0 differences
+05:34:03 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 405.7 s
+05:34:26 teardown: removed 60 containers, 57 networks
