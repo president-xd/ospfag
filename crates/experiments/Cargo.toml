@@ -7,6 +7,7 @@ description = "Experiments, figures (plain SVG) and the RESULTS.md report"
 [dependencies]
 ospfag = { path = "../ospfag" }
 serde_json = { version = "1", features = ["preserve_order"] }
+good_lp = { version = "1", default-features = false, features = ["microlp"] }
 
 [[bin]]
 name = "ospfag-exp"
