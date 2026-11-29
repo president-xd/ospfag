@@ -1,7 +1,7 @@
 //! Analyzer (Parts E, H, I, J): a faithful port of the retired Python engine. Rules are created in exactly the
 //! same order as it did, so rule ids, witnesses and cost brackets match the golden files one for one.
 
-use crate::model::{weight, Attr, Change, Network, EPS, INF, INFRA};
+use crate::model::{weight, Attr, Change, ConfigChange, Network, EPS, INF, INFRA};
 use crate::reach::{Group, GroupResult, ReachCalc};
 use crate::routing::{self, Routing};
 use crate::solver::{knuth, tree_rules, tree_sum, witness, CommitStats, DynamicSolver, Rule, Sem, Tree};
@@ -102,6 +102,16 @@ enum Log {
     Group(u32, Option<GroupResult>),
     Routing(routing::Delta),
     Link(usize, Attr),
+    /// The network change that undoes a configuration change.
+    Config(ConfigChange),
+    /// Recompute the filter tables from the network.
+    Filters,
+    Active(u32, bool),
+    UseRid(u32, Option<u32>),
+    VulnRid((u32, u32), Option<u32>),
+    WeakRid(usize, Option<u32>),
+    /// A flow moved to another group: (flow, old group).
+    Regroup(u32, u32),
 }
 
 #[derive(Clone, Debug, Default)]
@@ -230,6 +240,19 @@ pub struct Analyzer {
     pub spf_checks: u64,
     /// Active prefix lie during a scenario: (victim subnet symbol, lying router).
     hijack: Option<(u32, usize)>,
+    /// Flows that carry rules. A service flow is switched off when its subnet stops needing the
+    /// service (no vulnerable host and no cleartext login server of that service left).
+    flow_active: Vec<bool>,
+    /// The "use the service" rule of each active service flow.
+    use_rid: Vec<Option<u32>>,
+    /// Service flows of each (subnet, service).
+    svc_flows: FxMap<(u32, u32), Vec<u32>>,
+    /// Exploit rule of each (host, service) with a vulnerability.
+    vuln_rid: FxMap<(u32, u32), u32>,
+    /// Take-over rule of each controlled router.
+    weak_rid: Vec<Option<u32>>,
+    /// Traffic sources: subnets with hosts, and the zones of controlled routers.
+    srcs: Vec<Ep>,
 }
 
 impl Analyzer {
@@ -328,6 +351,12 @@ impl Analyzer {
             check_spf: std::env::var("OSPFAG_CHECK_SPF").is_ok(),
             spf_checks: 0,
             hijack: None,
+            flow_active: Vec::new(),
+            use_rid: Vec::new(),
+            svc_flows: FxMap::default(),
+            vuln_rid: FxMap::default(),
+            weak_rid: vec![None; n],
+            srcs: Vec::new(),
         };
         if let Some((sn, rn)) = hijack {
             a.hijack = Some((a.syms.get(sn), a.ridx[rn]));
@@ -496,6 +525,7 @@ impl Analyzer {
         self.group_flows.push(Vec::new());
         self.group_res.push(None);
         self.session_group.push(false);
+        self.group_rank.push(i);
         i
     }
 
@@ -505,6 +535,19 @@ impl Analyzer {
         self.flow_group.push(g);
         self.group_flows[g as usize].push(fi);
         self.flow_rules.push(Vec::new());
+        self.flow_active.push(true);
+        self.use_rid.push(None);
+    }
+
+    /// The rule "the attacker can use the service of a flow's destination subnet when it holds the
+    /// source privilege and the network carries the flow".
+    fn add_use_rule(&mut self, fi: u32, log: Option<&mut Vec<Log>>) -> u32 {
+        let Flow::Svc(ep, s2, sv) = self.flows[fi as usize] else { unreachable!() };
+        let hit = self.fact(Fact::Hit(s2, sv));
+        let p = self.priv_of(ep);
+        let rf = self.fact(Fact::Reach(ep, Dst::Sn(s2), sv));
+        let label = format!("use {} in {} from {}", self.syms.name(sv), self.syms.name(s2), self.ep_name(ep));
+        self.add(hit, vec![p, rf], EPS, label, log, None)
     }
 
     fn priv_of(&mut self, ep: Ep) -> u32 {
@@ -526,7 +569,8 @@ impl Analyzer {
                 if let Some(v) = &s.vuln {
                     let sv = self.syms.get(&s.name);
                     let hit = self.fact(Fact::Hit(sn, sv));
-                    self.add(ex, vec![hit], weight(v.p).unwrap(), format!("exploit {} on {} ({})", v.id, h.id, s.name), None, None);
+                    let rid = self.add(ex, vec![hit], weight(v.p).unwrap(), format!("exploit {} on {} ({})", v.id, h.id, s.name), None, None);
+                    self.vuln_rid.insert((hs, sv), rid);
                 }
             }
         }
@@ -546,6 +590,7 @@ impl Analyzer {
                 srcs.push(Ep::Rt(r as u32, zi));
             }
         }
+        self.srcs = srcs.clone();
         for sn2 in net.subnets.keys() {
             let mut need: Vec<String> = Vec::new();
             for h in net.hosts_in(sn2) {
@@ -568,11 +613,10 @@ impl Analyzer {
                 for &ep in &srcs {
                     let g = self.group_for(ep, Dst::Sn(s2), sv);
                     self.register_flow(Flow::Svc(ep, s2, sv), g);
-                    let hit = self.fact(Fact::Hit(s2, sv));
-                    let p = self.priv_of(ep);
-                    let rf = self.fact(Fact::Reach(ep, Dst::Sn(s2), sv));
-                    let label = format!("use {} in {} from {}", svc, sn2, self.ep_name(ep));
-                    self.add(hit, vec![p, rf], EPS, label, None, None);
+                    let fi = self.flows.len() as u32 - 1;
+                    let rid = self.add_use_rule(fi, None);
+                    self.use_rid[fi as usize] = Some(rid);
+                    self.svc_flows.entry((s2, sv)).or_default().push(fi);
                 }
             }
         }
@@ -609,7 +653,8 @@ impl Analyzer {
                 let wk = net.routers[&self.routers[r]].weakness.clone().unwrap();
                 let c = self.fact(Fact::Ctrl(rr));
                 let rh = self.fact(Fact::Rhit(rr));
-                self.add(c, vec![rh], weight(wk.p).unwrap(), format!("take over {} ({})", self.routers[r], wk.id), None, None);
+                let rid = self.add(c, vec![rh], weight(wk.p).unwrap(), format!("take over {} ({})", self.routers[r], wk.id), None, None);
+                self.weak_rid[r] = Some(rid);
                 for &ep in &srcs {
                     if let Ep::Rt(x, _) = ep {
                         if x == rr {
@@ -701,6 +746,9 @@ impl Analyzer {
     }
 
     fn desired(&mut self, fi: u32) -> Vec<(Base, Lab)> {
+        if !self.flow_active[fi as usize] {
+            return Vec::new();
+        }
         if let Some((s, r)) = self.hijack {
             if let Some(v) = self.desired_hijack(fi, s, r) {
                 return v;
@@ -879,9 +927,275 @@ impl Analyzer {
                 Log::Link(i, a) => {
                     self.net.apply(&(i, a));
                 }
+                Log::Config(inv) => {
+                    self.net.apply_config(&inv).expect("undo of a configuration change");
+                }
+                Log::Filters => self.sync_filters(),
+                Log::Active(fi, old) => self.flow_active[fi as usize] = old,
+                Log::UseRid(fi, old) => self.use_rid[fi as usize] = old,
+                Log::VulnRid(k, old) => {
+                    match old {
+                        Some(r) => self.vuln_rid.insert(k, r),
+                        None => self.vuln_rid.remove(&k),
+                    };
+                }
+                Log::WeakRid(r, old) => self.weak_rid[r] = old,
+                Log::Regroup(fi, old) => {
+                    let cur = self.flow_group[fi as usize];
+                    self.group_flows[cur as usize].retain(|&x| x != fi);
+                    let v = &mut self.group_flows[old as usize];
+                    let pos = v.binary_search(&fi).unwrap_or_else(|e| e);
+                    v.insert(pos, fi);
+                    self.flow_group[fi as usize] = old;
+                }
             }
         }
         self.commit();
+    }
+
+    // ------------------------------------------------------------ configuration changes
+    /// Filter tables from the network's deny rules and management sources.
+    fn sync_filters(&mut self) {
+        let mut deny = FxSet::default();
+        let mut acl_services = FxSet::default();
+        for a in &self.net.acls {
+            let k = (self.ridx[&a.router], self.syms.get(&a.src_zone), self.syms.get(&a.dst_zone), self.syms.get(&a.service));
+            deny.insert(k);
+            if a.service != "*" {
+                acl_services.insert(k.3);
+            }
+        }
+        let mgmt_from: Vec<FxSet<u32>> =
+            self.routers.iter().map(|r| self.net.routers[r].mgmt_from.iter().map(|z| self.syms.get(z)).collect()).collect();
+        self.calc.set_filters(deny, acl_services, mgmt_from);
+    }
+
+    /// Does subnet s2 need flows for service sv (a vulnerable host, or a cleartext login server)?
+    fn needs_service(&self, s2: u32, sv: u32) -> bool {
+        let (sn, svc) = (self.syms.name(s2), self.syms.name(sv));
+        self.net.hosts.values().any(|h| h.subnet == sn && h.services.iter().any(|x| x.name == svc && x.vuln.is_some()))
+            || self.net.sessions.iter().any(|x| x.cleartext && x.service == svc && self.net.hosts[&x.server].subnet == sn)
+    }
+
+    fn set_active(&mut self, fi: u32, on: bool, log: &mut Vec<Log>) {
+        log.push(Log::Active(fi, self.flow_active[fi as usize]));
+        self.flow_active[fi as usize] = on;
+        let old = self.use_rid[fi as usize];
+        if let Some(r) = old {
+            self.remove(r, Some(log));
+        }
+        self.use_rid[fi as usize] = if on { Some(self.add_use_rule(fi, Some(log))) } else { None };
+        log.push(Log::UseRid(fi, old));
+    }
+
+    /// Switch the service flows of (s2, sv) on or off to match the network; returns the flows to refresh.
+    fn sync_service_flows(&mut self, s2: u32, sv: u32, log: &mut Vec<Log>) -> Vec<u32> {
+        let need = self.needs_service(s2, sv);
+        let mut out = Vec::new();
+        if need && !self.svc_flows.contains_key(&(s2, sv)) {
+            let mut fs = Vec::new();
+            for ep in self.srcs.clone() {
+                let g = self.group_for(ep, Dst::Sn(s2), sv);
+                if self.group_res[g as usize].is_none() {
+                    self.eval_group(g, Some(log));
+                }
+                self.register_flow(Flow::Svc(ep, s2, sv), g);
+                let fi = self.flows.len() as u32 - 1;
+                self.flow_active[fi as usize] = false;
+                fs.push(fi);
+            }
+            self.svc_flows.insert((s2, sv), fs);
+        }
+        for fi in self.svc_flows.get(&(s2, sv)).cloned().unwrap_or_default() {
+            if self.flow_active[fi as usize] != need {
+                if need && self.group_res[self.flow_group[fi as usize] as usize].is_none() {
+                    self.eval_group(self.flow_group[fi as usize], Some(log));
+                }
+                self.set_active(fi, need, log);
+                out.push(fi);
+            }
+        }
+        out
+    }
+
+    /// Move the flows of service sv into the groups its current service key gives (needed when sv
+    /// gets its first deny rule: its flows can no longer share the groups of unfiltered services).
+    /// Returns (moved flows, groups that received flows).
+    fn regroup_service(&mut self, sv: u32, log: &mut Vec<Log>) -> (Vec<u32>, Vec<u32>) {
+        let (mut moved, mut into) = (Vec::new(), Vec::new());
+        for fi in 0..self.flows.len() as u32 {
+            let target = match self.flows[fi as usize] {
+                Flow::Svc(ep, s2, x) if x == sv => self.group_for(ep, Dst::Sn(s2), sv),
+                Flow::Sess(i) if self.syms.get(&self.net.sessions[i as usize].service) == sv => {
+                    let sess = &self.net.sessions[i as usize];
+                    let csn = self.syms.get(&self.net.hosts[&sess.client].subnet);
+                    let ssn = self.syms.get(&self.net.hosts[&sess.server].subnet);
+                    let g = self.group_for(Ep::Sn(csn), Dst::Sn(ssn), sv);
+                    self.session_group[g as usize] = true;
+                    g
+                }
+                _ => continue,
+            };
+            let old = self.flow_group[fi as usize];
+            if target != old {
+                self.group_flows[old as usize].retain(|&x| x != fi);
+                self.group_flows[target as usize].push(fi);
+                self.flow_group[fi as usize] = target;
+                log.push(Log::Regroup(fi, old));
+                moved.push(fi);
+                into.push(target);
+            }
+        }
+        (moved, into)
+    }
+
+    fn config_logged(&mut self, c: &ConfigChange, log: &mut Vec<Log>) -> Result<Stats, String> {
+        let t0 = Instant::now();
+        let filters = matches!(c, ConfigChange::Acl { .. } | ConfigChange::Mgmt { .. });
+        match c {
+            ConfigChange::Acl { acl, .. } => {
+                for x in [&acl.src_zone, &acl.dst_zone, &acl.service] {
+                    self.syms.id(x);
+                }
+            }
+            ConfigChange::Mgmt { zone, .. } => {
+                self.syms.id(zone);
+            }
+            _ => {}
+        }
+        if filters {
+            log.push(Log::Filters);
+        }
+        let inv = self.net.apply_config(c)?;
+        log.push(Log::Config(inv));
+        let mut flows: Vec<u32> = Vec::new();
+        let mut aff: Vec<u32> = Vec::new();
+        match c {
+            ConfigChange::Vuln { host, service, vuln } => {
+                let (hs, sv) = (self.syms.get(host), self.syms.get(service));
+                let s2 = self.syms.get(&self.net.hosts[host].subnet);
+                if let Some(old) = self.vuln_rid.get(&(hs, sv)).copied() {
+                    self.remove(old, Some(log));
+                }
+                let new = match vuln {
+                    Some(v) => {
+                        let ex = self.fact(Fact::Exec(hs));
+                        let hit = self.fact(Fact::Hit(s2, sv));
+                        Some(self.add(ex, vec![hit], weight(v.p)?, format!("exploit {} on {} ({})", v.id, host, service), Some(log), None))
+                    }
+                    None => None,
+                };
+                let old = match new {
+                    Some(r) => self.vuln_rid.insert((hs, sv), r),
+                    None => self.vuln_rid.remove(&(hs, sv)),
+                };
+                log.push(Log::VulnRid((hs, sv), old));
+                flows.extend(self.sync_service_flows(s2, sv, log));
+            }
+            ConfigChange::Weakness { router, p } => {
+                let r = self.ridx[router];
+                if let Some(old) = self.weak_rid[r] {
+                    let m = self.metas[old as usize].clone().expect("take-over rule");
+                    self.remove(old, Some(log));
+                    let id = self.net.routers[router].weakness.as_ref().expect("weakness").id.clone();
+                    let rid = self.add(m.head, m.body, weight(*p)?, format!("take over {router} ({id})"), Some(log), None);
+                    self.weak_rid[r] = Some(rid);
+                    log.push(Log::WeakRid(r, Some(old)));
+                }
+            }
+            ConfigChange::Acl { acl, .. } => {
+                let before = self.calc.acl_services.clone();
+                self.sync_filters();
+                let sv = self.syms.get(&acl.service);
+                if !before.contains(&sv) && self.calc.acl_services.contains(&sv) {
+                    let (moved, into) = self.regroup_service(sv, log);
+                    flows.extend(moved);
+                    aff.extend(into);
+                }
+                let (z1, z2) = (self.syms.get(&acl.src_zone), self.syms.get(&acl.dst_zone));
+                for (g, gr) in self.groups.iter().enumerate() {
+                    if (gr.sz == z1 && gr.dz == z2) || (gr.sz == z2 && gr.dz == z1) {
+                        aff.push(g as u32);
+                    }
+                }
+            }
+            ConfigChange::Mgmt { router, zone, .. } => {
+                self.sync_filters();
+                let (r, z) = (self.ridx[router], self.syms.get(zone));
+                for (g, gr) in self.groups.iter().enumerate() {
+                    if gr.dst_mgmt && gr.dr == r && gr.sz == z {
+                        aff.push(g as u32);
+                    }
+                }
+            }
+        }
+        aff.sort_by_key(|&g| (self.group_rank[g as usize], g));
+        aff.dedup();
+        let mut n_aff = 0;
+        for &g in &aff {
+            if self.group_res[g as usize].is_none() && self.group_flows[g as usize].is_empty() {
+                continue; // a group no flow uses and nobody evaluated: nothing to keep fresh
+            }
+            n_aff += 1;
+            let (old, new) = self.eval_group(g, Some(log));
+            let changed = match &old {
+                None => true,
+                Some(o) => {
+                    let on = |r: &GroupResult| -> Vec<usize> { r.onpath.iter().copied().filter(|&x| self.is_ctrl[x]).collect() };
+                    o.ok != new.ok || o.free_ok != new.free_ok || on(o) != on(&new)
+                }
+            };
+            if changed {
+                flows.extend(self.group_flows[g as usize].iter().copied());
+            }
+        }
+        flows.sort_unstable();
+        flows.dedup();
+        for &fi in &flows {
+            self.refresh_flow(fi, None, Some(log));
+        }
+        let t1 = t0.elapsed().as_secs_f64();
+        let (s, m) = self.commit();
+        Ok(Stats {
+            sum: s,
+            max: m,
+            changed_nh: 0,
+            groups_rewalked: n_aff,
+            flows_refreshed: flows.len(),
+            seconds_network: t1,
+            seconds: t0.elapsed().as_secs_f64(),
+        })
+    }
+
+    /// Apply a configuration change (a vulnerability, deny rule, management source or router
+    /// weakness) for good, in place.
+    pub fn apply_config(&mut self, c: &ConfigChange) -> Result<Stats, String> {
+        let mut log = Vec::new();
+        let r = self.config_logged(c, &mut log);
+        if r.is_err() {
+            self.undo(log);
+        }
+        r
+    }
+
+    /// What-if of a configuration change: apply it in place, read every goal, undo exactly.
+    pub fn whatif_config(&mut self, c: &ConfigChange, capture: bool, check_undo: bool) -> Result<WhatIf, String> {
+        let h0 = if check_undo { Some(self.state_hash()) } else { None };
+        let mut log = Vec::new();
+        let stats = match self.config_logged(c, &mut log) {
+            Ok(s) => s,
+            Err(e) => {
+                self.undo(log);
+                return Err(e);
+            }
+        };
+        let goals = self.goal_results();
+        let values = if capture { Some([self.canon_values(0), self.canon_values(1)]) } else { None };
+        self.undo(log);
+        if let Some(h) = h0 {
+            assert_eq!(self.state_hash(), h, "undo did not restore the start state");
+        }
+        Ok(WhatIf { stats, goals, values })
     }
 
     pub fn state_hash(&self) -> u64 {
@@ -1139,6 +1453,61 @@ impl Analyzer {
         Stats { sum: a, max: b, flows_refreshed: touched, seconds_network: t1, seconds: t0.elapsed().as_secs_f64(), ..Default::default() }
     }
 
+    /// Working user connections in the current routing state: every (source subnet, destination
+    /// subnet, service) of the five services whose two-direction reach is ok. Under a prefix lie,
+    /// traffic to the victim subnet ends at the liar and its replies go to the liar, so every
+    /// connection to or from the victim subnet fails.
+    pub fn user_reach(&mut self) -> FxSet<(u32, u32, u32)> {
+        let subnets: Vec<u32> = self.net.subnets.keys().map(|s| self.syms.get(s)).collect();
+        let svcs: Vec<u32> = crate::model::SERVICES.iter().filter(|(n, _)| *n != "mgmt").map(|(n, _)| self.syms.id(n)).collect();
+        let mut out = FxSet::default();
+        for &s1 in &subnets {
+            for &s2 in &subnets {
+                if s1 == s2 || matches!(self.hijack, Some((v, _)) if v == s1 || v == s2) {
+                    continue;
+                }
+                for &sv in &svcs {
+                    let g = self.group_for_query(Ep::Sn(s1), Dst::Sn(s2), sv);
+                    if self.calc.evaluate(&g, &self.routing, false, false, false).ok {
+                        out.insert((s1, s2, sv));
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    /// How visible a lie is: (user connections that work in normal routing but fail during the
+    /// lie, user connections that work in normal routing). Only the lie's routing effect is
+    /// applied (no attack rules change), and it is undone exactly before returning.
+    pub fn outage(&mut self, action: Action) -> (usize, usize) {
+        let before = self.user_reach();
+        let mut undo_links = Vec::new();
+        let mut delta = None;
+        match action {
+            Action::Links(ch) => {
+                for c in ch {
+                    undo_links.push((c.0, self.net.apply(c)));
+                }
+                let ri = &self.ridx;
+                delta = Some(routing::update_in_place(&mut self.routing, &self.net, &|s: &str| ri[s]));
+            }
+            Action::Prefix(s) => {
+                // the victim subnet's router never lies about its own subnet (prefix_menu)
+                self.hijack = Some((s, usize::MAX));
+            }
+        }
+        let during = self.user_reach();
+        if let Some(d) = delta {
+            routing::undo(&mut self.routing, d);
+        }
+        for (i, a) in undo_links.into_iter().rev() {
+            self.net.apply(&(i, a));
+        }
+        self.hijack = None;
+        (before.iter().filter(|x| !during.contains(x)).count(), before.len())
+    }
+
     /// Prefix lies a controlled router can make: every subnet it does not serve.
     pub fn prefix_menu(&self, r: usize) -> Vec<(String, u32)> {
         let rn = &self.routers[r];
@@ -1320,6 +1689,9 @@ impl Analyzer {
     /// Every stored group result equals a fresh evaluation (index completeness check for tests).
     pub fn groups_fresh(&mut self) -> Result<(), String> {
         for g in 0..self.groups.len() as u32 {
+            if self.group_res[g as usize].is_none() {
+                continue; // made by a configuration change that was undone; no flow uses it
+            }
             let fresh = self.evaluate_group(g);
             let st = self.group_res[g as usize].as_ref().unwrap();
             if (st.fwd, st.ret, st.ok, &st.onpath, &st.free_ok) != (fresh.fwd, fresh.ret, fresh.ok, &fresh.onpath, &fresh.free_ok) {
@@ -1369,6 +1741,7 @@ impl Analyzer {
             self.group_flows.pop();
             self.group_res.pop();
             self.session_group.pop();
+            self.group_rank.pop();
         }
         grp
     }
@@ -1390,58 +1763,7 @@ pub fn staged_full_values(a0: &Analyzer, r: usize, name: &str, changes: &[Change
         _ => "C2",
     };
     let mut a1 = Analyzer::new(&net1, level);
-    let nm = a1.syms.id(name);
-    let lie = a1.fact(Fact::Lie(r as u32, nm));
-    let to_fact = |a: &Analyzer, b: &Base| (a.facts[b.head as usize], b.body.iter().map(|&x| a.facts[x as usize]).collect::<Vec<Fact>>(), b.w);
-    let mut rules: Vec<Rule> = Vec::new();
-    let mut network: HashSet<u32> = HashSet::new();
-    for fr in &a1.flow_rules {
-        for (rid, _) in fr {
-            network.insert(*rid);
-        }
-    }
-    for (rid, m) in a1.metas.iter().enumerate() {
-        if let Some(m) = m {
-            if !network.contains(&(rid as u32)) {
-                rules.push(Rule { head: m.head, body: m.body.clone(), w: m.w });
-            }
-        }
-    }
-    for (fi, fr) in a1.flow_rules.iter().enumerate() {
-        let base0: Vec<_> = a0.flow_rules[fi].iter().map(|(_, b)| to_fact(a0, b)).collect();
-        for (_, b) in fr {
-            let mut body = b.body.clone();
-            if !base0.contains(&to_fact(&a1, b)) {
-                body.push(lie);
-            }
-            rules.push(Rule { head: b.head, body, w: b.w });
-        }
-    }
-    let c = a1.fact(Fact::Ctrl(r as u32));
-    rules.push(Rule { head: lie, body: vec![c], w: a1.w_lie });
-    let mut out: [BTreeMap<String, i64>; 2] = [BTreeMap::new(), BTreeMap::new()];
-    let att = a1.fact_id[&Fact::Exec(a1.syms.get(&a1.net.attacker))];
-    for sem in 0..2 {
-        let mut init: HashMap<u32, i64> = HashMap::new();
-        init.insert(att, 0);
-        for (i, &f) in a0.facts.iter().enumerate() {
-            let v = a0.solvers[sem].val[i];
-            if f.is_privilege() && v != INF {
-                if let Some(&j) = a1.fact_id.get(&f) {
-                    let e = init.entry(j).or_insert(INF);
-                    *e = (*e).min(v);
-                }
-            }
-        }
-        let init_v: Vec<(u32, i64)> = init.into_iter().collect();
-        let vals = knuth(a1.facts.len(), &rules, &init_v, if sem == 0 { Sem::Sum } else { Sem::Max });
-        for (i, &f) in a1.facts.iter().enumerate() {
-            if vals[i] != INF {
-                out[sem].insert(a1.canon(f), vals[i]);
-            }
-        }
-    }
-    Some(out)
+    staged_batch(a0, &mut a1, r, name)
 }
 
 // ------------------------------------------------------------------ capability ladder
@@ -1643,10 +1965,18 @@ pub fn staged_full_prefix(a0: &Analyzer, r: usize, subnet: &str, name: &str) -> 
     staged_batch(a0, &mut a1, r, name)
 }
 
+/// The stage-sigma1 batch: a1 is a fresh build of the network during the lie. A network fact of a1
+/// that sigma0 (a0) does not have depends on the lie. Facts are matched by canonical name, so a0 may
+/// be an analyzer whose flows and symbols were made in another order (after configuration changes).
 fn staged_batch(a0: &Analyzer, a1: &mut Analyzer, r: usize, name: &str) -> Option<[BTreeMap<String, i64>; 2]> {
     let nm = a1.syms.id(name);
     let lie = a1.fact(Fact::Lie(r as u32, nm));
-    let to_fact = |a: &Analyzer, b: &Base| (a.facts[b.head as usize], b.body.iter().map(|&x| a.facts[x as usize]).collect::<Vec<Fact>>(), b.w);
+    let key = |a: &Analyzer, b: &Base| {
+        (a.canon(a.facts[b.head as usize]), b.body.iter().map(|&x| a.canon(a.facts[x as usize])).collect::<Vec<String>>(), b.w)
+    };
+    // a network fact's head names its flow (reach of one source, destination and service, or a
+    // session's on-path router), so one set over all flows is the same as a per-flow comparison
+    let base0: HashSet<(String, Vec<String>, i64)> = a0.flow_rules.iter().flatten().map(|(_, b)| key(a0, b)).collect();
     let mut rules: Vec<Rule> = Vec::new();
     let mut network: HashSet<u32> = HashSet::new();
     for fr in &a1.flow_rules {
@@ -1661,11 +1991,10 @@ fn staged_batch(a0: &Analyzer, a1: &mut Analyzer, r: usize, name: &str) -> Optio
             }
         }
     }
-    for (fi, fr) in a1.flow_rules.iter().enumerate() {
-        let base0: Vec<_> = a0.flow_rules[fi].iter().map(|(_, b)| to_fact(a0, b)).collect();
+    for fr in &a1.flow_rules {
         for (_, b) in fr {
             let mut body = b.body.clone();
-            if !base0.contains(&to_fact(a1, b)) {
+            if !base0.contains(&key(a1, b)) {
                 body.push(lie);
             }
             rules.push(Rule { head: b.head, body, w: b.w });
@@ -1675,13 +2004,14 @@ fn staged_batch(a0: &Analyzer, a1: &mut Analyzer, r: usize, name: &str) -> Optio
     rules.push(Rule { head: lie, body: vec![c], w: a1.w_lie });
     let mut out: [BTreeMap<String, i64>; 2] = [BTreeMap::new(), BTreeMap::new()];
     let att = a1.fact_id[&Fact::Exec(a1.syms.get(&a1.net.attacker))];
+    let ids: HashMap<String, u32> = a1.facts.iter().enumerate().map(|(i, &f)| (a1.canon(f), i as u32)).collect();
     for sem in 0..2 {
         let mut init: HashMap<u32, i64> = HashMap::new();
         init.insert(att, 0);
         for (i, &f) in a0.facts.iter().enumerate() {
             let v = a0.solvers[sem].val[i];
             if f.is_privilege() && v != INF {
-                if let Some(&j) = a1.fact_id.get(&f) {
+                if let Some(&j) = ids.get(&a0.canon(f)) {
                     let e = init.entry(j).or_insert(INF);
                     *e = (*e).min(v);
                 }
