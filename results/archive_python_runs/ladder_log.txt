@@ -1,0 +1,17 @@
+policy vuln=0.1: done (7s)
+policy vuln=0.4: done (13s)
+planted vuln=0.1: done (19s)
+planted vuln=0.4: done (26s)
+random vuln=0.1: done (32s)
+random vuln=0.4: done (36s)
+
+First level reached, per filter placement and vulnerability density:
+  policy   vuln=0.1: {'C1': 37, 'none': 8, 'C0': 15}; cheaper with a lie: 3; failure-only: 0
+  policy   vuln=0.4: {'C0': 42, 'none': 3, 'C1': 15}; cheaper with a lie: 5; failure-only: 0
+  planted  vuln=0.1: {'C1': 37, 'none': 8, 'C0': 15}; cheaper with a lie: 3; failure-only: 0
+  planted  vuln=0.4: {'C0': 42, 'none': 3, 'C1': 15}; cheaper with a lie: 4; failure-only: 0
+  random   vuln=0.1: {'C1': 29, 'none': 14, 'C0': 17}; cheaper with a lie: 2; failure-only: 0
+  random   vuln=0.4: {'C0': 42, 'C1': 14, 'none': 4}; cheaper with a lie: 1; failure-only: 0
+
+Plain-sum error (best-attack probability, pay-once / sum): median 1.00x, max 9.31x over 320 goals
+Cost bracket width (UB - LB): median 0.0000, max 0.8954; exact to 0.001 for 227 of 320
