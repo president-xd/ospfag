@@ -61,28 +61,31 @@ impl Ctx<'_> {
     }
 }
 
-/// Every loop-free forwarding path from src to dst, and whether some branch dead-ends.
-fn all_paths(r: &Routing, src: usize, dst: usize, free: Option<usize>) -> (Vec<Vec<usize>>, bool) {
-    fn dfs(r: &Routing, u: usize, dst: usize, free: Option<usize>, path: &mut Vec<usize>, out: &mut Vec<Vec<usize>>, dead: &mut bool) {
+/// Every loop-free forwarding path from src to router dst (routing target dt), and whether some
+/// branch dead-ends.
+fn all_paths(r: &Routing, src: usize, dst: usize, dt: usize, free: Option<usize>) -> (Vec<Vec<usize>>, bool) {
+    #[allow(clippy::too_many_arguments)]
+    fn dfs(r: &Routing, u: usize, dst: usize, dt: usize, free: Option<usize>, path: &mut Vec<usize>, out: &mut Vec<Vec<usize>>,
+           dead: &mut bool) {
         if u == dst {
             out.push(path.clone());
             return;
         }
         let hops: Vec<usize> =
-            if Some(u) == free { r.adj[u].iter().map(|x| x.0).collect() } else { r.nh(u, dst).iter().map(|&x| x as usize).collect() };
+            if Some(u) == free { r.adj[u].iter().map(|x| x.0).collect() } else { r.nh(u, dt).iter().map(|&x| x as usize).collect() };
         if hops.is_empty() && Some(u) != free {
             *dead = true;
         }
         for v in hops {
             if !path.contains(&v) {
                 path.push(v);
-                dfs(r, v, dst, free, path, out, dead);
+                dfs(r, v, dst, dt, free, path, out, dead);
                 path.pop();
             }
         }
     }
     let (mut out, mut dead) = (Vec::new(), false);
-    dfs(r, src, dst, free, &mut vec![src], &mut out, &mut dead);
+    dfs(r, src, dst, dt, free, &mut vec![src], &mut out, &mut dead);
     (out, dead)
 }
 
@@ -96,8 +99,8 @@ fn brute(c: &Ctx, r: &Routing, g: &Group, free: Option<usize>) -> (bool, bool, b
         v.sort();
         v
     };
-    let (fpaths, fdead) = all_paths(r, g.sr, g.dr, free);
-    let (rpaths, rdead) = all_paths(r, g.dr, g.sr, free);
+    let (fpaths, fdead) = all_paths(r, g.sr, g.dr, g.dt, free);
+    let (rpaths, rdead) = all_paths(r, g.dr, g.sr, g.st, free);
     let good_f: Vec<&Vec<usize>> = fpaths.iter().filter(|p| p.iter().all(|&u| c.fwd_allowed(g, u))).collect();
     let good_r: Vec<&Vec<usize>> = rpaths.iter().filter(|p| p.iter().all(|&u| c.ret_allowed(g, u))).collect();
     let rsigs: Vec<Vec<usize>> = good_r.iter().map(|p| sig(p)).collect();
@@ -148,7 +151,7 @@ fn check_network(net: &Network) -> usize {
                     // the same traffic, answered by a router that advertises a more-specific prefix
                     for liar in 0..names.len() {
                         if liar != g.dr {
-                            groups.push(Group { dst_local: true, dr: liar, ..g });
+                            groups.push(Group { dst_local: true, dr: liar, dt: a.routing.home(liar), ..g });
                         }
                     }
                 }
@@ -184,6 +187,16 @@ fn bfs_equals_brute_force() {
         total += check_network(&from_value(&random_network(seed, 6, true)).unwrap());
     }
     assert!(total > 90_000, "only {total} groups checked");
+}
+
+#[test]
+fn bfs_equals_brute_force_with_areas() {
+    let mut total = 0;
+    for seed in 0..150 {
+        let v = ospfag::testgen::with_areas(&random_network(seed, 6, true), seed);
+        total += check_network(&from_value(&v).unwrap());
+    }
+    assert!(total > 40_000, "only {total} groups checked");
 }
 
 fn two_routers(acl: serde_json::Value) -> Network {
