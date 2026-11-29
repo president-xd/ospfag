@@ -313,6 +313,7 @@ pub fn write() -> Result<(), String> {
         ("sensitivity", "Sensitivity to the hand-set parameters (`ospfag-exp sensitivity`)"),
         ("exact", "Exact pay-once optimum against the cost bracket (`ospfag-exp exact`)"),
         ("multilie", "Plans with two lies (`ospfag-exp multilie`)"),
+        ("multilie_k3", "Plans with three lies (`ospfag-exp multilie --max-lies 3 --sizes 4`)"),
         ("stateful", "Stateful firewalls (`ospfag-exp stateful`)"),
     ] {
         l.push(format!("## {title}\n"));
@@ -333,8 +334,11 @@ pub fn write() -> Result<(), String> {
     include(&mut l, &r.join("bl_batfish").join("summary.md"), "Batfish comparison not run yet.");
     l.push("### BL7: incremental Datalog (Differential Dataflow)\n".into());
     include(&mut l, &r.join("bl_ddflow").join("summary.md"), "Differential Dataflow comparison not run yet.");
-    if r.join("bl_ddflow").join("max").join("summary.md").exists() {
-        include(&mut l, &r.join("bl_ddflow").join("max").join("summary.md"), "");
+    for sub in [["max"].as_slice(), &["lies"], &["max", "lies"]] {
+        let p = sub.iter().fold(r.join("bl_ddflow"), |p, x| p.join(x)).join("summary.md");
+        if p.exists() {
+            include(&mut l, &p, "");
+        }
     }
     l.push("## RQ2: model against real FRR routers (`ospfag-lab`)\n".into());
     let mut tables: Vec<_> = std::fs::read_dir(r.join("lab")).map(|d| d.filter_map(|e| e.ok()).map(|e| e.path()).collect()).unwrap_or_default();
