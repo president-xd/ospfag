@@ -21,6 +21,17 @@ $LAB stats --out "$OUT/pilot_s3_a12_planted/vm_before.json"   # Docker VM memory
 $LAB run inputs/lab/pilot_s3_a12_planted.json --runs 3 --stats \
   --scenario baseline --scenario "prefix A7 dc2" > "$OUT/pilot_s3_a12_planted_console.log" 2>&1
 
+# Lie, then stop lying (retreat), on FRR
+$LAB run inputs/worked_example_ii.json --runs 3   --scenario "prefix R1 dc; retreat" --scenario "cost R1 R3 1; retreat" > "$OUT/worked_example_ii_retreat_console.log" 2>&1
+$LAB run inputs/lab/pilot_s3_a12_planted.json --runs 3   --scenario "prefix A7 dc2; retreat" > "$OUT/pilot_s3_a12_planted_retreat_console.log" 2>&1
+
+# The same checks with BIRD 2 routers, and with FRR and BIRD routers alternating in one network
+for IMPL in bird mixed; do
+  $LAB run inputs/lab/stateful_example.json --runs 3 --router-impl $IMPL     --scenario baseline --scenario "cost R1 R4 20" --scenario "cost R1 R2 1" > "$OUT/stateful_example_${IMPL}_console.log" 2>&1
+  $LAB run inputs/worked_example_ii.json --runs 3 --router-impl $IMPL     --scenario baseline --scenario "cost R1 R3 1" --scenario "fail R2 R3" --scenario "withdraw R1 R2"     --scenario "prefix R1 dc" --scenario "prefix R1 office" --scenario "prefix R1 dc; retreat" --scenario "cost R1 R3 1; retreat"     > "$OUT/worked_example_ii_${IMPL}_console.log" 2>&1
+  $LAB run inputs/lab/pilot_s3_a12_planted.json --runs 3 --router-impl $IMPL     --scenario baseline --scenario "prefix A7 dc2" --scenario "prefix A7 dc2; retreat" > "$OUT/pilot_s3_a12_planted_${IMPL}_console.log" 2>&1
+done
+
 $LAB teardown
 $LAB stats --out "$OUT/pilot_s3_a12_planted/vm_after.json"    # and again after the last teardown
 docker ps -a --format '{{.Names}}' | grep '^ospfag-lab-' || echo "no ospfag-lab- containers"
