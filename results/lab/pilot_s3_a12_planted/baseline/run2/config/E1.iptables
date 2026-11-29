@@ -1,0 +1,69 @@
+-A INPUT -s 10.0.1.0/24 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.0/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.8/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.16/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.24/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.32/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.40/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.48/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.56/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.64/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.72/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.80/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.88/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.96/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.104/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.112/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.120/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.128/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.136/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.144/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.152/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.160/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.168/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.176/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.184/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.192/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.200/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.208/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.216/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.224/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.232/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.240/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.0.248/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.1.0/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.1.8/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.1.16/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.1.24/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.1.32/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.1.40/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.1.48/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.1.56/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -s 10.255.1.64/29 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 2222 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.14.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.15.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.2.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.11.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.12.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.13.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.3.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.4.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.5.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.6.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.7.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.8.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.9.0/24 -j DROP
+-A FORWARD -s 198.51.100.0/24 -d 10.0.10.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.2.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.11.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.12.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.13.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.3.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.4.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.5.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.6.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.7.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.8.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.9.0/24 -j DROP
+-A FORWARD -s 10.0.1.0/24 -d 10.0.10.0/24 -j DROP
