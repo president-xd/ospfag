@@ -32,6 +32,20 @@ for IMPL in bird mixed; do
   $LAB run inputs/lab/pilot_s3_a12_planted.json --runs 3 --router-impl $IMPL     --scenario baseline --scenario "prefix A7 dc2" --scenario "prefix A7 dc2; retreat" > "$OUT/pilot_s3_a12_planted_${IMPL}_console.log" 2>&1
 done
 
+# Several OSPF areas (generate --seed 3 --access 8 --acl-mode planted --areas): FRR, BIRD and mixed
+for IMPL in frr bird mixed; do
+  SUF=$([ $IMPL = frr ] && echo "" || echo "_$IMPL")
+  $LAB run inputs/lab/areas_s3_a8_planted.json --runs 1 --router-impl $IMPL --scenario baseline --scenario "cost D2 A1 5"     --scenario "fail A1 D1" --scenario "fail D1 C2" --scenario "withdraw D2 C4" --scenario "prefix A5 dc1"     --scenario "prefix D1 office7" --scenario "prefix A5 dc1; retreat" > "$OUT/areas_s3_a8_planted${SUF}_console.log" 2>&1
+done
+# The multi-area network of the Batfish corpus where Batfish differs from the model (see baselines/batfish/README.md)
+for IMPL in frr bird; do
+  $LAB run inputs/lab/gen_a4_planted_s1_areas.json --runs 1 --router-impl $IMPL --scenario baseline --scenario "fail A3 D2"     --scenario "cost A1 D1 1" > "$OUT/gen_a4_planted_s1_areas_${IMPL}_console.log" 2>&1
+done
+# A real exploit (CVE-2021-41773, official httpd:2.4.49 image) and a pivot from the compromised server
+for IMPL in frr bird mixed; do
+  $LAB exploit inputs/versions_example_cves.json --router-impl $IMPL > "$OUT/versions_example_cves_exploit_${IMPL}_console.log" 2>&1
+done
+
 $LAB teardown
 $LAB stats --out "$OUT/pilot_s3_a12_planted/vm_after.json"    # and again after the last teardown
 docker ps -a --format '{{.Names}}' | grep '^ospfag-lab-' || echo "no ospfag-lab- containers"
