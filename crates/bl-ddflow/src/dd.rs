@@ -2,7 +2,8 @@
 //!
 //! Input: rules (rid, head, body, w) and initial values (fact, v). Output: (fact, v(f)) with
 //!   v(f) = min( init(f), min over rules r with head f of w(r) + sum over b in body(r) of v(b) ),
-//! defined only when every body fact has a value (the "sum" semantics of our solver).
+//! defined only when every body fact has a value (the "sum" semantics of our solver), or with the
+//! sum over the body replaced by the maximum (the "max" semantics, which gives the lower bound LB).
 //! The recursion is a DD `iterate`: v_0 = seeds (initial values and empty-body rules, min per fact),
 //! v_{k+1} = min(seeds, rules evaluated on v_k). With strictly positive weights this reaches the
 //! least fixpoint (v_k is the cheapest derivation tree of height <= k). Changes to the rule set,
@@ -24,6 +25,7 @@ pub type RuleRec = (u32, u32, Vec<u32>, i64);
 fn least_values<'s>(
     rules: VecCollection<'s, u32, RuleRec>,
     init: VecCollection<'s, u32, (u32, i64)>,
+    max: bool,
 ) -> VecCollection<'s, u32, (u32, i64)> {
     // rid -> (head, w, |body|), and body fact -> rid; both arranged once, outside the loop
     let info = rules.clone().map(|(rid, head, body, w)| (rid, (head, w, body.len() as u32))).arrange_by_key();
@@ -40,12 +42,16 @@ fn least_values<'s>(
         let seeds = seeds.enter(scope);
         // (rid, v(b)) for each body fact b that has a value
         vals.join_core(by_body, |_b, v, rid| Some((*rid, *v)))
-            // per rule: how many body facts have a value, and the sum of their values
-            .reduce(|_rid, vs, out| {
+            // per rule: how many body facts have a value, and the sum (or the maximum) of their values
+            .reduce(move |_rid, vs, out| {
                 let (mut n, mut s) = (0u32, 0i64);
                 for (v, r) in vs {
                     n += *r as u32;
-                    s += **v * (*r as i64);
+                    if max {
+                        s = s.max(**v);
+                    } else {
+                        s += **v * (*r as i64);
+                    }
                 }
                 out.push(((n, s), 1isize));
             })
@@ -72,14 +78,14 @@ pub struct Dd {
 }
 
 impl Dd {
-    pub fn new(worker: &mut Worker) -> Dd {
+    pub fn new(worker: &mut Worker, max: bool) -> Dd {
         let buf: Buf = Rc::new(RefCell::new(Vec::new()));
         let probe = Handle::new();
         let (b2, p2) = (buf.clone(), probe.clone());
         let (rules, init) = worker.dataflow::<u32, _, _>(move |scope| {
             let (rules_in, rules) = scope.new_collection::<RuleRec, isize>();
             let (init_in, init) = scope.new_collection::<(u32, i64), isize>();
-            least_values(rules, init).inspect(move |x| b2.borrow_mut().push(x.clone())).probe_with(&p2);
+            least_values(rules, init, max).inspect(move |x| b2.borrow_mut().push(x.clone())).probe_with(&p2);
             (rules_in, init_in)
         });
         Dd { rules, init, probe, buf, acc: HashMap::new(), epoch: 0 }
