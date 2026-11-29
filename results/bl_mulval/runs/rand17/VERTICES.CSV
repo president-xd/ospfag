@@ -1,0 +1,17 @@
+1,"execCode(h0_1,root)","OR",0
+2,"RULE 2 (remote exploit of a server program)","AND",0
+3,"netAccess(h0_1,tcp,80)","OR",0
+4,"RULE 5 (multi-hop access)","AND",0
+5,"hacl(h1_1,h0_1,tcp,80)","LEAF",1
+6,"execCode(h1_1,root)","OR",0
+7,"RULE 2 (remote exploit of a server program)","AND",0
+8,"netAccess(h1_1,tcp,23)","OR",0
+9,"RULE 5 (multi-hop access)","AND",0
+10,"hacl(h0_1,h1_1,tcp,23)","LEAF",1
+11,"RULE 7 (direct on-host access)","AND",0
+12,"attackerLocated(h1_1)","LEAF",1
+13,"networkServiceInfo(h1_1,login,tcp,23,root)","LEAF",1
+14,"vulExists(h1_1,'V11login',login,remoteExploit,privEscalation)","LEAF",1
+15,"RULE 6 (direct network access)","AND",0
+16,"networkServiceInfo(h0_1,http,tcp,80,root)","LEAF",1
+17,"vulExists(h0_1,'V01http',http,remoteExploit,privEscalation)","LEAF",1
