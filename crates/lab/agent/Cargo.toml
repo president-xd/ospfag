@@ -1,0 +1,13 @@
+[package]
+name = "ospfag-lab-agent"
+version = "0.1.0"
+edition = "2021"
+description = "Probe agent of the ospfag lab: runs inside the netshoot containers (static musl binary, no dependencies)"
+
+# Its own workspace: build.rs of ospfag-lab builds it for x86_64-unknown-linux-musl and embeds it.
+[workspace]
+
+[profile.release]
+opt-level = 2
+strip = true
+panic = "abort"
