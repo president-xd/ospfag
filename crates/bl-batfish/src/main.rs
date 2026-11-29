@@ -55,7 +55,14 @@ pub struct Case {
     pub changes: Vec<String>,
 }
 
-/// Default changes: two link failures and two cost changes, picked by link position.
+/// A change of the form "prefix R S", split into (R, S).
+pub fn prefix_lie(spec: &str) -> Option<(String, String)> {
+    let p: Vec<&str> = spec.split_whitespace().collect();
+    if p.len() == 3 && p[0] == "prefix" { Some((p[1].to_string(), p[2].to_string())) } else { None }
+}
+
+/// Default changes: two link failures, two cost changes, one withdrawal and one prefix lie, picked
+/// by position (the liar is one end of link n/5, the victim the last subnet it does not serve).
 fn default_changes(net: &Network) -> Vec<String> {
     let n = net.links.len();
     let mut out: Vec<String> = Vec::new();
@@ -70,6 +77,12 @@ fn default_changes(net: &Network) -> Vec<String> {
     out.push(format!("cost {} {} 1", l.a, l.b));
     let l = &net.links[(2 * n) / 3];
     out.push(format!("cost {} {} {}", l.b, l.a, (l.cost_ba + 30).min(65535)));
+    let l = &net.links[n / 4];
+    out.push(format!("withdraw {} {}", l.a, l.b));
+    let liar = &net.links[n / 5].a;
+    if let Some(s) = net.subnets.values().filter(|s| &s.router != liar).last() {
+        out.push(format!("prefix {liar} {}", s.id));
+    }
     let mut seen = std::collections::HashSet::new();
     out.retain(|s| seen.insert(s.clone()));
     out
@@ -101,7 +114,7 @@ fn corpus(root: &Path, out: &Path, sizes: &[usize], golden: bool, log: &mut Stri
         let text = std::fs::read_to_string(&p).map_err(|e| format!("{}: {e}", p.display()))?;
         let net = model::from_value(&serde_json::from_str(&text).map_err(|e| e.to_string())?)?;
         let mut ch: Vec<String> = net.links.iter().map(|l| format!("fail {} {}", l.a, l.b)).collect();
-        ch.push("cost R1 R3 1".into());
+        ch.extend(["cost R1 R3 1", "withdraw R1 R2", "prefix R1 dc", "prefix R1 office"].map(String::from));
         add(we.to_string(), format!("inputs/{we}.json"), &text, Some(ch), &mut cases, log)?;
     }
     if golden {
@@ -143,7 +156,7 @@ fn corpus(root: &Path, out: &Path, sizes: &[usize], golden: bool, log: &mut Stri
 fn build_job(case: &Case, lay: &Layout, out: &Path) -> Result<Value, String> {
     let snap_root = out.join("snapshots").join(&case.name);
     let base_id = format!("{}__base", case.name);
-    export::write_snapshot(&snap_root.join("base"), &case.net, lay)?;
+    export::write_snapshot(&snap_root.join("base"), &case.net, lay, None)?;
     let mut snaps = vec![json!({"id": base_id, "dir": format!("/work/snapshots/{}/base", case.name)})];
     for spec in &case.changes {
         let id = format!("{}__{}", case.name, snap_id(spec));
@@ -152,12 +165,16 @@ fn build_job(case: &Case, lay: &Layout, out: &Path) -> Result<Value, String> {
             let i = case.net.link_between(p[1], p[2])?;
             let ends = lay.link_ends(&case.net, i);
             snaps.push(json!({"id": id, "fork_of": base_id, "deactivate": [[ends[0].0, ends[0].1], [ends[1].0, ends[1].1]]}));
+        } else if let Some((r, s)) = prefix_lie(spec) {
+            model::parse_event(&case.net, spec)?; // checks the router and the subnet
+            export::write_snapshot(&snap_root.join(snap_id(spec)), &case.net, lay, Some((&r, &s)))?;
+            snaps.push(json!({"id": id, "dir": format!("/work/snapshots/{}/{}", case.name, snap_id(spec))}));
         } else {
             let mut n2 = case.net.clone();
             for ch in model::parse_change(&n2, spec)? {
                 n2.apply(&ch);
             }
-            export::write_snapshot(&snap_root.join(snap_id(spec)), &n2, lay)?;
+            export::write_snapshot(&snap_root.join(snap_id(spec)), &n2, lay, None)?;
             snaps.push(json!({"id": id, "dir": format!("/work/snapshots/{}/{}", case.name, snap_id(spec))}));
         }
     }
@@ -219,12 +236,18 @@ fn cmd_export(args: &[String]) -> Result<(), String> {
     let out = PathBuf::from(arg(args, "--out").ok_or("--out is required")?);
     let lay = Layout::new(&net)?;
     let mut n2 = net.clone();
+    let mut lie: Option<(String, String)> = None;
     for spec in args_all(args, "--change") {
+        if let Some(rs) = prefix_lie(&spec) {
+            model::parse_event(&n2, &spec)?;
+            lie = Some(rs);
+            continue;
+        }
         for ch in model::parse_change(&n2, &spec)? {
             n2.apply(&ch);
         }
     }
-    export::write_snapshot(&out, &n2, &lay)?;
+    export::write_snapshot(&out, &n2, &lay, lie.as_ref().map(|(r, s)| (r.as_str(), s.as_str())))?;
     println!("wrote {}: {} router configs, {} hosts", out.display(), net.routers.len(), net.subnets.len());
     Ok(())
 }
