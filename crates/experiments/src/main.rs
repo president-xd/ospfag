@@ -8,7 +8,7 @@
 //!   visibility   [--sizes 8 16] [--seeds 10]                 how much normal traffic the cheapest lie attacks break
 //!   sensitivity  [--size 8] [--seeds 10]                     main findings over a grid of hand-set parameters
 //!   exact        [--random 200] [--company 10]               true pay-once cost against the bracket (exact ILP)
-//!   multilie     [--seeds 10]                                plans with up to two lies, searched exhaustively
+//!   multilie     [--seeds 10] [--max-lies 2] [--sizes 4 8]   plans with up to k lies, searched exhaustively
 //!   stateful     [--sizes 8 16] [--seeds 20]                 the same networks with stateful edge / data-centre firewalls
 //!   plots        figures from results/*.csv into results/figures/*.svg
 //!   report       results/RESULTS.md from results/
@@ -47,6 +47,7 @@ fn main() {
         "visibility" => visibility::run(rest),
         "sensitivity" => sensitivity::run(rest),
         "exact" => exact::run(rest),
+        "exact-ilp" => exact::ilp_main(rest),
         "multilie" => multilie::run(rest),
         "stateful" => stateful::run(rest),
         "plots" => plots::all(),
