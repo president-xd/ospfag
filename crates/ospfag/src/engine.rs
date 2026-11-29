@@ -65,6 +65,17 @@ impl Fact {
     }
 }
 
+/// The attacker's facts among canonical values (exec, foot, hit, ctrl, cred, lie): what an analyzer
+/// built with every router prepared (`Analyzer::new_all`) shares with a normal build of the same
+/// network. The rest are network facts (reach, onpath) and opened management (rhit), which the
+/// prepared build also holds for routers without a weakness.
+pub fn attacker_values(v: &BTreeMap<String, i64>) -> BTreeMap<String, i64> {
+    v.iter()
+        .filter(|(k, _)| ["exec|", "foot|", "hit|", "ctrl|", "cred|", "lie|"].iter().any(|p| k.starts_with(p)))
+        .map(|(k, x)| (k.clone(), *x))
+        .collect()
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 enum Flow {
     Svc(Ep, u32, u32),
@@ -253,6 +264,9 @@ pub struct Analyzer {
     weak_rid: Vec<Option<u32>>,
     /// Traffic sources: subnets with hosts, and the zones of controlled routers.
     srcs: Vec<Ep>,
+    /// Every router's rules are built as if it could be taken over; only the take-over rule needs
+    /// a weakness. Giving a router a weakness, or taking it away, is then one rule (`Takeover`).
+    pub all_routers: bool,
 }
 
 impl Analyzer {
@@ -263,6 +277,17 @@ impl Analyzer {
     /// Build with a prefix lie already active: (victim subnet, lying router). Used to check the
     /// incremental prefix-lie scenario against a fresh build.
     pub fn new_opts(net: &Network, level: &str, hijack: Option<(&str, &str)>) -> Analyzer {
+        Self::build_new(net, level, hijack, false)
+    }
+
+    /// Build with every router prepared as a possible take-over (a larger build): adding or removing
+    /// a router weakness (`ConfigChange::Takeover`) is then an in-place change of one rule. The values
+    /// of the attacker's privileges and the goal results are the same as with `new`.
+    pub fn new_all(net: &Network, level: &str) -> Analyzer {
+        Self::build_new(net, level, None, true)
+    }
+
+    fn build_new(net: &Network, level: &str, hijack: Option<(&str, &str)>, all_routers: bool) -> Analyzer {
         let t0 = Instant::now();
         let net = net.clone();
         let lv = level_num(level);
@@ -302,14 +327,15 @@ impl Analyzer {
         let acl_services: FxSet<u32> =
             net.acls.iter().filter(|a| a.service != "*").map(|a| syms.get(&a.service)).collect();
         let stateful: Vec<bool> = routers.iter().map(|r| net.routers[r].stateful).collect();
-        let controllable: Vec<bool> = routers.iter().map(|r| net.routers[r].weakness.is_some()).collect();
+        let controllable: Vec<bool> = routers.iter().map(|r| all_routers || net.routers[r].weakness.is_some()).collect();
         let mgmt_from: Vec<FxSet<u32>> =
             routers.iter().map(|r| net.routers[r].mgmt_from.iter().map(|z| syms.get(z)).collect()).collect();
-        let calc = ReachCalc::new(n, deny, acl_services, stateful, controllable.clone(), mgmt_from, syms.get("*"), syms.get("mgmt"));
         let routing = {
             let ri = &ridx;
             routing::compute(&net, &|s: &str| ri[s])
         };
+        let calc = ReachCalc::new(n, routing.nt, deny, acl_services, stateful, controllable.clone(), mgmt_from, syms.get("*"),
+                                  syms.get("mgmt"));
         let ctrl: Vec<usize> = if lv >= 1 { (0..n).filter(|&i| controllable[i]).collect() } else { Vec::new() };
         let mut is_ctrl = vec![false; n];
         for &c in &ctrl {
@@ -357,6 +383,7 @@ impl Analyzer {
             vuln_rid: FxMap::default(),
             weak_rid: vec![None; n],
             srcs: Vec::new(),
+            all_routers,
         };
         if let Some((sn, rn)) = hijack {
             a.hijack = Some((a.syms.get(sn), a.ridx[rn]));
@@ -500,22 +527,40 @@ impl Analyzer {
     }
 
     // ------------------------------------------------------------ build
+    /// Routing target of a subnet's addresses: its router, in the subnet's area.
+    fn subnet_target(&self, s: u32) -> usize {
+        let sn = &self.net.subnets[self.syms.name(s)];
+        self.routing.target(self.ridx[&sn.router], sn.area).expect("a subnet's router is in the subnet's area")
+    }
+
+    /// Routing target of a router address in zone z: INFRA is the router's own addresses (its home
+    /// area); a subnet zone is its interface in such a subnet (the lowest area if there are several).
+    fn router_target(&self, r: usize, z: u32) -> usize {
+        let zn = self.syms.name(z);
+        let rn = &self.routers[r];
+        let a = self.net.subnets.values().filter(|s| s.router == *rn && s.zone == zn).map(|s| s.area).min();
+        match a {
+            Some(a) if zn != INFRA => self.routing.target(r, a).expect("a router is in its subnets' areas"),
+            _ => self.routing.home(r),
+        }
+    }
+
     fn group_for(&mut self, ep: Ep, dst: Dst, svc: u32) -> u32 {
-        let (src_router, sr, sz) = match ep {
+        let (src_router, sr, st, sz) = match ep {
             Ep::Sn(s) => {
                 let sn = &self.net.subnets[self.syms.name(s)];
-                (false, self.ridx[&sn.router], self.syms.get(&sn.zone))
+                (false, self.ridx[&sn.router], self.subnet_target(s), self.syms.get(&sn.zone))
             }
-            Ep::Rt(r, z) => (true, r as usize, z),
+            Ep::Rt(r, z) => (true, r as usize, self.router_target(r as usize, z), z),
         };
-        let (dst_mgmt, dr, dz, sv) = match dst {
+        let (dst_mgmt, dr, dt, dz, sv) = match dst {
             Dst::Sn(s) => {
                 let sn = &self.net.subnets[self.syms.name(s)];
-                (false, self.ridx[&sn.router], self.syms.get(&sn.zone), self.calc.svc_key(svc))
+                (false, self.ridx[&sn.router], self.subnet_target(s), self.syms.get(&sn.zone), self.calc.svc_key(svc))
             }
-            Dst::Mgmt(r) => (true, r as usize, self.syms.get(INFRA), self.syms.get("mgmt")),
+            Dst::Mgmt(r) => (true, r as usize, self.routing.home(r as usize), self.syms.get(INFRA), self.syms.get("mgmt")),
         };
-        let g = Group { src_router, sr, sz, dst_mgmt, dst_local: false, dr, dz, svc: sv };
+        let g = Group { src_router, sr, st, sz, dst_mgmt, dst_local: false, dr, dt, dz, svc: sv };
         if let Some(&i) = self.group_id.get(&g) {
             return i;
         }
@@ -650,11 +695,12 @@ impl Analyzer {
         if self.lv >= 1 {
             for &r in &self.ctrl.clone() {
                 let rr = r as u32;
-                let wk = net.routers[&self.routers[r]].weakness.clone().unwrap();
                 let c = self.fact(Fact::Ctrl(rr));
                 let rh = self.fact(Fact::Rhit(rr));
-                let rid = self.add(c, vec![rh], weight(wk.p).unwrap(), format!("take over {} ({})", self.routers[r], wk.id), None, None);
-                self.weak_rid[r] = Some(rid);
+                if let Some(wk) = net.routers[&self.routers[r]].weakness.clone() {
+                    let rid = self.add(c, vec![rh], weight(wk.p).unwrap(), format!("take over {} ({})", self.routers[r], wk.id), None, None);
+                    self.weak_rid[r] = Some(rid);
+                }
                 for &ep in &srcs {
                     if let Ep::Rt(x, _) = ep {
                         if x == rr {
@@ -1103,6 +1149,25 @@ impl Analyzer {
                     log.push(Log::WeakRid(r, Some(old)));
                 }
             }
+            ConfigChange::Takeover { router, weakness } => {
+                if !self.all_routers {
+                    return Err(format!("{router}: adding or removing a router weakness in place needs an analyzer built with every router prepared (Analyzer::new_all, whatif --all-routers); otherwise rebuild"));
+                }
+                let r = self.ridx[router];
+                let old = self.weak_rid[r];
+                if let Some(o) = old {
+                    self.remove(o, Some(log));
+                }
+                self.weak_rid[r] = match weakness {
+                    Some(v) if self.lv >= 1 => {
+                        let c = self.fact(Fact::Ctrl(r as u32));
+                        let rh = self.fact(Fact::Rhit(r as u32));
+                        Some(self.add(c, vec![rh], weight(v.p)?, format!("take over {router} ({})", v.id), Some(log), None))
+                    }
+                    _ => None,
+                };
+                log.push(Log::WeakRid(r, old));
+            }
             ConfigChange::Acl { acl, .. } => {
                 let before = self.calc.acl_services.clone();
                 self.sync_filters();
@@ -1362,7 +1427,8 @@ impl Analyzer {
     /// None means the flow is not affected (normal routing applies).
     fn desired_hijack(&mut self, fi: u32, s: u32, r: usize) -> Option<Vec<(Base, Lab)>> {
         let flow = self.flows[fi as usize];
-        let reaches_r = |a: &Analyzer, from: usize| a.routing.d(from, r) != INF;
+        // the more-specific prefix is advertised in the liar's home area (summarised into the others)
+        let reaches_r = |a: &Analyzer, from: usize| a.routing.d(from, a.routing.home(r)) != INF;
         let s_router = self.subnet_router(s);
         let s_zone = self.syms.get(&self.net.subnets[self.syms.name(s)].zone);
         // a router source whose reply address lies in s: s's own router, in s's zone, with no other
@@ -1415,10 +1481,12 @@ impl Analyzer {
                 let g = Group {
                     src_router: false,
                     sr,
+                    st: self.subnet_target(csn),
                     sz: self.syms.get(&self.net.subnets[self.syms.name(csn)].zone),
                     dst_mgmt: false,
                     dst_local: true,
                     dr: r,
+                    dt: self.routing.home(r),
                     dz: s_zone,
                     svc: self.calc.svc_key(sv),
                 };
