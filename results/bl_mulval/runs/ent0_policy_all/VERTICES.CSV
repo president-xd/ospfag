@@ -1,0 +1,8 @@
+1,"execCode(web1,root)","OR",0
+2,"RULE 2 (remote exploit of a server program)","AND",0
+3,"netAccess(web1,tcp,80)","OR",0
+4,"RULE 6 (direct network access)","AND",0
+5,"hacl('X',web1,tcp,80)","LEAF",1
+6,"attackerLocated('X')","LEAF",1
+7,"networkServiceInfo(web1,http,tcp,80,root)","LEAF",1
+8,"vulExists(web1,'CVE-http-web1',http,remoteExploit,privEscalation)","LEAF",1
