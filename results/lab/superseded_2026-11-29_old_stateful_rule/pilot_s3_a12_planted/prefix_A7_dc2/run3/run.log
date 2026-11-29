@@ -1,0 +1,24 @@
+01:13:44 === pilot_s3_a12_planted.json scenario=prefix A7 dc2 run=3 ports=16 tries=3 conntrack=Model
+01:13:47 created 57 networks (plain bridge, no NAT, no host address)
+01:14:03 started 22 routers and sidecars
+01:14:08 started 16 probe hosts
+01:14:14 FRR configured, filters installed
+01:14:15   [build] poll 1 t=0.8s routers not Full/expected: 22 stable polls: 0
+01:14:23   [build] poll 5 t=8.8s routers not Full/expected: 22 stable polls: 0
+01:14:33   [build] poll 10 t=18.7s routers not Full/expected: 1 stable polls: 0
+01:14:37   [build] poll 12 t=22.8s routers not Full/expected: 0 stable polls: 1
+01:14:39   [build] poll 13 t=24.9s routers not Full/expected: 0 stable polls: 2
+01:14:41   [build] poll 14 t=26.8s routers not Full/expected: 0 stable polls: 3
+01:14:41 converged (build) after 26.8 s, 14 polls
+01:14:42 applied event: prefix A7 dc2
+01:14:43   [after prefix A7 dc2] poll 1 t=0.8s routers not Full/expected: 0 stable polls: 0
+01:14:45   [after prefix A7 dc2] poll 2 t=2.8s routers not Full/expected: 0 stable polls: 1
+01:14:49   [after prefix A7 dc2] poll 4 t=6.8s routers not Full/expected: 0 stable polls: 1
+01:14:51   [after prefix A7 dc2] poll 5 t=8.8s routers not Full/expected: 0 stable polls: 2
+01:14:53   [after prefix A7 dc2] poll 6 t=10.8s routers not Full/expected: 0 stable polls: 3
+01:14:53 converged (after prefix A7 dc2) after 10.8 s, 6 polls
+01:14:57 docker stats: {"router":{"count":22,"mean_mib":19.12,"max_mib":20.96,"total_mib":420.6},"sidecar":{"count":22,"mean_mib":0.32,"max_mib":0.71,"total_mib":7.1},"probe":{"count":16,"mean_mib":0.64,"max_mib":2.07,"total_mib":10.2}}
+01:17:32 probed 1296 (src, dst, port) checks x 16 source ports in 155.7 s
+01:17:44 captured 4 sessions on 22 routers in 11.5 s
+01:17:48 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 243.8 s
+01:18:14 teardown: removed 60 containers, 57 networks
