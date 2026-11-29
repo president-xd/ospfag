@@ -21,8 +21,14 @@ step ladder       $B/ospfag-exp ladder
 step criticality  $B/ospfag-exp criticality
 step scaling      $B/ospfag-exp scaling
 step realmaps     $B/ospfag-exp realmaps
+step visibility   $B/ospfag-exp visibility
+step sensitivity  $B/ospfag-exp sensitivity
+step exact        $B/ospfag-exp exact
+step multilie     $B/ospfag-exp multilie
+step stateful     $B/ospfag-exp stateful
 step bl_networkit $B/bl-networkit bench
 step bl_ddflow    $B/bl-ddflow bench --sizes 4,8,16,32,64,128 --seeds 5 --events 40 --repeat 3
+step bl_ddflow_max $B/bl-ddflow bench --sem max --sizes 4,8,16,32,64,128 --seeds 5 --events 40 --repeat 3 --out results/bl_ddflow/max
 step bl_mulval    $B/bl-mulval bench --reps 3 --ladder-max-hosts 300
 step bl_mulval_summary $B/bl-mulval summary
 step bl_batfish   $B/bl-batfish run
