@@ -1,0 +1,13 @@
+[package]
+name = "bl-networkit"
+version = "0.1.0"
+edition = "2024"
+description = "Baseline BL4: NetworKit's dynamic shortest paths (Docker) vs. our incremental SPF, on the routing graph"
+
+[dependencies]
+ospfag = { path = "../ospfag" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[[bin]]
+name = "bl-networkit"
+path = "src/main.rs"
