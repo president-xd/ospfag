@@ -8,10 +8,10 @@ The program reads a network (routers, links and OSPF costs, filters, subnets, ma
 
 | Part | What it does | Where |
 |---|---|---|
-| Core | Network file and checks, network maker, per-router SPF with equal-cost next hops, two-direction reach, attack graph, batch and incremental solvers, what-if engine with undo, capability ladder C0 to C4 and F1, lab predictions | `crates/ospfag` (see its README) |
-| Experiments | Scaling and speed-up, capability ladder, router criticality, a 100,000-change stress check, real topologies with real vulnerability data, figures and the results report | `crates/experiments` (`ospfag-exp`) |
+| Core | Network file and checks, network maker, per-router SPF with equal-cost next hops, two-direction reach (stateful firewalls per connection), attack graph, batch and incremental solvers, what-if engine with undo for routing events, lies and configuration changes, capability ladder C0 to C4 and F1, lab predictions | `crates/ospfag` (see its README) |
+| Experiments | Scaling and speed-up, capability ladder, router criticality, a 100,000-change stress check, real topologies with real vulnerability data, how visible lie attacks are, sensitivity to the hand-set parameters, the exact optimum against the cost bracket, plans with two and three lies, stateful firewalls, figures and the results report | `crates/experiments` (`ospfag-exp`) |
 | Real data | Downloads (with hashes) of Rocketfuel and Topology Zoo maps, NVD, CISA KEV and EPSS; builds analyzable networks from them. Data files are listed in `data/MANIFEST.md`, tool images and packages in `data/TOOLS.md` | `crates/ingest`, `data/`, `inputs/real/` |
-| Lab | Checks the predictions against real FRRouting routers in Docker, including stateful routers and the prefix lie | `crates/lab`, `lab/` |
+| Lab | Checks the predictions against real routers in Docker: FRRouting, BIRD 2, or both mixed in one network; stateful routers, the prefix lie, and lying then stopping (retreat) | `crates/lab`, `lab/` |
 | Baselines | BL2 MulVAL (routing-blind attack graphs), BL4 NetworKit (dynamic shortest paths), BL5 Batfish (configuration-level reachability), BL7 Differential Dataflow (incremental Datalog) | `crates/bl-mulval`, `crates/bl-networkit`, `crates/bl-batfish`, `crates/bl-ddflow`, `baselines/` |
 | Theory | Proofs of the update bound (N1), hardness of planning with lies (N2), lexicographic costs and the cost bracket | `docs/proofs/theory.md`, `docs/proofs/n2_gadget.md` |
 
@@ -47,7 +47,15 @@ The tests are listed in `crates/ospfag/README.md`. They include the saved Python
 .\target\release\ospfag.exe routers inputs\ent.json
 ```
 
+```powershell
+.\target\release\ospfag.exe whatif inputs\worked_example_ii.json --config "vuln D db CVE-D 0.6" --config "deny R1 DMZ OFFICE *"
+```
+
 Change specs: `fail A B`, `cost A B N` (A's own cost towards B), `withdraw A B` (A stops advertising the A-B link), `prefix R S` (R advertises a more-specific prefix of subnet S).
+
+Configuration changes (`whatif --config`, and `Analyzer::apply_config` / `whatif_config` in the library): `vuln HOST SERVICE ID P`, `patch HOST SERVICE`, `deny R SRC_ZONE DST_ZONE SVC`, `undeny R SRC_ZONE DST_ZONE SVC`, `mgmt R ZONE allow|block`, `weakness R P`. They are applied in place, like routing events, and every result is checked against a rebuild.
+
+`generate --stateful none|edge|edge+dc|core` makes the edge router, the edge and data-centre routers, or the core routers stateful firewalls.
 
 ## Capability levels
 
@@ -89,10 +97,42 @@ Each command writes CSV files and a `meta.json` (date, machine, compiler, parame
 ```
 
 ```powershell
+.\target\release\ospfag-exp.exe visibility
+```
+
+```powershell
+.\target\release\ospfag-exp.exe sensitivity
+```
+
+```powershell
+.\target\release\ospfag-exp.exe exact
+```
+
+```powershell
+.\target\release\ospfag-exp.exe multilie
+```
+
+```powershell
+.\target\release\ospfag-exp.exe multilie --max-lies 3 --sizes 4
+```
+
+```powershell
+.\target\release\ospfag-exp.exe stateful
+```
+
+```powershell
 .\target\release\ospfag-exp.exe plots; .\target\release\ospfag-exp.exe report
 ```
 
-`ospfag-exp all` runs everything in that order. The lab and the baselines have their own programs and READMEs.
+| Experiment | Question |
+|---|---|
+| `visibility` | Does the cheapest lie attack break normal user traffic (and so get noticed)? Is there a quiet lie that still helps? |
+| `sensitivity` | Do the main findings hold when the hand-set probabilities and shares change (a full grid, same seeds)? |
+| `exact` | How far is the cost bracket from the true pay-once optimum (two independent exact methods: an integer program and a branch and bound)? |
+| `multilie` | How often does a second lie (with `--max-lies 3`, a third) reach a goal that fewer lies cannot, or reach it more cheaply (exhaustive search)? With `--workers N --worker I` the networks are split over N processes. Each network's result is kept in `parts/`, so a stopped run resumes, and the run that finds every part merges them. |
+| `stateful` | Do stateful firewalls at the edge, the data centres or the core change attack outcomes? |
+
+`ospfag-exp all` runs everything in that order, and `results/final_runs.sh` runs every experiment and baseline one after another. The lab and the baselines have their own programs and READMEs.
 
 ## Results
 
@@ -100,10 +140,16 @@ Each command writes CSV files and a `meta.json` (date, machine, compiler, parame
 
 ## Limits
 
-- Single-area OSPF; every router sees the same link-state database (assumptions A2 and A3).
-- One lie per scenario in the ladder. Plans with several lies are hard in general (N2); the tests check them by exhaustive search on small gadgets only.
-- Only routing events (failures, cost changes, withdrawals, lies) are wired into the what-if engine; filter and vulnerability changes need a rebuild.
-- Stateful routers are judged exactly, per connection, by listing every forwarding path in both directions. That is exponential in the worst case (it stops with an error above a million paths), and it is used only for networks that have stateful routers; none of the generated or real-map networks do.
-- The real-router lab checks routing, reach, management access, sessions on the path and the prefix lie. It does not run exploits, and "lie then stop lying" is not tested there.
-- Vulnerability probabilities come from EPSS scores of CVEs matched to each service by product name; see `crates/ingest/README.md` for the matching rules and their known noise.
-- Generated company networks and real backbone maps with generated company parts are not real company networks.
+What is still not covered, and why:
+
+- **Single-area OSPF** (assumptions A2 and A3: every router sees the same link-state database). Several areas change what a route is keyed by: from "the destination router" to "the destination prefix and its area", with intra-area routes preferred and inter-area costs through the area border routers. That touches routing, the incremental update, reach, the lab configs and the Batfish export at once, and has not been built.
+- **Plans with more than two lies.** The ladder tries one lie per scenario; `ospfag-exp multilie` searches every plan of up to two own-link lies on small networks. Planning with lies is NP-hard and W[2]-hard (N2), so longer plans are only covered by the gadget tests.
+- **Stateful routers cost time.** They are judged exactly, per connection, by listing every forwarding path in both directions. That is exponential in the worst case (it stops with an error above a million paths). On the generated company networks it is fast (see `ospfag-exp stateful`), but large meshes with many equal-cost paths through a firewall could hit the limit.
+- **Routing update.** After an event, every router whose shortest paths may change runs a full Dijkstra (others are left alone); there is no dynamic shortest-path tree. The time profile in `results/RESULTS.md` (scaling) shows routing is 13% of the what-if time at 87 routers and 28% at 327, while re-checking reach takes 60 to 75%, so a dynamic tree would gain at most about 1.4x at that size.
+- **Router weakness added or removed.** Configuration what-ifs cover vulnerabilities, deny rules, management sources and the probability of an existing router weakness. Giving a router a weakness it did not have, or taking one away, changes which routers the attacker may control: that adds or removes traffic sources (the router's zones), password-reading steps for every session, and the re-route candidates of every traffic group, so an in-place update would redo nearly all of a build. It is left to a rebuild, which takes seconds even at 327 routers.
+- **The lab does not run exploits.** It checks every routing-dependent step of an attack on real routers (routes, reach, management access, sessions on the path, the prefix lie, lying then stopping). Whether an exploit works is a probability taken from EPSS or CVSS, which a lab run cannot measure.
+- **Batfish and stateful routers.** BL5 covers routing, filters, failures, cost changes, withdrawals and prefix lies. Batfish's bidirectional traceroute follows only the first packet of each direction, so it cannot show a firewall that sees one direction only and drops the rest of the connection; the stateful rule is checked against real routers in the lab instead.
+- **Vulnerability data.** Probabilities come from EPSS (or CVSS exploitability) for CVEs matched to each service by NVD product (CPE) and description, from every NVD feed 2002 to 2026. There are no software versions in the network files, so a CVE stands for a typical remotely exploitable bug of that service. See `crates/ingest/README.md`.
+- **The networks are not real company networks.** Generated company networks, and real backbone maps with generated company parts, stand in for them.
+
+Removed in this version (each with its check): configuration changes in the what-if engine (tests/config.rs and the stress run), the true pay-once optimum next to the bracket (`exact`), plans with two lies (`multilie`), stateful firewalls in generated networks (`generate --stateful`, `ospfag-exp stateful`), a second router implementation in the lab (BIRD 2, alone and mixed with FRR; 126 runs, 0 differences), lie-then-retreat in the lab, the max rule and staged lies in the Differential Dataflow baseline, withdrawals and prefix lies in the Batfish baseline, and the NVD feeds before 2018.
