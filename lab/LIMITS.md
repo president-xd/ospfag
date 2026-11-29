@@ -16,21 +16,30 @@ Linux 6.18 netfilter in the Docker Desktop VM:
   (conntrack), and the prefix lie (hijack answers and the hijacked session's on-path routers);
 * the events `cost`, `fail`, `withdraw` and `prefix`, applied at runtime after convergence, and
   sequences of them with `retreat` (undo the last event), such as lie then stop lying
-  (`"prefix R1 dc; retreat"`), each phase compared with its own prediction.
+  (`"prefix R1 dc; retreat"`), each phase compared with its own prediction;
+* several OSPF areas: intra-area preference, summaries through border routers, equal costs over
+  two border routers, and prefix lies from inside an area and from a border router;
+* one real exploit end to end (`ospfag-lab exploit`): CVE-2021-41773 against the official
+  httpd 2.4.49 image from every subnet, and a pivot from the compromised server to every other
+  subnet and service, both through the real routers and filters.
 
 Not checked:
 
 * **Hosts and attack steps.** One probe per subnet stands for all its hosts and listens on every
-  service port; services, vulnerabilities, router weaknesses, credentials, exploit probabilities
-  and the attack-graph values (C0 to C4) are not emulated. The lab checks the network layer the
-  attack graph is built on, not the graph itself.
-* **One prefix lie at a time** (the predictor accepts only one), TCP only, IPv4 only, area 0 only,
-  default OSPF timers; convergence times are measured but there is nothing to compare them with.
+  service port. One exploit is real (above); other services, vulnerabilities, router weaknesses
+  and credentials are not emulated, and no lab run can measure an exploit's success probability
+  (one run is one try of one exploit against one build), so p stays an input from EPSS or CVSS.
+  The lab checks the network layer the attack graph is built on and that an exploit and a pivot
+  behave as that layer says, not the attack-graph values (C0 to C4).
+* **One prefix lie at a time** (the predictor accepts only one), TCP only, IPv4 only, default OSPF
+  timers; areas without virtual links, stub or NSSA areas, or summarisation; convergence times are
+  measured but there is nothing to compare them with.
 * **Must-reach is a sample.** 16 source ports x 3 tries per check. With the 5-tuple ECMP hash
   (below) a connection keeps its path, and 16 ports reach every branch of a 2-way split except with
   probability 2^-15; deeper ECMP trees are sampled, not enumerated.
 * **Route rows** cover subnet prefixes only; link prefixes are used only as management addresses
-  (one per router and source: the address facing the source).
+  (one per router and source: the address facing the source). With several areas the management
+  address is the router id as a /32 on `mgmt0` in the router's home area (the model's target).
 * **Stateful routers** are emulated with real conntrack (`--conntrack strict`, the default), which is
   the model's per-connection rule. `--conntrack replies-only` (the model's retired rule) is kept
   only as a diagnostic; it is not the model's rule. Only TCP connections are tracked; RELATED
