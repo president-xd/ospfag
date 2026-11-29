@@ -1,0 +1,17 @@
+/* MulVAL input exported by bl-mulval at level C0 from: random-34 */
+attackerLocated('h0_0').
+attackGoal(execCode('h1_0', _)).
+networkServiceInfo('h0_0', 'login', tcp, 23, root).
+networkServiceInfo('h0_0', 'db', tcp, 5432, root).
+networkServiceInfo('h1_0', 'ssh', tcp, 22, root).
+networkServiceInfo('h1_0', 'login', tcp, 23, root).
+vulExists('h0_0', 'V00db', 'db').
+vulExists('h0_0', 'V00login', 'login').
+vulExists('h1_0', 'V10ssh', 'ssh').
+vulProperty('V00db', remoteExploit, privEscalation).
+vulProperty('V00login', remoteExploit, privEscalation).
+vulProperty('V10ssh', remoteExploit, privEscalation).
+hacl('h0_0', 'h1_0', tcp, 22).
+hacl('h0_0', 'h1_0', tcp, 23).
+hacl('h1_0', 'h0_0', tcp, 23).
+hacl('h1_0', 'h0_0', tcp, 5432).
