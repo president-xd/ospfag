@@ -65,10 +65,11 @@ pub fn scaling() -> Result<(), String> {
 
     // 2. speed-up over full recomputation, per size and event kind
     let chk: Vec<&Row> = rows.iter().filter(|r| r.has("full_s")).collect();
-    let mut s = Svg::new(1050.0, 380.0);
+    let mut s = Svg::new(1400.0, 380.0);
     let all: Vec<f64> = chk.iter().map(|r| r.f("full_s") / r.f("whatif_s")).collect();
     let dom = log_domain(all.iter().copied().chain([1.0]));
-    for (k, (kind, title)) in [("fail", "Single link failure"), ("lie", "Own-link routing lie (staged)"), ("prefix", "Prefix lie, then retreat (C4)")]
+    for (k, (kind, title)) in [("fail", "Single link failure"), ("lie", "Own-link routing lie (staged)"), ("prefix", "Prefix lie, then retreat (C4)"),
+                               ("config", "Configuration change")]
         .into_iter()
         .enumerate()
     {
@@ -87,7 +88,8 @@ pub fn scaling() -> Result<(), String> {
     let mut s = Svg::new(640.0, 440.0);
     let xs: Vec<f64> = sizes.iter().map(|sz| routers[sz]).collect();
     let full: Vec<f64> = sizes.iter().map(|sz| median(inst.iter().filter(|i| i.i("size") == *sz).map(|i| i.f("build_s")).collect())).collect();
-    let kinds = [("fail", "what-if: link failure"), ("lie", "what-if: own-link lie"), ("prefix", "what-if: prefix lie + retreat")];
+    let kinds = [("fail", "what-if: link failure"), ("lie", "what-if: own-link lie"), ("prefix", "what-if: prefix lie + retreat"),
+                 ("config", "what-if: configuration change")];
     let wif: Vec<Vec<f64>> = kinds
         .iter()
         .map(|(k, _)| sizes.iter().map(|sz| median(rows.iter().filter(|r| r.i("size") == *sz && r.get("kind") == *k).map(|r| r.f("whatif_s")).collect())).collect())
