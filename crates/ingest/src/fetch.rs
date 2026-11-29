@@ -16,7 +16,7 @@ pub const ZOO_COMMIT: &str = "51118849b99534f01010d885d66321433a7eef9e";
 /// The six Rocketfuel ISP maps with inferred link weights in REPETITA (data/2016RocketFuelUCL).
 pub const RF_ASES: [&str; 6] = ["1221", "1239", "1755", "3257", "3967", "6461"];
 /// NVD yearly feeds taken by default (recent years only, as agreed).
-pub const NVD_FROM: u32 = 2018;
+pub const NVD_FROM: u32 = 2002;
 pub const NVD_TO: u32 = 2026;
 const UA: &str = "ospfag-ingest/0.1 (research data download)";
 
