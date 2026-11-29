@@ -7,6 +7,16 @@
 //!          Batfish ok = some forward trace ACCEPTED and some reverse trace ACCEPTED; fwd and ret are
 //!          compared too (ret only where Batfish computed reverse traces, i.e. forward succeeded);
 //!   mgmt:  the same for management (TCP 2222 to the router's loopback) from every subnet.
+//! A trace counts as ACCEPTED only where it should end: a forward trace at the destination host
+//! (or managed router), a reverse trace at the source host. Without lies every ACCEPTED trace ends
+//! there; under a prefix lie a trace that the liar accepts is hijacked, not delivered. `ret` is
+//! judged on the replies of delivered flows only.
+//! Under a prefix lie "prefix R S" there are two more checks:
+//!   hijack: for every source whose traffic for S goes to R, predict's hijack_ok (a session with R
+//!           works both ways) == Batfish: some forward trace ACCEPTED at R and its reply ACCEPTED at
+//!           the source;
+//!   route:  for every router u other than R, Batfish's next hops for the lie half that holds S's
+//!           host == predict's routes[u][R].
 
 use crate::export::{ip, Layout};
 use crate::Case;
@@ -56,6 +66,7 @@ pub struct SnapRes {
     pub fwd: Count,
     pub ret: Count,
     pub mgmt: Count,
+    pub hijack: Count,
     pub init_s: f64,
     pub routes_s: f64,
     pub reach_s: f64,
@@ -107,9 +118,14 @@ fn disp_summary(d: &Value) -> String {
     }
 }
 
-/// None if Batfish computed no traces (it traces replies only for forward traces that succeed).
-fn any_accepted(d: &Value) -> Option<bool> {
-    d.as_array().filter(|a| !a.is_empty()).map(|a| a.iter().any(|x| x.as_str() == Some("ACCEPTED")))
+/// Some trace ACCEPTED at `node` (its last hop); None if Batfish computed no traces (it traces
+/// replies only for forward traces that succeed).
+fn accepted_at(d: &Value, hops: &Value, node: &str) -> Option<bool> {
+    let d = d.as_array().filter(|a| !a.is_empty())?;
+    let h = hops.as_array().map(|a| a.as_slice()).unwrap_or(&[]);
+    Some(d.iter().enumerate().any(|(i, x)| {
+        x.as_str() == Some("ACCEPTED") && h.get(i).and_then(|t| t.as_array()).and_then(|t| t.last()).and_then(|n| n.as_str()) == Some(node)
+    }))
 }
 
 fn b(x: bool) -> &'static str {
@@ -159,6 +175,7 @@ pub fn compare_case(case: &Case, lay: &Layout, raw: &Value, wall: f64) -> Result
             fwd: Count::default(),
             ret: Count::default(),
             mgmt: Count::default(),
+            hijack: Count::default(),
             init_s: snap["init_s"].as_f64().unwrap_or(0.0),
             routes_s: snap["routes_s"].as_f64().unwrap_or(0.0),
             reach_s: snap["reach_s"].as_f64().unwrap_or(0.0),
@@ -207,6 +224,25 @@ pub fn compare_case(case: &Case, lay: &Layout, raw: &Value, wall: f64) -> Result
                 }
             }
         }
+        let lie = spec.and_then(|s| crate::prefix_lie(s));
+        if let Some((lr, ls)) = &lie {
+            // routes for the lie half that holds the victim's host: towards the liar
+            let (half, _) = crate::export::lie_halves(lay, ls)?.into_iter().find(|(h, _)| lay.host[ls].1 & h.mask() == h.net).unwrap();
+            for u in net.routers.keys().filter(|u| *u != lr) {
+                let ours: Option<Vec<String>> = pred["routes"][u].get(lr).and_then(|v| v.as_array()).map(|a| {
+                    let mut v: Vec<String> = a.iter().filter_map(|x| x.as_str().map(String::from)).collect();
+                    v.sort();
+                    v
+                });
+                let bf: Option<Vec<String>> = bf_nh.get(&(lay.node[u].clone(), half.text())).map(|s| s.iter().cloned().collect());
+                let show = |x: &Option<Vec<String>>| x.as_ref().map_or("none".to_string(), |v| v.join(" "));
+                let agree = ours == bf;
+                sr.route.add(agree);
+                rows.push(Row { change: change.clone(), check: "route", from: u.clone(), to: format!("lie half {} at {lr}", half.text()),
+                                service: String::new(), ours: show(&ours), batfish: show(&bf), agree,
+                                fwd_agree: None, ret_agree: None, detail: String::new(), cause: String::new() });
+            }
+        }
         // ---- reach and mgmt
         let answers = &snap["answers"];
         // all answer rows of one source (Batfish may split one flow's traces over several rows)
@@ -228,6 +264,8 @@ pub fn compare_case(case: &Case, lay: &Layout, raw: &Value, wall: f64) -> Result
                     (format!("mgmt|{r}"), r.to_string(), "mgmt".to_string())
                 };
                 let ok = e["ok"].as_bool().unwrap_or(false);
+                let src_node = lay.host[src].0.clone();
+                let dst_node = if kind == "reach" { lay.host[&to].0.clone() } else { lay.node[&to].clone() };
                 let ours = if kind == "reach" {
                     format!("ok={} fwd={} ret={}", b(ok), b(e["fwd"].as_bool().unwrap_or(false)), b(e["ret"].as_bool().unwrap_or(false)))
                 } else {
@@ -240,11 +278,36 @@ pub fn compare_case(case: &Case, lay: &Layout, raw: &Value, wall: f64) -> Result
                         let merged = |k: &str| -> Value {
                             Value::Array(rs.iter().flat_map(|r| r[k].as_array().cloned().unwrap_or_default()).collect())
                         };
-                        let r = serde_json::json!({"fwd": merged("fwd"), "ret": merged("ret")});
-                        let bf_fwd = any_accepted(&r["fwd"]).unwrap_or(false);
-                        let bf_ret = any_accepted(&r["ret"]);
+                        let r = serde_json::json!({"fwd": merged("fwd"), "fwd_hops": merged("fwd_hops"), "ret": merged("ret"),
+                                                   "ret_hops": merged("ret_hops")});
+                        let bf_fwd = accepted_at(&r["fwd"], &r["fwd_hops"], &dst_node).unwrap_or(false);
+                        // replies of the flows that reached the destination (under a prefix lie, a flow the
+                        // liar accepted has replies too, but they are not replies of a delivered flow)
+                        let delivered: Vec<&&Value> =
+                            rs.iter().filter(|x| accepted_at(&x["fwd"], &x["fwd_hops"], &dst_node) == Some(true)).collect();
+                        let bf_ret = if delivered.is_empty() {
+                            None
+                        } else {
+                            Some(delivered.iter().any(|x| accepted_at(&x["ret"], &x["ret_hops"], &src_node) == Some(true)))
+                        };
                         // ok: one row (forward traces and their reverse traces) succeeds both ways
-                        let bf_ok = rs.iter().any(|x| any_accepted(&x["fwd"]) == Some(true) && any_accepted(&x["ret"]) == Some(true));
+                        let bf_ok = rs.iter().any(|x| {
+                            accepted_at(&x["fwd"], &x["fwd_hops"], &dst_node) == Some(true)
+                                && accepted_at(&x["ret"], &x["ret_hops"], &src_node) == Some(true)
+                        });
+                        if let (Some((lr, _)), Some(h_ok)) = (&lie, e["hijack_ok"].as_bool()) {
+                            // the liar answers: forward accepted at the liar, its reply back at the source
+                            let liar = &lay.node[lr];
+                            let bf_h = rs.iter().any(|x| {
+                                accepted_at(&x["fwd"], &x["fwd_hops"], liar) == Some(true)
+                                    && accepted_at(&x["ret"], &x["ret_hops"], &src_node) == Some(true)
+                            });
+                            sr.hijack.add(h_ok == bf_h);
+                            rows.push(Row { change: change.clone(), check: "hijack", from: src.to_string(), to: to.clone(),
+                                            service: svc.clone(), ours: format!("hijack_ok={}", b(h_ok)),
+                                            batfish: format!("hijack_ok={}", b(bf_h)), agree: h_ok == bf_h, fwd_agree: None,
+                                            ret_agree: None, detail: String::new(), cause: String::new() });
+                        }
                         let shown = if kind == "reach" {
                             format!("ok={} fwd={} ret={}", b(bf_ok), b(bf_fwd), bf_ret.map_or("-", b))
                         } else {
@@ -334,12 +397,12 @@ pub fn write_reports(results: &[CaseRes], out: &Path, log: &str) -> Result<(), S
     let _ = writeln!(m, "# BL5 (Batfish) comparison summary\n");
     let _ = writeln!(m, "Image `{}` (tag {}). Generated by `bl-batfish run`; every check is a row of `compare.csv`.\n",
                      crate::IMAGE, crate::IMAGE_TAG);
-    let mut tot = [Count::default(); 5];
+    let mut tot = [Count::default(); 6];
     let (mut nsnap, mut bf_s, mut ours_s) = (0usize, 0.0f64, 0.0f64);
     let _ = writeln!(m, "Columns: agreeing/total checks. `changed` = checks whose predicted value differs from the base");
     let _ = writeln!(m, "snapshot (and how many of those Batfish agrees with), which shows the comparison is not vacuous.\n");
-    let _ = writeln!(m, "| network | routers/links/subnets | change | routes | reach ok | fwd | ret | mgmt | changed | Batfish s (init+dp/routes+reach) | questions | ours s |");
-    let _ = writeln!(m, "|---|---|---|---|---|---|---|---|---|---|---|---|");
+    let _ = writeln!(m, "| network | routers/links/subnets | change | routes | reach ok | fwd | ret | mgmt | hijack | changed | Batfish s (init+dp/routes+reach) | questions | ours s |");
+    let _ = writeln!(m, "|---|---|---|---|---|---|---|---|---|---|---|---|---|");
     let (mut ch_tot, mut ch_agree) = (0usize, 0usize);
     for r in results {
         let key = |x: &Row| (x.check, x.from.clone(), x.to.clone(), x.service.clone());
@@ -355,20 +418,21 @@ pub fn write_reports(results: &[CaseRes], out: &Path, log: &str) -> Result<(), S
             ch_tot += changed.len();
             ch_agree += changed_agree;
             let changed = if s.change == "base" { "-".to_string() } else { format!("{} ({})", changed.len(), changed_agree) };
-            for (i, x) in [s.route, s.reach, s.fwd, s.ret, s.mgmt].iter().enumerate() {
+            for (i, x) in [s.route, s.reach, s.fwd, s.ret, s.mgmt, s.hijack].iter().enumerate() {
                 tot[i].agree += x.agree;
                 tot[i].total += x.total;
             }
             nsnap += 1;
             bf_s += s.init_s + s.routes_s + s.reach_s;
             ours_s += s.ours_s;
-            let _ = writeln!(m, "| {} | {}/{}/{} | {} | {} | {} | {} | {} | {} | {} | {:.2}+{:.2}+{:.2} | {} | {:.4} |", r.name, r.routers,
+            let hj = if s.hijack.total == 0 { "-".to_string() } else { s.hijack.s() };
+            let _ = writeln!(m, "| {} | {}/{}/{} | {} | {} | {} | {} | {} | {} | {hj} | {} | {:.2}+{:.2}+{:.2} | {} | {:.4} |", r.name, r.routers,
                              r.links, r.subnets, s.change, s.route.s(), s.reach.s(), s.fwd.s(), s.ret.s(), s.mgmt.s(), changed,
                              s.init_s, s.routes_s, s.reach_s, s.questions, s.ours_s);
         }
     }
-    let _ = writeln!(m, "| **all** ({} networks, {} snapshots) | | | **{}** | **{}** | **{}** | **{}** | **{}** | **{} ({})** | {:.1} | | {:.3} |\n",
-                     results.len(), nsnap, tot[0].s(), tot[1].s(), tot[2].s(), tot[3].s(), tot[4].s(), ch_tot, ch_agree, bf_s, ours_s);
+    let _ = writeln!(m, "| **all** ({} networks, {} snapshots) | | | **{}** | **{}** | **{}** | **{}** | **{}** | **{}** | **{} ({})** | {:.1} | | {:.3} |\n",
+                     results.len(), nsnap, tot[0].s(), tot[1].s(), tot[2].s(), tot[3].s(), tot[4].s(), tot[5].s(), ch_tot, ch_agree, bf_s, ours_s);
     let (q, sp, cap): (u64, u64, usize) = results.iter().flat_map(|r| &r.snaps)
         .fold((0, 0, 0), |a, s| (a.0 + s.questions, a.1 + s.splits, a.2 + s.capped));
     let _ = writeln!(m, "Batfish questions asked: {q} bidirectionalTraceroute, each with maxTraces=100000 (+1 routes per snapshot);");
@@ -392,7 +456,7 @@ pub fn write_reports(results: &[CaseRes], out: &Path, log: &str) -> Result<(), S
         }
     }
     if by_cause.is_empty() {
-        let _ = writeln!(m, "None: every check agrees (routes, reach ok, fwd, ret where computed, mgmt).");
+        let _ = writeln!(m, "None: every check agrees (routes, reach ok, fwd, ret where computed, mgmt, hijack).");
     } else {
         for (k, v) in &by_cause {
             let _ = writeln!(m, "- {v} rows: {k}");
