@@ -1,0 +1,2 @@
+-A INPUT -s 10.1.0.0/24 -p tcp -m tcp --dport 2222 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 2222 -j DROP
