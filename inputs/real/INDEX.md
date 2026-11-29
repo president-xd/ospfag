@@ -1,6 +1,6 @@
 # Real-topology networks
 
-Built by `ospfag-ingest topology --seeds 1,2 --p-rule epss` from the raw files in `data/raw/` (see `data/MANIFEST.md`) and `data/vuln_catalog.json` (SHA-256 `24d59d1ae6bb1bb49de8364804d9a8aacbc976b63423425de0b8d4103829622d`). Same inputs and seed give the same bytes. Every file passed `ospfag-ingest check` (`ospfag::model::from_value` plus the Python reference checks, a connected router graph and unique prefixes).
+Built by `ospfag-ingest topology --seeds 1,2 --p-rule epss` from the raw files in `data/raw/` (see `data/MANIFEST.md`) and `data/vuln_catalog.json` (SHA-256 `886d58fae46f8c384d39c176675ba625f250e58b806ab2c5ed689a7bbba83e7c`). Same inputs and seed give the same bytes. Every file passed `ospfag-ingest check` (`ospfag::model::from_value` plus the Python reference checks, a connected router graph and unique prefixes).
 
 ## Networks
 
