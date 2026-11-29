@@ -98,6 +98,50 @@ pub fn random_network(seed: u64, max_routers: usize, ties: bool) -> Value {
            "acls": acls, "sessions": sessions, "attacker": attacker, "goals": goals})
 }
 
+/// One random configuration change: a vulnerability set or cleared on a host's service (40%), a
+/// deny rule added (30%) or removed (15%), a management source allowed or blocked (10%), or a new
+/// success probability of a router weakness (5%). Used by the tests, the stress run and the
+/// scaling experiment.
+pub fn random_config(rng: &mut Rng, net: &crate::model::Network) -> crate::model::ConfigChange {
+    use crate::model::{Acl, ConfigChange, Vuln, INFRA, SERVICES};
+    fn pick<'a, T>(rng: &mut Rng, v: &'a [T]) -> &'a T {
+        &v[rng.randint(0, v.len() as i64 - 1) as usize]
+    }
+    let routers: Vec<String> = net.routers.keys().cloned().collect();
+    let mut zones: Vec<String> = net.subnets.values().map(|s| s.zone.clone()).collect();
+    zones.push(INFRA.to_string());
+    zones.sort();
+    zones.dedup();
+    let hosts: Vec<String> = net.hosts.values().filter(|h| !h.services.is_empty()).map(|h| h.id.clone()).collect();
+    let k = rng.random();
+    if k < 0.4 && !hosts.is_empty() {
+        let h = pick(rng, &hosts).clone();
+        let svcs: Vec<String> = net.hosts[&h].services.iter().map(|s| s.name.clone()).collect();
+        let service = pick(rng, &svcs).clone();
+        let vuln = if rng.random() < 0.6 {
+            Some(Vuln { id: format!("CVE-TEST-{}", rng.randint(0, 999)), p: 0.05 + 0.9 * rng.random() })
+        } else {
+            None
+        };
+        return ConfigChange::Vuln { host: h, service, vuln };
+    }
+    if k < 0.85 && (k < 0.7 || net.acls.is_empty()) {
+        let mut svcs: Vec<String> = SERVICES.iter().map(|(n, _)| n.to_string()).collect();
+        svcs.push("*".into());
+        let acl = Acl { router: pick(rng, &routers).clone(), src_zone: pick(rng, &zones).clone(), dst_zone: pick(rng, &zones).clone(),
+                        service: pick(rng, &svcs).clone() };
+        return ConfigChange::Acl { add: true, acl };
+    }
+    if k < 0.85 {
+        return ConfigChange::Acl { add: false, acl: pick(rng, &net.acls).clone() };
+    }
+    let weak = net.controllable();
+    if k < 0.95 || weak.is_empty() {
+        return ConfigChange::Mgmt { router: pick(rng, &routers).clone(), zone: pick(rng, &zones).clone(), allow: rng.random() < 0.5 };
+    }
+    ConfigChange::Weakness { router: pick(rng, &weak).clone(), p: 0.05 + 0.9 * rng.random() }
+}
+
 /// One random routing event on a link: a cost change (1 to 4), a failure or repair, or a one-sided
 /// withdrawal or its end. Used by the stress run and the experiments.
 pub fn random_change(rng: &mut Rng, net: &crate::model::Network) -> crate::model::Change {
