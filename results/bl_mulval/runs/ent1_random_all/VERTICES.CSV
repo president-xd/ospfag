@@ -1,0 +1,34 @@
+1,"execCode(srv1_1,root)","OR",0
+2,"RULE 2 (remote exploit of a server program)","AND",0
+3,"netAccess(srv1_1,tcp,22)","OR",0
+4,"RULE 5 (multi-hop access)","AND",0
+5,"hacl(web1,srv1_1,tcp,22)","LEAF",1
+6,"execCode(web1,root)","OR",0
+7,"RULE 2 (remote exploit of a server program)","AND",0
+8,"netAccess(web1,tcp,80)","OR",0
+9,"RULE 5 (multi-hop access)","AND",0
+10,"hacl(srv1_1,web1,tcp,80)","LEAF",1
+11,"RULE 5 (multi-hop access)","AND",0
+12,"hacl(web3,web1,tcp,80)","LEAF",1
+13,"execCode(web3,root)","OR",0
+14,"RULE 2 (remote exploit of a server program)","AND",0
+15,"netAccess(web3,tcp,80)","OR",0
+16,"RULE 5 (multi-hop access)","AND",0
+17,"hacl(srv1_1,web3,tcp,80)","LEAF",1
+18,"RULE 5 (multi-hop access)","AND",0
+19,"hacl(web1,web3,tcp,80)","LEAF",1
+20,"RULE 6 (direct network access)","AND",0
+21,"hacl('X',web3,tcp,80)","LEAF",1
+22,"attackerLocated('X')","LEAF",1
+23,"networkServiceInfo(web3,http,tcp,80,root)","LEAF",1
+24,"vulExists(web3,'CVE-http-web3',http,remoteExploit,privEscalation)","LEAF",1
+25,"RULE 6 (direct network access)","AND",0
+26,"hacl('X',web1,tcp,80)","LEAF",1
+27,"networkServiceInfo(web1,http,tcp,80,root)","LEAF",1
+28,"vulExists(web1,'CVE-http-web1',http,remoteExploit,privEscalation)","LEAF",1
+29,"RULE 5 (multi-hop access)","AND",0
+30,"hacl(web3,srv1_1,tcp,22)","LEAF",1
+31,"RULE 6 (direct network access)","AND",0
+32,"hacl('X',srv1_1,tcp,22)","LEAF",1
+33,"networkServiceInfo(srv1_1,ssh,tcp,22,root)","LEAF",1
+34,"vulExists(srv1_1,'CVE-ssh-srv1_1',ssh,remoteExploit,privEscalation)","LEAF",1
