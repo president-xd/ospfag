@@ -1,0 +1,65 @@
+{
+ "network": "worked example, variant (ii): CVE-D patched",
+ "file": "worked_example_ii.json",
+ "scenario": "baseline",
+ "run": 2,
+ "status": "ok",
+ "convergence": [
+  {
+   "phase": "build",
+   "converged": true,
+   "seconds": 22.3,
+   "polls": 12
+  }
+ ],
+ "checks": {
+  "routes": {
+   "checks": 8,
+   "agree": 8
+  },
+  "reach_ok": {
+   "checks": 60,
+   "agree": 60
+  },
+  "reach_must": {
+   "checks": 60,
+   "agree": 60
+  },
+  "mgmt_ok": {
+   "checks": 4,
+   "agree": 4
+  },
+  "session_ok": {
+   "checks": 1,
+   "agree": 1
+  },
+  "onpath": {
+   "checks": 1,
+   "agree": 1
+  }
+ },
+ "differences": 0,
+ "by_category": {
+  "model bug": 0,
+  "lab problem": 0,
+  "timing": 0
+ },
+ "routes_stable": true,
+ "sanity": {
+  "routers": {},
+  "probes": {},
+  "cost_mismatch": false,
+  "filter_mismatch": false
+ },
+ "seconds": 70.6,
+ "params": {
+  "source_ports": 16,
+  "tries": 3,
+  "timeout_s": 3.0,
+  "internal_networks": false
+ },
+ "images": {
+  "frr": "quay.io/frrouting/frr:10.4.1",
+  "netshoot": "nicolaka/netshoot:v0.14"
+ }
+}
