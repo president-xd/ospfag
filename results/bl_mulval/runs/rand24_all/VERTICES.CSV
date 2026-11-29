@@ -1,0 +1,27 @@
+1,"execCode(h0_0,root)","OR",0
+2,"RULE 2 (remote exploit of a server program)","AND",0
+3,"netAccess(h0_0,tcp,5432)","OR",0
+4,"RULE 5 (multi-hop access)","AND",0
+5,"hacl(h0_1,h0_0,tcp,5432)","LEAF",1
+6,"execCode(h0_1,root)","OR",0
+7,"RULE 2 (remote exploit of a server program)","AND",0
+8,"netAccess(h0_1,tcp,23)","OR",0
+9,"RULE 5 (multi-hop access)","AND",0
+10,"hacl(h0_0,h0_1,tcp,23)","LEAF",1
+11,"RULE 6 (direct network access)","AND",0
+12,"hacl(h1_0,h0_1,tcp,23)","LEAF",1
+13,"attackerLocated(h1_0)","LEAF",1
+14,"networkServiceInfo(h0_1,login,tcp,23,root)","LEAF",1
+15,"vulExists(h0_1,'V01login',login,remoteExploit,privEscalation)","LEAF",1
+16,"RULE 2 (remote exploit of a server program)","AND",0
+17,"netAccess(h0_1,tcp,5432)","OR",0
+18,"RULE 5 (multi-hop access)","AND",0
+19,"hacl(h0_0,h0_1,tcp,5432)","LEAF",1
+20,"RULE 6 (direct network access)","AND",0
+21,"hacl(h1_0,h0_1,tcp,5432)","LEAF",1
+22,"networkServiceInfo(h0_1,db,tcp,5432,root)","LEAF",1
+23,"vulExists(h0_1,'V01db',db,remoteExploit,privEscalation)","LEAF",1
+24,"RULE 6 (direct network access)","AND",0
+25,"hacl(h1_0,h0_0,tcp,5432)","LEAF",1
+26,"networkServiceInfo(h0_0,db,tcp,5432,root)","LEAF",1
+27,"vulExists(h0_0,'V00db',db,remoteExploit,privEscalation)","LEAF",1
