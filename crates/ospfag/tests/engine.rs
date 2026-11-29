@@ -212,3 +212,47 @@ fn whatif_failure_matches_full_build() {
         }
     }
 }
+
+/// Visibility of a lie: the engine's outage count equals the difference between two independent
+/// predictions (normal routing, and routing during the lie) over every subnet pair and service.
+#[test]
+fn outage_matches_predictions() {
+    use ospfag::predict::predict;
+    let ok_set = |p: &serde_json::Value| -> std::collections::BTreeSet<(String, String, String)> {
+        p["reach"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|e| e["ok"] == true && e["service"] != "mgmt")
+            .map(|e| (e["src"].as_str().unwrap().into(), e["dst"].as_str().unwrap().into(), e["service"].as_str().unwrap().into()))
+            .collect()
+    };
+    let mut checked = 0;
+    for seed in 0..60 {
+        let net = from_value(&random_network(seed, 5, true)).unwrap();
+        let mut a = Analyzer::new(&net, "C2");
+        let base = ok_set(&predict(&net, &[]).unwrap());
+        for r in 0..a.routers.len() {
+            for (name, ch) in a.lie_menu(r) {
+                let mut n2 = net.clone();
+                for c in &ch {
+                    n2.apply(c);
+                }
+                let during = ok_set(&predict(&n2, &[]).unwrap());
+                let want = base.iter().filter(|x| !during.contains(x)).count();
+                assert_eq!(a.outage(Action::Links(&ch)), (want, base.len()), "seed {seed}: {name}");
+                checked += 1;
+            }
+            for (name, s) in a.prefix_menu(r) {
+                let spec = format!("prefix {} {}", a.routers[r], a.syms.name(s));
+                let during = ok_set(&predict(&net, &[spec]).unwrap());
+                let want = base.iter().filter(|x| !during.contains(x)).count();
+                assert_eq!(a.outage(Action::Prefix(s)), (want, base.len()), "seed {seed}: {name}");
+                checked += 1;
+            }
+        }
+        // the analyzer is unchanged afterwards
+        assert!(a.routing == Analyzer::new(&net, "C2").routing);
+    }
+    assert!(checked > 500, "only {checked} lies checked");
+}
