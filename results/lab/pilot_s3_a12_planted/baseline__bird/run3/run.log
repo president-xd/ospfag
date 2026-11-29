@@ -1,0 +1,17 @@
+06:31:46 === pilot_s3_a12_planted.json scenario=baseline run=3 ports=16 tries=3 conntrack=strict model=per-connection
+06:31:49 created 57 networks (plain bridge, no NAT, no host address)
+06:32:00 started 22 routers and sidecars
+06:32:04 started 16 probe hosts
+06:32:08 routers configured, filters installed
+06:32:09   [build] poll 1 t=0.6s routers not Full/expected: 22 stable polls: 0
+06:32:17   [build] poll 5 t=8.6s routers not Full/expected: 22 stable polls: 0
+06:32:27   [build] poll 10 t=18.6s routers not Full/expected: 1 stable polls: 0
+06:32:31   [build] poll 12 t=22.6s routers not Full/expected: 0 stable polls: 1
+06:32:33   [build] poll 13 t=24.6s routers not Full/expected: 0 stable polls: 2
+06:32:35   [build] poll 14 t=26.6s routers not Full/expected: 0 stable polls: 3
+06:32:35 converged (build) after 26.6 s, 14 polls
+06:35:10 probed 1296 (src, dst, port) checks x 16 source ports in 155.6 s
+06:35:20 captured 4 sessions on 22 routers in 9.5 s
+06:35:23 phase 1 (baseline): 0 differences
+06:35:23 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 217.4 s
+06:35:46 teardown: removed 60 containers, 57 networks
