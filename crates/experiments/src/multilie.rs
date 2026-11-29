@@ -6,7 +6,7 @@
 //! floors, and network facts recomputed. Per goal we report whether it is reachable with 0, 1 and 2
 //! lies and its lower bound LB (the max rule, which the staged semantics bounds exactly) at each.
 
-use crate::util::{median, num, results, write_csv, write_meta, Row};
+use crate::util::{list, median, num, results, write_csv, write_meta, Row};
 use ospfag::engine::{Analyzer, Fact};
 use ospfag::generate::{enterprise, Opts};
 use ospfag::model::{from_value, to_cost, Network, INF};
@@ -78,14 +78,21 @@ fn search(net: &Network, a: &Analyzer, goals: &[String], k: usize, best: &mut [V
     }
 }
 
+/// Column name of the best LB with at most i lies.
+fn col(i: usize) -> String {
+    if i == 1 { "lb_1_lie".into() } else { format!("lb_{i}_lies") }
+}
+
 pub fn run(args: &[String]) -> Result<(), String> {
     let seeds: u64 = num(args, "--seeds", 10)?;
-    let out = results().join("multilie");
-    write_meta(&out, json!({"seeds": seeds, "sizes": [4, 8], "modes": ["planted", "policy"], "vuln_frac": 0.1, "n_sessions": 8,
-                            "weak_frac": 0.4, "max_lies": 2}))?;
+    let k: usize = num(args, "--max-lies", 2)?;
+    let sizes: Vec<usize> = list(args, "--sizes", vec![4, 8])?;
+    let out = results().join(if k == 2 { "multilie".to_string() } else { format!("multilie_k{k}") });
+    write_meta(&out, json!({"seeds": seeds, "sizes": sizes, "modes": ["planted", "policy"], "vuln_frac": 0.1, "n_sessions": 8,
+                            "weak_frac": 0.4, "max_lies": k}))?;
     let t0 = Instant::now();
     let mut rows = Vec::new();
-    for size in [4usize, 8] {
+    for &size in &sizes {
         for mode in ["planted", "policy"] {
             for seed in 0..seeds {
                 let o = Opts { seed, n_access: size, acl_mode: mode.into(), vuln_frac: 0.1, n_sessions: 8, weak_frac: 0.4,
@@ -93,15 +100,17 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 let net = from_value(&enterprise(&o)?)?;
                 let goals = net.goals.clone();
                 let a = stage(&net, &[BTreeMap::new(), BTreeMap::new()]);
-                let mut best = vec![vec![INF; goals.len()]; 3];
+                let mut best = vec![vec![INF; goals.len()]; k + 1];
                 let mut built = 1usize;
                 let t = Instant::now();
-                search(&net, &a, &goals, 2, &mut best, 0, &mut built);
+                search(&net, &a, &goals, k, &mut best, 0, &mut built);
                 for (i, g) in goals.iter().enumerate() {
                     let c = |v: i64| if v == INF { String::new() } else { to_cost(v).to_string() };
                     let mut row = Row::new();
                     row.set("size", size).set("mode", mode).set("seed", seed).set("goal", g).set("routers", net.routers.len());
-                    row.set("lb_0_lies", c(best[0][i])).set("lb_1_lie", c(best[1][i])).set("lb_2_lies", c(best[2][i]));
+                    for (j, b) in best.iter().enumerate() {
+                        row.set(&col(j), c(b[i]));
+                    }
                     row.set("stages_built", built).set("seconds", t.elapsed().as_secs_f64());
                     rows.push(row);
                 }
@@ -111,24 +120,22 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
     }
     write_csv(&out.join("goals.csv"), &rows)?;
-    let n = rows.len();
-    let new2 = rows.iter().filter(|r| !r.has("lb_1_lie") && r.has("lb_2_lies")).count();
-    let cheaper2 = rows.iter().filter(|r| r.has("lb_1_lie") && r.f("lb_2_lies") < r.f("lb_1_lie") - 1e-9).count();
-    let new1 = rows.iter().filter(|r| !r.has("lb_0_lies") && r.has("lb_1_lie")).count();
-    println!("{n} goals: one lie newly reaches {new1}; a second lie newly reaches {new2} and lowers LB for {cheaper2}");
-    let md = summary(&rows);
+    let md = summary(&rows, k);
     std::fs::write(out.join("summary.md"), &md).map_err(|e| e.to_string())?;
     println!("{md}");
     Ok(())
 }
 
 /// Markdown summary per size and filter placement.
-pub fn summary(rows: &[Row]) -> String {
+pub fn summary(rows: &[Row], k: usize) -> String {
+    let words = ["", "one", "two", "three", "four", "five"];
+    let w = words.get(k).copied().unwrap_or("k");
+    let (last, prev) = (col(k), col(k - 1));
+    let counts = (0..=k).map(|i| i.to_string()).collect::<Vec<_>>().join(" / ");
     let mut l = vec![
-        "Every plan of up to two own-link lies by routers the attacker controls at that point, searched exhaustively; costs are the \
-         lower bound LB (max rule). \"Second lie\" columns compare the best plan with two lies against the best with at most one.\n"
-            .to_string(),
-        "| Access routers | Filters | Goals | Reachable with 0 / 1 / 2 lies | Second lie makes reachable | Second lie lowers LB | Stages built (median) | Seconds per network (median) |".into(),
+        format!("Every plan of up to {w} own-link lies by routers the attacker controls at that point, searched exhaustively; costs are the \
+                 lower bound LB (max rule). The last two columns compare the best plan with up to {w} lies against the best with one fewer.\n"),
+        format!("| Access routers | Filters | Goals | Reachable with {counts} lies | Lie {k} makes reachable | Lie {k} lowers LB | Stages built (median) | Seconds per network (median) |"),
         "|---|---|---|---|---|---|---|---|".into(),
     ];
     let mut keys: Vec<(i64, String)> = rows.iter().map(|r| (r.i("size"), r.get("mode").to_string())).collect();
@@ -136,17 +143,16 @@ pub fn summary(rows: &[Row]) -> String {
     keys.dedup();
     for (size, mode) in keys {
         let sub: Vec<&Row> = rows.iter().filter(|r| r.i("size") == size && r.get("mode") == mode).collect();
-        let reach = |k: &str| sub.iter().filter(|r| r.has(k)).count();
-        let new2 = sub.iter().filter(|r| !r.has("lb_1_lie") && r.has("lb_2_lies")).count();
-        let cheaper2 = sub.iter().filter(|r| r.has("lb_1_lie") && r.f("lb_2_lies") < r.f("lb_1_lie") - 1e-9).count();
+        let reach = (0..=k).map(|i| sub.iter().filter(|r| r.has(&col(i))).count().to_string()).collect::<Vec<_>>().join(" / ");
+        let newk = sub.iter().filter(|r| !r.has(&prev) && r.has(&last)).count();
+        let cheaperk = sub.iter().filter(|r| r.has(&prev) && r.f(&last) < r.f(&prev) - 1e-9).count();
         let mut seen = std::collections::BTreeMap::new();
         for r in &sub {
             seen.insert(r.get("seed").to_string(), (r.f("stages_built"), r.f("seconds")));
         }
         let st = median(seen.values().map(|x| x.0).collect());
         let sec = median(seen.values().map(|x| x.1).collect());
-        l.push(format!("| {size} | {mode} | {} | {} / {} / {} | {new2} | {cheaper2} | {st:.0} | {sec:.1} |", sub.len(), reach("lb_0_lies"),
-                       reach("lb_1_lie"), reach("lb_2_lies")));
+        l.push(format!("| {size} | {mode} | {} | {reach} | {newk} | {cheaperk} | {st:.0} | {sec:.1} |", sub.len()));
     }
     l.join("\n") + "\n"
 }
