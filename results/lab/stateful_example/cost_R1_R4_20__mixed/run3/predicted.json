@@ -1,0 +1,459 @@
+{
+  "network": "lab stateful example: R2 is stateful, costs make paths asymmetric",
+  "changes": [
+    "cost R1 R4 20"
+  ],
+  "routes": {
+    "R1": {
+      "R2": [
+        "R2"
+      ],
+      "R3": [
+        "R2"
+      ],
+      "R4": [
+        "R2"
+      ],
+      "R5": [
+        "R2"
+      ]
+    },
+    "R2": {
+      "R1": [
+        "R1"
+      ],
+      "R3": [
+        "R3"
+      ],
+      "R4": [
+        "R3"
+      ],
+      "R5": [
+        "R5"
+      ]
+    },
+    "R3": {
+      "R1": [
+        "R2"
+      ],
+      "R2": [
+        "R2"
+      ],
+      "R4": [
+        "R4"
+      ],
+      "R5": [
+        "R2"
+      ]
+    },
+    "R4": {
+      "R1": [
+        "R1"
+      ],
+      "R2": [
+        "R3"
+      ],
+      "R3": [
+        "R3"
+      ],
+      "R5": [
+        "R3"
+      ]
+    },
+    "R5": {
+      "R1": [
+        "R2"
+      ],
+      "R2": [
+        "R2"
+      ],
+      "R3": [
+        "R2"
+      ],
+      "R4": [
+        "R2"
+      ]
+    }
+  },
+  "reach": [
+    {
+      "src": "a",
+      "dst": "b",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "a",
+      "dst": "b",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "a",
+      "dst": "b",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "a",
+      "dst": "b",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "a",
+      "dst": "b",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "a",
+      "dst": "c",
+      "service": "http",
+      "port": 80,
+      "fwd": false,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "a",
+      "dst": "c",
+      "service": "db",
+      "port": 5432,
+      "fwd": false,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "a",
+      "dst": "c",
+      "service": "login",
+      "port": 23,
+      "fwd": false,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "a",
+      "dst": "c",
+      "service": "ssh",
+      "port": 22,
+      "fwd": false,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "a",
+      "dst": "c",
+      "service": "smb",
+      "port": 445,
+      "fwd": false,
+      "ret": false,
+      "ok": false,
+      "must": false
+    },
+    {
+      "src": "b",
+      "dst": "a",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "b",
+      "dst": "a",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "b",
+      "dst": "a",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "b",
+      "dst": "a",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "b",
+      "dst": "a",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "b",
+      "dst": "c",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "b",
+      "dst": "c",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "b",
+      "dst": "c",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "b",
+      "dst": "c",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "b",
+      "dst": "c",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "a",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "a",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "a",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "a",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "a",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "b",
+      "service": "http",
+      "port": 80,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "b",
+      "service": "db",
+      "port": 5432,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "b",
+      "service": "login",
+      "port": 23,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "b",
+      "service": "ssh",
+      "port": 22,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    },
+    {
+      "src": "c",
+      "dst": "b",
+      "service": "smb",
+      "port": 445,
+      "fwd": true,
+      "ret": true,
+      "ok": true,
+      "must": true
+    }
+  ],
+  "mgmt": [
+    {
+      "src": "a",
+      "router": "R2",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "a",
+      "router": "R3",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "b",
+      "router": "R2",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "b",
+      "router": "R3",
+      "port": 2222,
+      "ok": false
+    },
+    {
+      "src": "c",
+      "router": "R2",
+      "port": 2222,
+      "ok": true
+    },
+    {
+      "src": "c",
+      "router": "R3",
+      "port": 2222,
+      "ok": false
+    }
+  ],
+  "sessions": [
+    {
+      "index": 0,
+      "client": "Hc",
+      "server": "Ha",
+      "service": "login",
+      "port": 23,
+      "ok": true,
+      "onpath": [
+        "R1",
+        "R2",
+        "R5"
+      ]
+    },
+    {
+      "index": 1,
+      "client": "Ha",
+      "server": "Hb",
+      "service": "http",
+      "port": 80,
+      "ok": true,
+      "onpath": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    {
+      "index": 2,
+      "client": "Hb",
+      "server": "Ha",
+      "service": "login",
+      "port": 23,
+      "ok": true,
+      "onpath": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    }
+  ]
+}
