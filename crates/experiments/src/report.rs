@@ -301,12 +301,17 @@ pub fn write() -> Result<(), String> {
     l.push("## RQ4: router criticality against centrality (`ospfag-exp criticality`)\n".into());
     criticality(&mut l);
     l.push("## Long exactness check (`ospfag-exp stress`)\n".into());
-    match std::fs::read_to_string(r.join("stress").join("summary.txt")) {
-        Ok(t) => {
-            l.push(meta_line(&r.join("stress")));
-            l.push(t.trim().to_string() + "\n");
+    for (dir, what) in [("stress", ""), ("stress_areas", "Networks with several OSPF areas (`--areas`): "),
+                        ("stress_all_routers", "Every router prepared, router weaknesses added and removed in place (`--all-routers`): "),
+                        ("stress_areas_all_routers", "Both (`--areas --all-routers`): ")] {
+        match std::fs::read_to_string(r.join(dir).join("summary.txt")) {
+            Ok(t) => {
+                l.push(meta_line(&r.join(dir)));
+                l.push(format!("{what}{}\n", t.trim()));
+            }
+            Err(_) if dir == "stress" => l.push("_Stress check not run yet._\n".into()),
+            Err(_) => {}
         }
-        Err(_) => l.push("_Stress check not run yet._\n".into()),
     }
     for (dir, title) in [
         ("visibility", "How visible lie attacks are (`ospfag-exp visibility`)"),
@@ -315,6 +320,7 @@ pub fn write() -> Result<(), String> {
         ("multilie", "Plans with two lies (`ospfag-exp multilie`)"),
         ("multilie_k3", "Plans with three lies (`ospfag-exp multilie --max-lies 3 --sizes 4`)"),
         ("stateful", "Stateful firewalls (`ospfag-exp stateful`)"),
+        ("prepared", "Router weakness added or removed in place (`ospfag-exp prepared`)"),
     ] {
         l.push(format!("## {title}\n"));
         l.push(meta_line(&r.join(dir)));
