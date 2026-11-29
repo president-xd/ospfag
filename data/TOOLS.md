@@ -8,6 +8,7 @@
 |---|---|---|---|
 | `quay.io/frrouting/frr:10.4.1` | Lab (`crates/lab`): real OSPF routers | `sha256:97a281a1473cae1f762ceab87cbcc53a2e102053877421e8b4606422aae45442` | 289 MB |
 | `nicolaka/netshoot:v0.14` | Lab: hosts and probes | `sha256:7f08c4aff13ff61a35d30e30c5c1ea8396eac6ab4ce19fd02d5a4b3b5d0d09a2` | 853 MB |
+| `httpd:2.4.49` (Docker official image of Apache httpd) | Lab (`ospfag-lab exploit`): a real server with CVE-2021-41773, exploited through the lab's routers | `sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc` | 55 MB |
 | `batfish/allinone` (tag `2026.08.27.3685`, `latest` on 2026-11-29) | BL5 Batfish (`crates/bl-batfish`) | `sha256:54cb0ed94fd9a3c1ca0985f73e5be479e955cee9b9f6a6799b66be3364fd8e5c` | 2.24 GB |
 | `ubuntu:22.04` | Base of the BL2 MulVAL image | `sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb` | 120 MB |
 | `python:3.12-slim` | Base of the BL4 NetworKit image | `sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` | 179 MB |
