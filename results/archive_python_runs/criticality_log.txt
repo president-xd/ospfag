@@ -1,0 +1,14 @@
+seed 0: {'seed': 0, 'routers': 17, 'routers_where_lies_add': 6, 'spearman_C3_C1': 0.8073062546527662, 'spearman_C3_degree': 0.43134548591391475, 'spearman_C3_betweenness': 0.515459072661548, 'spearman_C1_betweenness': 0.49380881089106987} (1s)
+seed 1: {'seed': 1, 'routers': 17, 'routers_where_lies_add': 5, 'spearman_C3_C1': 0.9472166569097826, 'spearman_C3_degree': 0.7763771753757875, 'spearman_C3_betweenness': 0.6995070266436966, 'spearman_C1_betweenness': 0.5979184969152718} (2s)
+seed 2: {'seed': 2, 'routers': 17, 'routers_where_lies_add': 1, 'spearman_C3_C1': 0.9960079680956172, 'spearman_C3_degree': -0.36259434981416794, 'spearman_C3_betweenness': -0.16639410764679521, 'spearman_C1_betweenness': -0.16562702039431879} (3s)
+seed 3: {'seed': 3, 'routers': 17, 'routers_where_lies_add': 0, 'spearman_C3_C1': 1.0, 'spearman_C3_degree': 0.4199775690724633, 'spearman_C3_betweenness': 0.48790988093484344, 'spearman_C1_betweenness': 0.48790988093484344} (4s)
+seed 4: {'seed': 4, 'routers': 17, 'routers_where_lies_add': 7, 'spearman_C3_C1': 0.44009177118128184, 'spearman_C3_degree': 0.3418411839260797, 'spearman_C3_betweenness': 0.40627145180228125, 'spearman_C1_betweenness': 0.6604661730900463} (5s)
+seed 5: {'seed': 5, 'routers': 17, 'routers_where_lies_add': 1, 'spearman_C3_C1': 0.9376249313185064, 'spearman_C3_degree': 0.4911497431287515, 'spearman_C3_betweenness': 0.5423291377725762, 'spearman_C1_betweenness': 0.4092829783962021} (6s)
+seed 6: {'seed': 6, 'routers': 17, 'routers_where_lies_add': 4, 'spearman_C3_C1': 0.6714574989255354, 'spearman_C3_degree': 0.5796211589605013, 'spearman_C3_betweenness': 0.44640294182010076, 'spearman_C1_betweenness': 0.304260929262192} (6s)
+seed 7: {'seed': 7, 'routers': 17, 'routers_where_lies_add': 2, 'spearman_C3_C1': 0.9770084209183945, 'spearman_C3_degree': 0.7585405112463598, 'spearman_C3_betweenness': 0.7648259311043138, 'spearman_C1_betweenness': 0.6845194922152544} (7s)
+seed 8: {'seed': 8, 'routers': 17, 'routers_where_lies_add': 1, 'spearman_C3_C1': 0.9044117647058824, 'spearman_C3_degree': 0.2137818558699638, 'spearman_C3_betweenness': 0.28456381340913467, 'spearman_C1_betweenness': 0.13778879386126522} (8s)
+seed 9: {'seed': 9, 'routers': 17, 'routers_where_lies_add': 1, 'spearman_C3_C1': 0.9928357723754064, 'spearman_C3_degree': 0.3040572993910851, 'spearman_C3_betweenness': 0.32436129502586764, 'spearman_C1_betweenness': 0.29525766454411206} (9s)
+spearman_C3_C1: median 0.95 over 10 networks
+spearman_C3_degree: median 0.43 over 10 networks
+spearman_C3_betweenness: median 0.49 over 10 networks
+spearman_C1_betweenness: median 0.49 over 10 networks
