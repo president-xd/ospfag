@@ -139,10 +139,11 @@ fn corpus(root: &Path, out: &Path, sizes: &[usize], golden: bool, log: &mut Stri
     let nets_dir = out.join("nets");
     std::fs::create_dir_all(&nets_dir).map_err(|e| e.to_string())?;
     for &a in sizes {
-        for (mode, seed) in [("planted", 1u64), ("random", 2u64)] {
-            let o = ospfag::generate::Opts { seed, n_access: a, acl_mode: mode.into(), ..Default::default() };
+        // the same company layout in several OSPF areas (one per distribution router) as a third case
+        for (mode, seed, areas) in [("planted", 1u64, false), ("random", 2u64, false), ("planted", 1u64, true)] {
+            let o = ospfag::generate::Opts { seed, n_access: a, acl_mode: mode.into(), areas, ..Default::default() };
             let v = ospfag::generate::enterprise(&o)?;
-            let name = format!("gen_a{a}_{mode}_s{seed}");
+            let name = format!("gen_a{a}_{mode}_s{seed}{}", if areas { "_areas" } else { "" });
             let text = serde_json::to_string_pretty(&v).unwrap();
             std::fs::write(nets_dir.join(format!("{name}.json")), &text).map_err(|e| e.to_string())?;
             add(name.clone(), format!("results/bl_batfish/nets/{name}.json"), &text, None, &mut cases, log)?;
