@@ -69,6 +69,7 @@ impl Conntrack {
     }
 }
 
+#[derive(Clone)]
 pub struct LinkP {
     pub a: String,
     pub b: String,
