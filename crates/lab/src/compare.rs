@@ -50,7 +50,9 @@ pub fn compare(plan: &Plan, pred: &Value, obs: &Value) -> Vec<Row> {
     for u in &plan.routers {
         for (s, nh) in obs["routes"][u].as_object().into_iter().flatten() {
             let t = plan.subnet_router(s);
-            add("route", format!("{u}->{s}({t})"), "next_hops", json!(join(&pred["routes"][u][t])), json!(join(nh)));
+            // with several areas the prediction is per subnet (a router's subnets can be in different areas)
+            let p = if pred.get("subnet_routes").is_some() { &pred["subnet_routes"][u][s] } else { &pred["routes"][u][t] };
+            add("route", format!("{u}->{s}({t})"), "next_hops", json!(join(p)), json!(join(nh)));
         }
     }
     if let (Some(lr), Some((liar, _))) = (obs["lie_routes"].as_object(), &plan.lie) {
