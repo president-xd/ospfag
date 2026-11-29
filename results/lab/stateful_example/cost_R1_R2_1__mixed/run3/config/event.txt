@@ -1,0 +1,1 @@
+R1: interface eth2: ip ospf cost 1
