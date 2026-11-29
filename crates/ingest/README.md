@@ -23,7 +23,7 @@ $env:CARGO_TARGET_DIR="target/ingest"; cargo build --release -p ospfag-ingest
 
 | Command | Options | Writes |
 |---|---|---|
-| `fetch` | `--refresh` (new snapshot of the live feeds), `--nvd-from Y`, `--nvd-to Y` (default 2018..2026), `--only KEYPREFIX` | `data/raw/<source>/*`, `data/manifest.json`, `data/MANIFEST.md` |
+| `fetch` | `--refresh` (new snapshot of the live feeds), `--nvd-from Y`, `--nvd-to Y` (default 2002..2026, every NVD 2.0 yearly feed), `--only KEYPREFIX` | `data/raw/<source>/*`, `data/manifest.json`, `data/MANIFEST.md` |
 | `vulns` | `--per-service N` (default 20) | `data/vuln_catalog.json` |
 | `topology` | `--seeds 1,2` (default), `--p-rule epss\|cvss` (default `epss`), `--out DIR` (default `inputs/real`) | `inputs/real/*.json`, `inputs/real/INDEX.md` |
 | `check` | `FILE...` | nothing; one line per file |
@@ -38,7 +38,7 @@ HTTP downloads use the system `curl.exe` (Windows 11 ships one with Schannel TLS
 | Internet Topology Zoo (`mroughan/InternetTopologyZoo`, pinned commit) | `graphml.tar.gz` (all 261 maps) and `LICENSE` | `data/raw/topology-zoo/` | CC BY 4.0. Cite Knight et al., IEEE JSAC 29(9), 2011. |
 | CISA KEV | `known_exploited_vulnerabilities.json` | `data/raw/kev/` | CC0 1.0 (as stated by CISA in cisagov/kev-data); no endorsement implied. |
 | FIRST / Empirical Security EPSS | daily `epss_scores-<date>.csv.gz` | `data/raw/epss/` | Free, no registration; no explicit licence stated. Cite Jacobs et al., EPSS. |
-| NVD CVE JSON 2.0 feeds | `nvdcve-2.0-<year>.json.gz` and `.meta` for 2018 to 2026 | `data/raw/nvd/` | US Government work. "This product uses data from the NVD API but is not endorsed or certified by the NVD." |
+| NVD CVE JSON 2.0 feeds | `nvdcve-2.0-<year>.json.gz` and `.meta` for 2002 to 2026 | `data/raw/nvd/` | US Government work. "This product uses data from the NVD API but is not endorsed or certified by the NVD." |
 
 The UW Rocketfuel site was not used (REPETITA has the weighted maps). Nothing else is downloaded.
 
@@ -63,7 +63,7 @@ For each service of the model's catalogue (`http`, `db`, `login`, `ssh`, `smb`; 
 2. **Filters.** CVSS v3.1, v3.0 or v4.0 metric (NVD Primary preferred; v3.1 before v3.0 before v4.0); attack vector NETWORK; no privileges and no user interaction (the model's exploit step needs only network reach); confidentiality and integrity impact HIGH (the step gives control of the host); an EPSS score exists.
 3. **Ranking.** In KEV first, then by EPSS, then CVSS base score, then id. Up to 20 per service are listed.
 
-In the 2026-11-28 snapshot this gives (eligible, in KEV, listed): `http` 44, 5, 20; `db` 8, 0, 8; `login` 85, 1, 20; `ssh` 2, 1, 2; `smb` 10, 1, 10. The filters are strict on purpose, so `ssh` and `db` are short: almost all OpenSSH and database CVEs need credentials or user interaction, are client-side, or only crash the service.
+In the 2026-11-28 snapshot of all 25 yearly feeds (2002 to 2026) this gives (matched a product, eligible, in KEV, listed): `http` 543, 55, 7, 20; `db` 2498, 14, 0, 14; `login` 312, 98, 1, 20; `ssh` 69, 7, 1, 7; `smb` 318, 17, 2, 17. (With the 2018 to 2026 feeds only, eligible were 44, 8, 85, 2 and 10.) The filters are strict on purpose, so `ssh` and `db` are short: almost all OpenSSH and database CVEs need credentials or user interaction, are client-side, or only crash the service.
 
 Each listed CVE has: id, product, publication date, CVSS version, base score, vector, attack complexity and exploitability sub-score, EPSS score, percentile and date, the KEV flag and date added, a short summary, and `p` under both rules. `counts` in the file says, per service, how many CVEs matched a product, how many each filter removed, how many were eligible (and in KEV), and how many were listed.
 
@@ -107,4 +107,5 @@ Each file is checked before it is written. `check` uses `ospfag::model::from_val
 - All six REPETITA Rocketfuel maps list both directions of every link with equal weights, so `cost_ab = cost_ba` everywhere.
 - Zoo junction nodes (`hyperedge` nodes, label "None") are kept as routers. In GtsCe, Colt and Cogentco, 8, 4 and 11 nodes have no coordinates, and 17, 13 and 31 links get the median cost. The `login` catalogue is mostly embedded-device telnet bugs; the generated networks do not use it (see above).
 - The product rules use keywords. They are explicit and reproducible, but not a full software inventory: some CVEs are missed and a few loose fits remain (for example, mod_proxy SSRF bugs count under `http` because NVD rates them C:H/I:H).
-- Only NVD years 2018 to 2026 are read, so older landmark CVEs (EternalBlue CVE-2017-0144, SambaCry CVE-2017-7494) are absent. `fetch --nvd-from 2017` followed by `vulns` would add them.
+- Every NVD 2.0 yearly feed (2002 to 2026) is read. SambaCry (CVE-2017-7494) is listed. EternalBlue (CVE-2017-0144) is not: NVD's primary CVSS 3.1 vector for it says `PR:L` (low privileges required), and the catalogue keeps only `PR:N`. The filter follows NVD's rating even where it is debatable.
+- Matching is by product (the CPE vendor and product, checked against the description), not by version: the network files give services, not software versions, so a CVE stands for "a typical remotely exploitable bug of this service".
