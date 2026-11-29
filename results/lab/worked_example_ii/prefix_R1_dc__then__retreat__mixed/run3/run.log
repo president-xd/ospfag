@@ -1,0 +1,31 @@
+08:01:28 === worked_example_ii.json scenario=prefix R1 dc; retreat run=3 ports=16 tries=3 conntrack=strict model=per-connection
+08:01:29 created 7 networks (plain bridge, no NAT, no host address)
+08:01:31 started 3 routers and sidecars
+08:01:33 started 4 probe hosts
+08:01:34 routers configured, filters installed
+08:01:34   [build] poll 1 t=0.2s routers not Full/expected: 3 stable polls: 0
+08:01:42   [build] poll 5 t=8.2s routers not Full/expected: 3 stable polls: 0
+08:01:52   [build] poll 10 t=18.2s routers not Full/expected: 0 stable polls: 1
+08:01:54   [build] poll 11 t=20.2s routers not Full/expected: 0 stable polls: 2
+08:01:56   [build] poll 12 t=22.2s routers not Full/expected: 0 stable polls: 3
+08:01:56 converged (build) after 22.2 s, 12 polls
+08:01:57 applied event: prefix R1 dc
+08:01:57   [after prefix R1 dc] poll 1 t=0.2s routers not Full/expected: 2 stable polls: 0
+08:02:05   [after prefix R1 dc] poll 5 t=8.2s routers not Full/expected: 0 stable polls: 1
+08:02:07   [after prefix R1 dc] poll 6 t=10.2s routers not Full/expected: 0 stable polls: 2
+08:02:09   [after prefix R1 dc] poll 7 t=12.2s routers not Full/expected: 0 stable polls: 3
+08:02:09 converged (after prefix R1 dc) after 12.2 s, 7 polls
+08:02:38 probed 64 (src, dst, port) checks x 16 source ports in 28.7 s
+08:02:39 captured 1 sessions on 3 routers in 1.0 s
+08:02:41 phase 1 (prefix R1 dc): 0 differences
+08:02:41 retreat from: prefix R1 dc
+08:02:41   [after retreat] poll 1 t=0.2s routers not Full/expected: 0 stable polls: 0
+08:02:45   [after retreat] poll 3 t=4.2s routers not Full/expected: 0 stable polls: 1
+08:02:47   [after retreat] poll 4 t=6.2s routers not Full/expected: 0 stable polls: 2
+08:02:49   [after retreat] poll 5 t=8.2s routers not Full/expected: 0 stable polls: 3
+08:02:49 converged (after retreat) after 8.2 s, 5 polls
+08:03:27 probed 64 (src, dst, port) checks x 16 source ports in 37.9 s
+08:03:28 captured 1 sessions on 3 routers in 1.0 s
+08:03:29 phase 2 (retreat): 0 differences
+08:03:29 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 121.1 s
+08:03:33 teardown: removed 10 containers, 7 networks
