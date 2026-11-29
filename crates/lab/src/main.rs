@@ -1,26 +1,31 @@
-//! ospfag-lab: check ospfag predictions against FRRouting routers in Docker.
+//! ospfag-lab: check ospfag predictions against real routers in Docker (FRRouting, BIRD, or both).
 //!
 //! Run from the project root (D:\DAA-Research\project), Docker running:
 //!
 //!   ospfag-lab run NET.json [--scenario SPEC]... [--runs K] [--ports N] [--tries T] [--timeout S]
 //!                           [--stats] [--keep] [--internal] [--conntrack strict|replies-only] [--results DIR]
+//!                           [--router-impl frr|bird|mixed]
 //!   ospfag-lab stats [--out FILE]     memory of every running ospfag-lab- container (docker stats)
 //!   ospfag-lab table NET_STEM [--results DIR]   rewrite results/lab/<NET_STEM>/table.md
 //!   ospfag-lab teardown               remove every ospfag-lab- container and network
 //!
 //! SPEC is "baseline" or a change in the model's syntax: "cost A B N" | "fail A B" | "withdraw A B" |
-//! "prefix R S". Each run builds a fresh lab, waits for OSPF convergence, applies the change at
+//! "prefix R S", or a sequence of them separated by ";", where "retreat" undoes the last event
+//! (for example "prefix R1 dc; retreat": lie, then stop lying). Each run builds a fresh lab, waits
+//! for OSPF convergence, applies each change at
 //! runtime, waits again, observes routes / reach (who answered) / management / on-path routers /
 //! hijacks, compares them with ospfag::predict and writes <results>/<net>/<scenario>/run<k>/.
 //! See lab/README.md.
 
+mod bird;
 mod compare;
 mod lab;
 mod plan;
 mod util;
 
 use compare::{categorize, check_summary, comparable, compare, csv_line, CATEGORIES};
-use lab::{Lab, Params, FRR_IMAGE, NETSHOOT_IMAGE};
+use bird::BIRD_IMAGE;
+use lab::{impls_for, Lab, Params, FRR_IMAGE, NETSHOOT_IMAGE};
 use plan::{Conntrack, Plan};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -31,10 +36,11 @@ use util::{log, log_add, log_remove, safe, utc_now, Res};
 const USAGE: &str = "usage:
   ospfag-lab run NET.json [--scenario SPEC]... [--runs K] [--ports N] [--tries T] [--timeout S]
                           [--stats] [--keep] [--internal] [--conntrack strict|replies-only] [--results DIR]
+                          [--router-impl frr|bird|mixed]
   ospfag-lab stats [--out FILE]
   ospfag-lab table NET_STEM [--results DIR]
   ospfag-lab teardown
-SPEC: baseline | \"cost A B N\" | \"fail A B\" | \"withdraw A B\" | \"prefix R S\"";
+SPEC: baseline | \"cost A B N\" | \"fail A B\" | \"withdraw A B\" | \"prefix R S\", or a sequence such as \"prefix R S; retreat\"";
 
 struct Args {
     net: PathBuf,
@@ -46,6 +52,7 @@ struct Args {
     internal: bool,
     conntrack: Conntrack,
     results: PathBuf,
+    router_impl: String,
 }
 
 fn write_json(path: &Path, v: &Value) -> Res<()> {
@@ -59,8 +66,16 @@ fn read_json(path: &Path) -> Option<Value> {
 fn scenario_name(spec: &Option<String>, a: &Args) -> String {
     let mut n = match spec {
         None => "baseline".to_string(),
-        Some(s) => safe(&s.split_whitespace().collect::<Vec<_>>().join("_")),
+        Some(s) => s
+            .split(';')
+            .map(|x| safe(&x.split_whitespace().collect::<Vec<_>>().join("_")))
+            .filter(|x| !x.is_empty())
+            .collect::<Vec<_>>()
+            .join("__then__"),
     };
+    if a.router_impl != "frr" {
+        n.push_str(&format!("__{}", a.router_impl));
+    }
     if a.internal {
         n.push_str("__docker_internal");
     }
@@ -94,67 +109,101 @@ fn one_run(a: &Args, spec: &Option<String>, k: usize) -> Res<(Value, Value)> {
         log(&format!("=== {fname} scenario={} run={k} ports={} tries={} conntrack={} model={}",
                      spec.as_deref().unwrap_or("baseline"), a.pr.ports, a.pr.tries, a.conntrack.name(), model_rule()));
         let net = ospfag::model::load(&a.net.to_string_lossy())?;
-        let specs: Vec<String> = spec.iter().cloned().collect();
-        let pred = ospfag::predict::predict(&net, &specs)?;
-        write_json(&rdir.join("predicted.json"), &pred)?;
+        let parts: Vec<String> =
+            spec.as_deref().map(|x| x.split(';').map(|y| y.trim().to_string()).filter(|y| !y.is_empty()).collect()).unwrap_or_default();
+        let sequence = parts.len() > 1;
         let plan = Plan::new(&net, a.conntrack)?;
-        let mut lab = Lab::new(plan, rdir.join("config"), a.internal);
+        let impls = impls_for(&plan.routers, &a.router_impl)?;
+        let impl_map: serde_json::Map<String, Value> = impls.iter().map(|(r, m)| (r.clone(), json!(m.name()))).collect();
+        let mut lab = Lab::new(plan, rdir.join("config"), a.internal, impls);
         lab.build()?;
         let mut conv = vec![lab.converge("build")];
-        let mut event = Value::Null;
-        if let Some(s) = spec {
-            event = json!(lab.apply(s)?);
-            conv.push(lab.converge(&format!("after {s}")));
-        }
-        if a.stats {
-            let st = lab::stats()?;
-            write_json(&rdir.join("stats.json"), &st)?;
-            log(&format!("docker stats: {}", st["summary"]));
+        let stateful: Vec<&String> = net.routers.values().filter(|r| r.stateful).map(|r| &r.id).collect();
+        // phases: one per part of the scenario (a plain scenario has one phase, baseline has one)
+        let steps: Vec<Option<String>> = if parts.is_empty() { vec![None] } else { parts.iter().cloned().map(Some).collect() };
+        let mut active: Vec<String> = Vec::new();
+        let (mut all_rows, mut phase_obs, mut phase_sum) = (Vec::new(), Vec::new(), Vec::new());
+        for (pi, step) in steps.iter().enumerate() {
+            let pdir = if sequence { rdir.join(format!("phase{}", pi + 1)) } else { rdir.clone() };
+            std::fs::create_dir_all(&pdir).map_err(|e| e.to_string())?;
+            let mut event = Value::Null;
+            if let Some(x) = step {
+                if x == "retreat" {
+                    let (undone, cmds) = lab.retreat()?;
+                    let pos = active.iter().rposition(|y| *y == undone).ok_or("retreat: event not active")?;
+                    active.remove(pos);
+                    event = json!({"retreat_from": undone, "commands": cmds});
+                } else {
+                    event = json!(lab.apply(x)?);
+                    active.push(x.clone());
+                }
+                conv.push(lab.converge(&format!("after {x}")));
+            }
+            let pred = ospfag::predict::predict(&net, &active)?;
+            write_json(&pdir.join("predicted.json"), &pred)?;
+            if a.stats && pi == steps.len() - 1 {
+                let st = lab::stats()?;
+                write_json(&rdir.join("stats.json"), &st)?;
+                log(&format!("docker stats: {}", st["summary"]));
+            }
+            let converged = conv.iter().all(|c| c["converged"] == true);
+            let mut obs = lab.observe(&pred, a.pr)?;
+            obs["network"] = json!(net.name);
+            obs["file"] = json!(fname);
+            obs["scenario"] = json!(spec.as_deref().unwrap_or("baseline"));
+            obs["phase"] = json!({"index": pi + 1, "step": step, "active_events": active});
+            obs["run"] = json!(k);
+            obs["converged"] = json!(converged);
+            obs["convergence"] = json!(conv);
+            obs["event_commands"] = event;
+            obs["stateful_routers"] = json!(stateful);
+            obs["router_impl"] = json!(impl_map);
+            obs["images"] = json!({"frr": FRR_IMAGE, "bird": BIRD_IMAGE, "netshoot": NETSHOOT_IMAGE});
+            obs["params"] = json!({"source_ports": a.pr.ports, "tries": a.pr.tries, "timeout_s": a.pr.timeout_s,
+                                   "internal_networks": a.internal, "conntrack": a.conntrack.name(),
+                                   "model_stateful_rule": model_rule(), "router_impl": a.router_impl});
+            obs["started_utc"] = json!(started);
+            let rows = compare(&lab.p, &pred, &obs);
+            let keys: BTreeSet<(String, String)> = rows
+                .iter()
+                .filter(|r| !r.agree && r.kind != "route")
+                .map(|r| (r.kind.to_string(), r.key.clone()))
+                .collect();
+            obs["rechecks"] = lab.recheck(&keys, &pred, &obs, a.pr)?;
+            let mut rows = rows;
+            categorize(&mut rows, &obs);
+            write_json(&pdir.join("observed.json"), &obs)?;
+            let mut csv = String::from("kind,key,field,predicted,observed,category,note\n");
+            for r in rows.iter().filter(|r| !r.agree) {
+                csv.push_str(&csv_line(r));
+            }
+            std::fs::write(pdir.join("diffs.csv"), csv).map_err(|e| e.to_string())?;
+            let nd = rows.iter().filter(|r| !r.agree).count();
+            phase_sum.push(json!({"phase": pi + 1, "step": step, "checks": check_summary(&rows), "differences": nd}));
+            log(&format!("phase {} ({}): {} differences", pi + 1, step.as_deref().unwrap_or("baseline"), nd));
+            all_rows.extend(rows);
+            phase_obs.push(obs);
         }
         let converged = conv.iter().all(|c| c["converged"] == true);
-        let mut obs = lab.observe(&pred, a.pr)?;
-        let stateful: Vec<&String> = net.routers.values().filter(|r| r.stateful).map(|r| &r.id).collect();
-        obs["network"] = json!(net.name);
-        obs["file"] = json!(fname);
-        obs["scenario"] = json!(spec.as_deref().unwrap_or("baseline"));
-        obs["run"] = json!(k);
-        obs["converged"] = json!(converged);
-        obs["convergence"] = json!(conv);
-        obs["event_commands"] = event;
-        obs["stateful_routers"] = json!(stateful);
-        obs["images"] = json!({"frr": FRR_IMAGE, "netshoot": NETSHOOT_IMAGE});
-        obs["params"] = json!({"source_ports": a.pr.ports, "tries": a.pr.tries, "timeout_s": a.pr.timeout_s,
-                               "internal_networks": a.internal, "conntrack": a.conntrack.name(),
-                               "model_stateful_rule": model_rule()});
-        obs["started_utc"] = json!(started);
-        let rows = compare(&lab.p, &pred, &obs);
-        let keys: BTreeSet<(String, String)> = rows
-            .iter()
-            .filter(|r| !r.agree && r.kind != "route")
-            .map(|r| (r.kind.to_string(), r.key.clone()))
-            .collect();
-        obs["rechecks"] = lab.recheck(&keys, &pred, &obs, a.pr)?;
-        let mut rows = rows;
-        categorize(&mut rows, &obs);
-        write_json(&rdir.join("observed.json"), &obs)?;
-        let mut csv = String::from("kind,key,field,predicted,observed,category,note\n");
-        for r in rows.iter().filter(|r| !r.agree) {
-            csv.push_str(&csv_line(r));
-        }
-        std::fs::write(rdir.join("diffs.csv"), csv).map_err(|e| e.to_string())?;
+        let rows = all_rows;
         let diffs: Vec<_> = rows.iter().filter(|r| !r.agree).collect();
         let mut by = serde_json::Map::new();
         for c in CATEGORIES {
             by.insert(c.into(), json!(diffs.iter().filter(|r| r.category == c).count()));
         }
-        let summary = json!({"network": net.name, "file": fname, "scenario": spec.as_deref().unwrap_or("baseline"), "run": k,
-            "status": if converged { "ok" } else { "failed" }, "convergence": obs["convergence"],
+        let last = phase_obs.last().unwrap();
+        let mut summary = json!({"network": net.name, "file": fname, "scenario": spec.as_deref().unwrap_or("baseline"), "run": k,
+            "status": if converged { "ok" } else { "failed" }, "convergence": conv,
             "checks": check_summary(&rows), "differences": diffs.len(), "by_category": by,
-            "routes_stable": obs["routes_stable"], "sanity": obs["sanity"], "seconds": round1(t0.elapsed().as_secs_f64()),
-            "params": obs["params"], "images": obs["images"], "driver": "ospfag-lab (Rust)",
-            "started_utc": started});
+            "routes_stable": phase_obs.iter().all(|o| o["routes_stable"] == true), "sanity": last["sanity"],
+            "seconds": round1(t0.elapsed().as_secs_f64()), "params": last["params"], "images": last["images"],
+            "router_impl": last["router_impl"], "driver": "ospfag-lab (Rust)", "started_utc": started});
+        if sequence {
+            summary["phases"] = json!(phase_sum);
+        }
         write_json(&rdir.join("summary.json"), &summary)?;
         log(&format!("run done: {} differences {} in {} s", diffs.len(), summary["by_category"], summary["seconds"]));
+        let obs = if sequence { json!({"phases": phase_obs, "run": k}) } else { phase_obs.pop().unwrap() };
         Ok((summary, obs))
     })();
     if let Err(e) = &res {
@@ -174,7 +223,18 @@ fn cmd_run(a: &Args) -> Res<()> {
     // check every scenario against the model before building anything
     let net = ospfag::model::load(&a.net.to_string_lossy())?;
     for s in a.scenarios.iter().flatten() {
-        ospfag::model::parse_event(&net, s)?;
+        let mut depth = 0usize;
+        for part in s.split(';').map(|x| x.trim()).filter(|x| !x.is_empty()) {
+            if part == "retreat" {
+                if depth == 0 {
+                    return Err(format!("{s:?}: retreat without an earlier event"));
+                }
+                depth -= 1;
+            } else {
+                ospfag::model::parse_event(&net, part)?;
+                depth += 1;
+            }
+        }
     }
     for spec in &a.scenarios {
         let mut runs = Vec::new();
@@ -182,8 +242,15 @@ fn cmd_run(a: &Args) -> Res<()> {
             runs.push(one_run(a, spec, k)?);
         }
         let sdir = a.results.join(&stem).join(scenario_name(spec, a));
-        let reference = comparable(&runs[0].1);
-        let differing: Vec<usize> = runs.iter().skip(1).filter(|r| comparable(&r.1) != reference).map(|r| r.1["run"].as_u64().unwrap() as usize).collect();
+        let cmp = |o: &Value| -> Value {
+            match o["phases"].as_array() {
+                Some(ph) => Value::Array(ph.iter().map(comparable).collect()),
+                None => comparable(o),
+            }
+        };
+        let reference = cmp(&runs[0].1);
+        let differing: Vec<usize> =
+            runs.iter().skip(1).filter(|r| cmp(&r.1) != reference).map(|r| r.1["run"].as_u64().unwrap() as usize).collect();
         write_json(&sdir.join("repeats.json"), &json!({"runs": runs.len(), "identical": differing.is_empty(),
                                                          "runs_differing_from_run1": differing}))?;
         log(&format!("scenario {}: {} runs, identical: {}", spec.as_deref().unwrap_or("baseline"), runs.len(), differing.is_empty()));
@@ -207,8 +274,8 @@ fn write_table(results: &Path, stem: &str) -> Res<PathBuf> {
             utc_now()
         ),
         String::new(),
-        "| scenario | run | started (UTC) | conntrack / model | status | conv. s | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | diffs (model bug / lab / timing) |".to_string(),
-        format!("|{}", "---|".repeat(15)),
+        "| scenario | run | started (UTC) | routers | conntrack / model | status | conv. s | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | diffs (model bug / lab / timing) |".to_string(),
+        format!("|{}", "---|".repeat(16)),
     ];
     let mut sdirs: Vec<PathBuf> = std::fs::read_dir(&base).map_err(|e| e.to_string())?.filter_map(|e| e.ok().map(|e| e.path())).filter(|p| p.is_dir()).collect();
     sdirs.sort();
@@ -225,13 +292,14 @@ fn write_table(results: &Path, stem: &str) -> Res<PathBuf> {
             let b = &s["by_category"];
             let cells: Vec<String> = cols.iter().map(|n| cell(n)).collect();
             let txt = |v: &Value| v.as_str().unwrap_or("-").to_string();
-            lines.push(format!("| {sname} | {} | {} | {} / {} | {} | {} | {} | {} ({} / {} / {}) |", s["run"], txt(&s["started_utc"]),
+            let rimpl = s["params"]["router_impl"].as_str().unwrap_or("frr").to_string();
+            lines.push(format!("| {sname} | {} | {} | {rimpl} | {} / {} | {} | {} | {} | {} ({} / {} / {}) |", s["run"], txt(&s["started_utc"]),
                                txt(&s["params"]["conntrack"]), txt(&s["params"]["model_stateful_rule"]),
                                s["status"].as_str().unwrap_or(""), conv.join("+"), cells.join(" | "), s["differences"],
                                b["model bug"], b["lab problem"], b["timing"]));
         }
         if let Some(r) = read_json(&sdir.join("repeats.json")) {
-            lines.push(format!("| {sname} | all | repeats identical: {} ({} runs) |{}", r["identical"], r["runs"], " |".repeat(12)));
+            lines.push(format!("| {sname} | all | repeats identical: {} ({} runs) |{}", r["identical"], r["runs"], " |".repeat(13)));
         }
     }
     let out = base.join("table.md");
@@ -250,6 +318,7 @@ fn parse_args(v: &[String]) -> Res<Args> {
         internal: false,
         conntrack: Conntrack::Strict,
         results: PathBuf::from("results").join("lab"),
+        router_impl: "frr".into(),
     };
     let mut i = 0;
     let val = |i: &mut usize| -> Res<String> {
@@ -277,6 +346,7 @@ fn parse_args(v: &[String]) -> Res<Args> {
                 }
             }
             "--results" => a.results = PathBuf::from(val(&mut i)?),
+            "--router-impl" => a.router_impl = val(&mut i)?,
             x if x.starts_with("--") => return Err(format!("unknown option {x}\n{USAGE}")),
             x => {
                 if !a.net.as_os_str().is_empty() {
