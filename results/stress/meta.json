@@ -1,6 +1,6 @@
 {
   "machine": {
-    "date_utc": "2026-11-29T02:51:00Z",
+    "date_utc": "2026-11-29T06:05:37Z",
     "os": "windows",
     "arch": "x86_64",
     "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
@@ -15,6 +15,7 @@
     "changes": 1000,
     "level": "C2",
     "max_routers": 6,
-    "scenario_every": 25
+    "scenario_every": 25,
+    "config_share": 0.3
   }
 }
