@@ -1,0 +1,905 @@
+{
+ "routes": {
+  "R1": {
+   "dc": [],
+   "office": []
+  },
+  "R2": {
+   "dc": [],
+   "dmz": [],
+   "inet": []
+  },
+  "R3": {
+   "dmz": [],
+   "inet": [],
+   "office": []
+  }
+ },
+ "reach": {
+  "dc>dmz:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>dmz:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>dmz:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>dmz:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>dmz:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>inet:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>inet:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>inet:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>inet:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>inet:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>office:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>office:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>office:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>office:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dc>office:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>dc:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>dc:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>dc:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>dc:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>dc:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>inet:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>inet:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>inet:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>inet:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>inet:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>office:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>office:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>office:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>office:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>office:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dc:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dc:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dc:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dc:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dc:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dmz:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dmz:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dmz:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dmz:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>dmz:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>office:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>office:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>office:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>office:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "inet>office:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dc:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dc:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dc:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dc:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dc:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dmz:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dmz:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dmz:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dmz:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>dmz:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>inet:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>inet:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>inet:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>inet:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>inet:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "errors": {
+    "TimeoutError": 16
+   }
+  }
+ },
+ "mgmt": {
+  "dc>R1:mgmt": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "address": "10.255.12.2",
+   "address_choice": "no route to source: first link address",
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "dmz>R1:mgmt": {
+   "may": true,
+   "must": true,
+   "ports_ok": 16,
+   "ports": 16,
+   "address": "10.1.0.254",
+   "address_choice": "subnet dmz",
+   "errors": {}
+  },
+  "inet>R1:mgmt": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "address": "198.51.100.254",
+   "address_choice": "subnet inet",
+   "errors": {
+    "TimeoutError": 16
+   }
+  },
+  "office>R1:mgmt": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "address": "10.255.12.2",
+   "address_choice": "no route to source: first link address",
+   "errors": {
+    "TimeoutError": 16
+   }
+  }
+ },
+ "sessions": {
+  "0:A>D:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "onpath": [],
+   "saw_any": [],
+   "errors": {
+    "TimeoutError": 16
+   }
+  }
+ },
+ "sanity": {
+  "routers": {},
+  "probes": {},
+  "cost_mismatch": false,
+  "filter_mismatch": false
+ },
+ "routes_stable": true,
+ "network": "worked example, variant (ii): CVE-D patched",
+ "file": "worked_example_ii.json",
+ "scenario": "baseline",
+ "run": 1,
+ "converged": false,
+ "convergence": [
+  {
+   "phase": "build",
+   "converged": false,
+   "seconds": 120.3,
+   "polls": 61,
+   "waiting": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  }
+ ],
+ "images": {
+  "frr": "quay.io/frrouting/frr:10.4.1",
+  "netshoot": "nicolaka/netshoot:v0.14"
+ },
+ "params": {
+  "source_ports": 16,
+  "tries": 3,
+  "timeout_s": 3.0,
+  "internal_networks": true
+ },
+ "rechecks": {
+  "dc>office:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dc>office:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dc>office:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dc>office:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dc>office:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>office:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>inet:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>inet:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>inet:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>inet:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>inet:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>office:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>office:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>office:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "dmz>office:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>dmz:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>office:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>office:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>dmz:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>office:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>office:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>dmz:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>dmz:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>office:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "inet>dmz:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dmz:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dc:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>inet:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dc:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dmz:http": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>inet:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>inet:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>inet:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dmz:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dmz:smb": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dmz:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dc:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dc:db": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>dc:ssh": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "office>inet:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16
+  },
+  "0:A>D:login": {
+   "may": false,
+   "must": false,
+   "ports_ok": 0,
+   "ports": 16,
+   "onpath": [],
+   "saw_any": [],
+   "errors": {
+    "TimeoutError": 16
+   }
+  }
+ }
+}
