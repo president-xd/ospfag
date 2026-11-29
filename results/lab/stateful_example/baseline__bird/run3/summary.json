@@ -1,0 +1,90 @@
+{
+  "network": "lab stateful example: R2 is stateful, costs make paths asymmetric",
+  "file": "stateful_example.json",
+  "scenario": "baseline",
+  "run": 3,
+  "status": "ok",
+  "convergence": [
+    {
+      "phase": "build",
+      "converged": true,
+      "seconds": 22.3,
+      "polls": 12
+    }
+  ],
+  "checks": {
+    "routes": {
+      "checks": 12,
+      "agree": 12
+    },
+    "reach_ok": {
+      "checks": 30,
+      "agree": 30
+    },
+    "reach_must": {
+      "checks": 30,
+      "agree": 30
+    },
+    "answers": {
+      "checks": 39,
+      "agree": 39
+    },
+    "mgmt_ok": {
+      "checks": 6,
+      "agree": 6
+    },
+    "session_ok": {
+      "checks": 3,
+      "agree": 3
+    },
+    "onpath": {
+      "checks": 3,
+      "agree": 3
+    },
+    "hijack": {
+      "checks": 0,
+      "agree": 0
+    }
+  },
+  "differences": 0,
+  "by_category": {
+    "model bug": 0,
+    "lab problem": 0,
+    "timing": 0
+  },
+  "routes_stable": true,
+  "sanity": {
+    "routers": {},
+    "probes": {},
+    "cost_mismatch": false,
+    "filter_mismatch": false,
+    "listener_missing": false,
+    "conntrack_mismatch": false,
+    "lie_mismatch": false,
+    "hash_mismatch": false
+  },
+  "seconds": 80.6,
+  "params": {
+    "source_ports": 16,
+    "tries": 3,
+    "timeout_s": 3.0,
+    "internal_networks": false,
+    "conntrack": "strict",
+    "model_stateful_rule": "per-connection",
+    "router_impl": "bird"
+  },
+  "images": {
+    "frr": "quay.io/frrouting/frr:10.4.1",
+    "bird": "ospfag-bird:1",
+    "netshoot": "nicolaka/netshoot:v0.14"
+  },
+  "router_impl": {
+    "R5": "bird",
+    "R2": "bird",
+    "R1": "bird",
+    "R3": "bird",
+    "R4": "bird"
+  },
+  "driver": "ospfag-lab (Rust)",
+  "started_utc": "2026-11-29 05:37:17"
+}
