@@ -1,0 +1,15 @@
+[package]
+name = "bl-ddflow"
+version = "0.1.0"
+edition = "2024"
+description = "Baseline BL7: the analyzer's ground rules in Differential Dataflow; values and update times vs. our solver"
+
+[dependencies]
+ospfag = { path = "../ospfag" }
+differential-dataflow = "=0.26.1"
+timely = "=0.32.0"
+serde_json = "1"
+
+[[bin]]
+name = "bl-ddflow"
+path = "src/main.rs"
