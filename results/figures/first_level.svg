@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="416" viewBox="0 0 880 416">
+<rect x="0.0" y="0.0" width="880.0" height="416.0" rx="0" fill="#ffffff" fill-opacity="1"></rect>
+<text x="8.0" y="18.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1d1d1b" text-anchor="start" font-weight="bold">Lowest capability level that reaches each goal</text>
+<text x="182.0" y="49.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">8 access, planted, vuln 0.1</text>
+<rect x="190.0" y="37.0" width="46.4" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 13 of 180 goals</title></rect>
+<text x="213.2" y="51.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">13</text>
+<rect x="238.4" y="37.0" width="474.4" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 128 of 180 goals</title></rect>
+<text x="475.6" y="51.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">128</text>
+<rect x="714.8" y="37.0" width="9.2" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 3 of 180 goals</title></rect>
+<rect x="726.0" y="37.0" width="9.2" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 3 of 180 goals</title></rect>
+<rect x="737.2" y="37.0" width="120.8" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 33 of 180 goals</title></rect>
+<text x="797.6" y="51.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">33</text>
+<text x="182.0" y="75.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">8 access, planted, vuln 0.4</text>
+<rect x="190.0" y="63.0" width="426.1" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 115 of 180 goals</title></rect>
+<text x="403.0" y="77.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">115</text>
+<rect x="618.1" y="63.0" width="206.4" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 56 of 180 goals</title></rect>
+<text x="721.3" y="77.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">56</text>
+<rect x="826.5" y="63.0" width="31.5" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 9 of 180 goals</title></rect>
+<text x="842.2" y="77.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">9</text>
+<text x="182.0" y="101.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">8 access, policy, vuln 0.1</text>
+<rect x="190.0" y="89.0" width="46.4" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 13 of 180 goals</title></rect>
+<text x="213.2" y="103.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">13</text>
+<rect x="238.4" y="89.0" width="474.4" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 128 of 180 goals</title></rect>
+<text x="475.6" y="103.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">128</text>
+<rect x="714.8" y="89.0" width="9.2" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 3 of 180 goals</title></rect>
+<rect x="726.0" y="89.0" width="9.2" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 3 of 180 goals</title></rect>
+<rect x="737.2" y="89.0" width="120.8" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 33 of 180 goals</title></rect>
+<text x="797.6" y="103.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">33</text>
+<text x="182.0" y="127.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">8 access, policy, vuln 0.4</text>
+<rect x="190.0" y="115.0" width="426.1" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 115 of 180 goals</title></rect>
+<text x="403.0" y="129.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">115</text>
+<rect x="618.1" y="115.0" width="206.4" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 56 of 180 goals</title></rect>
+<text x="721.3" y="129.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">56</text>
+<rect x="826.5" y="115.0" width="31.5" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 9 of 180 goals</title></rect>
+<text x="842.2" y="129.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">9</text>
+<text x="182.0" y="153.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">8 access, random, vuln 0.1</text>
+<rect x="190.0" y="141.0" width="98.5" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 27 of 180 goals</title></rect>
+<text x="239.2" y="155.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">27</text>
+<rect x="290.5" y="141.0" width="433.5" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 117 of 180 goals</title></rect>
+<text x="507.2" y="155.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">117</text>
+<rect x="726.0" y="141.0" width="1.7" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 1 of 180 goals</title></rect>
+<rect x="729.7" y="141.0" width="12.9" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 4 of 180 goals</title></rect>
+<rect x="744.6" y="141.0" width="113.4" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 31 of 180 goals</title></rect>
+<text x="801.3" y="155.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">31</text>
+<text x="182.0" y="179.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">8 access, random, vuln 0.4</text>
+<rect x="190.0" y="167.0" width="433.5" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 117 of 180 goals</title></rect>
+<text x="406.8" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">117</text>
+<rect x="625.5" y="167.0" width="184.1" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 50 of 180 goals</title></rect>
+<text x="717.6" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">50</text>
+<rect x="811.6" y="167.0" width="1.7" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 1 of 180 goals</title></rect>
+<rect x="815.3" y="167.0" width="1.7" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 1 of 180 goals</title></rect>
+<rect x="819.1" y="167.0" width="38.9" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 11 of 180 goals</title></rect>
+<text x="838.5" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">11</text>
+<text x="182.0" y="205.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">16 access, planted, vuln 0.1</text>
+<rect x="190.0" y="193.0" width="98.5" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 27 of 180 goals</title></rect>
+<text x="239.2" y="207.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">27</text>
+<rect x="290.5" y="193.0" width="407.4" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 110 of 180 goals</title></rect>
+<text x="494.2" y="207.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">110</text>
+<rect x="699.9" y="193.0" width="9.2" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 3 of 180 goals</title></rect>
+<rect x="711.1" y="193.0" width="12.9" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 4 of 180 goals</title></rect>
+<rect x="726.0" y="193.0" width="132.0" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 36 of 180 goals</title></rect>
+<text x="792.0" y="207.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">36</text>
+<text x="182.0" y="231.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">16 access, planted, vuln 0.4</text>
+<rect x="190.0" y="219.0" width="411.2" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 111 of 180 goals</title></rect>
+<text x="395.6" y="233.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">111</text>
+<rect x="603.2" y="219.0" width="172.9" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 47 of 180 goals</title></rect>
+<text x="689.6" y="233.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">47</text>
+<rect x="778.1" y="219.0" width="1.7" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 1 of 180 goals</title></rect>
+<rect x="781.8" y="219.0" width="12.9" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 4 of 180 goals</title></rect>
+<rect x="796.7" y="219.0" width="61.3" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 17 of 180 goals</title></rect>
+<text x="827.4" y="233.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">17</text>
+<text x="182.0" y="257.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">16 access, policy, vuln 0.1</text>
+<rect x="190.0" y="245.0" width="98.5" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 27 of 180 goals</title></rect>
+<text x="239.2" y="259.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">27</text>
+<rect x="290.5" y="245.0" width="407.4" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 110 of 180 goals</title></rect>
+<text x="494.2" y="259.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">110</text>
+<rect x="699.9" y="245.0" width="9.2" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 3 of 180 goals</title></rect>
+<rect x="711.1" y="245.0" width="12.9" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 4 of 180 goals</title></rect>
+<rect x="726.0" y="245.0" width="132.0" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 36 of 180 goals</title></rect>
+<text x="792.0" y="259.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">36</text>
+<text x="182.0" y="283.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">16 access, policy, vuln 0.4</text>
+<rect x="190.0" y="271.0" width="411.2" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 111 of 180 goals</title></rect>
+<text x="395.6" y="285.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">111</text>
+<rect x="603.2" y="271.0" width="172.9" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 47 of 180 goals</title></rect>
+<text x="689.6" y="285.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">47</text>
+<rect x="778.1" y="271.0" width="1.7" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 1 of 180 goals</title></rect>
+<rect x="781.8" y="271.0" width="12.9" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 4 of 180 goals</title></rect>
+<rect x="796.7" y="271.0" width="61.3" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 17 of 180 goals</title></rect>
+<text x="827.4" y="285.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">17</text>
+<text x="182.0" y="309.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">16 access, random, vuln 0.1</text>
+<rect x="190.0" y="297.0" width="124.6" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 34 of 180 goals</title></rect>
+<text x="252.3" y="311.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">34</text>
+<rect x="316.6" y="297.0" width="396.3" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 107 of 180 goals</title></rect>
+<text x="514.7" y="311.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">107</text>
+<rect x="714.8" y="297.0" width="9.2" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 3 of 180 goals</title></rect>
+<rect x="726.0" y="297.0" width="20.3" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 6 of 180 goals</title></rect>
+<rect x="748.3" y="297.0" width="109.7" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 30 of 180 goals</title></rect>
+<text x="803.2" y="311.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">30</text>
+<text x="182.0" y="335.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="end">16 access, random, vuln 0.4</text>
+<rect x="190.0" y="323.0" width="411.2" height="20.0" rx="2" fill="#2a78d6" fill-opacity="1"><title>C0: 111 of 180 goals</title></rect>
+<text x="395.6" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">111</text>
+<rect x="603.2" y="323.0" width="180.4" height="20.0" rx="2" fill="#eb6834" fill-opacity="1"><title>C1: 49 of 180 goals</title></rect>
+<text x="693.4" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">49</text>
+<rect x="785.6" y="323.0" width="5.4" height="20.0" rx="2" fill="#eda100" fill-opacity="1"><title>C3: 2 of 180 goals</title></rect>
+<rect x="793.0" y="323.0" width="9.2" height="20.0" rx="2" fill="#e87ba4" fill-opacity="1"><title>C4: 3 of 180 goals</title></rect>
+<rect x="804.2" y="323.0" width="53.8" height="20.0" rx="2" fill="#9a9a94" fill-opacity="1"><title>none: 15 of 180 goals</title></rect>
+<text x="831.1" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="middle">15</text>
+<text x="525.0" y="362.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e58" text-anchor="middle">share of goals (bar width), count written inside</text>
+<rect x="20.0" y="383.0" width="11.0" height="11.0" rx="2" fill="#2a78d6" fill-opacity="1"></rect>
+<text x="37.0" y="392.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">C0 hosts only</text>
+<rect x="131.0" y="383.0" width="11.0" height="11.0" rx="2" fill="#eb6834" fill-opacity="1"></rect>
+<text x="148.0" y="392.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">C1 + routers</text>
+<rect x="236.0" y="383.0" width="11.0" height="11.0" rx="2" fill="#1baf7a" fill-opacity="1"></rect>
+<text x="253.0" y="392.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">C2 + local re-route</text>
+<rect x="383.0" y="383.0" width="11.0" height="11.0" rx="2" fill="#eda100" fill-opacity="1"></rect>
+<text x="400.0" y="392.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">C3 + own-link lie</text>
+<rect x="518.0" y="383.0" width="11.0" height="11.0" rx="2" fill="#e87ba4" fill-opacity="1"></rect>
+<text x="535.0" y="392.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">C4 + prefix lie / retreat</text>
+<rect x="701.0" y="383.0" width="11.0" height="11.0" rx="2" fill="#9a9a94" fill-opacity="1"></rect>
+<text x="718.0" y="392.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">not reachable</text>
+</svg>
