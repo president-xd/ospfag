@@ -1,0 +1,2 @@
+D1: ip link set eth6 down
+C2: ip link set eth0 down
