@@ -1,0 +1,154 @@
+bl-networkit check: 37 networks, 40 events each, 1 repeat(s); building image ospfag-networkit:1 and starting the container
+image ospfag-networkit:1 id sha256:fd2b710c18c82d79dae6fc864716493ed5673c430d14ecc75454210983ffffdd
+ent-a4-s1        routers=11   arcs=38    events=40 distances compared per class=4961 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.5s
+ent-a4-s2        routers=11   arcs=38    events=40 distances compared per class=4961 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.4s
+ent-a4-s3        routers=11   arcs=38    events=40 distances compared per class=4961 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.4s
+ent-a8-s1        routers=17   arcs=62    events=40 distances compared per class=11849 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.7s
+    DIFF state 32 DynDijkstra: s=15 t=15 ours=0 networkit=20
+    DIFF state 32 DynDijkstra-fresh: s=15 t=15 ours=0 networkit=20
+    DIFF state 33 DynDijkstra: s=15 t=15 ours=0 networkit=20
+    DIFF state 34 DynDijkstra: s=15 t=15 ours=0 networkit=20
+    DIFF state 35 DynDijkstra: s=15 t=15 ours=0 networkit=20
+ent-a8-s2        routers=17   arcs=62    events=40 distances compared per class=11849 | differences: DynAPSP=0 APSP=0 DynDijkstra=9 DynDijkstra-fresh=1 | ours update!=compute events=0 | docker 1.6s
+    DIFF state 21 DynDijkstra: s=13 t=13 ours=0 networkit=20
+    DIFF state 22 DynDijkstra: s=13 t=8 ours=20 networkit=40
+    DIFF state 22 DynDijkstra: s=13 t=9 ours=30 networkit=34
+    DIFF state 22 DynDijkstra: s=13 t=10 ours=20 networkit=40
+    DIFF state 22 DynDijkstra: s=13 t=11 ours=10 networkit=30
+ent-a8-s3        routers=17   arcs=62    events=40 distances compared per class=11849 | differences: DynAPSP=0 APSP=0 DynDijkstra=202 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.7s
+ent-a16-s1       routers=27   arcs=102   events=40 distances compared per class=29889 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.6s
+    DIFF state 27 DynDijkstra: s=20 t=18 ours=41 networkit=58
+    DIFF state 27 DynDijkstra: s=20 t=19 ours=51 networkit=55
+    DIFF state 27 DynDijkstra: s=20 t=20 ours=0 networkit=20
+    DIFF state 27 DynDijkstra-fresh: s=20 t=18 ours=41 networkit=58
+    DIFF state 27 DynDijkstra-fresh: s=20 t=19 ours=51 networkit=55
+ent-a16-s2       routers=27   arcs=102   events=40 distances compared per class=29889 | differences: DynAPSP=0 APSP=0 DynDijkstra=107 DynDijkstra-fresh=3 | ours update!=compute events=0 | docker 1.7s
+ent-a16-s3       routers=27   arcs=102   events=40 distances compared per class=29889 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.9s
+ent-a32-s1       routers=47   arcs=182   events=40 distances compared per class=90569 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 2.1s
+ent-a32-s2       routers=47   arcs=182   events=40 distances compared per class=90569 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 2.2s
+    DIFF state 12 DynDijkstra: s=22 t=6 ours=70 networkit=61
+    DIFF state 12 DynDijkstra-fresh: s=22 t=6 ours=70 networkit=61
+    DIFF state 13 DynDijkstra: s=22 t=6 ours=70 networkit=61
+    DIFF state 14 DynDijkstra: s=22 t=6 ours=70 networkit=61
+    DIFF state 15 DynDijkstra: s=22 t=6 ours=70 networkit=61
+ent-a32-s3       routers=47   arcs=182   events=40 distances compared per class=90569 | differences: DynAPSP=0 APSP=0 DynDijkstra=9 DynDijkstra-fresh=1 | ours update!=compute events=0 | docker 2.4s
+    DIFF state 3 DynDijkstra: s=76 t=76 ours=0 networkit=20
+    DIFF state 3 DynDijkstra-fresh: s=76 t=76 ours=0 networkit=20
+    DIFF state 4 DynDijkstra: s=76 t=1 ours=50 networkit=70
+    DIFF state 4 DynDijkstra: s=76 t=3 ours=50 networkit=70
+    DIFF state 4 DynDijkstra: s=76 t=5 ours=40 networkit=60
+ent-a64-s1       routers=87   arcs=342   events=40 distances compared per class=310329 | differences: DynAPSP=0 APSP=0 DynDijkstra=1776 DynDijkstra-fresh=2 | ours update!=compute events=0 | docker 2.6s
+    DIFF state 13 DynDijkstra-fresh: s=54 t=28 ours=93 networkit=109
+    DIFF state 30 DynDijkstra: s=84 t=65 ours=10 networkit=30
+    DIFF state 30 DynDijkstra: s=84 t=82 ours=20 networkit=40
+    DIFF state 30 DynDijkstra: s=84 t=84 ours=0 networkit=20
+    DIFF state 30 DynDijkstra-fresh: s=84 t=65 ours=10 networkit=30
+ent-a64-s2       routers=87   arcs=342   events=40 distances compared per class=310329 | differences: DynAPSP=0 APSP=0 DynDijkstra=33 DynDijkstra-fresh=4 | ours update!=compute events=0 | docker 2.3s
+ent-a64-s3       routers=87   arcs=342   events=40 distances compared per class=310329 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 2.1s
+    DIFF state 7 DynDijkstra: s=63 t=4 ours=81 networkit=90
+    DIFF state 7 DynDijkstra: s=63 t=34 ours=81 networkit=90
+    DIFF state 7 DynDijkstra: s=63 t=59 ours=81 networkit=90
+    DIFF state 7 DynDijkstra: s=63 t=68 ours=81 networkit=90
+    DIFF state 7 DynDijkstra: s=63 t=87 ours=81 networkit=90
+ent-a128-s1      routers=167  arcs=662   events=40 distances compared per class=1143449 | differences: DynAPSP=0 APSP=0 DynDijkstra=206 DynDijkstra-fresh=19 | ours update!=compute events=0 | docker 3.2s
+ent-a128-s2      routers=167  arcs=662   events=40 distances compared per class=1143449 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 2.9s
+    DIFF state 6 DynDijkstra: s=121 t=20 ours=60 networkit=74
+    DIFF state 6 DynDijkstra: s=150 t=20 ours=50 networkit=64
+    DIFF state 6 DynDijkstra: s=150 t=150 ours=0 networkit=20
+    DIFF state 6 DynDijkstra-fresh: s=121 t=20 ours=60 networkit=74
+    DIFF state 6 DynDijkstra-fresh: s=150 t=20 ours=50 networkit=64
+ent-a128-s3      routers=167  arcs=662   events=40 distances compared per class=1143449 | differences: DynAPSP=0 APSP=0 DynDijkstra=116 DynDijkstra-fresh=4 | ours update!=compute events=0 | docker 3.0s
+    DIFF state 6 DynDijkstra: s=71 t=253 ours=70 networkit=96
+    DIFF state 6 DynDijkstra-fresh: s=71 t=253 ours=70 networkit=96
+    DIFF state 7 DynDijkstra: s=71 t=253 ours=70 networkit=96
+    DIFF state 8 DynDijkstra: s=71 t=253 ours=70 networkit=96
+    DIFF state 9 DynDijkstra: s=30 t=30 ours=0 networkit=46
+ent-a256-s1      routers=327  arcs=1302  events=40 distances compared per class=4384089 | differences: DynAPSP=0 APSP=0 DynDijkstra=7730 DynDijkstra-fresh=20 | ours update!=compute events=0 | docker 5.3s
+    DIFF state 17 DynDijkstra-fresh: s=288 t=288 ours=0 networkit=20
+    DIFF state 24 DynDijkstra: s=27 t=279 ours=57 networkit=60
+    DIFF state 24 DynDijkstra: s=40 t=279 ours=57 networkit=60
+    DIFF state 24 DynDijkstra: s=118 t=0 ours=68 networkit=70
+    DIFF state 24 DynDijkstra: s=118 t=54 ours=68 networkit=70
+ent-a256-s2      routers=327  arcs=1302  events=40 distances compared per class=4384089 | differences: DynAPSP=0 APSP=0 DynDijkstra=174 DynDijkstra-fresh=19 | ours update!=compute events=0 | docker 5.5s
+    DIFF state 9 DynDijkstra: s=219 t=63 ours=93 networkit=96
+    DIFF state 9 DynDijkstra: s=219 t=129 ours=89 networkit=97
+    DIFF state 9 DynDijkstra-fresh: s=219 t=63 ours=93 networkit=96
+    DIFF state 9 DynDijkstra-fresh: s=219 t=129 ours=89 networkit=97
+ent-a256-s3      routers=327  arcs=1302  events=40 distances compared per class=4384089 | differences: DynAPSP=0 APSP=0 DynDijkstra=2 DynDijkstra-fresh=2 | ours update!=compute events=0 | docker 5.5s
+    DIFF state 30 DynDijkstra: s=83 t=57 ours=1900 networkit=1701
+    DIFF state 30 DynDijkstra: s=83 t=58 ours=1900 networkit=1701
+    DIFF state 31 DynDijkstra: s=83 t=57 ours=1900 networkit=1701
+    DIFF state 31 DynDijkstra: s=83 t=58 ours=1900 networkit=1701
+    DIFF state 32 DynDijkstra: s=83 t=57 ours=1900 networkit=1701
+rf-AS1221        routers=104  arcs=302   events=40 distances compared per class=443456 | differences: DynAPSP=0 APSP=0 DynDijkstra=43 DynDijkstra-fresh=1 | ours update!=compute events=0 | docker 1.9s
+    DIFF state 6 DynDijkstra: s=186 t=37 ours=3400 networkit=3201
+    DIFF state 6 DynDijkstra: s=186 t=38 ours=3300 networkit=3101
+    DIFF state 6 DynDijkstra: s=186 t=39 ours=3400 networkit=3201
+    DIFF state 6 DynDijkstra: s=186 t=40 ours=3400 networkit=3201
+    DIFF state 6 DynDijkstra: s=186 t=41 ours=3400 networkit=3201
+rf-AS1239        routers=315  arcs=1944  events=40 distances compared per class=4068225 | differences: DynAPSP=0 APSP=0 DynDijkstra=3188 DynDijkstra-fresh=115 | ours update!=compute events=0 | docker 5.3s
+    DIFF state 1 DynDijkstra: s=80 t=13 ours=2150 networkit=1950
+    DIFF state 1 DynDijkstra: s=80 t=15 ours=2150 networkit=1950
+    DIFF state 1 DynDijkstra: s=80 t=32 ours=1850 networkit=1650
+    DIFF state 1 DynDijkstra: s=80 t=83 ours=2250 networkit=2050
+    DIFF state 1 DynDijkstra: s=80 t=84 ours=2350 networkit=2150
+rf-AS1755        routers=87   arcs=322   events=40 distances compared per class=310329 | differences: DynAPSP=0 APSP=0 DynDijkstra=699 DynDijkstra-fresh=43 | ours update!=compute events=0 | docker 1.7s
+    DIFF state 6 DynDijkstra: s=16 t=13 ours=3050 networkit=2951
+    DIFF state 6 DynDijkstra: s=16 t=19 ours=2600 networkit=2501
+    DIFF state 6 DynDijkstra: s=16 t=32 ours=2400 networkit=2301
+    DIFF state 6 DynDijkstra: s=16 t=51 ours=2450 networkit=2351
+    DIFF state 6 DynDijkstra: s=16 t=52 ours=2400 networkit=2301
+rf-AS3257        routers=161  arcs=656   events=40 distances compared per class=1062761 | differences: DynAPSP=0 APSP=0 DynDijkstra=1459 DynDijkstra-fresh=59 | ours update!=compute events=0 | docker 2.4s
+    DIFF state 12 DynDijkstra: s=28 t=2 ours=4150 networkit=3901
+    DIFF state 12 DynDijkstra: s=28 t=6 ours=4100 networkit=3851
+    DIFF state 12 DynDijkstra: s=28 t=19 ours=4000 networkit=3751
+    DIFF state 12 DynDijkstra: s=28 t=20 ours=3900 networkit=3851
+    DIFF state 12 DynDijkstra: s=28 t=52 ours=4200 networkit=3951
+rf-AS3967        routers=79   arcs=294   events=40 distances compared per class=255881 | differences: DynAPSP=0 APSP=0 DynDijkstra=1392 DynDijkstra-fresh=119 | ours update!=compute events=0 | docker 1.6s
+    DIFF state 1 DynDijkstra: s=28 t=13 ours=3400 networkit=3300
+    DIFF state 1 DynDijkstra: s=28 t=19 ours=3500 networkit=3400
+    DIFF state 1 DynDijkstra: s=28 t=20 ours=2850 networkit=2750
+    DIFF state 1 DynDijkstra: s=28 t=22 ours=2800 networkit=2700
+    DIFF state 1 DynDijkstra: s=28 t=23 ours=2850 networkit=2750
+rf-AS6461        routers=138  arcs=744   events=40 distances compared per class=780804 | differences: DynAPSP=0 APSP=0 DynDijkstra=28 DynDijkstra-fresh=25 | ours update!=compute events=0 | docker 2.0s
+zoo-Aarnet       routers=19   arcs=48    events=40 distances compared per class=14801 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.5s
+zoo-Abilene      routers=11   arcs=28    events=40 distances compared per class=4961 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.5s
+zoo-AttMpls      routers=25   arcs=112   events=40 distances compared per class=25625 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.6s
+zoo-Bellcanada   routers=48   arcs=128   events=40 distances compared per class=94464 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.5s
+zoo-Cogentco     routers=197  arcs=486   events=40 distances compared per class=1591169 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 2.2s
+zoo-Colt         routers=153  arcs=354   events=40 distances compared per class=959769 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.9s
+zoo-Geant2010    routers=37   arcs=112   events=40 distances compared per class=56129 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.5s
+zoo-GtsCe        routers=149  arcs=386   events=40 distances compared per class=910241 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.8s
+zoo-Surfnet      routers=50   arcs=136   events=40 distances compared per class=102500 | differences: DynAPSP=0 APSP=0 DynDijkstra=0 DynDijkstra-fresh=0 | ours update!=compute events=0 | docker 1.6s
+    DIFF state 18 DynDijkstra: s=2 t=4 ours=1662 networkit=1273
+    DIFF state 18 DynDijkstra: s=2 t=5 ours=1702 networkit=1313
+    DIFF state 18 DynDijkstra: s=2 t=6 ours=1426 networkit=1037
+    DIFF state 18 DynDijkstra: s=2 t=7 ours=1385 networkit=994
+    DIFF state 18 DynDijkstra: s=2 t=19 ours=1215 networkit=826
+zoo-Uninett2010  routers=74   arcs=202   events=40 distances compared per class=224516 | differences: DynAPSP=0 APSP=0 DynDijkstra=3715 DynDijkstra-fresh=184 | ours update!=compute events=0 | docker 1.6s
+set                       routers  nets  events     dist/class  DynAPSP   APSP  DynDijkstra  DD-fresh (events)  ours upd=cmp
+enterprise, 4 access           11     3     120          14883        0      0            0              0 (0)       120/120
+enterprise, 8 access           17     3     120          35547        0      0          211              1 (1)       120/120
+enterprise, 16 access          27     3     120          89667        0      0          107              3 (1)       120/120
+enterprise, 32 access          47     3     120         271707        0      0            9              1 (1)       120/120
+enterprise, 64 access          87     3     120         930987        0      0         1809              6 (4)       120/120
+enterprise, 128 access        167     3     120        3430347        0      0          322             23 (5)       120/120
+enterprise, 256 access        327     3     120       13152267        0      0         7906            41 (10)       120/120
+zoo-Abilene                    11     1      40           4961        0      0            0              0 (0)         40/40
+zoo-Aarnet                     19     1      40          14801        0      0            0              0 (0)         40/40
+zoo-AttMpls                    25     1      40          25625        0      0            0              0 (0)         40/40
+zoo-Geant2010                  37     1      40          56129        0      0            0              0 (0)         40/40
+zoo-Bellcanada                 48     1      40          94464        0      0            0              0 (0)         40/40
+zoo-Surfnet                    50     1      40         102500        0      0            0              0 (0)         40/40
+zoo-Uninett2010                74     1      40         224516        0      0         3715            184 (4)         40/40
+rf-AS3967                      79     1      40         255881        0      0         1392            119 (6)         40/40
+rf-AS1755                      87     1      40         310329        0      0          699             43 (4)         40/40
+rf-AS1221                     104     1      40         443456        0      0           43              1 (1)         40/40
+rf-AS6461                     138     1      40         780804        0      0           28             25 (4)         40/40
+zoo-GtsCe                     149     1      40         910241        0      0            0              0 (0)         40/40
+zoo-Colt                      153     1      40         959769        0      0            0              0 (0)         40/40
+rf-AS3257                     161     1      40        1062761        0      0         1459             59 (6)         40/40
+zoo-Cogentco                  197     1      40        1591169        0      0            0              0 (0)         40/40
+rf-AS1239                     315     1      40        4068225        0      0         3188            115 (5)         40/40
+all                        11-327    37    1480       28831036        0      0        20888           621 (52)     1480/1480
+total 91.8s; DynAPSP (with rebuilds) and APSP vs ours: ALL EXACT; DynDijkstra: 20888 wrong distances, 52 events wrong even from a correct state (a NetworKit error, see README)
