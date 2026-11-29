@@ -1,0 +1,14 @@
+[package]
+name = "ospfag-lab"
+version = "0.1.0"
+edition = "2024"
+description = "Real-router lab: checks ospfag predictions against FRRouting routers in Docker"
+build = "build.rs"
+
+[dependencies]
+ospfag = { path = "../ospfag" }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[[bin]]
+name = "ospfag-lab"
+path = "src/main.rs"
