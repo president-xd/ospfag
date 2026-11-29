@@ -156,3 +156,28 @@ fn one_sided_link_is_not_used() {
     assert!(!r.adj[r2].iter().any(|x| x.0 == r3) && !r.adj[r3].iter().any(|x| x.0 == r2));
     assert_eq!(r.nh(r2, r3), &[r1 as u32]);
 }
+
+/// Larger batches of changes (both directions of a link, cost decreases next to removals): the
+/// dynamic shortest-path update of every affected source equals a fresh computation.
+#[test]
+fn incremental_spf_batches_of_changes() {
+    let mut checked = 0;
+    for seed in 0..2000 {
+        let mut net = from_value(&random_network(seed + 5000, 9, true)).unwrap();
+        let ix = index(&net);
+        let idx = |s: &str| ix[s];
+        let mut r = compute(&net, &idx);
+        let mut rng = Rng::new(seed * 3 + 7);
+        for _ in 0..30 {
+            let k = rng.randint(1, 6);
+            for _ in 0..k {
+                let ch = random_change(&mut rng, &net);
+                net.apply(&ch);
+            }
+            update_in_place(&mut r, &net, &idx);
+            assert!(r == compute(&net, &idx), "seed {seed}");
+            checked += 1;
+        }
+    }
+    assert_eq!(checked, 2000 * 30);
+}
