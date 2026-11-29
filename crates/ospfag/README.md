@@ -18,13 +18,26 @@ The program is `target\release\ospfag.exe`.
 |---|---|
 | `analyze NET [--json OUT] [--check-undo]` | Capability ladder C0 to C4 and F1 for every goal: lowest level that reaches it, cost bracket, attack steps, scenario |
 | `predict NET [--change SPEC]... --out OUT` | Routes, two-direction reach, must-reach, management access and on-path routers, as the lab checks them |
-| `generate [--seed N] [--access N] [--hosts N] [--dc N] [--acl-mode policy\|planted\|random] [--weak-frac F] [--vuln-frac F] [--sessions N] [--asym-frac F] -o OUT` | Company-style network maker (same seed, same bytes) |
+| `generate [--seed N] [--access N] [--hosts N] [--dc N] [--acl-mode policy\|planted\|random] [--weak-frac F] [--vuln-frac F] [--sessions N] [--asym-frac F] [--cleartext-frac F] [--lie-p P] [--reroute-p P] [--sniff-p P] [--login-p P] [--stateful none\|edge\|edge+dc\|core] -o OUT` | Company-style network maker (same seed, same bytes) |
 | `validate FILE...` | Runs every file check and prints the sizes |
 | `routers NET` | For each router alone: the goals its takeover makes reachable or cheaper, with no lies (C1), own-link lies (C3) and all lies (C4) |
 | `trace NET --level L --events EV --out OUT` | Applies a list of events and dumps every fact value after each one |
 | `bench NET --events EV [--full K] --out OUT` | Times what-if scenarios and checks the first K of each kind against a full rebuild |
+| `whatif NET --config SPEC... [--level L]` | Configuration what-ifs: the goals whose cost changes, the time, and a check against a rebuild |
 
 Change specs: `fail A B`, `cost A B N` (A's own cost towards B), `withdraw A B` (A stops advertising the A-B link), and for `predict` also `prefix R S` (router R advertises a more-specific prefix of subnet S).
+
+Configuration specs (`whatif --config`; `model::parse_config`): `vuln HOST SERVICE ID P`, `patch HOST SERVICE`, `deny R SRC_ZONE DST_ZONE SVC`, `undeny R SRC_ZONE DST_ZONE SVC`, `mgmt R ZONE allow|block`, `weakness R P` (new probability of an existing weakness).
+
+## Configuration changes in place
+
+`Analyzer::apply_config` (for good) and `Analyzer::whatif_config` (apply, read the goals, undo) change a vulnerability, a deny rule, a management source or the probability of a router weakness without a rebuild:
+
+- a vulnerability replaces the host's exploit rule; when a subnet starts or stops needing flows for a service (a vulnerable host or a cleartext login server of it), those flows are switched on or off, with their rules;
+- a deny rule or management source resets the filter tables and re-checks every group with that zone pair (in either direction) or that management target; when a service gets its first deny rule, its flows move out of the groups it shared with unfiltered services;
+- a weakness probability replaces the router's take-over rule.
+
+Everything is logged, so undo restores the exact state (the state hash is checked). Adding or removing a router weakness changes which routers the attacker may control and still needs a rebuild.
 
 ## Capability levels
 
@@ -56,10 +69,11 @@ Every step costs `round(-ln(p) x 1,000,000)` whole units, so comparisons are exa
 | `reach.rs` | The grouped reach search against a brute-force walk over every forwarding path, on 300 random networks (normal, management, re-route and prefix-lie groups; stateful routers judged per connection) |
 | `stateful.rs` | The two cases where the real-router lab showed the earlier stateful rule was wrong: a stateful router on one direction only, and a stateful router with equal-cost paths |
 | `solver.rs` | LB <= exact pay-once optimum <= UB <= TREE on 3,000 random graphs (exact value by brute force); incremental solver equal to batch after every change; stages undo exactly |
-| `engine.rs` | Joined update equal to a full rebuild after every change, with no stale group; what-ifs undo exactly; own-link and prefix lies equal a staged batch recomputation; the retreat stage equals a batch recomputation; ladder order C0 to C4 |
+| `engine.rs` | Joined update equal to a full rebuild after every change, with no stale group; what-ifs undo exactly; own-link and prefix lies equal a staged batch recomputation; the retreat stage equals a batch recomputation; ladder order C0 to C4; the outage of a lie equals independent predictions |
+| `config.rs` | Configuration changes at C0, C1 and C2 on 80 random networks: 2,400 what-ifs and 2,400 permanent changes, each equal to a fresh build, undo exact, no stale group, routing changes in between; lies after configuration changes equal a fresh analyzer and the staged batch; a bad change leaves the state unchanged. Six deliberate bugs in the update were each caught by these tests. |
 | `n2_gadget.rs` | The Set Cover gadget of the N2 hardness proof: the fewest lies equals the set-cover number (ladder, every subset of sets, random instances, exhaustive multi-lie search) |
 
-The experiment runner (`crates/experiments`) adds a 100,000-change stress check and exactness checks inside every timing experiment.
+The experiment runner (`crates/experiments`) adds a 100,000-change stress check (routing and configuration changes mixed) and exactness checks inside every timing experiment.
 
 ## Inside
 
