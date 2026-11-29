@@ -1968,7 +1968,53 @@ pub fn staged_full_prefix(a0: &Analyzer, r: usize, subnet: &str, name: &str) -> 
 /// The stage-sigma1 batch: a1 is a fresh build of the network during the lie. A network fact of a1
 /// that sigma0 (a0) does not have depends on the lie. Facts are matched by canonical name, so a0 may
 /// be an analyzer whose flows and symbols were made in another order (after configuration changes).
+/// The rule system of stage sigma1 of a lie, as the staged batch solves it: the canonical name of
+/// every fact (by fact id), the rules, and the initial values (the attacker at 0 and every sigma0
+/// privilege at its sigma0 value) under the sum rule and under the max rule.
+pub struct StagedSystem {
+    pub names: Vec<String>,
+    pub rules: Vec<Rule>,
+    pub init: [Vec<(u32, i64)>; 2],
+}
+
+/// The sigma1 system of the own-link lie `changes` by router r, from a fresh build of the network
+/// during the lie (None if r cannot be controlled in sigma0). Used by baselines that solve it
+/// themselves, such as the Differential Dataflow comparison.
+pub fn staged_system(a0: &Analyzer, r: usize, name: &str, changes: &[Change]) -> Option<StagedSystem> {
+    if a0.value(Fact::Ctrl(r as u32), 0) == INF {
+        return None;
+    }
+    let mut net1 = a0.net.clone();
+    for ch in changes {
+        net1.apply(ch);
+    }
+    let level = match a0.lv {
+        0 => "C0",
+        1 => "C1",
+        _ => "C2",
+    };
+    let mut a1 = Analyzer::new(&net1, level);
+    Some(staged_build(a0, &mut a1, r, name))
+}
+
 fn staged_batch(a0: &Analyzer, a1: &mut Analyzer, r: usize, name: &str) -> Option<[BTreeMap<String, i64>; 2]> {
+    let sys = staged_build(a0, a1, r, name);
+    let mut out: [BTreeMap<String, i64>; 2] = [BTreeMap::new(), BTreeMap::new()];
+    for sem in 0..2 {
+        let vals = knuth(sys.names.len(), &sys.rules, &sys.init[sem], if sem == 0 { Sem::Sum } else { Sem::Max });
+        for (i, n) in sys.names.iter().enumerate() {
+            if vals[i] != INF {
+                out[sem].insert(n.clone(), vals[i]);
+            }
+        }
+    }
+    Some(out)
+}
+
+/// The stage-sigma1 rules: a1 is a fresh build of the network during the lie. A network fact of a1
+/// that sigma0 (a0) does not have depends on the lie. Facts are matched by canonical name, so a0 may
+/// be an analyzer whose flows and symbols were made in another order (after configuration changes).
+fn staged_build(a0: &Analyzer, a1: &mut Analyzer, r: usize, name: &str) -> StagedSystem {
     let nm = a1.syms.id(name);
     let lie = a1.fact(Fact::Lie(r as u32, nm));
     let key = |a: &Analyzer, b: &Base| {
@@ -2002,30 +2048,27 @@ fn staged_batch(a0: &Analyzer, a1: &mut Analyzer, r: usize, name: &str) -> Optio
     }
     let c = a1.fact(Fact::Ctrl(r as u32));
     rules.push(Rule { head: lie, body: vec![c], w: a1.w_lie });
-    let mut out: [BTreeMap<String, i64>; 2] = [BTreeMap::new(), BTreeMap::new()];
     let att = a1.fact_id[&Fact::Exec(a1.syms.get(&a1.net.attacker))];
     let ids: HashMap<String, u32> = a1.facts.iter().enumerate().map(|(i, &f)| (a1.canon(f), i as u32)).collect();
-    for sem in 0..2 {
-        let mut init: HashMap<u32, i64> = HashMap::new();
-        init.insert(att, 0);
+    let mut init: [Vec<(u32, i64)>; 2] = [Vec::new(), Vec::new()];
+    for (sem, out) in init.iter_mut().enumerate() {
+        let mut m: HashMap<u32, i64> = HashMap::new();
+        m.insert(att, 0);
         for (i, &f) in a0.facts.iter().enumerate() {
             let v = a0.solvers[sem].val[i];
             if f.is_privilege() && v != INF {
                 if let Some(&j) = ids.get(&a0.canon(f)) {
-                    let e = init.entry(j).or_insert(INF);
+                    let e = m.entry(j).or_insert(INF);
                     *e = (*e).min(v);
                 }
             }
         }
-        let init_v: Vec<(u32, i64)> = init.into_iter().collect();
-        let vals = knuth(a1.facts.len(), &rules, &init_v, if sem == 0 { Sem::Sum } else { Sem::Max });
-        for (i, &f) in a1.facts.iter().enumerate() {
-            if vals[i] != INF {
-                out[sem].insert(a1.canon(f), vals[i]);
-            }
-        }
+        let mut v: Vec<(u32, i64)> = m.into_iter().collect();
+        v.sort_unstable();
+        *out = v;
     }
-    Some(out)
+    let names = a1.facts.iter().map(|&f| a1.canon(f)).collect();
+    StagedSystem { names, rules, init }
 }
 
 /// The retreat stage sigma0' from scratch: sigma0's rules, with every privilege that has a value in
