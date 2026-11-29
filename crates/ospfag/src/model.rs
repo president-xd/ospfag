@@ -57,6 +57,8 @@ pub struct Subnet {
     pub zone: String,
     pub router: String,
     pub prefix: String,
+    /// OSPF area of the subnet's interface (default: the home area of its router).
+    pub area: u32,
 }
 
 #[derive(Clone, Debug)]
@@ -76,6 +78,8 @@ pub struct Link {
     pub up: bool,
     pub withdrawn: Vec<String>, // sorted
     pub prefix: String,
+    /// OSPF area of the link (default 0, the backbone).
+    pub area: u32,
 }
 
 impl Link {
@@ -152,6 +156,9 @@ pub enum ConfigChange {
     Mgmt { router: String, zone: String, allow: bool },
     /// New success probability of a router's existing weakness.
     Weakness { router: String, p: f64 },
+    /// Give a router a weakness (Some; replaces any it had) or take it away (None). In place only in
+    /// an analyzer built with every router prepared (`Analyzer::new_all`).
+    Takeover { router: String, weakness: Option<Vuln> },
 }
 
 pub const DEFAULT_PARAMS: [(&str, f64); 4] = [("lie_p", 0.95), ("reroute_p", 0.99), ("sniff_p", 0.7), ("login_p", 0.95)];
@@ -179,6 +186,30 @@ impl Network {
         z.sort();
         z.dedup();
         z
+    }
+
+    /// True when some link or subnet is outside the backbone (area 0).
+    pub fn multi_area(&self) -> bool {
+        self.links.iter().any(|l| l.area != 0) || self.subnets.values().any(|s| s.area != 0)
+    }
+
+    /// Areas a router has an interface in (its links, up or not, and its subnets), sorted; a router
+    /// with neither is in the backbone.
+    pub fn router_areas(&self, r: &str) -> Vec<u32> {
+        let mut a: Vec<u32> = self.links.iter().filter(|l| l.a == r || l.b == r).map(|l| l.area).collect();
+        a.extend(self.subnets.values().filter(|s| s.router == r).map(|s| s.area));
+        if a.is_empty() {
+            a.push(0);
+        }
+        a.sort_unstable();
+        a.dedup();
+        a
+    }
+
+    /// The area of a router's own addresses (its management address and the prefixes of its prefix
+    /// lies): the lowest area it is in, so the backbone for an area border router.
+    pub fn home_area(&self, r: &str) -> u32 {
+        self.router_areas(r)[0]
     }
 
     pub fn controllable(&self) -> Vec<String> {
@@ -235,9 +266,17 @@ impl Network {
             ConfigChange::Weakness { router, p } => {
                 weight(*p)?;
                 let r = self.routers.get_mut(router).ok_or_else(|| format!("no router {router}"))?;
-                let w = r.weakness.as_mut().ok_or_else(|| format!("{router} has no weakness (adding one needs a rebuild)"))?;
+                let w = r.weakness.as_mut().ok_or_else(|| format!("{router} has no weakness (to add one, use \"weak {router} ID P\" on an analyzer built with every router prepared)"))?;
                 let old = std::mem::replace(&mut w.p, *p);
                 Ok(ConfigChange::Weakness { router: router.clone(), p: old })
+            }
+            ConfigChange::Takeover { router, weakness } => {
+                if let Some(v) = weakness {
+                    weight(v.p).map_err(|e| format!("weakness {}: {e}", v.id))?;
+                }
+                let r = self.routers.get_mut(router).ok_or_else(|| format!("no router {router}"))?;
+                let old = std::mem::replace(&mut r.weakness, weakness.clone());
+                Ok(ConfigChange::Takeover { router: router.clone(), weakness: old })
             }
         }
     }
@@ -267,6 +306,15 @@ fn vuln(v: Option<&Value>) -> Result<Option<Vuln>, String> {
             weight(p).map_err(|e| format!("vulnerability {id}: {e}"))?;
             Ok(Some(Vuln { id, p }))
         }
+    }
+}
+
+/// The optional "area" field: a whole number from 0 to 4294967295 (OSPF area ids are 32 bits).
+fn area_of(v: &Value, where_: &str) -> Result<Option<u32>, String> {
+    match v.get("area") {
+        None | Some(Value::Null) => Ok(None),
+        Some(a) => a.as_u64().and_then(|x| u32::try_from(x).ok()).map(Some)
+            .ok_or_else(|| format!("{where_}: area must be a whole number from 0 to 4294967295")),
     }
 }
 
@@ -315,8 +363,11 @@ pub fn from_value(d: &Value) -> Result<Network, String> {
         withdrawn.sort();
         let up = l.get("up").and_then(|x| x.as_bool()).unwrap_or(true);
         let prefix = l.get("prefix").and_then(|x| x.as_str()).unwrap_or("").to_string();
-        links.push(Link { a, b, cost_ab: cab, cost_ba: cba, up, withdrawn, prefix });
+        let area = area_of(l, &format!("link {a}-{b}"))?.unwrap_or(0);
+        links.push(Link { a, b, cost_ab: cab, cost_ba: cba, up, withdrawn, prefix, area });
     }
+    // a subnet without an area is in its router's lowest link area (the backbone if it has no link)
+    let link_home = |r: &str| links.iter().filter(|l| l.a == r || l.b == r).map(|l| l.area).min().unwrap_or(0);
     let mut subnets = BTreeMap::new();
     for x in need("subnets")? {
         let id = s(x, "id", "subnet")?;
@@ -332,7 +383,18 @@ pub fn from_value(d: &Value) -> Result<Network, String> {
             return Err(format!("subnet {id}: zone {INFRA} is reserved for router addresses"));
         }
         let prefix = x.get("prefix").and_then(|p| p.as_str()).unwrap_or("").to_string();
-        subnets.insert(id.clone(), Subnet { id, zone, router, prefix });
+        let area = area_of(x, &format!("subnet {id}"))?.unwrap_or_else(|| link_home(&router));
+        subnets.insert(id.clone(), Subnet { id, zone, router, prefix, area });
+    }
+    // no virtual links: a router in several areas must be in the backbone (an area border router)
+    for r in routers.keys() {
+        let mut a: Vec<u32> = links.iter().filter(|l| l.a == *r || l.b == *r).map(|l| l.area).collect();
+        a.extend(subnets.values().filter(|s| s.router == *r).map(|s| s.area));
+        a.sort_unstable();
+        a.dedup();
+        if a.len() > 1 && a[0] != 0 {
+            return Err(format!("router {r} is in areas {a:?} but not in area 0; that needs a virtual link, which is not modelled"));
+        }
     }
     let mut hosts = BTreeMap::new();
     for h in need("hosts")? {
@@ -442,8 +504,20 @@ pub fn to_value(n: &Network) -> Value {
     json!({
         "name": n.name,
         "routers": n.routers.values().map(|r| json!({"id": r.id, "mgmt_from": r.mgmt_from, "weakness": v(&r.weakness), "stateful": r.stateful})).collect::<Vec<_>>(),
-        "links": n.links.iter().map(|l| json!({"a": l.a, "b": l.b, "cost_ab": l.cost_ab, "cost_ba": l.cost_ba, "up": l.up, "withdrawn": l.withdrawn, "prefix": l.prefix})).collect::<Vec<_>>(),
-        "subnets": n.subnets.values().map(|s| json!({"id": s.id, "zone": s.zone, "router": s.router, "prefix": s.prefix})).collect::<Vec<_>>(),
+        "links": n.links.iter().map(|l| {
+            let mut x = json!({"a": l.a, "b": l.b, "cost_ab": l.cost_ab, "cost_ba": l.cost_ba, "up": l.up, "withdrawn": l.withdrawn, "prefix": l.prefix});
+            if l.area != 0 {
+                x["area"] = json!(l.area);
+            }
+            x
+        }).collect::<Vec<_>>(),
+        "subnets": n.subnets.values().map(|s| {
+            let mut x = json!({"id": s.id, "zone": s.zone, "router": s.router, "prefix": s.prefix});
+            if s.area != 0 {
+                x["area"] = json!(s.area);
+            }
+            x
+        }).collect::<Vec<_>>(),
         "hosts": n.hosts.values().map(|h| json!({"id": h.id, "subnet": h.subnet, "services": h.services.iter().map(|s| json!({"name": s.name, "vuln": v(&s.vuln)})).collect::<Vec<_>>()})).collect::<Vec<_>>(),
         "acls": n.acls.iter().map(|a| json!({"router": a.router, "src_zone": a.src_zone, "dst_zone": a.dst_zone, "service": a.service})).collect::<Vec<_>>(),
         "sessions": n.sessions.iter().map(|s| json!({"client": s.client, "server": s.server, "service": s.service, "cleartext": s.cleartext})).collect::<Vec<_>>(),
@@ -529,6 +603,8 @@ pub fn parse_event(net: &Network, spec: &str) -> Result<Event, String> {
 ///   "undeny R SRC_ZONE DST_ZONE SVC"  that deny rule is removed
 ///   "mgmt R ZONE allow|block"         management logins to R from ZONE allowed or blocked
 ///   "weakness R P"                    R's weakness gets success probability P
+///   "weak R ID P"                     R gets weakness ID with success probability P (any old one goes)
+///   "unweak R"                        R's weakness is fixed
 pub fn parse_config(spec: &str) -> Result<ConfigChange, String> {
     let p: Vec<&str> = spec.split_whitespace().collect();
     let prob = |x: &str| -> Result<f64, String> { x.parse::<f64>().map_err(|_| format!("bad probability {x}")) };
@@ -540,6 +616,8 @@ pub fn parse_config(spec: &str) -> Result<ConfigChange, String> {
         ["undeny", r, a, b, s] => Ok(ConfigChange::Acl { add: false, acl: acl(r, a, b, s) }),
         ["mgmt", r, z, m] if *m == "allow" || *m == "block" => Ok(ConfigChange::Mgmt { router: r.to_string(), zone: z.to_string(), allow: *m == "allow" }),
         ["weakness", r, pr] => Ok(ConfigChange::Weakness { router: r.to_string(), p: prob(pr)? }),
+        ["weak", r, id, pr] => Ok(ConfigChange::Takeover { router: r.to_string(), weakness: Some(Vuln { id: id.to_string(), p: prob(pr)? }) }),
+        ["unweak", r] => Ok(ConfigChange::Takeover { router: r.to_string(), weakness: None }),
         _ => Err(format!("bad configuration change: {spec:?}")),
     }
 }
