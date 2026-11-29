@@ -1,0 +1,8 @@
+1,"execCode(h0_0,root)","OR",0
+2,"RULE 2 (remote exploit of a server program)","AND",0
+3,"netAccess(h0_0,tcp,22)","OR",0
+4,"RULE 6 (direct network access)","AND",0
+5,"hacl(h1_0,h0_0,tcp,22)","LEAF",1
+6,"attackerLocated(h1_0)","LEAF",1
+7,"networkServiceInfo(h0_0,ssh,tcp,22,root)","LEAF",1
+8,"vulExists(h0_0,'V00ssh',ssh,remoteExploit,privEscalation)","LEAF",1
