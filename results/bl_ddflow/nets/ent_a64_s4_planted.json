@@ -1,0 +1,4491 @@
+{
+  "name": "enterprise seed=4 access=64 acl=planted",
+  "routers": [
+    {
+      "id": "C1"
+    },
+    {
+      "id": "C2"
+    },
+    {
+      "id": "C3"
+    },
+    {
+      "id": "C4"
+    },
+    {
+      "id": "D1"
+    },
+    {
+      "id": "D2",
+      "weakness": {
+        "id": "weak-mgmt-D2",
+        "p": 0.276
+      },
+      "mgmt_from": [
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "D3"
+    },
+    {
+      "id": "D4",
+      "weakness": {
+        "id": "weak-mgmt-D4",
+        "p": 0.235
+      },
+      "mgmt_from": [
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "D5",
+      "weakness": {
+        "id": "weak-mgmt-D5",
+        "p": 0.583
+      },
+      "mgmt_from": [
+        "DMZ"
+      ]
+    },
+    {
+      "id": "D6",
+      "weakness": {
+        "id": "weak-mgmt-D6",
+        "p": 0.289
+      },
+      "mgmt_from": [
+        "DMZ",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "D7"
+    },
+    {
+      "id": "D8"
+    },
+    {
+      "id": "D9"
+    },
+    {
+      "id": "D10"
+    },
+    {
+      "id": "D11"
+    },
+    {
+      "id": "D12"
+    },
+    {
+      "id": "D13"
+    },
+    {
+      "id": "D14",
+      "weakness": {
+        "id": "weak-mgmt-D14",
+        "p": 0.245
+      },
+      "mgmt_from": [
+        "DMZ",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "D15",
+      "weakness": {
+        "id": "weak-mgmt-D15",
+        "p": 0.485
+      },
+      "mgmt_from": [
+        "DMZ",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "D16"
+    },
+    {
+      "id": "A1"
+    },
+    {
+      "id": "A2"
+    },
+    {
+      "id": "A3"
+    },
+    {
+      "id": "A4",
+      "weakness": {
+        "id": "weak-mgmt-A4",
+        "p": 0.482
+      },
+      "mgmt_from": [
+        "INFRA",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A5",
+      "weakness": {
+        "id": "weak-mgmt-A5",
+        "p": 0.474
+      },
+      "mgmt_from": [
+        "DMZ",
+        "INFRA"
+      ]
+    },
+    {
+      "id": "A6"
+    },
+    {
+      "id": "A7",
+      "weakness": {
+        "id": "weak-mgmt-A7",
+        "p": 0.421
+      },
+      "mgmt_from": [
+        "DMZ"
+      ]
+    },
+    {
+      "id": "A8"
+    },
+    {
+      "id": "A9",
+      "weakness": {
+        "id": "weak-mgmt-A9",
+        "p": 0.529
+      },
+      "mgmt_from": [
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A10"
+    },
+    {
+      "id": "A11"
+    },
+    {
+      "id": "A12"
+    },
+    {
+      "id": "A13",
+      "weakness": {
+        "id": "weak-mgmt-A13",
+        "p": 0.501
+      },
+      "mgmt_from": [
+        "DMZ",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A14"
+    },
+    {
+      "id": "A15"
+    },
+    {
+      "id": "A16"
+    },
+    {
+      "id": "A17"
+    },
+    {
+      "id": "A18"
+    },
+    {
+      "id": "A19"
+    },
+    {
+      "id": "A20"
+    },
+    {
+      "id": "A21",
+      "weakness": {
+        "id": "weak-mgmt-A21",
+        "p": 0.568
+      },
+      "mgmt_from": [
+        "DMZ"
+      ]
+    },
+    {
+      "id": "A22"
+    },
+    {
+      "id": "A23",
+      "weakness": {
+        "id": "weak-mgmt-A23",
+        "p": 0.514
+      },
+      "mgmt_from": [
+        "INFRA",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A24"
+    },
+    {
+      "id": "A25"
+    },
+    {
+      "id": "A26",
+      "weakness": {
+        "id": "weak-mgmt-A26",
+        "p": 0.389
+      },
+      "mgmt_from": [
+        "DMZ"
+      ]
+    },
+    {
+      "id": "A27"
+    },
+    {
+      "id": "A28",
+      "weakness": {
+        "id": "weak-mgmt-A28",
+        "p": 0.484
+      },
+      "mgmt_from": [
+        "DMZ",
+        "INFRA"
+      ]
+    },
+    {
+      "id": "A29",
+      "weakness": {
+        "id": "weak-mgmt-A29",
+        "p": 0.489
+      },
+      "mgmt_from": [
+        "DMZ",
+        "INFRA"
+      ]
+    },
+    {
+      "id": "A30"
+    },
+    {
+      "id": "A31"
+    },
+    {
+      "id": "A32"
+    },
+    {
+      "id": "A33",
+      "weakness": {
+        "id": "weak-mgmt-A33",
+        "p": 0.392
+      },
+      "mgmt_from": [
+        "DMZ"
+      ]
+    },
+    {
+      "id": "A34"
+    },
+    {
+      "id": "A35"
+    },
+    {
+      "id": "A36",
+      "weakness": {
+        "id": "weak-mgmt-A36",
+        "p": 0.315
+      },
+      "mgmt_from": [
+        "INFRA"
+      ]
+    },
+    {
+      "id": "A37"
+    },
+    {
+      "id": "A38"
+    },
+    {
+      "id": "A39"
+    },
+    {
+      "id": "A40"
+    },
+    {
+      "id": "A41",
+      "weakness": {
+        "id": "weak-mgmt-A41",
+        "p": 0.484
+      },
+      "mgmt_from": [
+        "DMZ",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A42"
+    },
+    {
+      "id": "A43"
+    },
+    {
+      "id": "A44",
+      "weakness": {
+        "id": "weak-mgmt-A44",
+        "p": 0.417
+      },
+      "mgmt_from": [
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A45"
+    },
+    {
+      "id": "A46"
+    },
+    {
+      "id": "A47"
+    },
+    {
+      "id": "A48"
+    },
+    {
+      "id": "A49",
+      "weakness": {
+        "id": "weak-mgmt-A49",
+        "p": 0.267
+      },
+      "mgmt_from": [
+        "DMZ",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A50",
+      "weakness": {
+        "id": "weak-mgmt-A50",
+        "p": 0.543
+      },
+      "mgmt_from": [
+        "INFRA"
+      ]
+    },
+    {
+      "id": "A51"
+    },
+    {
+      "id": "A52",
+      "weakness": {
+        "id": "weak-mgmt-A52",
+        "p": 0.524
+      },
+      "mgmt_from": [
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A53"
+    },
+    {
+      "id": "A54",
+      "weakness": {
+        "id": "weak-mgmt-A54",
+        "p": 0.29
+      },
+      "mgmt_from": [
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A55"
+    },
+    {
+      "id": "A56",
+      "weakness": {
+        "id": "weak-mgmt-A56",
+        "p": 0.259
+      },
+      "mgmt_from": [
+        "INFRA"
+      ]
+    },
+    {
+      "id": "A57"
+    },
+    {
+      "id": "A58"
+    },
+    {
+      "id": "A59",
+      "weakness": {
+        "id": "weak-mgmt-A59",
+        "p": 0.404
+      },
+      "mgmt_from": [
+        "DMZ",
+        "INFRA"
+      ]
+    },
+    {
+      "id": "A60"
+    },
+    {
+      "id": "A61"
+    },
+    {
+      "id": "A62"
+    },
+    {
+      "id": "A63",
+      "weakness": {
+        "id": "weak-mgmt-A63",
+        "p": 0.255
+      },
+      "mgmt_from": [
+        "INFRA",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "A64"
+    },
+    {
+      "id": "DC1",
+      "weakness": {
+        "id": "weak-mgmt-DC1",
+        "p": 0.4
+      },
+      "mgmt_from": [
+        "DMZ",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "DC2",
+      "weakness": {
+        "id": "weak-mgmt-DC2",
+        "p": 0.55
+      },
+      "mgmt_from": [
+        "DMZ",
+        "OFFICE"
+      ]
+    },
+    {
+      "id": "E1",
+      "weakness": {
+        "id": "weak-mgmt-E1",
+        "p": 0.407
+      },
+      "mgmt_from": [
+        "DMZ",
+        "INFRA"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "a": "C1",
+      "b": "C2",
+      "cost_ab": 10,
+      "cost_ba": 15,
+      "prefix": "10.255.0.0/29"
+    },
+    {
+      "a": "C2",
+      "b": "C3",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.8/29"
+    },
+    {
+      "a": "C3",
+      "b": "C4",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.16/29"
+    },
+    {
+      "a": "C4",
+      "b": "C1",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.24/29"
+    },
+    {
+      "a": "C1",
+      "b": "C3",
+      "cost_ab": 20,
+      "cost_ba": 40,
+      "prefix": "10.255.0.32/29"
+    },
+    {
+      "a": "D1",
+      "b": "C1",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.40/29"
+    },
+    {
+      "a": "D1",
+      "b": "C2",
+      "cost_ab": 29,
+      "cost_ba": 29,
+      "prefix": "10.255.0.48/29"
+    },
+    {
+      "a": "D2",
+      "b": "C2",
+      "cost_ab": 20,
+      "cost_ba": 20,
+      "prefix": "10.255.0.56/29"
+    },
+    {
+      "a": "D2",
+      "b": "C4",
+      "cost_ab": 48,
+      "cost_ba": 48,
+      "prefix": "10.255.0.64/29"
+    },
+    {
+      "a": "D3",
+      "b": "C1",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.72/29"
+    },
+    {
+      "a": "D3",
+      "b": "C4",
+      "cost_ab": 33,
+      "cost_ba": 38,
+      "prefix": "10.255.0.80/29"
+    },
+    {
+      "a": "D4",
+      "b": "C4",
+      "cost_ab": 10,
+      "cost_ba": 30,
+      "prefix": "10.255.0.88/29"
+    },
+    {
+      "a": "D4",
+      "b": "C1",
+      "cost_ab": 27,
+      "cost_ba": 27,
+      "prefix": "10.255.0.96/29"
+    },
+    {
+      "a": "D5",
+      "b": "C2",
+      "cost_ab": 20,
+      "cost_ba": 20,
+      "prefix": "10.255.0.104/29"
+    },
+    {
+      "a": "D5",
+      "b": "C4",
+      "cost_ab": 33,
+      "cost_ba": 33,
+      "prefix": "10.255.0.112/29"
+    },
+    {
+      "a": "D6",
+      "b": "C3",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.120/29"
+    },
+    {
+      "a": "D6",
+      "b": "C2",
+      "cost_ab": 28,
+      "cost_ba": 28,
+      "prefix": "10.255.0.128/29"
+    },
+    {
+      "a": "D7",
+      "b": "C4",
+      "cost_ab": 20,
+      "cost_ba": 20,
+      "prefix": "10.255.0.136/29"
+    },
+    {
+      "a": "D7",
+      "b": "C1",
+      "cost_ab": 38,
+      "cost_ba": 38,
+      "prefix": "10.255.0.144/29"
+    },
+    {
+      "a": "D8",
+      "b": "C1",
+      "cost_ab": 20,
+      "cost_ba": 20,
+      "prefix": "10.255.0.152/29"
+    },
+    {
+      "a": "D8",
+      "b": "C2",
+      "cost_ab": 31,
+      "cost_ba": 31,
+      "prefix": "10.255.0.160/29"
+    },
+    {
+      "a": "D9",
+      "b": "C2",
+      "cost_ab": 20,
+      "cost_ba": 20,
+      "prefix": "10.255.0.168/29"
+    },
+    {
+      "a": "D9",
+      "b": "C1",
+      "cost_ab": 47,
+      "cost_ba": 47,
+      "prefix": "10.255.0.176/29"
+    },
+    {
+      "a": "D10",
+      "b": "C1",
+      "cost_ab": 20,
+      "cost_ba": 20,
+      "prefix": "10.255.0.184/29"
+    },
+    {
+      "a": "D10",
+      "b": "C2",
+      "cost_ab": 43,
+      "cost_ba": 43,
+      "prefix": "10.255.0.192/29"
+    },
+    {
+      "a": "D11",
+      "b": "C2",
+      "cost_ab": 20,
+      "cost_ba": 20,
+      "prefix": "10.255.0.200/29"
+    },
+    {
+      "a": "D11",
+      "b": "C1",
+      "cost_ab": 48,
+      "cost_ba": 48,
+      "prefix": "10.255.0.208/29"
+    },
+    {
+      "a": "D12",
+      "b": "C3",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.216/29"
+    },
+    {
+      "a": "D12",
+      "b": "C4",
+      "cost_ab": 40,
+      "cost_ba": 40,
+      "prefix": "10.255.0.224/29"
+    },
+    {
+      "a": "D13",
+      "b": "C2",
+      "cost_ab": 10,
+      "cost_ba": 30,
+      "prefix": "10.255.0.232/29"
+    },
+    {
+      "a": "D13",
+      "b": "C3",
+      "cost_ab": 38,
+      "cost_ba": 38,
+      "prefix": "10.255.0.240/29"
+    },
+    {
+      "a": "D14",
+      "b": "C3",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.0.248/29"
+    },
+    {
+      "a": "D14",
+      "b": "C1",
+      "cost_ab": 46,
+      "cost_ba": 46,
+      "prefix": "10.255.1.0/29"
+    },
+    {
+      "a": "D15",
+      "b": "C4",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.8/29"
+    },
+    {
+      "a": "D15",
+      "b": "C2",
+      "cost_ab": 37,
+      "cost_ba": 42,
+      "prefix": "10.255.1.16/29"
+    },
+    {
+      "a": "D16",
+      "b": "C2",
+      "cost_ab": 20,
+      "cost_ba": 20,
+      "prefix": "10.255.1.24/29"
+    },
+    {
+      "a": "D16",
+      "b": "C3",
+      "cost_ab": 49,
+      "cost_ba": 49,
+      "prefix": "10.255.1.32/29"
+    },
+    {
+      "a": "A1",
+      "b": "D6",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.40/29"
+    },
+    {
+      "a": "A1",
+      "b": "D11",
+      "cost_ab": 48,
+      "cost_ba": 48,
+      "prefix": "10.255.1.48/29"
+    },
+    {
+      "a": "A2",
+      "b": "D9",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.56/29"
+    },
+    {
+      "a": "A2",
+      "b": "D4",
+      "cost_ab": 47,
+      "cost_ba": 57,
+      "prefix": "10.255.1.64/29"
+    },
+    {
+      "a": "A3",
+      "b": "D6",
+      "cost_ab": 10,
+      "cost_ba": 15,
+      "prefix": "10.255.1.72/29"
+    },
+    {
+      "a": "A3",
+      "b": "D8",
+      "cost_ab": 42,
+      "cost_ba": 42,
+      "prefix": "10.255.1.80/29"
+    },
+    {
+      "a": "A4",
+      "b": "D15",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.88/29"
+    },
+    {
+      "a": "A4",
+      "b": "D8",
+      "cost_ab": 59,
+      "cost_ba": 64,
+      "prefix": "10.255.1.96/29"
+    },
+    {
+      "a": "A5",
+      "b": "D13",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.104/29"
+    },
+    {
+      "a": "A5",
+      "b": "D16",
+      "cost_ab": 56,
+      "cost_ba": 56,
+      "prefix": "10.255.1.112/29"
+    },
+    {
+      "a": "A6",
+      "b": "D11",
+      "cost_ab": 10,
+      "cost_ba": 15,
+      "prefix": "10.255.1.120/29"
+    },
+    {
+      "a": "A6",
+      "b": "D15",
+      "cost_ab": 23,
+      "cost_ba": 43,
+      "prefix": "10.255.1.128/29"
+    },
+    {
+      "a": "A7",
+      "b": "D12",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.136/29"
+    },
+    {
+      "a": "A7",
+      "b": "D2",
+      "cost_ab": 30,
+      "cost_ba": 30,
+      "prefix": "10.255.1.144/29"
+    },
+    {
+      "a": "A8",
+      "b": "D10",
+      "cost_ab": 10,
+      "cost_ba": 15,
+      "prefix": "10.255.1.152/29"
+    },
+    {
+      "a": "A8",
+      "b": "D2",
+      "cost_ab": 53,
+      "cost_ba": 58,
+      "prefix": "10.255.1.160/29"
+    },
+    {
+      "a": "A9",
+      "b": "D9",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.168/29"
+    },
+    {
+      "a": "A9",
+      "b": "D4",
+      "cost_ab": 54,
+      "cost_ba": 54,
+      "prefix": "10.255.1.176/29"
+    },
+    {
+      "a": "A10",
+      "b": "D7",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.184/29"
+    },
+    {
+      "a": "A10",
+      "b": "D6",
+      "cost_ab": 25,
+      "cost_ba": 25,
+      "prefix": "10.255.1.192/29"
+    },
+    {
+      "a": "A11",
+      "b": "D4",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.200/29"
+    },
+    {
+      "a": "A11",
+      "b": "D6",
+      "cost_ab": 24,
+      "cost_ba": 24,
+      "prefix": "10.255.1.208/29"
+    },
+    {
+      "a": "A12",
+      "b": "D6",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.216/29"
+    },
+    {
+      "a": "A12",
+      "b": "D12",
+      "cost_ab": 27,
+      "cost_ba": 27,
+      "prefix": "10.255.1.224/29"
+    },
+    {
+      "a": "A13",
+      "b": "D12",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.232/29"
+    },
+    {
+      "a": "A13",
+      "b": "D4",
+      "cost_ab": 59,
+      "cost_ba": 64,
+      "prefix": "10.255.1.240/29"
+    },
+    {
+      "a": "A14",
+      "b": "D7",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.1.248/29"
+    },
+    {
+      "a": "A14",
+      "b": "D3",
+      "cost_ab": 48,
+      "cost_ba": 48,
+      "prefix": "10.255.2.0/29"
+    },
+    {
+      "a": "A15",
+      "b": "D13",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.8/29"
+    },
+    {
+      "a": "A15",
+      "b": "D1",
+      "cost_ab": 57,
+      "cost_ba": 57,
+      "prefix": "10.255.2.16/29"
+    },
+    {
+      "a": "A16",
+      "b": "D11",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.24/29"
+    },
+    {
+      "a": "A16",
+      "b": "D13",
+      "cost_ab": 23,
+      "cost_ba": 23,
+      "prefix": "10.255.2.32/29"
+    },
+    {
+      "a": "A17",
+      "b": "D15",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.40/29"
+    },
+    {
+      "a": "A17",
+      "b": "D7",
+      "cost_ab": 39,
+      "cost_ba": 39,
+      "prefix": "10.255.2.48/29"
+    },
+    {
+      "a": "A18",
+      "b": "D11",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.56/29"
+    },
+    {
+      "a": "A18",
+      "b": "D8",
+      "cost_ab": 59,
+      "cost_ba": 79,
+      "prefix": "10.255.2.64/29"
+    },
+    {
+      "a": "A19",
+      "b": "D8",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.72/29"
+    },
+    {
+      "a": "A19",
+      "b": "D9",
+      "cost_ab": 25,
+      "cost_ba": 25,
+      "prefix": "10.255.2.80/29"
+    },
+    {
+      "a": "A20",
+      "b": "D3",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.88/29"
+    },
+    {
+      "a": "A20",
+      "b": "D7",
+      "cost_ab": 27,
+      "cost_ba": 27,
+      "prefix": "10.255.2.96/29"
+    },
+    {
+      "a": "A21",
+      "b": "D8",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.104/29"
+    },
+    {
+      "a": "A21",
+      "b": "D7",
+      "cost_ab": 58,
+      "cost_ba": 58,
+      "prefix": "10.255.2.112/29"
+    },
+    {
+      "a": "A22",
+      "b": "D10",
+      "cost_ab": 10,
+      "cost_ba": 20,
+      "prefix": "10.255.2.120/29"
+    },
+    {
+      "a": "A22",
+      "b": "D6",
+      "cost_ab": 29,
+      "cost_ba": 29,
+      "prefix": "10.255.2.128/29"
+    },
+    {
+      "a": "A23",
+      "b": "D8",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.136/29"
+    },
+    {
+      "a": "A23",
+      "b": "D14",
+      "cost_ab": 22,
+      "cost_ba": 22,
+      "prefix": "10.255.2.144/29"
+    },
+    {
+      "a": "A24",
+      "b": "D15",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.152/29"
+    },
+    {
+      "a": "A24",
+      "b": "D6",
+      "cost_ab": 29,
+      "cost_ba": 29,
+      "prefix": "10.255.2.160/29"
+    },
+    {
+      "a": "A25",
+      "b": "D14",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.168/29"
+    },
+    {
+      "a": "A25",
+      "b": "D7",
+      "cost_ab": 38,
+      "cost_ba": 38,
+      "prefix": "10.255.2.176/29"
+    },
+    {
+      "a": "A26",
+      "b": "D15",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.184/29"
+    },
+    {
+      "a": "A26",
+      "b": "D4",
+      "cost_ab": 49,
+      "cost_ba": 49,
+      "prefix": "10.255.2.192/29"
+    },
+    {
+      "a": "A27",
+      "b": "D7",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.200/29"
+    },
+    {
+      "a": "A27",
+      "b": "D4",
+      "cost_ab": 47,
+      "cost_ba": 52,
+      "prefix": "10.255.2.208/29"
+    },
+    {
+      "a": "A28",
+      "b": "D8",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.216/29"
+    },
+    {
+      "a": "A28",
+      "b": "D13",
+      "cost_ab": 49,
+      "cost_ba": 49,
+      "prefix": "10.255.2.224/29"
+    },
+    {
+      "a": "A29",
+      "b": "D12",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.2.232/29"
+    },
+    {
+      "a": "A29",
+      "b": "D10",
+      "cost_ab": 60,
+      "cost_ba": 60,
+      "prefix": "10.255.2.240/29"
+    },
+    {
+      "a": "A30",
+      "b": "D12",
+      "cost_ab": 10,
+      "cost_ba": 20,
+      "prefix": "10.255.2.248/29"
+    },
+    {
+      "a": "A30",
+      "b": "D16",
+      "cost_ab": 52,
+      "cost_ba": 52,
+      "prefix": "10.255.3.0/29"
+    },
+    {
+      "a": "A31",
+      "b": "D13",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.8/29"
+    },
+    {
+      "a": "A31",
+      "b": "D1",
+      "cost_ab": 36,
+      "cost_ba": 36,
+      "prefix": "10.255.3.16/29"
+    },
+    {
+      "a": "A32",
+      "b": "D6",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.24/29"
+    },
+    {
+      "a": "A32",
+      "b": "D10",
+      "cost_ab": 21,
+      "cost_ba": 21,
+      "prefix": "10.255.3.32/29"
+    },
+    {
+      "a": "A33",
+      "b": "D15",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.40/29"
+    },
+    {
+      "a": "A33",
+      "b": "D6",
+      "cost_ab": 31,
+      "cost_ba": 31,
+      "prefix": "10.255.3.48/29"
+    },
+    {
+      "a": "A34",
+      "b": "D1",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.56/29"
+    },
+    {
+      "a": "A34",
+      "b": "D11",
+      "cost_ab": 52,
+      "cost_ba": 52,
+      "prefix": "10.255.3.64/29"
+    },
+    {
+      "a": "A35",
+      "b": "D16",
+      "cost_ab": 10,
+      "cost_ba": 20,
+      "prefix": "10.255.3.72/29"
+    },
+    {
+      "a": "A35",
+      "b": "D7",
+      "cost_ab": 41,
+      "cost_ba": 51,
+      "prefix": "10.255.3.80/29"
+    },
+    {
+      "a": "A36",
+      "b": "D5",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.88/29"
+    },
+    {
+      "a": "A36",
+      "b": "D13",
+      "cost_ab": 57,
+      "cost_ba": 57,
+      "prefix": "10.255.3.96/29"
+    },
+    {
+      "a": "A37",
+      "b": "D10",
+      "cost_ab": 10,
+      "cost_ba": 15,
+      "prefix": "10.255.3.104/29"
+    },
+    {
+      "a": "A37",
+      "b": "D6",
+      "cost_ab": 56,
+      "cost_ba": 56,
+      "prefix": "10.255.3.112/29"
+    },
+    {
+      "a": "A38",
+      "b": "D14",
+      "cost_ab": 10,
+      "cost_ba": 30,
+      "prefix": "10.255.3.120/29"
+    },
+    {
+      "a": "A38",
+      "b": "D16",
+      "cost_ab": 51,
+      "cost_ba": 51,
+      "prefix": "10.255.3.128/29"
+    },
+    {
+      "a": "A39",
+      "b": "D8",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.136/29"
+    },
+    {
+      "a": "A39",
+      "b": "D1",
+      "cost_ab": 29,
+      "cost_ba": 29,
+      "prefix": "10.255.3.144/29"
+    },
+    {
+      "a": "A40",
+      "b": "D3",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.152/29"
+    },
+    {
+      "a": "A40",
+      "b": "D15",
+      "cost_ab": 34,
+      "cost_ba": 34,
+      "prefix": "10.255.3.160/29"
+    },
+    {
+      "a": "A41",
+      "b": "D11",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.168/29"
+    },
+    {
+      "a": "A41",
+      "b": "D9",
+      "cost_ab": 36,
+      "cost_ba": 36,
+      "prefix": "10.255.3.176/29"
+    },
+    {
+      "a": "A42",
+      "b": "D9",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.184/29"
+    },
+    {
+      "a": "A42",
+      "b": "D12",
+      "cost_ab": 21,
+      "cost_ba": 41,
+      "prefix": "10.255.3.192/29"
+    },
+    {
+      "a": "A43",
+      "b": "D10",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.200/29"
+    },
+    {
+      "a": "A43",
+      "b": "D11",
+      "cost_ab": 24,
+      "cost_ba": 24,
+      "prefix": "10.255.3.208/29"
+    },
+    {
+      "a": "A44",
+      "b": "D6",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.216/29"
+    },
+    {
+      "a": "A44",
+      "b": "D9",
+      "cost_ab": 38,
+      "cost_ba": 38,
+      "prefix": "10.255.3.224/29"
+    },
+    {
+      "a": "A45",
+      "b": "D5",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.232/29"
+    },
+    {
+      "a": "A45",
+      "b": "D8",
+      "cost_ab": 35,
+      "cost_ba": 35,
+      "prefix": "10.255.3.240/29"
+    },
+    {
+      "a": "A46",
+      "b": "D13",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.3.248/29"
+    },
+    {
+      "a": "A46",
+      "b": "D9",
+      "cost_ab": 38,
+      "cost_ba": 38,
+      "prefix": "10.255.4.0/29"
+    },
+    {
+      "a": "A47",
+      "b": "D14",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.8/29"
+    },
+    {
+      "a": "A47",
+      "b": "D2",
+      "cost_ab": 47,
+      "cost_ba": 47,
+      "prefix": "10.255.4.16/29"
+    },
+    {
+      "a": "A48",
+      "b": "D9",
+      "cost_ab": 10,
+      "cost_ba": 15,
+      "prefix": "10.255.4.24/29"
+    },
+    {
+      "a": "A48",
+      "b": "D5",
+      "cost_ab": 44,
+      "cost_ba": 54,
+      "prefix": "10.255.4.32/29"
+    },
+    {
+      "a": "A49",
+      "b": "D13",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.40/29"
+    },
+    {
+      "a": "A49",
+      "b": "D4",
+      "cost_ab": 39,
+      "cost_ba": 44,
+      "prefix": "10.255.4.48/29"
+    },
+    {
+      "a": "A50",
+      "b": "D9",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.56/29"
+    },
+    {
+      "a": "A50",
+      "b": "D7",
+      "cost_ab": 39,
+      "cost_ba": 39,
+      "prefix": "10.255.4.64/29"
+    },
+    {
+      "a": "A51",
+      "b": "D13",
+      "cost_ab": 10,
+      "cost_ba": 30,
+      "prefix": "10.255.4.72/29"
+    },
+    {
+      "a": "A51",
+      "b": "D10",
+      "cost_ab": 27,
+      "cost_ba": 27,
+      "prefix": "10.255.4.80/29"
+    },
+    {
+      "a": "A52",
+      "b": "D16",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.88/29"
+    },
+    {
+      "a": "A52",
+      "b": "D2",
+      "cost_ab": 40,
+      "cost_ba": 40,
+      "prefix": "10.255.4.96/29"
+    },
+    {
+      "a": "A53",
+      "b": "D3",
+      "cost_ab": 10,
+      "cost_ba": 15,
+      "prefix": "10.255.4.104/29"
+    },
+    {
+      "a": "A53",
+      "b": "D11",
+      "cost_ab": 42,
+      "cost_ba": 42,
+      "prefix": "10.255.4.112/29"
+    },
+    {
+      "a": "A54",
+      "b": "D7",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.120/29"
+    },
+    {
+      "a": "A54",
+      "b": "D15",
+      "cost_ab": 36,
+      "cost_ba": 36,
+      "prefix": "10.255.4.128/29"
+    },
+    {
+      "a": "A55",
+      "b": "D6",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.136/29"
+    },
+    {
+      "a": "A55",
+      "b": "D14",
+      "cost_ab": 49,
+      "cost_ba": 49,
+      "prefix": "10.255.4.144/29"
+    },
+    {
+      "a": "A56",
+      "b": "D10",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.152/29"
+    },
+    {
+      "a": "A56",
+      "b": "D4",
+      "cost_ab": 22,
+      "cost_ba": 22,
+      "prefix": "10.255.4.160/29"
+    },
+    {
+      "a": "A57",
+      "b": "D15",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.168/29"
+    },
+    {
+      "a": "A57",
+      "b": "D5",
+      "cost_ab": 21,
+      "cost_ba": 21,
+      "prefix": "10.255.4.176/29"
+    },
+    {
+      "a": "A58",
+      "b": "D16",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.184/29"
+    },
+    {
+      "a": "A58",
+      "b": "D6",
+      "cost_ab": 43,
+      "cost_ba": 43,
+      "prefix": "10.255.4.192/29"
+    },
+    {
+      "a": "A59",
+      "b": "D16",
+      "cost_ab": 10,
+      "cost_ba": 20,
+      "prefix": "10.255.4.200/29"
+    },
+    {
+      "a": "A59",
+      "b": "D14",
+      "cost_ab": 46,
+      "cost_ba": 46,
+      "prefix": "10.255.4.208/29"
+    },
+    {
+      "a": "A60",
+      "b": "D4",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.216/29"
+    },
+    {
+      "a": "A60",
+      "b": "D13",
+      "cost_ab": 47,
+      "cost_ba": 52,
+      "prefix": "10.255.4.224/29"
+    },
+    {
+      "a": "A61",
+      "b": "D6",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.232/29"
+    },
+    {
+      "a": "A61",
+      "b": "D13",
+      "cost_ab": 26,
+      "cost_ba": 26,
+      "prefix": "10.255.4.240/29"
+    },
+    {
+      "a": "A62",
+      "b": "D14",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.4.248/29"
+    },
+    {
+      "a": "A62",
+      "b": "D9",
+      "cost_ab": 43,
+      "cost_ba": 48,
+      "prefix": "10.255.5.0/29"
+    },
+    {
+      "a": "A63",
+      "b": "D9",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.5.8/29"
+    },
+    {
+      "a": "A63",
+      "b": "D10",
+      "cost_ab": 59,
+      "cost_ba": 59,
+      "prefix": "10.255.5.16/29"
+    },
+    {
+      "a": "A64",
+      "b": "D14",
+      "cost_ab": 10,
+      "cost_ba": 15,
+      "prefix": "10.255.5.24/29"
+    },
+    {
+      "a": "A64",
+      "b": "D6",
+      "cost_ab": 25,
+      "cost_ba": 25,
+      "prefix": "10.255.5.32/29"
+    },
+    {
+      "a": "DC1",
+      "b": "C3",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.5.40/29"
+    },
+    {
+      "a": "DC1",
+      "b": "C4",
+      "cost_ab": 32,
+      "cost_ba": 52,
+      "prefix": "10.255.5.48/29"
+    },
+    {
+      "a": "DC2",
+      "b": "C4",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.5.56/29"
+    },
+    {
+      "a": "DC2",
+      "b": "C1",
+      "cost_ab": 33,
+      "cost_ba": 33,
+      "prefix": "10.255.5.64/29"
+    },
+    {
+      "a": "E1",
+      "b": "C1",
+      "cost_ab": 10,
+      "cost_ba": 10,
+      "prefix": "10.255.5.72/29"
+    },
+    {
+      "a": "E1",
+      "b": "C4",
+      "cost_ab": 37,
+      "cost_ba": 37,
+      "prefix": "10.255.5.80/29"
+    }
+  ],
+  "subnets": [
+    {
+      "id": "inet",
+      "zone": "INET",
+      "router": "E1",
+      "prefix": "198.51.100.0/24"
+    },
+    {
+      "id": "dmz",
+      "zone": "DMZ",
+      "router": "E1",
+      "prefix": "10.0.1.0/24"
+    },
+    {
+      "id": "office1",
+      "zone": "OFFICE",
+      "router": "A1",
+      "prefix": "10.0.2.0/24"
+    },
+    {
+      "id": "office2",
+      "zone": "OFFICE",
+      "router": "A2",
+      "prefix": "10.0.3.0/24"
+    },
+    {
+      "id": "office3",
+      "zone": "OFFICE",
+      "router": "A3",
+      "prefix": "10.0.4.0/24"
+    },
+    {
+      "id": "office4",
+      "zone": "OFFICE",
+      "router": "A4",
+      "prefix": "10.0.5.0/24"
+    },
+    {
+      "id": "office5",
+      "zone": "OFFICE",
+      "router": "A5",
+      "prefix": "10.0.6.0/24"
+    },
+    {
+      "id": "office6",
+      "zone": "OFFICE",
+      "router": "A6",
+      "prefix": "10.0.7.0/24"
+    },
+    {
+      "id": "office7",
+      "zone": "OFFICE",
+      "router": "A7",
+      "prefix": "10.0.8.0/24"
+    },
+    {
+      "id": "office8",
+      "zone": "OFFICE",
+      "router": "A8",
+      "prefix": "10.0.9.0/24"
+    },
+    {
+      "id": "office9",
+      "zone": "OFFICE",
+      "router": "A9",
+      "prefix": "10.0.10.0/24"
+    },
+    {
+      "id": "office10",
+      "zone": "OFFICE",
+      "router": "A10",
+      "prefix": "10.0.11.0/24"
+    },
+    {
+      "id": "office11",
+      "zone": "OFFICE",
+      "router": "A11",
+      "prefix": "10.0.12.0/24"
+    },
+    {
+      "id": "office12",
+      "zone": "OFFICE",
+      "router": "A12",
+      "prefix": "10.0.13.0/24"
+    },
+    {
+      "id": "office13",
+      "zone": "OFFICE",
+      "router": "A13",
+      "prefix": "10.0.14.0/24"
+    },
+    {
+      "id": "office14",
+      "zone": "OFFICE",
+      "router": "A14",
+      "prefix": "10.0.15.0/24"
+    },
+    {
+      "id": "office15",
+      "zone": "OFFICE",
+      "router": "A15",
+      "prefix": "10.0.16.0/24"
+    },
+    {
+      "id": "office16",
+      "zone": "OFFICE",
+      "router": "A16",
+      "prefix": "10.0.17.0/24"
+    },
+    {
+      "id": "office17",
+      "zone": "OFFICE",
+      "router": "A17",
+      "prefix": "10.0.18.0/24"
+    },
+    {
+      "id": "office18",
+      "zone": "OFFICE",
+      "router": "A18",
+      "prefix": "10.0.19.0/24"
+    },
+    {
+      "id": "office19",
+      "zone": "OFFICE",
+      "router": "A19",
+      "prefix": "10.0.20.0/24"
+    },
+    {
+      "id": "office20",
+      "zone": "OFFICE",
+      "router": "A20",
+      "prefix": "10.0.21.0/24"
+    },
+    {
+      "id": "office21",
+      "zone": "OFFICE",
+      "router": "A21",
+      "prefix": "10.0.22.0/24"
+    },
+    {
+      "id": "office22",
+      "zone": "OFFICE",
+      "router": "A22",
+      "prefix": "10.0.23.0/24"
+    },
+    {
+      "id": "office23",
+      "zone": "OFFICE",
+      "router": "A23",
+      "prefix": "10.0.24.0/24"
+    },
+    {
+      "id": "office24",
+      "zone": "OFFICE",
+      "router": "A24",
+      "prefix": "10.0.25.0/24"
+    },
+    {
+      "id": "office25",
+      "zone": "OFFICE",
+      "router": "A25",
+      "prefix": "10.0.26.0/24"
+    },
+    {
+      "id": "office26",
+      "zone": "OFFICE",
+      "router": "A26",
+      "prefix": "10.0.27.0/24"
+    },
+    {
+      "id": "office27",
+      "zone": "OFFICE",
+      "router": "A27",
+      "prefix": "10.0.28.0/24"
+    },
+    {
+      "id": "office28",
+      "zone": "OFFICE",
+      "router": "A28",
+      "prefix": "10.0.29.0/24"
+    },
+    {
+      "id": "office29",
+      "zone": "OFFICE",
+      "router": "A29",
+      "prefix": "10.0.30.0/24"
+    },
+    {
+      "id": "office30",
+      "zone": "OFFICE",
+      "router": "A30",
+      "prefix": "10.0.31.0/24"
+    },
+    {
+      "id": "office31",
+      "zone": "OFFICE",
+      "router": "A31",
+      "prefix": "10.0.32.0/24"
+    },
+    {
+      "id": "office32",
+      "zone": "OFFICE",
+      "router": "A32",
+      "prefix": "10.0.33.0/24"
+    },
+    {
+      "id": "office33",
+      "zone": "OFFICE",
+      "router": "A33",
+      "prefix": "10.0.34.0/24"
+    },
+    {
+      "id": "office34",
+      "zone": "OFFICE",
+      "router": "A34",
+      "prefix": "10.0.35.0/24"
+    },
+    {
+      "id": "office35",
+      "zone": "OFFICE",
+      "router": "A35",
+      "prefix": "10.0.36.0/24"
+    },
+    {
+      "id": "office36",
+      "zone": "OFFICE",
+      "router": "A36",
+      "prefix": "10.0.37.0/24"
+    },
+    {
+      "id": "office37",
+      "zone": "OFFICE",
+      "router": "A37",
+      "prefix": "10.0.38.0/24"
+    },
+    {
+      "id": "office38",
+      "zone": "OFFICE",
+      "router": "A38",
+      "prefix": "10.0.39.0/24"
+    },
+    {
+      "id": "office39",
+      "zone": "OFFICE",
+      "router": "A39",
+      "prefix": "10.0.40.0/24"
+    },
+    {
+      "id": "office40",
+      "zone": "OFFICE",
+      "router": "A40",
+      "prefix": "10.0.41.0/24"
+    },
+    {
+      "id": "office41",
+      "zone": "OFFICE",
+      "router": "A41",
+      "prefix": "10.0.42.0/24"
+    },
+    {
+      "id": "office42",
+      "zone": "OFFICE",
+      "router": "A42",
+      "prefix": "10.0.43.0/24"
+    },
+    {
+      "id": "office43",
+      "zone": "OFFICE",
+      "router": "A43",
+      "prefix": "10.0.44.0/24"
+    },
+    {
+      "id": "office44",
+      "zone": "OFFICE",
+      "router": "A44",
+      "prefix": "10.0.45.0/24"
+    },
+    {
+      "id": "office45",
+      "zone": "OFFICE",
+      "router": "A45",
+      "prefix": "10.0.46.0/24"
+    },
+    {
+      "id": "office46",
+      "zone": "OFFICE",
+      "router": "A46",
+      "prefix": "10.0.47.0/24"
+    },
+    {
+      "id": "office47",
+      "zone": "OFFICE",
+      "router": "A47",
+      "prefix": "10.0.48.0/24"
+    },
+    {
+      "id": "office48",
+      "zone": "OFFICE",
+      "router": "A48",
+      "prefix": "10.0.49.0/24"
+    },
+    {
+      "id": "office49",
+      "zone": "OFFICE",
+      "router": "A49",
+      "prefix": "10.0.50.0/24"
+    },
+    {
+      "id": "office50",
+      "zone": "OFFICE",
+      "router": "A50",
+      "prefix": "10.0.51.0/24"
+    },
+    {
+      "id": "office51",
+      "zone": "OFFICE",
+      "router": "A51",
+      "prefix": "10.0.52.0/24"
+    },
+    {
+      "id": "office52",
+      "zone": "OFFICE",
+      "router": "A52",
+      "prefix": "10.0.53.0/24"
+    },
+    {
+      "id": "office53",
+      "zone": "OFFICE",
+      "router": "A53",
+      "prefix": "10.0.54.0/24"
+    },
+    {
+      "id": "office54",
+      "zone": "OFFICE",
+      "router": "A54",
+      "prefix": "10.0.55.0/24"
+    },
+    {
+      "id": "office55",
+      "zone": "OFFICE",
+      "router": "A55",
+      "prefix": "10.0.56.0/24"
+    },
+    {
+      "id": "office56",
+      "zone": "OFFICE",
+      "router": "A56",
+      "prefix": "10.0.57.0/24"
+    },
+    {
+      "id": "office57",
+      "zone": "OFFICE",
+      "router": "A57",
+      "prefix": "10.0.58.0/24"
+    },
+    {
+      "id": "office58",
+      "zone": "OFFICE",
+      "router": "A58",
+      "prefix": "10.0.59.0/24"
+    },
+    {
+      "id": "office59",
+      "zone": "OFFICE",
+      "router": "A59",
+      "prefix": "10.0.60.0/24"
+    },
+    {
+      "id": "office60",
+      "zone": "OFFICE",
+      "router": "A60",
+      "prefix": "10.0.61.0/24"
+    },
+    {
+      "id": "office61",
+      "zone": "OFFICE",
+      "router": "A61",
+      "prefix": "10.0.62.0/24"
+    },
+    {
+      "id": "office62",
+      "zone": "OFFICE",
+      "router": "A62",
+      "prefix": "10.0.63.0/24"
+    },
+    {
+      "id": "office63",
+      "zone": "OFFICE",
+      "router": "A63",
+      "prefix": "10.0.64.0/24"
+    },
+    {
+      "id": "office64",
+      "zone": "OFFICE",
+      "router": "A64",
+      "prefix": "10.0.65.0/24"
+    },
+    {
+      "id": "dc1",
+      "zone": "DC",
+      "router": "DC1",
+      "prefix": "10.0.66.0/24"
+    },
+    {
+      "id": "dc2",
+      "zone": "DC",
+      "router": "DC2",
+      "prefix": "10.0.67.0/24"
+    }
+  ],
+  "hosts": [
+    {
+      "id": "X",
+      "subnet": "inet",
+      "services": []
+    },
+    {
+      "id": "web1",
+      "subnet": "dmz",
+      "services": [
+        {
+          "name": "http",
+          "vuln": {
+            "id": "CVE-http-web1",
+            "p": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "web2",
+      "subnet": "dmz",
+      "services": [
+        {
+          "name": "http",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "web3",
+      "subnet": "dmz",
+      "services": [
+        {
+          "name": "http",
+          "vuln": {
+            "id": "CVE-http-web3",
+            "p": 0.101
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws1_1",
+      "subnet": "office1",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws1_1",
+            "p": 0.627
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws1_2",
+      "subnet": "office1",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws1_2",
+            "p": 0.318
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws1_3",
+      "subnet": "office1",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws1_3",
+            "p": 0.863
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws2_1",
+      "subnet": "office2",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws2_1",
+            "p": 0.353
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws2_2",
+      "subnet": "office2",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws2_2",
+            "p": 0.574
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws2_3",
+      "subnet": "office2",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws3_1",
+      "subnet": "office3",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws3_2",
+      "subnet": "office3",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws3_3",
+      "subnet": "office3",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws4_1",
+      "subnet": "office4",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws4_1",
+            "p": 0.798
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws4_2",
+      "subnet": "office4",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws4_3",
+      "subnet": "office4",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws4_3",
+            "p": 0.309
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws5_1",
+      "subnet": "office5",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws5_2",
+      "subnet": "office5",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws5_2",
+            "p": 0.81
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws5_3",
+      "subnet": "office5",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws6_1",
+      "subnet": "office6",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws6_2",
+      "subnet": "office6",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws6_3",
+      "subnet": "office6",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws7_1",
+      "subnet": "office7",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws7_2",
+      "subnet": "office7",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws7_2",
+            "p": 0.387
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws7_3",
+      "subnet": "office7",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws8_1",
+      "subnet": "office8",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws8_2",
+      "subnet": "office8",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws8_2",
+            "p": 0.607
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws8_3",
+      "subnet": "office8",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws8_3",
+            "p": 0.563
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws9_1",
+      "subnet": "office9",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws9_1",
+            "p": 0.243
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws9_2",
+      "subnet": "office9",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws9_2",
+            "p": 0.104
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws9_3",
+      "subnet": "office9",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws10_1",
+      "subnet": "office10",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws10_2",
+      "subnet": "office10",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws10_3",
+      "subnet": "office10",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws10_3",
+            "p": 0.174
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws11_1",
+      "subnet": "office11",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws11_1",
+            "p": 0.867
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws11_2",
+      "subnet": "office11",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws11_3",
+      "subnet": "office11",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws12_1",
+      "subnet": "office12",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws12_2",
+      "subnet": "office12",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws12_3",
+      "subnet": "office12",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws12_3",
+            "p": 0.335
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws13_1",
+      "subnet": "office13",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws13_2",
+      "subnet": "office13",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws13_3",
+      "subnet": "office13",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws14_1",
+      "subnet": "office14",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws14_1",
+            "p": 0.515
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws14_2",
+      "subnet": "office14",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws14_3",
+      "subnet": "office14",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws15_1",
+      "subnet": "office15",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws15_2",
+      "subnet": "office15",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws15_2",
+            "p": 0.532
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws15_3",
+      "subnet": "office15",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws16_1",
+      "subnet": "office16",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws16_1",
+            "p": 0.379
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws16_2",
+      "subnet": "office16",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws16_3",
+      "subnet": "office16",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws16_3",
+            "p": 0.715
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws17_1",
+      "subnet": "office17",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws17_1",
+            "p": 0.131
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws17_2",
+      "subnet": "office17",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws17_2",
+            "p": 0.811
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws17_3",
+      "subnet": "office17",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws18_1",
+      "subnet": "office18",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws18_2",
+      "subnet": "office18",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws18_3",
+      "subnet": "office18",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws18_3",
+            "p": 0.869
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws19_1",
+      "subnet": "office19",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws19_2",
+      "subnet": "office19",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws19_2",
+            "p": 0.743
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws19_3",
+      "subnet": "office19",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws20_1",
+      "subnet": "office20",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws20_2",
+      "subnet": "office20",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws20_3",
+      "subnet": "office20",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws21_1",
+      "subnet": "office21",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws21_2",
+      "subnet": "office21",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws21_3",
+      "subnet": "office21",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws22_1",
+      "subnet": "office22",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws22_2",
+      "subnet": "office22",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws22_2",
+            "p": 0.607
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws22_3",
+      "subnet": "office22",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws23_1",
+      "subnet": "office23",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws23_2",
+      "subnet": "office23",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws23_3",
+      "subnet": "office23",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws23_3",
+            "p": 0.294
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws24_1",
+      "subnet": "office24",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws24_2",
+      "subnet": "office24",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws24_3",
+      "subnet": "office24",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws25_1",
+      "subnet": "office25",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws25_1",
+            "p": 0.403
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws25_2",
+      "subnet": "office25",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws25_2",
+            "p": 0.591
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws25_3",
+      "subnet": "office25",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws26_1",
+      "subnet": "office26",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws26_1",
+            "p": 0.605
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws26_2",
+      "subnet": "office26",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws26_3",
+      "subnet": "office26",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws27_1",
+      "subnet": "office27",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws27_1",
+            "p": 0.424
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws27_2",
+      "subnet": "office27",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws27_2",
+            "p": 0.586
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws27_3",
+      "subnet": "office27",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws28_1",
+      "subnet": "office28",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws28_2",
+      "subnet": "office28",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws28_2",
+            "p": 0.349
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws28_3",
+      "subnet": "office28",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws29_1",
+      "subnet": "office29",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws29_2",
+      "subnet": "office29",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws29_2",
+            "p": 0.381
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws29_3",
+      "subnet": "office29",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws30_1",
+      "subnet": "office30",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws30_2",
+      "subnet": "office30",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws30_3",
+      "subnet": "office30",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws30_3",
+            "p": 0.823
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws31_1",
+      "subnet": "office31",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws31_1",
+            "p": 0.236
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws31_2",
+      "subnet": "office31",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws31_2",
+            "p": 0.854
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws31_3",
+      "subnet": "office31",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws32_1",
+      "subnet": "office32",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws32_2",
+      "subnet": "office32",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws32_2",
+            "p": 0.24
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws32_3",
+      "subnet": "office32",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws33_1",
+      "subnet": "office33",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws33_2",
+      "subnet": "office33",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws33_2",
+            "p": 0.202
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws33_3",
+      "subnet": "office33",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws33_3",
+            "p": 0.618
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws34_1",
+      "subnet": "office34",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws34_2",
+      "subnet": "office34",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws34_3",
+      "subnet": "office34",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws35_1",
+      "subnet": "office35",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws35_2",
+      "subnet": "office35",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws35_2",
+            "p": 0.769
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws35_3",
+      "subnet": "office35",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws36_1",
+      "subnet": "office36",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws36_1",
+            "p": 0.279
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws36_2",
+      "subnet": "office36",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws36_2",
+            "p": 0.486
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws36_3",
+      "subnet": "office36",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws37_1",
+      "subnet": "office37",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws37_2",
+      "subnet": "office37",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws37_2",
+            "p": 0.242
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws37_3",
+      "subnet": "office37",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws37_3",
+            "p": 0.507
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws38_1",
+      "subnet": "office38",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws38_2",
+      "subnet": "office38",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws38_3",
+      "subnet": "office38",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws38_3",
+            "p": 0.533
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws39_1",
+      "subnet": "office39",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws39_2",
+      "subnet": "office39",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws39_3",
+      "subnet": "office39",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws40_1",
+      "subnet": "office40",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws40_2",
+      "subnet": "office40",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws40_3",
+      "subnet": "office40",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws40_3",
+            "p": 0.272
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws41_1",
+      "subnet": "office41",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws41_2",
+      "subnet": "office41",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws41_2",
+            "p": 0.26
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws41_3",
+      "subnet": "office41",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws41_3",
+            "p": 0.585
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws42_1",
+      "subnet": "office42",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws42_2",
+      "subnet": "office42",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws42_3",
+      "subnet": "office42",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws43_1",
+      "subnet": "office43",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws43_2",
+      "subnet": "office43",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws43_2",
+            "p": 0.612
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws43_3",
+      "subnet": "office43",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws44_1",
+      "subnet": "office44",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws44_2",
+      "subnet": "office44",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws44_2",
+            "p": 0.574
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws44_3",
+      "subnet": "office44",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws44_3",
+            "p": 0.301
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws45_1",
+      "subnet": "office45",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws45_2",
+      "subnet": "office45",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws45_3",
+      "subnet": "office45",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws46_1",
+      "subnet": "office46",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws46_2",
+      "subnet": "office46",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws46_3",
+      "subnet": "office46",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws47_1",
+      "subnet": "office47",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws47_1",
+            "p": 0.839
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws47_2",
+      "subnet": "office47",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws47_3",
+      "subnet": "office47",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws48_1",
+      "subnet": "office48",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws48_2",
+      "subnet": "office48",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws48_3",
+      "subnet": "office48",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws48_3",
+            "p": 0.845
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws49_1",
+      "subnet": "office49",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws49_2",
+      "subnet": "office49",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws49_3",
+      "subnet": "office49",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws50_1",
+      "subnet": "office50",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws50_1",
+            "p": 0.124
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws50_2",
+      "subnet": "office50",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws50_3",
+      "subnet": "office50",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws51_1",
+      "subnet": "office51",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws51_2",
+      "subnet": "office51",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws51_3",
+      "subnet": "office51",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws52_1",
+      "subnet": "office52",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws52_2",
+      "subnet": "office52",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws52_3",
+      "subnet": "office52",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws53_1",
+      "subnet": "office53",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws53_2",
+      "subnet": "office53",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws53_3",
+      "subnet": "office53",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws53_3",
+            "p": 0.622
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws54_1",
+      "subnet": "office54",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws54_1",
+            "p": 0.396
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws54_2",
+      "subnet": "office54",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws54_3",
+      "subnet": "office54",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws55_1",
+      "subnet": "office55",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws55_2",
+      "subnet": "office55",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws55_3",
+      "subnet": "office55",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws55_3",
+            "p": 0.719
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws56_1",
+      "subnet": "office56",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws56_1",
+            "p": 0.157
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws56_2",
+      "subnet": "office56",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws56_3",
+      "subnet": "office56",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws57_1",
+      "subnet": "office57",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws57_1",
+            "p": 0.652
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws57_2",
+      "subnet": "office57",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws57_3",
+      "subnet": "office57",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws58_1",
+      "subnet": "office58",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws58_1",
+            "p": 0.432
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws58_2",
+      "subnet": "office58",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws58_3",
+      "subnet": "office58",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws59_1",
+      "subnet": "office59",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws59_2",
+      "subnet": "office59",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws59_3",
+      "subnet": "office59",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws60_1",
+      "subnet": "office60",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws60_2",
+      "subnet": "office60",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws60_3",
+      "subnet": "office60",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws61_1",
+      "subnet": "office61",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws61_2",
+      "subnet": "office61",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws61_3",
+      "subnet": "office61",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws62_1",
+      "subnet": "office62",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws62_2",
+      "subnet": "office62",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws62_3",
+      "subnet": "office62",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws63_1",
+      "subnet": "office63",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws63_2",
+      "subnet": "office63",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws63_3",
+      "subnet": "office63",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws63_3",
+            "p": 0.853
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws64_1",
+      "subnet": "office64",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "ws64_2",
+      "subnet": "office64",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws64_2",
+            "p": 0.193
+          }
+        }
+      ]
+    },
+    {
+      "id": "ws64_3",
+      "subnet": "office64",
+      "services": [
+        {
+          "name": "smb",
+          "vuln": {
+            "id": "CVE-smb-ws64_3",
+            "p": 0.616
+          }
+        }
+      ]
+    },
+    {
+      "id": "srv1_1",
+      "subnet": "dc1",
+      "services": [
+        {
+          "name": "db",
+          "vuln": null
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "srv1_2",
+      "subnet": "dc1",
+      "services": [
+        {
+          "name": "db",
+          "vuln": null
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": {
+            "id": "CVE-ssh-srv1_2",
+            "p": 0.674
+          }
+        }
+      ]
+    },
+    {
+      "id": "srv1_3",
+      "subnet": "dc1",
+      "services": [
+        {
+          "name": "db",
+          "vuln": null
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": null
+        }
+      ]
+    },
+    {
+      "id": "srv2_1",
+      "subnet": "dc2",
+      "services": [
+        {
+          "name": "db",
+          "vuln": {
+            "id": "CVE-db-srv2_1",
+            "p": 0.372
+          }
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": {
+            "id": "CVE-ssh-srv2_1",
+            "p": 0.643
+          }
+        }
+      ]
+    },
+    {
+      "id": "srv2_2",
+      "subnet": "dc2",
+      "services": [
+        {
+          "name": "db",
+          "vuln": {
+            "id": "CVE-db-srv2_2",
+            "p": 0.893
+          }
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": {
+            "id": "CVE-ssh-srv2_2",
+            "p": 0.36
+          }
+        }
+      ]
+    },
+    {
+      "id": "srv2_3",
+      "subnet": "dc2",
+      "services": [
+        {
+          "name": "db",
+          "vuln": null
+        },
+        {
+          "name": "login",
+          "vuln": null
+        },
+        {
+          "name": "ssh",
+          "vuln": null
+        }
+      ]
+    }
+  ],
+  "acls": [
+    {
+      "router": "DC1",
+      "src_zone": "INET",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "DC1",
+      "src_zone": "INFRA",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "DC1",
+      "src_zone": "OFFICE",
+      "dst_zone": "DC",
+      "service": "smb"
+    },
+    {
+      "router": "DC2",
+      "src_zone": "INET",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "DC2",
+      "src_zone": "INFRA",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "DC2",
+      "src_zone": "OFFICE",
+      "dst_zone": "DC",
+      "service": "smb"
+    },
+    {
+      "router": "C1",
+      "src_zone": "DMZ",
+      "dst_zone": "DC",
+      "service": "login"
+    },
+    {
+      "router": "C1",
+      "src_zone": "DMZ",
+      "dst_zone": "DC",
+      "service": "ssh"
+    },
+    {
+      "router": "C1",
+      "src_zone": "DMZ",
+      "dst_zone": "DC",
+      "service": "smb"
+    },
+    {
+      "router": "E1",
+      "src_zone": "INET",
+      "dst_zone": "DC",
+      "service": "*"
+    },
+    {
+      "router": "E1",
+      "src_zone": "INET",
+      "dst_zone": "OFFICE",
+      "service": "*"
+    },
+    {
+      "router": "E1",
+      "src_zone": "DMZ",
+      "dst_zone": "OFFICE",
+      "service": "*"
+    }
+  ],
+  "sessions": [
+    {
+      "client": "ws18_1",
+      "server": "srv2_1",
+      "service": "login",
+      "cleartext": true
+    },
+    {
+      "client": "ws21_1",
+      "server": "srv2_3",
+      "service": "login",
+      "cleartext": true
+    },
+    {
+      "client": "ws28_3",
+      "server": "srv2_1",
+      "service": "login",
+      "cleartext": true
+    },
+    {
+      "client": "ws33_2",
+      "server": "srv1_2",
+      "service": "login",
+      "cleartext": true
+    }
+  ],
+  "attacker": "X",
+  "goals": [
+    "srv1_1",
+    "srv1_2",
+    "srv1_3",
+    "srv2_1",
+    "srv2_2",
+    "srv2_3"
+  ],
+  "params": {
+    "lie_p": 0.95,
+    "reroute_p": 0.99,
+    "sniff_p": 0.7,
+    "login_p": 0.95
+  }
+}
