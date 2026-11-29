@@ -1,0 +1,1 @@
+R1: interface eth1: no ip ospf area 0
