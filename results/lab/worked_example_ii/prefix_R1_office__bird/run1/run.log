@@ -1,0 +1,22 @@
+06:07:08 === worked_example_ii.json scenario=prefix R1 office run=1 ports=16 tries=3 conntrack=strict model=per-connection
+06:07:08 created 7 networks (plain bridge, no NAT, no host address)
+06:07:11 started 3 routers and sidecars
+06:07:12 started 4 probe hosts
+06:07:14 routers configured, filters installed
+06:07:14   [build] poll 1 t=0.3s routers not Full/expected: 3 stable polls: 0
+06:07:22   [build] poll 5 t=8.2s routers not Full/expected: 3 stable polls: 0
+06:07:32   [build] poll 10 t=18.3s routers not Full/expected: 0 stable polls: 1
+06:07:34   [build] poll 11 t=20.2s routers not Full/expected: 0 stable polls: 2
+06:07:36   [build] poll 12 t=22.3s routers not Full/expected: 0 stable polls: 3
+06:07:36 converged (build) after 22.3 s, 12 polls
+06:07:37 applied event: prefix R1 office
+06:07:37   [after prefix R1 office] poll 1 t=0.2s routers not Full/expected: 2 stable polls: 0
+06:07:41   [after prefix R1 office] poll 3 t=4.3s routers not Full/expected: 0 stable polls: 1
+06:07:43   [after prefix R1 office] poll 4 t=6.3s routers not Full/expected: 0 stable polls: 2
+06:07:45   [after prefix R1 office] poll 5 t=8.2s routers not Full/expected: 0 stable polls: 3
+06:07:45 converged (after prefix R1 office) after 8.2 s, 5 polls
+06:08:23 probed 64 (src, dst, port) checks x 16 source ports in 37.9 s
+06:08:33 captured 1 sessions on 3 routers in 10.3 s
+06:08:36 phase 1 (prefix R1 office): 0 differences
+06:08:36 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 88.0 s
+06:08:39 teardown: removed 10 containers, 7 networks
