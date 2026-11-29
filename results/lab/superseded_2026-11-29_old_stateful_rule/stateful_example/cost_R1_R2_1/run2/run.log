@@ -1,0 +1,23 @@
+00:42:39 === stateful_example.json scenario=cost R1 R2 1 run=2 ports=16 tries=3 conntrack=Model
+00:42:40 created 8 networks (plain bridge, no NAT, no host address)
+00:42:43 started 5 routers and sidecars
+00:42:44 started 3 probe hosts
+00:42:45 FRR configured, filters installed
+00:42:46   [build] poll 1 t=0.3s routers not Full/expected: 5 stable polls: 0
+00:42:54   [build] poll 5 t=8.2s routers not Full/expected: 5 stable polls: 0
+00:43:04   [build] poll 10 t=18.3s routers not Full/expected: 0 stable polls: 1
+00:43:08   [build] poll 12 t=22.3s routers not Full/expected: 0 stable polls: 1
+00:43:10   [build] poll 13 t=24.3s routers not Full/expected: 0 stable polls: 2
+00:43:12   [build] poll 14 t=26.3s routers not Full/expected: 0 stable polls: 3
+00:43:12 converged (build) after 26.3 s, 14 polls
+00:43:12 applied event: cost R1 R2 1
+00:43:12   [after cost R1 R2 1] poll 1 t=0.3s routers not Full/expected: 0 stable polls: 0
+00:43:14   [after cost R1 R2 1] poll 2 t=2.3s routers not Full/expected: 0 stable polls: 1
+00:43:16   [after cost R1 R2 1] poll 3 t=4.3s routers not Full/expected: 0 stable polls: 2
+00:43:18   [after cost R1 R2 1] poll 4 t=6.3s routers not Full/expected: 0 stable polls: 3
+00:43:18 converged (after cost R1 R2 1) after 6.3 s, 4 polls
+00:43:47 probed 36 (src, dst, port) checks x 16 source ports in 28.8 s
+00:44:00 captured 3 sessions on 5 routers in 12.9 s
+00:44:21 re-checked 6 differing checks
+00:44:21 run done: 6 differences {"model bug":6,"lab problem":0,"timing":0} in 102.4 s
+00:44:26 teardown: removed 13 containers, 8 networks
