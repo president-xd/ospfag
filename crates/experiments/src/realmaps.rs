@@ -106,7 +106,7 @@ pub fn summary() -> Result<(), String> {
          Vulnerability probabilities are EPSS scores of real CVEs matched to each service (see `crates/ingest/README.md`). \
          Rocketfuel costs are inferred OSPF weights; Topology Zoo costs are great-circle distances.\n".to_string(),
         "| Dataset | Map | Routers | Links | Networks | Goals | First reached at C0 / C1 / C2 / C3 / C4 / never | Cheaper with a lie (C3 < C2) | \
-         Cheaper at C4 (C4 < C3) | Ladder (median s) | What-if fail / lie / prefix (median ms) | Speed-up fail / lie / prefix (median) | Exact |"
+         Cheaper at C4 (C4 < C3) | Ladder (median s) | What-if fail / lie / prefix / config (median ms) | Speed-up fail / lie / prefix / config (median) | Exact |"
             .to_string(),
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|".to_string(),
     ];
@@ -119,7 +119,7 @@ pub fn summary() -> Result<(), String> {
         let c3 = gs.iter().filter(|g| cheaper(g, "C2", "C3")).count();
         let c4 = gs.iter().filter(|g| cheaper(g, "C3", "C4")).count();
         let per = |f: &dyn Fn(&Row) -> f64, chk: bool, fmt: &dyn Fn(f64) -> String| {
-            ["fail", "lie", "prefix"]
+            crate::scaling::KINDS
                 .iter()
                 .map(|k| {
                     let v: Vec<f64> = es.iter().filter(|e| e.get("kind") == *k && (!chk || e.has("exact"))).map(|e| f(e)).collect();
