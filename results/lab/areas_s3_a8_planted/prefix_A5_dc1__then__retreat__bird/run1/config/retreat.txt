@@ -1,0 +1,2 @@
+A5: wrote /etc/bird/bird.conf; birdc configure
+A5: ip route del local 10.0.10.0/24 dev lo && ip route del local 10.0.10.0/25 dev lo && ip route del local 10.0.10.128/25 dev lo && ip link del lie0
