@@ -42,6 +42,11 @@ pub struct Vuln {
 pub struct Service {
     pub name: String,
     pub vuln: Option<Vuln>,
+    /// The software offering the service, as an NVD CPE "vendor:product" (for example
+    /// "openbsd:openssh"), and its version: optional, used by `ospfag-ingest versions` to pick the
+    /// CVEs whose NVD version ranges include that version. The analysis itself reads only `vuln`.
+    pub product: Option<String>,
+    pub version: Option<String>,
 }
 
 #[derive(Clone, Debug)]
@@ -415,7 +420,8 @@ pub fn from_value(d: &Value) -> Result<Network, String> {
             if services.iter().any(|x| x.name == name) {
                 return Err(format!("host {id}: a service is listed twice"));
             }
-            services.push(Service { name, vuln: vuln(sv.get("vuln"))? });
+            let text = |k: &str| sv.get(k).and_then(|x| x.as_str()).map(String::from);
+            services.push(Service { name, vuln: vuln(sv.get("vuln"))?, product: text("product"), version: text("version") });
         }
         hosts.insert(id.clone(), Host { id, subnet, services });
     }
@@ -518,7 +524,16 @@ pub fn to_value(n: &Network) -> Value {
             }
             x
         }).collect::<Vec<_>>(),
-        "hosts": n.hosts.values().map(|h| json!({"id": h.id, "subnet": h.subnet, "services": h.services.iter().map(|s| json!({"name": s.name, "vuln": v(&s.vuln)})).collect::<Vec<_>>()})).collect::<Vec<_>>(),
+        "hosts": n.hosts.values().map(|h| json!({"id": h.id, "subnet": h.subnet, "services": h.services.iter().map(|s| {
+            let mut x = json!({"name": s.name, "vuln": v(&s.vuln)});
+            if let Some(p) = &s.product {
+                x["product"] = json!(p);
+            }
+            if let Some(ver) = &s.version {
+                x["version"] = json!(ver);
+            }
+            x
+        }).collect::<Vec<_>>()})).collect::<Vec<_>>(),
         "acls": n.acls.iter().map(|a| json!({"router": a.router, "src_zone": a.src_zone, "dst_zone": a.dst_zone, "service": a.service})).collect::<Vec<_>>(),
         "sessions": n.sessions.iter().map(|s| json!({"client": s.client, "server": s.server, "service": s.service, "cleartext": s.cleartext})).collect::<Vec<_>>(),
         "attacker": n.attacker,
