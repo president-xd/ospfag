@@ -1,0 +1,4 @@
+ent0_policy C0 targeted: 11 routers, 89 facts (39 with a value), 113 rules | from scratch: DD exact | events: 20/20 exact (rules removed 10, added 10) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_policy C1 targeted: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 20/20 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+ent0_policy C2 targeted: 11 routers, 156 facts (83 with a value), 205 rules | from scratch: DD exact | events: 20/20 exact (rules removed 12, added 12) | facts differing: 0 | stand-alone and Knuth cross-checks: ok
+SUMMARY: 1 network(s) x 3 level(s) = 3 runs, 60 events, 8421 fact values compared; runs with any difference: 0
