@@ -83,6 +83,8 @@ pub struct LinkP {
     pub up: bool,
     pub withdrawn: BTreeSet<String>,
     pub dnet: String,
+    /// OSPF area of the link.
+    pub area: u32,
 }
 
 impl LinkP {
@@ -131,12 +133,19 @@ pub struct Plan {
     pub conntrack: Conntrack,
     /// Active prefix lie (router, subnet), set when the event is applied.
     pub lie: Option<(String, String)>,
+    /// Several OSPF areas: each router then has a management address (its router id, /32) on a
+    /// dummy interface in its home area, advertised in OSPF, as the model routes management traffic
+    /// to a router's own addresses in its home area.
+    pub multi_area: bool,
+    /// Home area of each router (its lowest area).
+    pub home: HashMap<String, u32>,
 }
 
 impl Plan {
     pub fn new(net: &Network, conntrack: Conntrack) -> Res<Plan> {
         let routers: Vec<String> = net.routers.keys().cloned().collect();
-        let rid = routers.iter().enumerate().map(|(k, r)| (r.clone(), format!("1.0.{}.{}", (k + 1) / 256, (k + 1) % 256))).collect();
+        let rid: HashMap<String, String> =
+            routers.iter().enumerate().map(|(k, r)| (r.clone(), format!("1.0.{}.{}", (k + 1) / 256, (k + 1) % 256))).collect();
         let mut links = Vec::new();
         let mut owner = HashMap::new();
         let mut ifaces: HashMap<String, Vec<Iface>> = routers.iter().map(|r| (r.clone(), Vec::new())).collect();
@@ -164,6 +173,7 @@ impl Plan {
                 up: l.up,
                 withdrawn: l.withdrawn.iter().cloned().collect(),
                 dnet,
+                area: l.area,
             });
         }
         let mut gw = BTreeMap::new();
@@ -181,7 +191,17 @@ impl Plan {
             ifaces.get_mut(&x.router).unwrap().push(Iface { dnet: n_subnet(s), ip: g, kind: IfKind::Subnet });
             zone_pfx.entry(x.zone.clone()).or_default().push(netstr(p, len));
         }
-        zone_pfx.insert(INFRA.to_string(), links.iter().map(|l| l.prefix.clone()).collect());
+        let multi_area = net.multi_area();
+        let mut infra: Vec<String> = links.iter().map(|l| l.prefix.clone()).collect();
+        if multi_area {
+            for (r, id) in &rid {
+                owner.insert(id.clone(), r.clone());
+                infra.push(format!("{id}/32"));
+            }
+            infra.sort();
+        }
+        zone_pfx.insert(INFRA.to_string(), infra);
+        let home = routers.iter().map(|r| (r.clone(), net.home_area(r))).collect();
         let host_subnet = net.hosts.values().map(|h| (h.id.clone(), h.subnet.clone())).collect();
         Ok(Plan {
             net: net.clone(),
@@ -196,6 +216,8 @@ impl Plan {
             host_subnet,
             conntrack,
             lie: None,
+            multi_area,
+            home,
         })
     }
 
