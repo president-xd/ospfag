@@ -1,6 +1,8 @@
 //! Long random check (testing rule: the fast update must equal a full recomputation after EVERY
-//! change). seeds x networks x changes random routing events on random small networks; after every
-//! event the incremental values must equal a fresh full build exactly. Every 25th change, one random
+//! change). seeds x networks x changes random events on random small networks: 70% routing events
+//! (cost, failure, withdrawal) and 30% configuration changes (vulnerability, deny rule, management
+//! source, router weakness); after every event the incremental values must equal a fresh full
+//! build exactly. Every 25th change, one random
 //! lie scenario (own-link or prefix, with retreat) is also checked against its batch recomputation.
 //! Default: 10 x 10 x 1,000 = 100,000 changes.
 
@@ -8,7 +10,7 @@ use crate::util::{num, results, write_meta};
 use ospfag::engine::{retreat_full_values, staged_full_prefix, staged_full_values, Action, Analyzer, Fact};
 use ospfag::generate::Rng;
 use ospfag::model::{from_value, INF};
-use ospfag::testgen::{random_change, random_network};
+use ospfag::testgen::{random_change, random_config, random_network};
 use serde_json::json;
 use std::time::Instant;
 
@@ -18,9 +20,9 @@ pub fn run(args: &[String]) -> Result<(), String> {
     let changes: u64 = num(args, "--changes", 1000)?;
     let out = results().join("stress");
     write_meta(&out, json!({"seeds": seeds, "networks": nets, "changes": changes, "level": "C2", "max_routers": 6,
-                            "scenario_every": 25}))?;
+                            "scenario_every": 25, "config_share": CONFIG_SHARE}))?;
     let t = Instant::now();
-    let (mut n, mut diffs, mut scen, mut sdiffs) = (0u64, 0u64, 0u64, 0u64);
+    let (mut n, mut diffs, mut scen, mut sdiffs, mut ncfg) = (0u64, 0u64, 0u64, 0u64, 0u64);
     for seed in 0..seeds {
         for k in 0..nets {
             let id = seed * 1000 + k;
@@ -28,8 +30,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
             let net = from_value(&random_network(id, 6, true))?;
             let mut a = Analyzer::new(&net, "C2");
             for step in 0..changes {
-                let ch = random_change(&mut rng, &a.net);
-                a.apply_permanent(&[ch]);
+                if rng.random() < CONFIG_SHARE {
+                    let c = random_config(&mut rng, &a.net);
+                    a.apply_config(&c)?;
+                    ncfg += 1;
+                } else {
+                    let ch = random_change(&mut rng, &a.net);
+                    a.apply_permanent(&[ch]);
+                }
                 let b = Analyzer::new(&a.net, "C2");
                 n += 1;
                 if [a.canon_values(0), a.canon_values(1)] != [b.canon_values(0), b.canon_values(1)] {
@@ -51,13 +59,17 @@ pub fn run(args: &[String]) -> Result<(), String> {
                  t.elapsed().as_secs_f64());
     }
     let line = format!(
-        "{n} random changes checked against full recomputation: {diffs} differences. \
-         {scen} random lie scenarios (own-link or prefix, with retreat) checked against batch recomputation: {sdiffs} differences."
+        "{n} random changes ({} routing, {ncfg} configuration) checked against full recomputation: {diffs} differences. \
+         {scen} random lie scenarios (own-link or prefix, with retreat) checked against batch recomputation: {sdiffs} differences.",
+        n - ncfg
     );
     std::fs::write(out.join("summary.txt"), line.clone() + "\n").map_err(|e| e.to_string())?;
     println!("{line}");
     if diffs + sdiffs > 0 { Err("differences found".into()) } else { Ok(()) }
 }
+
+/// Share of configuration changes among the random events.
+const CONFIG_SHARE: f64 = 0.3;
 
 /// One random lie by a router the attacker can take over in the current state; None if none can.
 fn random_scenario(a: &mut Analyzer, rng: &mut Rng) -> Option<bool> {
