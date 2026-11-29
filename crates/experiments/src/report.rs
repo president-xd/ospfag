@@ -36,10 +36,10 @@ fn scaling(l: &mut Vec<String>) {
     l.push(meta_line(&dir));
     l.push("BL1 time = building a fresh analyzer on the changed network (routing, reach, ground rules and the full solve; \
             for a prefix lie, with the lie active). Exactness compares every fact value of the what-if, under both cost rules, \
-            with a batch recomputation (fresh build for failures; staged Knuth batch for lies; plus the retreat stage for \
+            with a batch recomputation (fresh build for failures and configuration changes; staged Knuth batch for lies; plus the retreat stage for \
             prefix lies).\n".into());
-    l.push("| Access routers | Routers | Rules | Groups | Events | Checked | Exact | Full build (median s) | What-if fail / lie / prefix (median ms) | \
-            Speed-up fail / lie / prefix (median) | Groups re-checked (median share) |".into());
+    l.push("| Access routers | Routers | Rules | Groups | Events | Checked | Exact | Full build (median s) | What-if fail / lie / prefix / config (median ms) | \
+            Speed-up fail / lie / prefix / config (median) | Groups re-checked (median share) |".into());
     l.push("|---|---|---|---|---|---|---|---|---|---|---|".into());
     let mut sizes: Vec<i64> = inst.iter().map(|i| i.i("size")).collect();
     sizes.dedup();
@@ -50,7 +50,7 @@ fn scaling(l: &mut Vec<String>) {
         let ex = chk.iter().filter(|r| r.get("exact") == "true").count();
         let med_i = |k: &str| median(ins.iter().map(|i| i.f(k)).collect());
         let per = |f: &dyn Fn(&Row) -> f64, only_chk: bool, fmt: &dyn Fn(f64) -> String| {
-            ["fail", "lie", "prefix"]
+            crate::scaling::KINDS
                 .iter()
                 .map(|k| {
                     let v: Vec<f64> = sub.iter().filter(|r| r.get("kind") == *k && (!only_chk || r.has("exact"))).map(|r| f(r)).collect();
@@ -82,6 +82,31 @@ fn scaling(l: &mut Vec<String>) {
         median(pops.clone()),
         pops.iter().copied().fold(0.0, f64::max)
     ));
+    if inst.iter().any(|i| i.has("prof_routing_s")) {
+        let parts = ["routing", "index", "groups", "rules", "solver", "goals", "undo"];
+        l.push("Where the what-if time goes (share of the profiled time of all events of an instance, median over the instances of a size;                 routing = the incremental SPF, groups = reach re-checks, rules = rule refresh, solver = both attack-graph solvers):
+".into());
+        l.push(format!("| Access routers | {} |", parts.join(" | ")));
+        l.push(format!("|---|{}", "---|".repeat(parts.len())));
+        for s in &sizes {
+            let ins: Vec<&Row> = inst.iter().filter(|i| i.i("size") == *s).collect();
+            let cells: Vec<String> = parts
+                .iter()
+                .map(|p| {
+                    let v: Vec<f64> = ins
+                        .iter()
+                        .map(|i| {
+                            let tot: f64 = parts.iter().map(|q| i.f(&format!("prof_{q}_s"))).sum();
+                            i.f(&format!("prof_{p}_s")) / tot.max(1e-12)
+                        })
+                        .collect();
+                    format!("{:.0}%", median(v) * 100.0)
+                })
+                .collect();
+            l.push(format!("| {s} | {} |", cells.join(" | ")));
+        }
+        l.push(String::new());
+    }
 }
 
 fn ladder(l: &mut Vec<String>) {
@@ -283,6 +308,17 @@ pub fn write() -> Result<(), String> {
         }
         Err(_) => l.push("_Stress check not run yet._\n".into()),
     }
+    for (dir, title) in [
+        ("visibility", "How visible lie attacks are (`ospfag-exp visibility`)"),
+        ("sensitivity", "Sensitivity to the hand-set parameters (`ospfag-exp sensitivity`)"),
+        ("exact", "Exact pay-once optimum against the cost bracket (`ospfag-exp exact`)"),
+        ("multilie", "Plans with two lies (`ospfag-exp multilie`)"),
+        ("stateful", "Stateful firewalls (`ospfag-exp stateful`)"),
+    ] {
+        l.push(format!("## {title}\n"));
+        l.push(meta_line(&r.join(dir)));
+        include(&mut l, &r.join(dir).join("summary.md"), "Not run yet.");
+    }
     l.push("## Real topologies and real vulnerability data (`ospfag-exp realmaps`)\n".into());
     include(&mut l, &r.join("realmaps").join("summary.md"), "Real-topology experiment not run yet.");
     l.push("## Baselines\n".into());
@@ -297,6 +333,9 @@ pub fn write() -> Result<(), String> {
     include(&mut l, &r.join("bl_batfish").join("summary.md"), "Batfish comparison not run yet.");
     l.push("### BL7: incremental Datalog (Differential Dataflow)\n".into());
     include(&mut l, &r.join("bl_ddflow").join("summary.md"), "Differential Dataflow comparison not run yet.");
+    if r.join("bl_ddflow").join("max").join("summary.md").exists() {
+        include(&mut l, &r.join("bl_ddflow").join("max").join("summary.md"), "");
+    }
     l.push("## RQ2: model against real FRR routers (`ospfag-lab`)\n".into());
     let mut tables: Vec<_> = std::fs::read_dir(r.join("lab")).map(|d| d.filter_map(|e| e.ok()).map(|e| e.path()).collect()).unwrap_or_default();
     tables.sort();
