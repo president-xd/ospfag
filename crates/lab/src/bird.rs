@@ -1,7 +1,8 @@
 //! BIRD 2 support: the second, independent OSPF implementation of the lab.
-//! The configuration mirrors what the FRR path configures: OSPFv2 area 0, point-to-point links with
-//! the router's own outgoing cost and FRR's default timers (hello 10, dead 40), passive (stub)
-//! subnet interfaces, ECMP into the kernel (merge paths), and the prefix-lie dummy interface as a stub.
+//! The configuration mirrors what the FRR path configures: OSPFv2, each interface in its area,
+//! point-to-point links with the router's own outgoing cost and FRR's default timers (hello 10,
+//! dead 40), passive (stub) subnet interfaces, ECMP into the kernel (merge paths), and the
+//! prefix-lie and management dummy interfaces as stubs.
 
 use serde_json::{json, Map, Value};
 use std::collections::BTreeSet;
@@ -9,10 +10,11 @@ use std::collections::BTreeSet;
 pub const BIRD_IMAGE: &str = "ospfag-bird:1";
 pub const BIRD_CTL: &str = "/run/bird/bird.ctl";
 
-/// One OSPF interface of a BIRD router: (name, cost or None for a stub interface).
+/// One OSPF interface of a BIRD router: (name, cost or None for a stub interface, area).
 pub struct BirdIf {
     pub name: String,
     pub cost: Option<i64>,
+    pub area: u32,
 }
 
 /// The base configuration a container starts with (no OSPF until the interfaces are known).
@@ -24,15 +26,27 @@ pub fn conf(rid: &str, ifs: &[BirdIf]) -> String {
     let mut s = base_conf(rid);
     s.push_str(
         "protocol kernel {\n  ipv4 { import none; export all; };\n  merge paths yes limit 16;\n  scan time 2;\n}\n\
-         protocol ospf v2 ospf1 {\n  ecmp yes limit 16;\n  area 0 {\n",
+         protocol ospf v2 ospf1 {\n  ecmp yes limit 16;\n",
     );
-    for f in ifs {
-        match f.cost {
-            Some(c) => s.push_str(&format!("    interface \"{}\" {{ type ptp; cost {c}; hello 10; dead 40; }};\n", f.name)),
-            None => s.push_str(&format!("    interface \"{}\" {{ stub yes; }};\n", f.name)),
-        }
+    // every area with an interface (BIRD counts configured areas to decide whether it is an area
+    // border router, so an empty backbone block would make every router one)
+    let mut areas: Vec<u32> = ifs.iter().map(|f| f.area).collect();
+    if areas.is_empty() {
+        areas.push(0);
     }
-    s.push_str("  };\n}\n");
+    areas.sort_unstable();
+    areas.dedup();
+    for a in areas {
+        s.push_str(&format!("  area {a} {{\n"));
+        for f in ifs.iter().filter(|f| f.area == a) {
+            match f.cost {
+                Some(c) => s.push_str(&format!("    interface \"{}\" {{ type ptp; cost {c}; hello 10; dead 40; }};\n", f.name)),
+                None => s.push_str(&format!("    interface \"{}\" {{ stub yes; }};\n", f.name)),
+            }
+        }
+        s.push_str("  };\n");
+    }
+    s.push_str("}\n");
     s
 }
 
