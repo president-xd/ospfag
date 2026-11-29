@@ -141,6 +141,19 @@ pub enum Event {
     Prefix(String, String),
 }
 
+/// A configuration change the what-if engine applies in place, besides routing events.
+#[derive(Clone, Debug)]
+pub enum ConfigChange {
+    /// Set (Some) or clear (None) the vulnerability of a service on a host.
+    Vuln { host: String, service: String, vuln: Option<Vuln> },
+    /// Add or remove one deny rule.
+    Acl { add: bool, acl: Acl },
+    /// Allow (true) or stop allowing (false) management logins to a router from a zone.
+    Mgmt { router: String, zone: String, allow: bool },
+    /// New success probability of a router's existing weakness.
+    Weakness { router: String, p: f64 },
+}
+
 pub const DEFAULT_PARAMS: [(&str, f64); 4] = [("lie_p", 0.95), ("reroute_p", 0.99), ("sniff_p", 0.7), ("login_p", 0.95)];
 
 impl Network {
@@ -177,6 +190,56 @@ impl Network {
             .iter()
             .position(|l| (l.a == u && l.b == v) || (l.a == v && l.b == u))
             .ok_or_else(|| format!("no link {u}-{v}"))
+    }
+
+    /// Apply a configuration change; returns the change that undoes it. A removed deny rule comes
+    /// back at the end of the list (the order of deny rules has no meaning).
+    pub fn apply_config(&mut self, c: &ConfigChange) -> Result<ConfigChange, String> {
+        match c {
+            ConfigChange::Vuln { host, service, vuln } => {
+                if let Some(v) = vuln {
+                    weight(v.p).map_err(|e| format!("vulnerability {}: {e}", v.id))?;
+                }
+                let h = self.hosts.get_mut(host).ok_or_else(|| format!("no host {host}"))?;
+                let sv = h.services.iter_mut().find(|x| x.name == *service).ok_or_else(|| format!("{host} has no service {service}"))?;
+                let old = std::mem::replace(&mut sv.vuln, vuln.clone());
+                Ok(ConfigChange::Vuln { host: host.clone(), service: service.clone(), vuln: old })
+            }
+            ConfigChange::Acl { add, acl } => {
+                if !self.routers.contains_key(&acl.router) {
+                    return Err(format!("no router {}", acl.router));
+                }
+                if acl.service != "*" && !SERVICES.iter().any(|(n, _)| *n == acl.service) {
+                    return Err(format!("unknown service {}", acl.service));
+                }
+                let same = |a: &Acl| a.router == acl.router && a.src_zone == acl.src_zone && a.dst_zone == acl.dst_zone && a.service == acl.service;
+                if *add {
+                    self.acls.push(acl.clone());
+                } else {
+                    let i = self.acls.iter().position(same).ok_or("no such deny rule")?;
+                    self.acls.remove(i);
+                }
+                Ok(ConfigChange::Acl { add: !add, acl: acl.clone() })
+            }
+            ConfigChange::Mgmt { router, zone, allow } => {
+                let r = self.routers.get_mut(router).ok_or_else(|| format!("no router {router}"))?;
+                let had = r.mgmt_from.contains(zone);
+                if *allow && !had {
+                    r.mgmt_from.push(zone.clone());
+                    r.mgmt_from.sort();
+                } else if !*allow {
+                    r.mgmt_from.retain(|z| z != zone);
+                }
+                Ok(ConfigChange::Mgmt { router: router.clone(), zone: zone.clone(), allow: had })
+            }
+            ConfigChange::Weakness { router, p } => {
+                weight(*p)?;
+                let r = self.routers.get_mut(router).ok_or_else(|| format!("no router {router}"))?;
+                let w = r.weakness.as_mut().ok_or_else(|| format!("{router} has no weakness (adding one needs a rebuild)"))?;
+                let old = std::mem::replace(&mut w.p, *p);
+                Ok(ConfigChange::Weakness { router: router.clone(), p: old })
+            }
+        }
     }
 
     /// Apply one link change; returns the old value (for undo).
@@ -456,6 +519,28 @@ pub fn parse_event(net: &Network, spec: &str) -> Result<Event, String> {
             Ok(Event::Prefix(r.to_string(), sn.to_string()))
         }
         _ => Err(format!("bad change: {spec:?}")),
+    }
+}
+
+/// A configuration change in text form:
+///   "vuln HOST SERVICE ID P"          the service gets vulnerability ID with success probability P
+///   "patch HOST SERVICE"              the service's vulnerability is fixed
+///   "deny R SRC_ZONE DST_ZONE SVC"    a new deny rule at router R (SVC may be "*")
+///   "undeny R SRC_ZONE DST_ZONE SVC"  that deny rule is removed
+///   "mgmt R ZONE allow|block"         management logins to R from ZONE allowed or blocked
+///   "weakness R P"                    R's weakness gets success probability P
+pub fn parse_config(spec: &str) -> Result<ConfigChange, String> {
+    let p: Vec<&str> = spec.split_whitespace().collect();
+    let prob = |x: &str| -> Result<f64, String> { x.parse::<f64>().map_err(|_| format!("bad probability {x}")) };
+    let acl = |r: &str, a: &str, b: &str, s: &str| Acl { router: r.into(), src_zone: a.into(), dst_zone: b.into(), service: s.into() };
+    match p.as_slice() {
+        ["vuln", h, s, id, pr] => Ok(ConfigChange::Vuln { host: h.to_string(), service: s.to_string(), vuln: Some(Vuln { id: id.to_string(), p: prob(pr)? }) }),
+        ["patch", h, s] => Ok(ConfigChange::Vuln { host: h.to_string(), service: s.to_string(), vuln: None }),
+        ["deny", r, a, b, s] => Ok(ConfigChange::Acl { add: true, acl: acl(r, a, b, s) }),
+        ["undeny", r, a, b, s] => Ok(ConfigChange::Acl { add: false, acl: acl(r, a, b, s) }),
+        ["mgmt", r, z, m] if *m == "allow" || *m == "block" => Ok(ConfigChange::Mgmt { router: r.to_string(), zone: z.to_string(), allow: *m == "allow" }),
+        ["weakness", r, pr] => Ok(ConfigChange::Weakness { router: r.to_string(), p: prob(pr)? }),
+        _ => Err(format!("bad configuration change: {spec:?}")),
     }
 }
 
