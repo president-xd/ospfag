@@ -1,0 +1,80 @@
+size=4 seed=0: routers=11 rules=233 rust build 0.001s, python build 0.009s
+size=4 seed=1: routers=11 rules=298 rust build 0.003s, python build 0.010s
+size=4 seed=2: routers=11 rules=282 rust build 0.002s, python build 0.007s
+size=4 seed=3: routers=11 rules=260 rust build 0.001s, python build 0.007s
+size=4 seed=4: routers=11 rules=303 rust build 0.005s, python build 0.009s
+size=4 seed=5: routers=11 rules=281 rust build 0.002s, python build 0.007s
+size=4 seed=6: routers=11 rules=298 rust build 0.003s, python build 0.015s
+size=4 seed=7: routers=11 rules=435 rust build 0.002s, python build 0.030s
+size=4 seed=8: routers=11 rules=423 rust build 0.004s, python build 0.051s
+size=4 seed=9: routers=11 rules=448 rust build 0.004s, python build 0.050s
+size=8 seed=0: routers=17 rules=935 rust build 0.010s, python build 0.125s
+size=8 seed=1: routers=17 rules=704 rust build 0.007s, python build 0.081s
+size=8 seed=2: routers=17 rules=841 rust build 0.017s, python build 0.116s
+size=8 seed=3: routers=17 rules=834 rust build 0.008s, python build 0.124s
+size=8 seed=4: routers=17 rules=761 rust build 0.010s, python build 0.123s
+size=8 seed=5: routers=17 rules=598 rust build 0.006s, python build 0.077s
+size=8 seed=6: routers=17 rules=589 rust build 0.006s, python build 0.084s
+size=8 seed=7: routers=17 rules=1040 rust build 0.004s, python build 0.050s
+size=8 seed=8: routers=17 rules=955 rust build 0.014s, python build 0.138s
+size=8 seed=9: routers=17 rules=791 rust build 0.024s, python build 0.127s
+size=16 seed=0: routers=27 rules=2564 rust build 0.031s, python build 0.560s
+size=16 seed=1: routers=27 rules=2410 rust build 0.025s, python build 0.389s
+size=16 seed=2: routers=27 rules=2155 rust build 0.018s, python build 0.338s
+size=16 seed=3: routers=27 rules=2003 rust build 0.020s, python build 0.297s
+size=16 seed=4: routers=27 rules=1532 rust build 0.006s, python build 0.158s
+size=16 seed=5: routers=27 rules=1368 rust build 0.009s, python build 0.123s
+size=16 seed=6: routers=27 rules=1955 rust build 0.016s, python build 0.194s
+size=16 seed=7: routers=27 rules=1930 rust build 0.018s, python build 0.177s
+size=16 seed=8: routers=27 rules=2014 rust build 0.020s, python build 0.204s
+size=16 seed=9: routers=27 rules=2114 rust build 0.012s, python build 0.188s
+size=32 seed=0: routers=47 rules=5031 rust build 0.041s, python build 0.796s
+size=32 seed=1: routers=47 rules=4448 rust build 0.020s, python build 0.498s
+size=32 seed=2: routers=47 rules=5349 rust build 0.029s, python build 0.667s
+size=32 seed=3: routers=47 rules=4474 rust build 0.025s, python build 0.515s
+size=32 seed=4: routers=47 rules=4763 rust build 0.023s, python build 0.553s
+size=32 seed=5: routers=47 rules=5061 rust build 0.025s, python build 0.535s
+size=32 seed=6: routers=47 rules=5384 rust build 0.030s, python build 0.578s
+size=32 seed=7: routers=47 rules=5519 rust build 0.024s, python build 0.944s
+size=32 seed=8: routers=47 rules=4245 rust build 0.026s, python build 0.422s
+size=32 seed=9: routers=47 rules=5017 rust build 0.021s, python build 0.654s
+size=64 seed=0: routers=87 rules=20516 rust build 0.101s, python build 4.334s
+size=64 seed=1: routers=87 rules=17525 rust build 0.089s, python build 3.274s
+size=64 seed=2: routers=87 rules=17583 rust build 0.090s, python build 3.448s
+size=64 seed=3: routers=87 rules=21074 rust build 0.430s, python build 4.699s
+size=64 seed=4: routers=87 rules=14429 rust build 0.074s, python build 2.579s
+size=64 seed=5: routers=87 rules=18663 rust build 0.093s, python build 3.731s
+size=64 seed=6: routers=87 rules=20844 rust build 0.108s, python build 4.675s
+size=64 seed=7: routers=87 rules=18796 rust build 0.098s, python build 3.970s
+size=64 seed=8: routers=87 rules=16568 rust build 0.094s, python build 3.831s
+size=64 seed=9: routers=87 rules=23234 rust build 0.137s, python build 2.158s
+size=128 seed=0: routers=167 rules=58995 rust build 0.402s
+size=128 seed=1: routers=167 rules=55306 rust build 0.357s
+size=128 seed=2: routers=167 rules=65171 rust build 0.470s
+size=128 seed=3: routers=167 rules=66081 rust build 0.476s
+size=128 seed=4: routers=167 rules=58912 rust build 0.431s
+size=128 seed=5: routers=167 rules=59789 rust build 0.444s
+size=128 seed=6: routers=167 rules=60012 rust build 0.449s
+size=128 seed=7: routers=167 rules=69603 rust build 0.591s
+size=128 seed=8: routers=167 rules=66864 rust build 0.467s
+size=128 seed=9: routers=167 rules=53374 rust build 0.324s
+size=256 seed=0: routers=327 rules=233132 rust build 2.019s
+size=256 seed=1: routers=327 rules=250192 rust build 2.807s
+size=256 seed=2: routers=327 rules=238609 rust build 2.289s
+size=256 seed=3: routers=327 rules=238869 rust build 2.231s
+size=256 seed=4: routers=327 rules=241835 rust build 2.029s
+size=256 seed=5: routers=327 rules=229434 rust build 1.923s
+size=256 seed=6: routers=327 rules=256467 rust build 2.225s
+size=256 seed=7: routers=327 rules=233485 rust build 1.959s
+size=256 seed=8: routers=327 rules=234561 rust build 1.911s
+size=256 seed=9: routers=327 rules=262188 rust build 2.188s
+
+python: 600 events checked against a full rebuild, 600 exact
+rust: 840 events checked against a full rebuild, 840 exact
+size 4: rust what-if median 0.13 ms, rust build 0.003 s; python what-if 2.22 ms, build 0.010 s; rust is 17x faster per what-if, 4x per build
+size 8: rust what-if median 0.22 ms, rust build 0.009 s; python what-if 17.24 ms, build 0.119 s; rust is 79x faster per what-if, 13x per build
+size 16: rust what-if median 0.30 ms, rust build 0.018 s; python what-if 22.67 ms, build 0.199 s; rust is 75x faster per what-if, 11x per build
+size 32: rust what-if median 0.36 ms, rust build 0.025 s; python what-if 24.85 ms, build 0.566 s; rust is 70x faster per what-if, 23x per build
+size 64: rust what-if median 1.13 ms, rust build 0.096 s; python what-if 87.33 ms, build 3.781 s; rust is 77x faster per what-if, 39x per build
+size 128: rust what-if median 5.47 ms, rust build 0.446 s
+size 256: rust what-if median 12.52 ms, rust build 2.109 s
