@@ -118,6 +118,15 @@ impl ReachCalc {
                         || std::env::var("OSPFAG_LEGACY_STATEFUL").is_ok() }
     }
 
+    /// New filter tables (deny rules, services named in deny rules, management sources); every
+    /// cached blocked set is dropped.
+    pub fn set_filters(&mut self, deny: FxSet<(usize, u32, u32, u32)>, acl_services: FxSet<u32>, mgmt_from: Vec<FxSet<u32>>) {
+        self.deny = deny;
+        self.acl_services = acl_services;
+        self.mgmt_from = mgmt_from;
+        self.blocked.clear();
+    }
+
     pub fn svc_key(&self, svc: u32) -> u32 {
         if self.acl_services.contains(&svc) || svc == self.mgmt { svc } else { self.star }
     }
