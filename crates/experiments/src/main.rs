@@ -3,7 +3,7 @@
 //!   scaling      [--sizes 4 8 ... 256] [--seeds 10] [--events 30] [--full 6] [--mode planted]   RQ3
 //!   ladder       [--sizes 8 16] [--seeds 30]                                                    RQ1, RQ5
 //!   criticality  [--size 8] [--seeds 30]                                                        RQ4
-//!   stress       [--seeds 10] [--networks 10] [--changes 1000]                                  exactness
+//!   stress       [--seeds 10] [--networks 10] [--changes 1000] [--areas] [--all-routers]        exactness
 //!   realmaps     [--inputs inputs/real] [--events 20] [--full 4] [--only TEXT]                 real maps and CVEs
 //!   visibility   [--sizes 8 16] [--seeds 10]                 how much normal traffic the cheapest lie attacks break
 //!   sensitivity  [--size 8] [--seeds 10]                     main findings over a grid of hand-set parameters
@@ -11,6 +11,7 @@
 //!   multilie     [--seeds 10] [--max-lies 2] [--sizes 4 8] [--workers 1 --worker 0]
 //!                                                            plans with up to k lies, searched exhaustively (resumable)
 //!   stateful     [--sizes 8 16] [--seeds 20]                 the same networks with stateful edge / data-centre firewalls
+//!   prepared     [--sizes 8 16 32 64] [--seeds 3]            every router prepared: router weakness added or removed in place
 //!   plots        figures from results/*.csv into results/figures/*.svg
 //!   report       results/RESULTS.md from results/
 //!   all          every experiment with its defaults, then plots and report
@@ -22,6 +23,7 @@ mod exact;
 mod ladder;
 mod multilie;
 mod plots;
+mod prepared;
 mod realmaps;
 mod report;
 mod scaling;
@@ -51,6 +53,7 @@ fn main() {
         "exact-ilp" => exact::ilp_main(rest),
         "multilie" => multilie::run(rest),
         "stateful" => stateful::run(rest),
+        "prepared" => prepared::run(rest),
         "plots" => plots::all(),
         "report" => report::write(),
         "all" => (|| {
