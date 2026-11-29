@@ -5,6 +5,11 @@
 //!   criticality  [--size 8] [--seeds 30]                                                        RQ4
 //!   stress       [--seeds 10] [--networks 10] [--changes 1000]                                  exactness
 //!   realmaps     [--inputs inputs/real] [--events 20] [--full 4] [--only TEXT]                 real maps and CVEs
+//!   visibility   [--sizes 8 16] [--seeds 10]                 how much normal traffic the cheapest lie attacks break
+//!   sensitivity  [--size 8] [--seeds 10]                     main findings over a grid of hand-set parameters
+//!   exact        [--random 200] [--company 10]               true pay-once cost against the bracket (exact ILP)
+//!   multilie     [--seeds 10]                                plans with up to two lies, searched exhaustively
+//!   stateful     [--sizes 8 16] [--seeds 20]                 the same networks with stateful edge / data-centre firewalls
 //!   plots        figures from results/*.csv into results/figures/*.svg
 //!   report       results/RESULTS.md from results/
 //!   all          every experiment with its defaults, then plots and report
@@ -12,19 +17,24 @@
 //! Every run is single-threaded and writes meta.json (machine, date, parameters) next to its CSVs.
 
 mod criticality;
+mod exact;
 mod ladder;
+mod multilie;
 mod plots;
 mod realmaps;
 mod report;
 mod scaling;
+mod sensitivity;
+mod stateful;
 mod stress;
 mod svg;
 mod util;
+mod visibility;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let Some(cmd) = args.first() else {
-        eprintln!("usage: ospfag-exp scaling|ladder|criticality|stress|realmaps|plots|report|all [options]");
+        eprintln!("usage: ospfag-exp scaling|ladder|criticality|stress|realmaps|visibility|sensitivity|exact|multilie|stateful|plots|report|all [options]");
         std::process::exit(2);
     };
     let rest = &args[1..];
@@ -34,6 +44,11 @@ fn main() {
         "criticality" => criticality::run(rest),
         "stress" => stress::run(rest),
         "realmaps" => realmaps::run(rest),
+        "visibility" => visibility::run(rest),
+        "sensitivity" => sensitivity::run(rest),
+        "exact" => exact::run(rest),
+        "multilie" => multilie::run(rest),
+        "stateful" => stateful::run(rest),
         "plots" => plots::all(),
         "report" => report::write(),
         "all" => (|| {
@@ -42,6 +57,11 @@ fn main() {
             criticality::run(&[])?;
             scaling::run(&[])?;
             realmaps::run(&[])?;
+            visibility::run(&[])?;
+            sensitivity::run(&[])?;
+            exact::run(&[])?;
+            multilie::run(&[])?;
+            stateful::run(&[])?;
             plots::all()?;
             report::write()
         })(),
