@@ -10,6 +10,12 @@
 //!   subnets the first free /24 from 10.0.0.0 (in file order; given prefixes are never moved).
 //! Zones -> prefixes: a subnet zone is the prefixes of its subnets; INFRA is every link prefix and
 //! every loopback (the addresses routers send from and are managed on).
+//! Events: a withdrawal ("withdraw A B") makes A's interface on the link passive, so no adjacency
+//! forms and neither end lists the link (the model's two-way check). A prefix lie ("prefix R S")
+//! gives R two loopbacks, one per half of S's prefix, the one of the half with S's host using the
+//! host's own address; OSPF advertises both halves (point-to-point loopbacks keep their mask), so
+//! by longest-prefix match the traffic for S's host goes to R, which accepts it (R's filter lets
+//! every packet for S's prefix in: the liar terminates the traffic, as in the model).
 
 use ospfag::model::{port_of, Network, INFRA};
 use serde_json::json;
@@ -96,9 +102,6 @@ impl Layout {
         // given prefixes first; missing ones ("" in the file) are allocated afterwards
         let mut all: Vec<(String, Pfx)> = Vec::new();
         for l in &net.links {
-            if !l.withdrawn.is_empty() {
-                return Err(format!("link {}-{}: withdrawn links are not exported", l.a, l.b));
-            }
             if !l.prefix.is_empty() {
                 let p = Pfx::parse(&l.prefix)?;
                 if p.len > 30 {
@@ -210,18 +213,37 @@ fn dotted_mask(len: u8) -> String {
     ip(Pfx { net: 0, len }.mask())
 }
 
+/// The two halves of a subnet's prefix and their loopback addresses on a lying router: the half
+/// with the subnet's host gets the host's address, the other half its first address.
+pub fn lie_halves(lay: &Layout, subnet: &str) -> Result<[(Pfx, u32); 2], String> {
+    let p = lay.subnet_pfx[subnet];
+    if p.len >= 31 {
+        return Err(format!("subnet {subnet}: prefix {} has no halves to advertise", p.text()));
+    }
+    let lo = Pfx { net: p.net, len: p.len + 1 };
+    let hi = Pfx { net: p.net | (1 << (31 - p.len)), len: p.len + 1 };
+    let host = lay.host[subnet].1;
+    let addr = |h: &Pfx| if host & h.mask() == h.net { host } else { h.net + 1 };
+    Ok([(lo, addr(&lo)), (hi, addr(&hi))])
+}
+
 /// IOS config of every router and the Batfish host file of every subnet, for the network as it is
-/// (costs and up/down taken from `net`; names and addresses from `lay`).
-pub fn render(net: &Network, lay: &Layout) -> Result<(Vec<(String, String)>, Vec<(String, String)>), String> {
+/// (costs, up/down and withdrawals taken from `net`; names and addresses from `lay`), with an
+/// optional prefix lie (lying router, victim subnet).
+pub fn render(net: &Network, lay: &Layout, lie: Option<(&str, &str)>) -> Result<(Vec<(String, String)>, Vec<(String, String)>), String> {
     let mut configs = Vec::new();
     for (r, router) in &net.routers {
         let lo = lay.loopback[r];
+        let lying = lie.filter(|(lr, _)| *lr == r.as_str()).map(|(_, s)| s);
         let mut c = String::new();
         c += "!\n";
         c += &format!("hostname {}\n!\n", lay.node[r]);
         // inbound filter, applied on every interface; see the README for why this order is exact
         c += &format!("ip access-list extended {ACL}\n");
         c += " permit ospf any any\n";
+        if let Some(s) = lying {
+            c += &format!(" permit ip any {}\n", lay.subnet_pfx[s].acl());
+        }
         for z in &router.mgmt_from {
             for p in lay.zone_pfx.get(z).map(|v| v.as_slice()).unwrap_or(&[]) {
                 c += &format!(" permit tcp {} host {} eq {MGMT_PORT}\n", p.acl(), ip(lo));
@@ -245,6 +267,15 @@ pub fn render(net: &Network, lay: &Layout) -> Result<(Vec<(String, String)>, Vec
         c += &format!("interface Loopback0\n ip address {} 255.255.255.255\n ip ospf cost 1\n!\n", ip(lo));
         let mut ospf_net = vec![lo];
         let mut passive = vec!["Loopback0".to_string()];
+        if let Some(s) = lying {
+            for (k, (h, a)) in lie_halves(lay, s)?.iter().enumerate() {
+                let ifn = format!("Loopback{}", k + 1);
+                c += &format!("interface {ifn}\n description prefix lie: half {} of subnet {s}\n", h.text());
+                c += &format!(" ip address {} {}\n ip ospf network point-to-point\n ip ospf cost 1\n!\n", ip(*a), dotted_mask(h.len));
+                ospf_net.push(*a);
+                passive.push(ifn);
+            }
+        }
         for (i, l) in net.links.iter().enumerate() {
             let side = if &l.a == r { 0 } else if &l.b == r { 1 } else { continue };
             let (ifn, addr) = (&lay.link_if[i][side].0, lay.link_if[i][side].1);
@@ -257,6 +288,9 @@ pub fn render(net: &Network, lay: &Layout) -> Result<(Vec<(String, String)>, Vec
             c += &format!(" ip ospf cost {cost}\n");
             c += if l.up { " no shutdown\n!\n" } else { " shutdown\n!\n" };
             ospf_net.push(addr);
+            if l.withdrawn.iter().any(|w| w == r) {
+                passive.push(ifn.clone()); // this router stops advertising the link
+            }
         }
         for s in net.subnets.values().filter(|s| &s.router == r) {
             let (ifn, addr) = &lay.lan_if[&s.id];
@@ -290,8 +324,8 @@ pub fn render(net: &Network, lay: &Layout) -> Result<(Vec<(String, String)>, Vec
 }
 
 /// Write a snapshot directory: configs/*.cfg and hosts/*.json.
-pub fn write_snapshot(dir: &std::path::Path, net: &Network, lay: &Layout) -> Result<(), String> {
-    let (configs, hosts) = render(net, lay)?;
+pub fn write_snapshot(dir: &std::path::Path, net: &Network, lay: &Layout, lie: Option<(&str, &str)>) -> Result<(), String> {
+    let (configs, hosts) = render(net, lay, lie)?;
     let _ = std::fs::remove_dir_all(dir);
     for (sub, files) in [("configs", &configs), ("hosts", &hosts)] {
         let d = dir.join(sub);
