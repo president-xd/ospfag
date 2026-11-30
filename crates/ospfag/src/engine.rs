@@ -1,7 +1,7 @@
 //! Analyzer (Parts E, H, I, J): a faithful port of the retired Python engine. Rules are created in exactly the
 //! same order as it did, so rule ids, witnesses and cost brackets match the golden files one for one.
 
-use crate::model::{weight, Attr, Change, ConfigChange, Network, EPS, INF, INFRA};
+use crate::model::{cost_part, weight, Attr, Change, ConfigChange, Network, EPS, INF, INFRA};
 use crate::reach::{Group, GroupResult, ReachCalc};
 use crate::routing::{self, Routing};
 use crate::solver::{knuth, tree_rules, tree_sum, witness, CommitStats, DynamicSolver, Rule, Sem, Tree};
@@ -123,6 +123,8 @@ enum Log {
     WeakRid(usize, Option<u32>),
     /// A flow moved to another group: (flow, old group).
     Regroup(u32, u32),
+    /// Batch fallback: the whole analyzer before it was rebuilt from scratch.
+    Replaced(Box<Analyzer>),
 }
 
 #[derive(Clone, Debug, Default)]
@@ -134,6 +136,8 @@ pub struct Stats {
     pub flows_refreshed: usize,
     pub seconds_network: f64,
     pub seconds: f64,
+    /// The batch fallback rebuilt the analyzer instead of steps J4 to J6.
+    pub fallback: bool,
 }
 
 pub struct Bracket {
@@ -179,6 +183,14 @@ fn staged_pay_once(stages: &[StageRules]) -> (i64, Vec<(String, i64)>) {
         }
     }
     (cost, steps)
+}
+
+/// One attack plan of `Analyzer::top_plans` (packed costs, as everywhere).
+#[derive(Clone, Debug)]
+pub struct Plan {
+    pub tree: i64,
+    pub pay_once: i64,
+    pub steps: Vec<(String, i64)>,
 }
 
 pub struct WhatIf {
@@ -267,6 +279,11 @@ pub struct Analyzer {
     /// Every router's rules are built as if it could be taken over; only the take-over rule needs
     /// a weakness. Giving a router a weakness, or taking it away, is then one rule (`Takeover`).
     pub all_routers: bool,
+    /// Batch fallback threshold: a link change that must re-check more than this share of all
+    /// traffic groups rebuilds the analyzer instead (None: never).
+    fallback: Option<f64>,
+    /// How many link changes took the batch fallback.
+    pub fallbacks: u64,
 }
 
 impl Analyzer {
@@ -384,6 +401,8 @@ impl Analyzer {
             weak_rid: vec![None; n],
             srcs: Vec::new(),
             all_routers,
+            fallback: None,
+            fallbacks: 0,
         };
         if let Some((sn, rn)) = hijack {
             a.hijack = Some((a.syms.get(sn), a.ridx[rn]));
@@ -458,6 +477,93 @@ impl Analyzer {
             .enumerate()
             .filter_map(|(i, m)| m.as_ref().map(|m| (i as u32, m.head, m.body.clone(), m.w)))
             .collect()
+    }
+
+    /// The k cheapest attack plans for a goal in the current stage (K shortest hyperpaths under the
+    /// sum rule, `solver::k_best_hyperpaths`): each with its plain-sum cost (TREE of that plan), its
+    /// pay-once cost (every rule of the plan once) and its real steps (bookkeeping steps left out).
+    /// Ranked by the sum rule: ranking by the pay-once cost is NP-hard (it would give OPT). Hyperpaths
+    /// that differ only in bookkeeping steps (for example which reachable source is used) have the
+    /// same attack steps; only the cheapest of them is kept, so the plans have different steps (fewer
+    /// than k when the 16 k cheapest hyperpaths hold fewer different attacks).
+    pub fn top_plans(&self, goal: &str, k: usize) -> Vec<Plan> {
+        let Some(&g) = self.fact_id.get(&Fact::Exec(self.syms.get(goal))) else { return Vec::new() };
+        let live = self.live_rules();
+        let rules: Vec<Rule> = live.iter().map(|(_, h, b, w)| Rule { head: *h, body: b.clone(), w: *w }).collect();
+        let mut want = k.max(1) * 4;
+        let paths = loop {
+            let ps = crate::solver::k_best_hyperpaths(self.facts.len(), &rules, &[(self.attacker_fact(), 0)], g, want);
+            let mut seen = std::collections::HashSet::new();
+            let distinct = ps.iter().filter(|p| seen.insert(self.plan_steps(&live, p))).count();
+            if distinct >= k || ps.len() < want || want >= 16 * k.max(1) {
+                break ps;
+            }
+            want *= 2;
+        };
+        let mut seen = std::collections::HashSet::new();
+        paths
+            .into_iter()
+            .filter(|p| seen.insert(self.plan_steps(&live, p)))
+            .take(k)
+            .map(|p| {
+                let mut ids: Vec<u32> = p.choice.iter().map(|&(_, i)| live[i].0).collect();
+                ids.sort_unstable();
+                let pay_once = ids.iter().fold(0i64, |a, &r| crate::model::add_cost(a, self.metas[r as usize].as_ref().unwrap().w));
+                let steps = ids
+                    .iter()
+                    .map(|&r| self.metas[r as usize].as_ref().unwrap())
+                    .filter(|m| m.w > EPS)
+                    .map(|m| (m.label.clone(), m.w))
+                    .collect();
+                Plan { tree: p.cost, pay_once, steps }
+            })
+            .collect()
+    }
+
+    /// The MITRE ATT&CK (Enterprise) technique of an attack step, from its label: (id, name). ATT&CK has
+    /// no technique for lying in a routing protocol, so routing lies get the nearest one, Adversary-in-the-
+    /// Middle (traffic is drawn through the liar), and re-routes get Network Boundary Bridging (traffic
+    /// is moved around a filtering router). Exploits of a host in the DMZ (or the Internet zone) count as
+    /// public-facing; a router take-over is a login with the router's weak management credentials.
+    /// IDs and names checked against attack.mitre.org (crates/ospfag/README.md, "ATT&CK labels").
+    pub fn technique(&self, label: &str) -> Option<(&'static str, &'static str)> {
+        if let Some(rest) = label.strip_prefix("exploit ") {
+            // "exploit <vuln> on <host> (<service>)"
+            let host = rest.split(" on ").nth(1).and_then(|x| x.split(" (").next()).unwrap_or("");
+            let zone = self.net.hosts.get(host).and_then(|h| self.net.subnets.get(&h.subnet)).map_or("", |s| s.zone.as_str());
+            return Some(if zone == "DMZ" || zone == "INET" {
+                ("T1190", "Exploit Public-Facing Application")
+            } else {
+                ("T1210", "Exploitation of Remote Services")
+            });
+        }
+        if label.starts_with("take over ") || label.starts_with("log in to ") {
+            return Some(("T1078", "Valid Accounts"));
+        }
+        if label.starts_with("read the ") {
+            return Some(("T1040", "Network Sniffing"));
+        }
+        if label.starts_with("routing lie") || label.contains("more-specific prefix") || label.starts_with("lie ") {
+            return Some(("T1557", "Adversary-in-the-Middle"));
+        }
+        if label.contains(" re-routes ") {
+            return Some(("T1599", "Network Boundary Bridging"));
+        }
+        None
+    }
+
+    /// The attack steps (labels of the real steps, sorted) of a hyperpath over `live` rules. Two rules
+    /// can share a label (for example two identical sessions); such plans count as the same attack.
+    fn plan_steps(&self, live: &[(u32, u32, Vec<u32>, i64)], p: &crate::solver::Hyperpath) -> Vec<String> {
+        let mut v: Vec<String> = p
+            .choice
+            .iter()
+            .map(|&(_, i)| self.metas[live[i].0 as usize].as_ref().unwrap())
+            .filter(|m| m.w > EPS)
+            .map(|m| m.label.clone())
+            .collect();
+        v.sort_unstable();
+        v
     }
 
     /// The fact that starts the attack (value 0).
@@ -758,8 +864,13 @@ impl Analyzer {
     fn eval_group(&mut self, g: u32, log: Option<&mut Vec<Log>>) -> (Option<GroupResult>, GroupResult) {
         let res = self.evaluate_group(g);
         let old = self.group_res[g as usize].take();
-        // the index changes only if the group now depends on different routing keys
-        if old.as_ref().map(|o| &o.keys) != Some(&res.keys) {
+        // the index changes only if the group now depends on a different set of routing keys
+        // (compared with a marker table, not by sorting; theory.md, Corollary 4.9)
+        let same = match &old {
+            Some(o) => self.calc.same_key_set(&o.keys, &res.keys),
+            None => false,
+        };
+        if !same {
             if let Some(o) = &old {
                 for k in &o.keys {
                     if let Some(s) = self.index.get_mut(k) {
@@ -900,6 +1011,28 @@ impl Analyzer {
         let mut aff: Vec<u32> = affected.into_iter().collect();
         aff.sort_by_key(|&g| self.group_rank[g as usize]);
         self.prof[1] += tp.elapsed().as_secs_f64();
+        if lie.is_none()
+            && self.hijack.is_none()
+            && !self.solvers[0].in_stage()
+            && self.fallback.is_some_and(|th| aff.len() as f64 > th * self.groups.len() as f64)
+        {
+            // Batch fallback (theory.md, Proposition 4.11): the change must re-check more than a share
+            // theta of all traffic groups, so the changed network is built from scratch instead of
+            // steps J4 to J6. The old analyzer is logged whole, so undo restores it exactly.
+            let level = format!("C{}", self.lv);
+            let mut fresh = Analyzer::build_new(&self.net, &level, None, self.all_routers);
+            fresh.check_spf = self.check_spf;
+            fresh.spf_checks = self.spf_checks;
+            fresh.fallback = self.fallback;
+            fresh.fallbacks = self.fallbacks + 1;
+            fresh.prof = self.prof;
+            let rewalk = aff.len();
+            let old = std::mem::replace(self, fresh);
+            log.push(Log::Replaced(Box::new(old)));
+            let t1 = t0.elapsed().as_secs_f64();
+            return Stats { changed_nh: keys.len(), groups_rewalked: rewalk, seconds_network: t1, seconds: t1, fallback: true,
+                           ..Default::default() };
+        }
         let tp = Instant::now();
         let mut flows: Vec<u32> = Vec::new();
         for &g in &aff {
@@ -933,7 +1066,17 @@ impl Analyzer {
             flows_refreshed: flows.len(),
             seconds_network: t1,
             seconds: t0.elapsed().as_secs_f64(),
+            fallback: false,
         }
+    }
+
+    /// Batch fallback threshold (None: off, the default). With Some(theta), a link change outside a
+    /// lie stage that must re-check more than theta times the number of traffic groups rebuilds the
+    /// analyzer from scratch instead of updating it (Proposition 4.11 of docs/proofs/theory.md).
+    /// A rebuild renumbers facts and rules, so callers that keep fact or rule ids across changes
+    /// (the Differential Dataflow baseline) must leave it off.
+    pub fn set_fallback(&mut self, theta: Option<f64>) {
+        self.fallback = theta;
     }
 
     /// Apply a change permanently (used by the trace command and the joined-update checks).
@@ -994,6 +1137,7 @@ impl Analyzer {
                     v.insert(pos, fi);
                     self.flow_group[fi as usize] = old;
                 }
+                Log::Replaced(old) => *self = *old,
             }
         }
         self.commit();
@@ -1229,6 +1373,7 @@ impl Analyzer {
             flows_refreshed: flows.len(),
             seconds_network: t1,
             seconds: t0.elapsed().as_secs_f64(),
+            fallback: false,
         })
     }
 
@@ -1331,6 +1476,10 @@ impl Analyzer {
         for sem in 0..2 {
             let (mut rids, mut carried) = (Vec::new(), Vec::new());
             tree_rules(&br.trees[sem], &mut rids, &mut carried);
+            // packed (cost, steps) values are exact while a derivation has fewer than STEP steps
+            // (counted with repeats); the sum witness is the largest derivation that is reported
+            assert!(crate::model::legacy_costs() || (rids.len() as i64) < crate::model::STEP,
+                    "a derivation with 2^20 or more steps: packed costs would no longer be exact");
             let mut s1 = StageRules::new();
             for r in rids {
                 s1.insert(r, self.meta_of(r, extra));
@@ -1854,13 +2003,20 @@ pub struct LadderOut {
     pub lies: usize,
     pub prefix_lies: usize,
     pub failures: usize,
+    /// Pairs of link failures tried for F2 (0 when the network has more than F2_MAX_LINKS links).
+    pub failure_pairs: usize,
     pub seconds: f64,
 }
 
+/// F2 (every pair of accidental link failures) is tried only on networks with at most this many
+/// usable links: the number of pairs grows with the square of the number of links.
+pub const F2_MAX_LINKS: usize = 64;
+
 /// The capability ladder: C0 (hosts only), C1 (+ routers can be taken over), C2 (+ local re-route),
 /// C3 (+ one own-link lie, staged), C4 (+ more-specific prefix lies, and stopping a lie afterwards),
-/// and F1 (C1 plus one accidental link failure). Each goal is labelled with the lowest of C0..C4
-/// that reaches it. C0 to C3 and F1 are exactly the levels of the Python reference.
+/// F1 (C1 plus one accidental link failure) and F2 (C1 plus two, on networks with at most
+/// F2_MAX_LINKS links). Each goal is labelled with the lowest of C0..C4 that reaches it. C0 to C3 and
+/// F1 are exactly the levels of the Python reference.
 pub fn ladder(net: &Network, check_undo: bool) -> LadderOut {
     ladder_opts(net, check_undo, true)
 }
@@ -1949,6 +2105,25 @@ pub fn ladder_opts(net: &Network, check_undo: bool, with_c4: bool) -> LadderOut 
         }
     }
     levels.insert("F1".into(), f1);
+    // F2: every pair of accidental link failures (C1), on small networks only
+    let mut f2: Vec<(String, Option<GoalRes>)> = net.goals.iter().map(|g| (g.clone(), None)).collect();
+    let mut failure_pairs = 0;
+    if fails.len() <= F2_MAX_LINKS {
+        for i in 0..fails.len() {
+            for j in i + 1..fails.len() {
+                let changes: Vec<Change> = fails[i].1.iter().chain(fails[j].1.iter()).cloned().collect();
+                let res = a1.whatif_links(&changes, false, check_undo);
+                failure_pairs += 1;
+                for (gi, (_, v)) in res.goals.into_iter().enumerate() {
+                    if let Some(mut v) = v {
+                        v.scenario = format!("{} + {}", fails[i].0, fails[j].0);
+                        f2[gi].1 = better(v, f2[gi].1.take());
+                    }
+                }
+            }
+        }
+    }
+    levels.insert("F2".into(), f2);
     let order: &[&str] = if with_c4 { &["C0", "C1", "C2", "C3", "C4"] } else { &["C0", "C1", "C2", "C3"] };
     let first = net
         .goals
@@ -1959,7 +2134,7 @@ pub fn ladder_opts(net: &Network, check_undo: bool, with_c4: bool) -> LadderOut 
             (g.clone(), lv)
         })
         .collect();
-    LadderOut { levels, first, lies: n_lies, prefix_lies: n_prefix, failures: fails.len(), seconds: t0.elapsed().as_secs_f64() }
+    LadderOut { levels, first, lies: n_lies, prefix_lies: n_prefix, failures: fails.len(), failure_pairs, seconds: t0.elapsed().as_secs_f64() }
 }
 
 /// RQ4 row: what taking over one router (alone) gives the attacker, against the C0 baseline.
@@ -1996,7 +2171,7 @@ pub fn router_criticality(net: &Network) -> Vec<Criticality> {
         for (i, (_, v)) in res.iter().enumerate() {
             match (&c0[i].1, v) {
                 (None, Some(_)) => new += 1,
-                (Some(o), Some(v)) if v.ub < o.ub => cheaper += 1,
+                (Some(o), Some(v)) if cost_part(v.ub) < cost_part(o.ub) => cheaper += 1,
                 _ => {}
             }
         }
