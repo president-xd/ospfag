@@ -93,9 +93,10 @@ pub fn write(dir: &Path) -> Result<(), String> {
     } else {
         format!("\nDifferences: {causes:?}.\n")
     });
-    l.push("Timing: MulVAL's full run inside the container (`graph_gen.sh -l`: XSB reasoning, attack-graph \
-            construction and output), against our C0 build (routing, reach, rules and solve). Minimum of the repeats. \
-            Our reach computation that produced MulVAL's `hacl` facts is not in MulVAL's time (`export_s`).\n"
+    l.push("Timing: MulVAL's full run (`graph_gen.sh -l`: XSB reasoning, attack-graph construction and output), \
+            timed on the host with a monotonic clock minus the cost of an empty `docker exec`, against our C0 build \
+            (routing, reach, rules and solve). Minimum of the repeats. Our reach computation that produced MulVAL's \
+            `hacl` facts is not in MulVAL's time (`export_s`).\n"
         .into());
     l.push("| Network | Routers | Hosts | hacl facts | MulVAL (s) | Ours, C0 build (s) | MulVAL / ours |".into());
     l.push("|---|---|---|---|---|---|---|".into());
