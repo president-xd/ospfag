@@ -99,7 +99,7 @@ fn known_cause(net: &Network, ours: &BTreeSet<String>, mv: &BTreeSet<String>) ->
 /// `ladder_max_hosts`: above this many hosts the full ladder (C0..C3 and F1, minutes on the largest
 /// networks) is skipped and the C0 goals come from `Analyzer::new(net, "C0").goal_results()`, which
 /// is exactly what `ladder()` computes for its C0 level.
-fn compare_one(c: &Container, path: &Path, name: &str, reps: usize, ladder_max_hosts: usize) -> Result<Row, String> {
+fn compare_one(c: &Container, path: &Path, name: &str, reps: usize, ladder_max_hosts: usize, overhead: f64) -> Result<Row, String> {
     let file = path.to_string_lossy().to_string();
     let net = model::load(&file)?;
     let mut ours_build = Vec::new();
@@ -145,7 +145,11 @@ fn compare_one(c: &Container, path: &Path, name: &str, reps: usize, ladder_max_h
     for i in 0..reps.max(1) {
         let dir = runs.join(name);
         let r = c.run(name, &ex.text, if i == 0 { Some(dir.as_path()) } else { None })?;
-        mv_total.push(r.total_s);
+        // MulVAL's time: the run timed on the host with a monotonic clock, minus the fixed cost of an
+        // empty docker exec. The container's own timers use its wall clock, which jumps when Docker's
+        // VM syncs its time (backwards by up to a second, and a few percent fast over long runs), so
+        // they give only the split into XSB, Java and the rest.
+        mv_total.push((r.host_s - overhead).max(0.0));
         mv_xsb.push(r.xsb_s);
         mv_java.push(r.java_s);
         mv_other.push(r.total_s - r.xsb_s - r.java_s);
@@ -246,7 +250,8 @@ fn cmd_compare(args: &[String]) -> Result<(), String> {
     let reps: usize = arg(args, "--reps").and_then(|x| x.parse().ok()).unwrap_or(1);
     let c = Container::start()?;
     let lmax: usize = arg(args, "--ladder-max-hosts").and_then(|x| x.parse().ok()).unwrap_or(usize::MAX);
-    let r = compare_one(&c, &p, &stem(&p), reps, lmax)?;
+    let overhead = c.exec_overhead()?;
+    let r = compare_one(&c, &p, &stem(&p), reps, lmax, overhead)?;
     print_row(&r);
     Ok(())
 }
@@ -304,12 +309,13 @@ fn cmd_bench(args: &[String]) -> Result<(), String> {
     let dir = out_dir();
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let mut log = String::new();
-    let _ = writeln!(log, "bl-mulval bench, {} networks, {} timing runs each\nimage {}:\n{}", nets.len(), reps,
-                     mulval::IMAGE, c.versions());
+    let overhead = c.exec_overhead()?;
+    let _ = writeln!(log, "bl-mulval bench, {} networks, {} timing runs each\nimage {}:\n{}\nempty docker exec (subtracted \
+                           from every MulVAL time): {:.4} s, median of 9", nets.len(), reps, mulval::IMAGE, c.versions(), overhead);
     print!("{log}");
     let mut rows = Vec::new();
     for (name, p) in &nets {
-        let r = compare_one(&c, p, name, reps, lmax)?;
+        let r = compare_one(&c, p, name, reps, lmax, overhead)?;
         println!("{:<14} hosts {:>4} hacl {:>7}  goals ours {} MulVAL {}  {}  MulVAL {:.3} s, ours {:.6} s",
                  r.name, r.hosts, r.hacl, r.ours_goals.len(), r.mv_goals.len(), r.verdict(),
                  median(&r.mv_total), median(&r.ours_build));
