@@ -114,8 +114,13 @@ MulVAL's is host-level; because reach depends only on the two subnets, the two a
 
 `bl-mulval summary` writes `results/bl_mulval/summary.md` from the CSV files; that file (not the tables below, which record this run) is what the project report includes.
 
-Final run: `bl-mulval bench --reps 3`, 2026-11-29 (binary built 04:51 from the `ospfag` sources of
-that time). Full data: `results/bl_mulval/compare.csv` (one row per network: both goal sets, both
+The tables below record an earlier run: `bl-mulval bench --reps 3`, 2026-11-29 (binary built 04:51 from the
+`ospfag` sources of that time), on a machine shared with other jobs. The final run
+(`bl-mulval bench --reps 3 --ladder-max-hosts 300`, 2026-11-29 18:17 to 18:27 UTC, with no other experiment
+or lab run active and on mains power; `results/final_logs/steps.txt`) gave the same comparison (62 of 62
+networks identical, 134 of 278 goals reached by both) and its times are in `results/bl_mulval/summary.md`:
+on the generated networks MulVAL took 123 to 294 times as long as our C0 build (0.27 s to 73 s against
+0.9 ms to 0.6 s). Full data: `results/bl_mulval/compare.csv` (one row per network: both goal sets, both
 compromised-host sets, graph size, verdict, cause), `results/bl_mulval/timing.csv`, and the
 per-network log `results/bl_mulval/bench_log.txt` (every individual run time).
 
