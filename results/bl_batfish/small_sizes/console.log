@@ -1,0 +1,9 @@
+8 networks to check
+worked_example_ii        snapshots 8  routes 116/116  reach 480/480  mgmt 32/32  fwd 480/480  batfish 38.4 s (wall 39.5 s)
+worked_example_i         snapshots 8  routes 116/116  reach 480/480  mgmt 32/32  fwd 480/480  batfish 31.5 s (wall 32.5 s)
+gen_a4_planted_s1        snapshots 7  routes 1340/1340  reach 1960/1960  mgmt 168/168  fwd 1960/1960  batfish 56.2 s (wall 55.5 s)
+gen_a4_random_s2         snapshots 7  routes 1340/1340  reach 1960/1960  mgmt 280/280  fwd 1960/1960  batfish 62.6 s (wall 61.6 s)
+gen_a4_planted_s1_areas  snapshots 7  routes 1313/1340  reach 1900/1960  mgmt 168/168  fwd 1930/1960  batfish 55.0 s (wall 54.5 s)
+gen_a8_planted_s1        snapshots 7  routes 3264/3264  reach 4620/4620  mgmt 840/840  fwd 4620/4620  batfish 92.6 s (wall 89.7 s)
+gen_a8_random_s2         snapshots 7  routes 3264/3264  reach 4620/4620  mgmt 252/252  fwd 4620/4620  batfish 91.1 s (wall 88.3 s)
+gen_a8_planted_s1_areas: Batfish failed, network not compared (see results/bl_batfish/logs/gen_a8_planted_s1_areas.log): task_details: {'args': None, 'batches': [{'completed': 0, 'description': "Couldn't requeue after unblocking.\nCannot queue dataplane dependent work for 270512d2-d401-45c9-ab54-29bf8b2b6a8a: Status is DATAPLANING_FAIL but no incomplete dataplaning work exists", 'size': 0, 'startDate': '2026-11-30T00:29:40.906+00:00'}], 'errMessage': None, 'obtained': '2026-11-30T00:29:40.906+00:00', 'status': 'RequeueFailure', 'terminated': None}
