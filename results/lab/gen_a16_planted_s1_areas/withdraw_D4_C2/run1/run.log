@@ -1,0 +1,26 @@
+21:21:33 === gen_a16_planted_s1_areas.json scenario=withdraw D4 C2 run=1 ports=16 tries=3 conntrack=strict model=per-connection
+21:21:36 created 71 networks (plain bridge, no NAT, no host address)
+21:21:51 started 27 routers and sidecars
+21:21:55 started 20 probe hosts
+21:22:02 routers configured, filters installed
+21:22:03   [build] poll 1 t=0.8s routers not Full/expected: 27 stable polls: 0
+21:22:11   [build] poll 5 t=8.9s routers not Full/expected: 27 stable polls: 0
+21:22:21   [build] poll 10 t=18.9s routers not Full/expected: 17 stable polls: 0
+21:22:29   [build] poll 14 t=26.9s routers not Full/expected: 0 stable polls: 1
+21:22:31   [build] poll 15 t=28.9s routers not Full/expected: 0 stable polls: 2
+21:22:33   [build] poll 16 t=30.9s routers not Full/expected: 0 stable polls: 3
+21:22:33 converged (build) after 30.9 s, 16 polls
+21:22:33 applied event: withdraw D4 C2
+21:22:34   [after withdraw D4 C2] poll 1 t=0.8s routers not Full/expected: 1 stable polls: 0
+21:22:42   [after withdraw D4 C2] poll 5 t=8.9s routers not Full/expected: 1 stable polls: 0
+21:22:52   [after withdraw D4 C2] poll 10 t=18.9s routers not Full/expected: 1 stable polls: 0
+21:23:02   [after withdraw D4 C2] poll 15 t=28.9s routers not Full/expected: 1 stable polls: 0
+21:23:12   [after withdraw D4 C2] poll 20 t=38.9s routers not Full/expected: 0 stable polls: 1
+21:23:14   [after withdraw D4 C2] poll 21 t=40.8s routers not Full/expected: 0 stable polls: 2
+21:23:16   [after withdraw D4 C2] poll 22 t=42.9s routers not Full/expected: 0 stable polls: 3
+21:23:16 converged (after withdraw D4 C2) after 42.9 s, 22 polls
+21:26:31 probed 2100 (src, dst, port) checks x 16 source ports in 194.6 s
+21:26:43 captured 4 sessions on 27 routers in 12.1 s
+21:26:47 phase 1 (withdraw D4 C2): 0 differences
+21:26:47 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 314.0 s
+21:27:18 teardown: removed 74 containers, 71 networks
