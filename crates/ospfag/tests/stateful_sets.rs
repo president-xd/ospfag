@@ -118,6 +118,8 @@ fn signature_sets_equal_path_listing() {
     let (sa, sb) = (a.syms.get("a"), a.syms.get("b"));
     let g = a.query_group(Ep::Sn(sa), Dst::Sn(sb), "http");
     let x = a.evaluate_full(&g, false);
+    let secs = t.elapsed().as_secs_f64();
+    eprintln!("20x20 grid, build and one stateful connection: {secs:.3} s");
     assert!(x.ok, "the grid connection works: forward and return paths can cross the same stateful router");
-    assert!(t.elapsed().as_secs_f64() < 60.0, "set method too slow: {:.1} s", t.elapsed().as_secs_f64());
+    assert!(secs < 60.0, "set method too slow: {secs:.1} s");
 }
