@@ -4,11 +4,55 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 pub const SCALE: f64 = 1_000_000.0;
+/// A bookkeeping step (a foothold, using a reachable service, a reach or carries fact): cost 0, one step.
 pub const EPS: i64 = 1;
 pub const INF: i64 = i64::MAX;
 pub const INFRA: &str = "INFRA";
-/// A cost bracket narrower than this (0.001) counts as exact: bookkeeping steps cost 1 unit each.
+/// A cost bracket narrower than this (0.001, in whole cost units) counts as exact.
 pub const TIGHT: i64 = 1000;
+/// Values are lexicographic pairs (cost, steps) packed into one integer, cost * STEP + steps: costs
+/// compare first and the number of steps breaks ties, so every rule weight is strictly positive while
+/// the order of attacks by cost is exact (docs/proofs/theory.md, Section 5). Exact while one
+/// derivation (counted with repeats under the sum rule) has fewer than STEP steps.
+pub const STEP: i64 = 1 << 20;
+static LEGACY: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// The cost rule of the retired Python version: bookkeeping steps cost 1 unit (1e-6) and no step count
+/// is kept. Only for replaying its saved answers (tests/golden.rs); set it before building analyzers.
+pub fn set_legacy_costs(on: bool) {
+    LEGACY.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+pub fn legacy_costs() -> bool {
+    LEGACY.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// The size of one cost unit in packed values (1 under the legacy rule).
+pub fn step_unit() -> i64 {
+    if legacy_costs() { 1 } else { STEP }
+}
+
+/// The cost of a packed value in whole units (1e-6), without its step count.
+pub fn cost_part(v: i64) -> i64 {
+    if v == INF { INF } else { v / step_unit() }
+}
+
+/// The number of steps of a packed value (0 under the legacy rule).
+pub fn steps_part(v: i64) -> i64 {
+    if v == INF || legacy_costs() { 0 } else { v % STEP }
+}
+
+/// a + b for packed values; INF absorbs; an overflow (assumption A0) stops the program instead of wrapping.
+#[inline]
+pub fn add_cost(a: i64, b: i64) -> i64 {
+    if a == INF || b == INF {
+        return INF;
+    }
+    match a.checked_add(b) {
+        Some(s) if s != INF => s,
+        _ => panic!("cost overflow: a value reached 2^63 (assumption A0, docs/proofs/theory.md)"),
+    }
+}
 
 /// Service catalogue: name and TCP port. "mgmt" is the router management service.
 pub const SERVICES: [(&str, u16); 6] =
@@ -18,18 +62,23 @@ pub fn port_of(svc: &str) -> u16 {
     SERVICES.iter().find(|(n, _)| *n == svc).map(|x| x.1).unwrap_or(0)
 }
 
-/// Cost of a step that succeeds with probability p: round(-ln(p) * 1e6), at least 1.
-/// Halves round to even (the same as Python's round(), which produced the golden files).
+/// Weight of a step that succeeds with probability p: cost round(-ln(p) * 1e6) whole units and one step,
+/// packed as cost * STEP + 1. Halves round to even (the same as Python's round(), which produced the
+/// golden files). Under the legacy rule: the cost alone, at least 1.
 pub fn weight(p: f64) -> Result<i64, String> {
     if !(p > 0.0 && p <= 1.0) {
         return Err(format!("probability must be in (0, 1], got {p}"));
     }
     let w = ((-p.ln()) * SCALE).round_ties_even() as i64;
-    Ok(w.max(1))
+    if legacy_costs() {
+        return Ok(w.max(1));
+    }
+    w.checked_mul(STEP).and_then(|x| x.checked_add(1)).ok_or_else(|| format!("probability {p} is too small"))
 }
 
+/// Cost of a packed value in the unit of -ln p (the step count is dropped).
 pub fn to_cost(w: i64) -> f64 {
-    w as f64 / SCALE
+    cost_part(w) as f64 / SCALE
 }
 
 #[derive(Clone, Debug)]
