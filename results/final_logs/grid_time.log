@@ -1,0 +1,7 @@
+
+running 1 test
+20x20 grid, build and one stateful connection: 0.012 s
+test signature_sets_equal_path_listing ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+
