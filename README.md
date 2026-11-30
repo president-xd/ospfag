@@ -1,196 +1,261 @@
-# ospfag: OSPF-aware attack graphs with incremental updates
+# ospfag: OSPF-aware attack graphs
 
-This is the implementation for the paper plan in `../Network Attack Path Analysis Research Gaps v2.pdf`, built by following `../Implementation and testing plan.md`. It is written in Rust. An earlier Python version served as the reference while this was built; its answers on a fixed set of networks are kept in `tests/golden/`, and the Rust tests replay them.
+ospfag finds how an attacker can move through a company network to reach a goal, such as a
+database server. Unlike other attack graph tools, it also understands **routing**. It knows how
+OSPF routers choose paths, so it can see attacks where the attacker takes over a router and lies
+in OSPF to pull other people's traffic through it.
 
-The program reads a network (routers, links and OSPF costs, filters, subnets, machines and their weak points) and finds how an attacker can reach each goal. It covers attacks where the attacker takes over a router and lies in OSPF, so that other routers send traffic through it. When something changes, it updates the answer incrementally instead of starting again, and it proves the update is exact by checking it against a full rebuild.
+When the network changes (a link fails, a cost changes, a filter is added), ospfag does not start
+again. It updates only the parts that changed, and the result is always the same as a full rebuild.
 
-## What is here
+The project is written in Rust. Every claim in this README is backed by a test, an experiment or a
+check against real routers, and the numbers come from the result files in `results/`.
 
-| Part | What it does | Where |
-|---|---|---|
-| Core | Network file and checks, network maker, per-router SPF with equal-cost next hops, two-direction reach (stateful firewalls per connection), attack graph with exact (cost, steps) costs, batch and incremental solvers, what-if engine with undo for routing events, lies and configuration changes, batch fallback, capability ladder C0 to C4, F1 and F2, the K cheapest attack plans, the minimum lie (N3), MITRE ATT&CK labels, lab predictions | `crates/ospfag` (see its README) |
-| Experiments | Scaling and speed-up, capability ladder, router criticality, a 100,000-change stress check, real topologies with real vulnerability data, synthetic topologies, how visible lie attacks are, sensitivity to the hand-set parameters, the exact optimum against the cost bracket, plans with two and three lies, stateful firewalls, the minimum lie, where a rebuild wins, scale and memory up to about 100,000 hosts, baseline BL6, figures and the results report | `crates/experiments` (`ospfag-exp`) |
-| Real data | Downloads (with hashes) of Rocketfuel and Topology Zoo maps, NVD, CISA KEV and EPSS; builds analyzable networks from them; synthetic router graphs (Barabasi-Albert, Holme-Kim, grid, Erdos-Renyi). Data files are listed in `data/MANIFEST.md`, tool images and packages in `data/TOOLS.md` | `crates/ingest`, `data/`, `inputs/real/`, `inputs/synthetic/` |
-| Lab | Checks the predictions against real routers in Docker: FRRouting, BIRD 2, or both mixed in one network; stateful routers, the prefix lie, and lying then stopping (retreat) | `crates/lab`, `lab/` |
-| Baselines | BL2 MulVAL (routing-blind attack graphs), BL4 NetworKit (dynamic shortest paths), BL5 Batfish (configuration-level reachability), BL6 Levner and Tsadikovich (AND/OR path algorithm), BL7 Differential Dataflow (incremental Datalog), BL8 DNA (incremental network verification, NSDI 2022) | `crates/bl-mulval`, `crates/bl-networkit`, `crates/bl-batfish` (BL5 and BL8), `crates/experiments/src/bl6.rs`, `crates/bl-ddflow`, `baselines/` |
-| Theory | Proofs of the update bound (N1) and the batch fallback (N1c), hardness of planning with lies (N2), the minimum lie (N3), lexicographic costs and the cost bracket | `docs/proofs/theory.md`, `docs/proofs/n2_gadget.md` |
-| Novelty search | Full-text searches of IEEE Xplore and OpenAlex for the gap claim, what was found and what could not be searched | `docs/novelty_search.md` |
+## What it does
 
-## Build and test (Windows, from this folder)
+- **Computes routing inside the model.** Shortest paths for every router (OSPF), equal-cost paths,
+  several OSPF areas, filters, and stateful firewalls. A connection only counts if it works in
+  both directions.
+- **Treats routers as targets.** An attacker can take over a weak router, read passwords that pass
+  through it, send traffic out of another link, or lie in OSPF to move traffic. These steps are
+  grouped into attacker levels (C0 to C4, plus accidental failures F1 and F2).
+- **Gives honest costs.** Each goal gets a cost range (LB to UB) that is proved to contain the true
+  cheapest attack, plus the next cheapest plans and the MITRE ATT&CK technique of each step.
+- **Updates fast and exactly.** After a change it updates routing, reach and attack costs
+  incrementally. Each update is checked against a full rebuild in the tests and experiments.
+- **Finds the smallest lie.** For a taken-over router it finds the fewest link costs it must change
+  to pull one connection through itself, also when other traffic must not notice.
 
-Rust 1.80 or newer.
+## Main results
+
+All numbers are from the final runs on the final code (`results/RESULTS.md`).
+
+| Question | Result |
+|---|---|
+| Is every incremental update exact? | Yes. 400,000 random changes and 4,553 lie scenarios, each compared with a full rebuild: 0 differences. |
+| How much faster than a rebuild? | On the largest networks (327 routers) a what-if takes 4 to 22 ms against 2.1 s for a rebuild: a median 96 to 542 times faster, depending on the kind of change. |
+| Does a rebuild ever win? | No. Even with every link changed at once, the update took at most a third of the rebuild time. |
+| How large can a network be? | 327 routers and about 100,000 hosts: build 3.7 s, what-if 6 ms, 1.4 GB of memory. |
+| Does routing matter for attacks? | Yes. 57 of 2,160 goals (2.6%) can only be reached with a routing lie, so routing-blind tools miss them. Prefix lies make 825 goals cheaper or reachable. |
+| Does the model match real routers? | Yes. 170 runs on real FRRouting and BIRD routers in Docker, 337,015 checks, 0 differences. |
+| Does it match other tools? | Yes, where they overlap: MulVAL, NetworKit, Batfish, Differential Dataflow, the algorithm of Levner and Tsadikovich, and DNA (see Baselines). |
+
+## How it works
+
+1. **Read the network** from a JSON file: routers, links and OSPF costs, filters, subnets, hosts,
+   services and their weaknesses, and the attacker's start point.
+2. **Compute routing:** the cheapest paths from every router, with all equal-cost next hops.
+3. **Compute reach:** for each kind of traffic, whether a connection can work in both directions
+   through the filters and firewalls. Traffic that behaves the same way is handled once, as a group.
+4. **Build the attack graph:** facts (such as "the attacker controls router R1") joined by attack
+   steps (such as "take over R1"). Each step has a cost from its success probability.
+5. **Solve it:** the cheapest way to reach every goal, with a cost range and the steps.
+6. **Update on a change:** repair the routing, re-check only the traffic groups that used a changed
+   route, change only the affected attack steps, and repair only the costs that moved.
+
+The proofs (exactness of the update, its cost, and the hardness of planning lies) are in
+`docs/proofs/theory.md`.
+
+### Attacker levels
+
+| Level | What the attacker can also do |
+|---|---|
+| C0 | Use hosts only (a classic attack graph) |
+| C1 | Take over weak routers and read cleartext passwords that pass through them |
+| C2 | Make a taken-over router send traffic out of any of its links |
+| C3 | Tell one lie about the router's own links (a cost or a withdrawal) |
+| C4 | Also claim a more specific address range of another subnet, and stop lying afterwards |
+| F1 | C1 plus one accidental link failure |
+| F2 | C1 plus two accidental link failures (networks with at most 64 links) |
+
+Each goal is labelled with the lowest level that reaches it, so routing only gets credit when it is
+really needed.
+
+### Costs
+
+A step that works with probability p costs `round(-ln(p) x 1,000,000)` whole units, so adding costs
+means multiplying probabilities. Each step also counts as one step, and costs are compared first by
+cost and then by number of steps. Bookkeeping steps cost nothing. Each goal gets three numbers:
+
+- **LB** (lower bound): never above the true cheapest cost.
+- **UB** (upper bound): the cost of a real attack, each step paid once.
+- **TREE**: the plain sum that most tools report. It can count a shared step many times.
+
+The order LB <= true cost <= UB <= TREE is proved in `docs/proofs/theory.md`.
+
+## Folders
+
+| Folder | Contents |
+|---|---|
+| `crates/ospfag` | The core library and the `ospfag` program ([README](crates/ospfag/README.md)) |
+| `crates/experiments` | The experiments, figures and results report (`ospfag-exp`) |
+| `crates/ingest` | Downloads of real maps and vulnerability data, synthetic networks ([README](crates/ingest/README.md)) |
+| `crates/lab` | The real-router lab in Docker (`ospfag-lab`) ([README](lab/README.md)) |
+| `crates/bl-*` | Programs that run the baseline tools |
+| `baselines/` | Docker files and notes for MulVAL, NetworKit, Batfish and DNA |
+| `inputs/` | Example networks, lab networks, 96 real-map networks, 24 synthetic networks |
+| `data/` | Downloaded data with hashes (`MANIFEST.md`), tools (`TOOLS.md`), ATT&CK labels |
+| `docs/` | Proofs (`proofs/theory.md`, `proofs/n2_gadget.md`) and the literature search (`novelty_search.md`) |
+| `results/` | All results, figures, `RESULTS.md`, and the log of the final runs (`final_logs/`) |
+| `tests/golden/` | Saved answers of an earlier, independent Python version, used by the tests |
+
+## Requirements
+
+- **Rust 1.85 or newer** (the crates use the 2024 edition). The results were made with rustc 1.100.1.
+- **Docker** only for the real-router lab and the baselines.
+- The project was built and measured on Windows 11, and the commands below use PowerShell.
+  Other systems were not tested.
+
+## Quick start
+
+Build the program and the experiments, then run all tests (63 tests, about 30 seconds):
 
 ```powershell
 cargo build --release -p ospfag -p ospfag-experiments
-```
-
-```powershell
 cargo test --release -p ospfag
 ```
 
-The tests are listed in `crates/ospfag/README.md`. They include the saved Python answers, the worked example, brute-force checks of SPF, reach, the cost bracket, the K cheapest plans and the minimum lie, exactness of every incremental update (also with the batch fallback and for F2), and the N2 hardness gadget.
-
-## Use
+Analyse the small worked example:
 
 ```powershell
 .\target\release\ospfag.exe analyze inputs\worked_example_ii.json
 ```
 
-```powershell
-.\target\release\ospfag.exe generate --seed 1 --access 8 --acl-mode planted -o inputs\ent.json
+```text
+Network: worked example, variant (ii): CVE-D patched
+Scenarios tried: 7 own-link lies, 2 prefix lies, 3 link failures, 3 pairs of link failures (0.002 s)
+  D: first reached at C3; cost in [1.258, 1.258], plain sum 3.011
 ```
 
-```powershell
-.\target\release\ospfag.exe predict inputs\worked_example_ii.json --change "prefix R1 dc" --out pred.json
-```
-
-```powershell
-.\target\release\ospfag.exe routers inputs\ent.json
-```
-
-```powershell
-.\target\release\ospfag.exe whatif inputs\worked_example_ii.json --config "vuln D db CVE-D 0.6" --config "deny R1 DMZ OFFICE *"
-```
-
-```powershell
-.\target\release\ospfag.exe analyze inputs\ent.json --top 3
-```
+The goal D is first reached at level C3: only a routing lie by router R1 makes the attack possible.
+Ask for the smallest lie that pulls the traffic from R2 to R3 through R1:
 
 ```powershell
 .\target\release\ospfag.exe minlie inputs\worked_example_ii.json R1 R2 R3
 ```
 
-Change specs: `fail A B`, `cost A B N` (A's own cost towards B), `withdraw A B` (A stops advertising the A-B link), `prefix R S` (R advertises a more-specific prefix of subnet S).
+```text
+fewest changed links: 1 (0 protected flows kept)
+  cost R1->R3 25 -> 10 (any new cost from 1 to 10)
+```
 
-Configuration changes (`whatif --config`, and `Analyzer::apply_config` / `whatif_config` in the library): `vuln HOST SERVICE ID P`, `patch HOST SERVICE`, `deny R SRC_ZONE DST_ZONE SVC`, `undeny R SRC_ZONE DST_ZONE SVC`, `mgmt R ZONE allow|block`, `weakness R P`. They are applied in place, like routing events, and every result is checked against a rebuild.
+## Commands
 
-`generate --stateful none|edge|edge+dc|core` makes the edge router, the edge and data-centre routers, or the core routers stateful firewalls.
-
-## Capability levels
-
-| Level | The attacker can also |
+| Command | What it does |
 |---|---|
-| C0 | use hosts only |
-| C1 | take over weak routers and read cleartext passwords on paths through them |
-| C2 | make a taken-over router send traffic out of any of its links |
-| C3 | make one lie about its own links (cost, withdrawal), in two stages: before and during the lie |
-| C4 | also advertise a more-specific prefix of another subnet, and stop lying afterwards (privileges won during the lie carry back) |
-| F1 | C1 plus one accidental link failure |
-| F2 | C1 plus two accidental link failures (every pair; networks with at most 64 links) |
+| `ospfag analyze NET [--top K] [--json OUT]` | Lowest level, cost range, steps and ATT&CK techniques for every goal; with `--top K`, the K cheapest plans |
+| `ospfag whatif NET --config SPEC...` | The effect of configuration changes, checked against a rebuild |
+| `ospfag predict NET [--change SPEC]... --out OUT` | Routes and reach, as the real-router lab checks them |
+| `ospfag minlie NET R SRC DST [--protect-all]` | The smallest lie by router R that pulls SRC to DST traffic through it |
+| `ospfag routers NET` | How dangerous each router is when taken over |
+| `ospfag generate --seed N --access N -o OUT` | Makes a company-style test network |
 
-## Costs
+Routing changes: `fail A B` (link down), `cost A B N` (A's cost towards B), `withdraw A B`
+(A stops announcing the link), `prefix R S` (R claims a more specific range of subnet S).
 
-Every step costs `round(-ln(p) x 1,000,000)` whole units and counts as one step; bookkeeping steps (a foothold, using a reachable service) cost 0 and count as one step. Values are compared as (cost, steps) pairs, cost first, packed exactly into one integer as cost x 2^20 + steps, so a cheaper attack always wins and every comparison is exact (`docs/proofs/theory.md`, Remark 5.6). Each step carries its MITRE ATT&CK technique (`data/attack_labels.md`). Each goal gets a bracket LB <= UB <= TREE: the max rule, each step paid once, and the plain sum. The bracket order is proved, also for staged lie scenarios (`docs/proofs/theory.md`, Theorem 6.5). Reported costs are the cost part.
+Configuration changes: `vuln HOST SERVICE ID P`, `patch HOST SERVICE`,
+`deny R SRC_ZONE DST_ZONE SERVICE`, `undeny R SRC_ZONE DST_ZONE SERVICE`, `mgmt R ZONE allow|block`,
+`weakness R P`.
 
-## Running the experiments
+All options are listed in [crates/ospfag/README.md](crates/ospfag/README.md).
 
-Each command writes CSV files and a `meta.json` (date, machine, compiler, parameters) into `results/<name>/`. Every experiment is single-threaded. Run the timing experiments (`scaling`, `realmaps`) on an otherwise idle machine.
+## Experiments
 
-```powershell
-.\target\release\ospfag-exp.exe stress
-```
+Each experiment writes CSV files and a `meta.json` (date, machine, compiler, settings) into
+`results/<name>/`. All experiments use one thread.
 
-```powershell
-.\target\release\ospfag-exp.exe ladder
-```
-
-```powershell
-.\target\release\ospfag-exp.exe criticality
-```
-
-```powershell
-.\target\release\ospfag-exp.exe scaling
-```
-
-```powershell
-.\target\release\ospfag-exp.exe realmaps
-```
-
-```powershell
-.\target\release\ospfag-exp.exe visibility
-```
-
-```powershell
-.\target\release\ospfag-exp.exe sensitivity
-```
-
-```powershell
-.\target\release\ospfag-exp.exe exact
-```
-
-```powershell
-.\target\release\ospfag-exp.exe multilie
-```
-
-```powershell
-.\target\release\ospfag-exp.exe multilie --max-lies 3 --sizes 4
-```
-
-```powershell
-.\target\release\ospfag-exp.exe stateful
-```
-
-```powershell
-.\target\release\ospfag-exp.exe minlie
-```
-
-```powershell
-.\target\release\ospfag-exp.exe crossover
-```
-
-```powershell
-.\target\release\ospfag-exp.exe scale
-```
-
-```powershell
-.\target\release\ospfag-exp.exe realmaps --inputs inputs\synthetic --out synthetic
-```
-
-```powershell
-.\target\release\ospfag-exp.exe bl6
-```
-
-```powershell
-.\target\release\ospfag-exp.exe plots; .\target\release\ospfag-exp.exe report
-```
-
-| Experiment | Question |
+| Command (`ospfag-exp ...`) | Question |
 |---|---|
-| `visibility` | Does the cheapest lie attack break normal user traffic (and so get noticed)? Is there a quiet lie that still helps? |
-| `sensitivity` | Do the main findings hold when the hand-set probabilities and shares change (a full grid, same seeds)? |
-| `exact` | How far is the cost bracket from the true pay-once optimum (two independent exact methods: an integer program and a branch and bound)? |
-| `multilie` | How often does a second lie (with `--max-lies 3`, a third) reach a goal that fewer lies cannot, or reach it more cheaply (exhaustive search)? With `--workers N --worker I` the networks are split over N processes. Each network's result is kept in `parts/`, so a stopped run resumes, and the run that finds every part merges them. |
-| `stateful` | Do stateful firewalls at the edge, the data centres or the core change attack outcomes? |
-| `minlie` | How few of its own links must a weak router re-cost to pull a cleartext session through it, freely and with every other flow kept on its shortest paths? |
-| `crossover` | From how many changed links on is a fresh build faster than the incremental what-if, and what does the batch fallback do? |
-| `scale` | How do build time, what-if time and peak memory grow, up to 327 routers and about 100,000 hosts (each configuration in its own process, mean and 95% interval over 10 seeds)? |
-| `realmaps --inputs inputs\synthetic` | Do the findings hold on synthetic router graphs (Barabasi-Albert, Holme-Kim, grid, Erdos-Renyi)? |
-| `bl6` | Does Levner and Tsadikovich's AND/OR algorithm give our max-rule values, and how fast is it? |
+| `stress` | Is every update exact over 100,000 random changes? |
+| `scaling` | How fast is a what-if compared with a rebuild, as networks grow? |
+| `ladder` | Which attacker level first reaches each goal? |
+| `criticality` | Which routers are most dangerous? Does centrality predict it? |
+| `realmaps` | Do the findings hold on real ISP maps with real vulnerabilities? |
+| `realmaps --inputs inputs\synthetic --out synthetic` | Do they hold on synthetic router graphs? |
+| `visibility` | Does a lie attack break normal user traffic, so that it gets noticed? |
+| `sensitivity` | Do the findings hold when the chosen probabilities change? |
+| `exact` | How close is the cost range to the true cheapest attack? |
+| `multilie` | Do two or three lies reach more than one lie? |
+| `stateful` | Do stateful firewalls change the outcome? |
+| `minlie` | How small can a lie be, with and without being noticed? |
+| `crossover` | From how many changed links on is a rebuild faster? |
+| `scale` | How do time and memory grow, up to about 100,000 hosts? |
+| `prepared` | What does adding or removing a router weakness in place cost? |
+| `bl6` | Baseline BL6 (see below) |
 
-`ospfag-exp all` runs everything in that order, and `results/final_runs.sh` runs every experiment and baseline one after another. The lab and the baselines have their own programs and READMEs; BL8 (DNA) runs with `bl-batfish dna` after its image is built (`baselines/dna/README.md`).
+`ospfag-exp all` runs them in order. `ospfag-exp plots` draws the figures and `ospfag-exp report`
+writes `results/RESULTS.md` from the result files, so no number in it is typed by hand.
 
-## Results
+## Baselines
 
-`results/RESULTS.md` is generated from the raw files by `ospfag-exp report`; nothing in it is typed by hand. The figures are in `results/figures/` (SVG; hover a mark in a browser to see its exact value). Runs made with the retired Python version are kept in `results/archive_python_runs/`.
+| ID | Tool | What is compared | Result |
+|---|---|---|---|
+| BL1 | A full rebuild with our own code | Speed and exactness of every update | Same values; updates much faster |
+| BL2 | MulVAL, the classic attack graph tool | Goals reached, at level C0 | Same goals on all 62 networks |
+| BL4 | NetworKit, a graph library | Shortest-path distances after each change | Same distances; NetworKit's DynDijkstra was wrong in 375 of 1,480 events |
+| BL5 | Batfish, a network configuration checker | Routes and reach after failures, cost changes and lies | Every check agrees on 66 networks and 452 snapshots |
+| BL6 | Levner and Tsadikovich (2024) | Attack costs under the max rule | 0 differing values; it has no incremental update |
+| BL7 | Differential Dataflow, an incremental Datalog engine | Every attack cost after every change | Same values on 10,896 events; a median 58 to 269 times slower per update |
+| BL8 | DNA (NSDI 2022), an incremental network checker | Forwarding tables after every link failure | Same on every single-area network (see Limitations for several areas) |
 
-## Limits
+Each baseline has its own README: `baselines/mulval/`, `crates/bl-networkit/`, `baselines/batfish/`,
+`crates/bl-ddflow/` and `baselines/dna/`.
 
-What is still not covered, and why:
+## Real-router lab
 
-- **OSPF features outside the model.** Several areas are modelled (RFC 2328, Sections 16.1 and 16.2): routes inside an area come first, other areas are reached through the summaries of the area border routers (a border router uses only those of the backbone), and equal costs over several border routers give equal-cost next hops. Not modelled: virtual links (the loader rejects a border router outside area 0), stub and NSSA areas, route summarisation, external routes, BGP, and routers of one area that see different link-state databases (assumption A3). Areas are checked against an independent RFC 2328 implementation on 400 random networks (`tests/areas.rs`) and on real routers (44 lab runs, 163,981 checks, 0 differences).
-- **Plans with more than three lies.** The ladder tries one lie per scenario. `ospfag-exp multilie` searches every plan of up to two lies on networks with 4 and 8 access routers, and of up to three lies on 4 access routers, where one network already needs a median 153,610 stages, 51 times as many as for two lies. On those 120 goals a third lie reached no new goal and lowered LB for 2. Planning with lies is NP-hard and W[2]-hard (N2), so longer plans are covered only by the gadget tests.
-- **Stateful routers, many on one connection.** A connection through stateful routers is judged exactly from the sets of stateful routers on its working forward and return paths, a dynamic program over the loop-free next-hop graph (`docs/proofs/theory.md`, Section 1.10). The time grows with the number of stateful routers one connection can meet, not with the number of paths (a 20 by 20 grid, about 3.5e10 shortest paths per direction, is built and evaluated in 0.012 s; `tests/stateful_sets.rs`, `results/final_logs/grid_time.log`), but it can still be exponential in that number, and more than 128 stateful routers on the paths of one connection stops with an error.
-- **A router weakness added or removed needs a prepared build.** `whatif --all-routers` builds with every router as a possible take-over, so giving a router a weakness (`weak R ID P`) or fixing it (`unweak R`) changes one rule. That build is larger: at 87 routers it has 2.5 times the rules and takes 3.7 times as long (0.32 s against 0.09 s). A weakness what-if then takes a median 16 ms against 86 ms for a rebuild, and all 534 checked what-ifs equal a rebuild (`ospfag-exp prepared`). A normal build still needs a rebuild for it.
-- **One real exploit, no probabilities.** The lab checks every routing-dependent step of an attack on real routers, and `ospfag-lab exploit` runs one real attack end to end: CVE-2021-41773 against the official Apache httpd 2.4.49 image from every subnet, then a pivot from the compromised server to every other subnet and service (126 checks on FRRouting, BIRD and both mixed, all as predicted). It does not log in with stolen passwords, and it cannot measure how likely an exploit is to work: one run is one try of one exploit against one build, so p stays an input from EPSS or CVSS.
-- **Batfish: stateful routers and several areas.** Batfish checks routes and two-direction reach on single-area networks: 66 networks and 452 snapshots (failures, cost changes, withdrawals, prefix lies), 0 differences. Two kinds of network stay outside it. Stateful routers: IOS access lists are stateless, so such networks are left out, and the lab checks them against real Linux conntrack instead. Several areas: Batfish's own OSPF computation does not converge on the three multi-area networks of the corpus (`BdpOscillationException`, "OSPF did not converge after 100000 iterations"; `results/bl_batfish/oscillation_check.txt`), and on a 4-access multi-area network it passes no route of one non-backbone area into another. Real FRRouting and BIRD routers converge on the 16-access one and agree with the model in all 14 runs, and route as the model does on the 4-access one, so for several areas the real-router lab is the outside check (44 runs, 0 differences). See `baselines/batfish/README.md`.
-- **DNA (BL8): several areas.** DNA, the incremental verifier of NSDI 2022, runs on all 69 networks of the Batfish corpus with every single link failure. On every single-area network its forwarding tables equal our routes after init and after every failure. On the three multi-area networks they differ for some routes; in every case the lab observed (19 subnet routes, FRRouting and BIRD), the real routers agree with our model, not with DNA (`results/bl8/areas_vs_lab.csv`). We did not find what in DNA's model or its 2019 Batfish parser causes this. See `baselines/dna/README.md`.
-- **The minimum lie (N3).** For one area and router-to-router traffic. The fewest changed links is found by trying sets of the router's links, every set up to 14 links and sets of at most three above that (the answer says which); whether that version is NP-hard for routers of any degree is open (`docs/proofs/theory.md`, Section 7.6).
-- **Two failures, top plans, batch fallback, T7.** F2 tries every pair of failures only on networks with at most 64 links, and there is no F3. The K cheapest plans (`--top K`) are listed for the analyzer at C2, without lie stages, under the sum rule. The batch fallback is off by default, because a rebuild renumbers facts and rules (the Differential Dataflow baseline keeps rule ids); `ospfag-exp crossover` found no batch size, up to every link changed at once, where a rebuild was faster. The Even-Shiloach bound (T7) is implemented only for attack graphs without AND nodes.
-- **Novelty search.** IEEE Xplore and OpenAlex full texts were searched; the ACM Digital Library refused the automated browser (a bot check, not bypassed), so it must be searched by hand. Two closest papers are closed access and were read as abstracts only. Two papers with an Internet-scale routing attacker (Speicher et al. 2018, Di Tizio et al. 2023) must be cited and contrasted (`docs/novelty_search.md`).
-- **Timings come from one laptop.** Every timing run waited for mains power and, in the last round, for the CPU to sustain full speed; after a short battery episode the CPU had stayed capped on mains power for three hours (sustained work about 2.8 times slower), and every timing run of that time was made again (`results/final_logs/steps.txt`, part G2).
-- **Vulnerability data.** A service may name its product and version; `ospfag-ingest versions` then gives it the CVE with the best p whose NVD version ranges include that version (`inputs/versions_example.json`: Apache 2.4.49 gets CVE-2021-41773, Samba 4.5.9 gets CVE-2017-7494, PostgreSQL 16.4 gets none). The generated networks and the real maps have no real software inventories, so there a CVE still stands for a typical remotely exploitable bug of the service. See `crates/ingest/README.md`.
-- **The networks are not real company networks.** Generated company networks, and real backbone maps with generated company parts, stand in for them, because no real company network was available. A real network written in the same JSON format (examples in `inputs/`) can be used as it is, with areas and software versions.
+`ospfag-lab` builds a network out of real routers in Docker (FRRouting, BIRD, or both mixed), applies
+the same changes and lies, and compares every route and connection with the model. It also runs one
+real exploit (CVE-2021-41773 against Apache 2.4.49) and a pivot from the hacked server. See
+[lab/README.md](lab/README.md).
 
-Removed in this version (each with its check): configuration changes in the what-if engine (tests/config.rs and the stress run), the true pay-once optimum next to the bracket (`exact`), plans with two and three lies (`multilie`), stateful firewalls in generated networks (`generate --stateful`, `ospfag-exp stateful`), stateful routers judged by sets of stateful routers instead of listing every path (tests/stateful_sets.rs, about 19,000 groups against listing), several OSPF areas (tests/areas.rs, `generate --areas`, 44 lab runs), dynamic shortest paths (Ramalingam and Reps) instead of a full Dijkstra per affected router (tests/routing.rs; routing is now a median 5% of the what-if time at 327 routers and 12% at 87), a router weakness added or removed in place (`whatif --all-routers`, `ospfag-exp prepared`), one real exploit and pivot in the lab (`ospfag-lab exploit`), CVEs matched by software version (`ospfag-ingest versions`), a second router implementation in the lab (BIRD 2, alone and mixed with FRR; 170 runs in all, 0 differences), lie-then-retreat in the lab, the max rule and staged lies in the Differential Dataflow baseline, withdrawals and prefix lies in the Batfish baseline, the NVD feeds before 2018, exact (cost, steps) costs instead of 1 unit per bookkeeping step (tests/solver.rs), the batch fallback with its bound (Proposition 4.11, tests/engine.rs, `ospfag-exp crossover`), the three implementation changes of the clean N1 bound (Corollary 4.9, `reach.rs`), two link failures (F2), the K cheapest attack plans (`analyze --top K`), the minimum lie (N3: `ospfag minlie`, tests/minlie.rs, `ospfag-exp minlie`), MITRE ATT&CK labels checked against MITRE's STIX data (`ospfag-ingest attack`), the change of each goal's bracket per event (Q6, `scaling`), peak memory and scale to about 100,000 hosts (`ospfag-exp scale`), mean, standard deviation and 95% confidence intervals in the results report, synthetic router graphs (`ospfag-ingest synthetic`), baselines BL6 (Levner and Tsadikovich) and BL8 (DNA), the decremental special case T7 (`solver::EsTree`), and the full-text novelty searches (`docs/novelty_search.md`).
+The lab runs were made before the last change to the cost rule. They only compare routes and
+reach, which do not depend on costs, and the saved lab predictions are still replayed unchanged by
+the tests, so they remain valid.
 
-The lab runs were made before the exact (cost, steps) costs. They compare routes, reach, management access, on-path routers and who answers a prefix lie, none of which depends on attack costs (`predict.rs` uses no step cost), and the saved lab predictions are replayed unchanged by tests/golden.rs, so they stay valid.
+## Reproducing the results
+
+```powershell
+cargo build --release --workspace
+sh results/final_runs.sh
+```
+
+`results/final_runs.sh` runs every experiment and baseline one after another. The lab has its own
+script (`lab/run_all.sh`). The log of the final runs, with the start and end of every step, is
+`results/final_logs/steps.txt`.
+
+Timing runs were made one at a time, on mains power, with the CPU checked to be at full speed
+before and during each run. A run that went on battery or ran at reduced speed was repeated.
+
+## Limitations
+
+- **OSPF features.** Several areas are supported, but not virtual links, stub or NSSA areas, route
+  summaries, external routes or BGP.
+- **Lies.** The main analysis tries one lie at a time. Plans of two and three lies are searched
+  only on small networks, because planning lies is NP-hard (proved in `docs/proofs/theory.md`).
+- **The smallest lie** works for one OSPF area. For routers with more than 14 links it tries only
+  changes of up to three links, and it says so.
+- **Stateful firewalls.** The cost grows with the number of stateful firewalls one connection can
+  meet, and more than 128 on one connection is not supported.
+- **Router weaknesses** can be added or removed in place only in a "prepared" build (`whatif
+  --all-routers`), which has about 2.5 times the rules.
+- **Probabilities are inputs.** They come from EPSS or CVSS scores. One real exploit in the lab
+  cannot measure how likely exploits are to work.
+- **Several areas in other tools.** Batfish's own OSPF computation does not finish on our three
+  multi-area networks, and DNA gives different routes on them. On every such route the lab checked,
+  real FRRouting and BIRD routers agree with ospfag.
+- **No real company network** was available. The tests use generated company networks and real ISP
+  maps with generated company parts. A real network in the same JSON format can be used as it is.
+- **Literature search.** IEEE Xplore and OpenAlex were searched in full text. The ACM Digital
+  Library blocked automated access and still needs a manual search (`docs/novelty_search.md`).
+
+## More documentation
+
+| Document | Contents |
+|---|---|
+| [crates/ospfag/README.md](crates/ospfag/README.md) | The core: input format, all commands, how it works, the tests |
+| [crates/ingest/README.md](crates/ingest/README.md) | Real maps, vulnerability data, synthetic networks, ATT&CK check |
+| [lab/README.md](lab/README.md) | The real-router lab and its results |
+| [docs/proofs/theory.md](docs/proofs/theory.md) | Definitions and proofs |
+| [docs/novelty_search.md](docs/novelty_search.md) | What related work exists |
+| [results/RESULTS.md](results/RESULTS.md) | Every result table, generated from the result files |
+| [BUILD_PLAN.md](BUILD_PLAN.md) | Design decisions and the history of changes |
