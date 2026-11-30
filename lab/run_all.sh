@@ -41,6 +41,10 @@ done
 for IMPL in frr bird; do
   $LAB run inputs/lab/gen_a4_planted_s1_areas.json --runs 1 --router-impl $IMPL --scenario baseline --scenario "fail A3 D2"     --scenario "cost A1 D1 1" > "$OUT/gen_a4_planted_s1_areas_${IMPL}_console.log" 2>&1
 done
+# The multi-area network of the Batfish corpus on which Batfish's OSPF does not converge, with the Batfish changes
+for IMPL in frr bird; do
+  $LAB run inputs/lab/gen_a16_planted_s1_areas.json --runs 1 --router-impl $IMPL --scenario baseline --scenario "fail C1 C2"     --scenario "fail A7 D4" --scenario "cost A3 D4 1" --scenario "cost D3 A11 54" --scenario "withdraw D4 C2"     --scenario "prefix D3 office9" > "$OUT/gen_a16_planted_s1_areas_${IMPL}_console.log" 2>&1
+done
 # A real exploit (CVE-2021-41773, official httpd:2.4.49 image) and a pivot from the compromised server
 for IMPL in frr bird mixed; do
   $LAB exploit inputs/versions_example_cves.json --router-impl $IMPL > "$OUT/versions_example_cves_exploit_${IMPL}_console.log" 2>&1
