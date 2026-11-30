@@ -1,0 +1,48 @@
+Batfish's own error on multi-area networks: the base snapshots of the 16-, 32- and 64-access networks of the final corpus, and one failure snapshot of the 8-access network of the small run (small_sizes/).
+Image batfish/allinone 2026.08.27.3685 (pinned digest in crates/bl-batfish). Method: a fresh container, init_snapshot of
+results/bl_batfish/snapshots/<net>/base, then the routes question; the error is from the Batfish server log (docker logs).
+gen_a16: from the reproduction of 2026-11-29 20:54 UTC; gen_a32, gen_a64: 2026-11-30 00:13 to 00:20 UTC.
+In bl-batfish run the same failure shows as DATAPLANING_FAIL / REQUEUEFAILURE (results/bl_batfish/logs/<net>.log).
+
+== gen_a16_planted_s1_areas
+2026-11-29 20:54:16,949 ERROR common.BatfishLogger Exception in container:1b590aa2-f0b9-4b89-b88e-545cecf99094, testrig:60396802-191f-4e63-9bc0-51ade7265bd2; exception:org.batfish.common.BdpOscillationException: OSPF did not converge after 100000 iterations
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.initOspfInternalRoutes(IncrementalBdpEngine.java:1192)
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.computeIgpDataPlane(IncrementalBdpEngine.java:961)
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.computeDataPlane(IncrementalBdpEngine.java:459)
+	at org.batfish.dataplane.ibdp.IncrementalDataPlanePlugin.computeDataPlane(IncrementalDataPlanePlugin.java:51)
+	at org.batfish.main.Batfish.computeDataPlane(Batfish.java:729)
+	at org.batfish.main.Batfish.run(Batfish.java:2111)
+	at org.batfish.main.Driver.runBatfish(Driver.java:143)
+	at org.batfish.main.Driver.lambda$runBatfishThroughService$0(Driver.java:243)
+
+== gen_a32_planted_s1_areas (snapshot upload began 00:13:42), then gen_a64_planted_s1_areas (upload began 00:16:12)
+2026-11-30 00:16:07,914 ERROR common.BatfishLogger Exception in container:f177bc48-0ff4-4f12-8a97-685e42b28e94, testrig:7c82542e-6f1e-485b-bd83-608765802834; exception:org.batfish.common.BdpOscillationException: OSPF did not converge after 100000 iterations
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.initOspfInternalRoutes(IncrementalBdpEngine.java:1192)
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.computeIgpDataPlane(IncrementalBdpEngine.java:961)
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.computeDataPlane(IncrementalBdpEngine.java:459)
+	at org.batfish.dataplane.ibdp.IncrementalDataPlanePlugin.computeDataPlane(IncrementalDataPlanePlugin.java:51)
+	at org.batfish.main.Batfish.computeDataPlane(Batfish.java:729)
+	at org.batfish.main.Batfish.run(Batfish.java:2111)
+	at org.batfish.main.Driver.runBatfish(Driver.java:143)
+	at org.batfish.main.Driver.lambda$runBatfishThroughService$0(Driver.java:243)
+--
+2026-11-30 00:19:35,368 ERROR common.BatfishLogger Exception in container:f177bc48-0ff4-4f12-8a97-685e42b28e94, testrig:4122a10b-7a62-4361-8300-98815d7c94d4; exception:org.batfish.common.BdpOscillationException: OSPF did not converge after 100000 iterations
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.initOspfInternalRoutes(IncrementalBdpEngine.java:1192)
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.computeIgpDataPlane(IncrementalBdpEngine.java:961)
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.computeDataPlane(IncrementalBdpEngine.java:459)
+	at org.batfish.dataplane.ibdp.IncrementalDataPlanePlugin.computeDataPlane(IncrementalDataPlanePlugin.java:51)
+	at org.batfish.main.Batfish.computeDataPlane(Batfish.java:729)
+	at org.batfish.main.Batfish.run(Batfish.java:2111)
+	at org.batfish.main.Driver.runBatfish(Driver.java:143)
+	at org.batfish.main.Driver.lambda$runBatfishThroughService$0(Driver.java:243)
+
+== gen_a8_planted_s1_areas, snapshot fail A4 D2 (a fork of the base with a4 Gi0/0 and d2 Gi0/5 deactivated; the base itself computes), error at 2026-11-30 00:31:55 UTC
+2026-11-30 00:31:55,826 ERROR common.BatfishLogger Exception in container:54ecf508-2c93-4bcb-aa06-4d63568eb088, testrig:e8fa0c2d-ade2-43a7-9382-35216d82164e; exception:org.batfish.common.BdpOscillationException: OSPF did not converge after 100000 iterations
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.initOspfInternalRoutes(IncrementalBdpEngine.java:1192)
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.computeIgpDataPlane(IncrementalBdpEngine.java:961)
+	at org.batfish.dataplane.ibdp.IncrementalBdpEngine.computeDataPlane(IncrementalBdpEngine.java:459)
+	at org.batfish.dataplane.ibdp.IncrementalDataPlanePlugin.computeDataPlane(IncrementalDataPlanePlugin.java:51)
+	at org.batfish.main.Batfish.computeDataPlane(Batfish.java:729)
+	at org.batfish.main.Batfish.run(Batfish.java:2111)
+	at org.batfish.main.Driver.runBatfish(Driver.java:143)
+	at org.batfish.main.Driver.lambda$runBatfishThroughService$0(Driver.java:243)
