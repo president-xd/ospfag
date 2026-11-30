@@ -1,10 +1,12 @@
-# ospfag: the core library and command-line program
+# ospfag: the core library and program
 
-Everything the analysis needs: the network file and its checks, the network maker, per-router SPF, two-direction reach, the attack graph, the batch and incremental solvers, the what-if engine, the capability ladder C0 to C4 and F1, and the lab predictions.
+This crate holds the whole analysis: the network file and its checks, routing, reach, the attack
+graph, the solvers, the what-if engine, routing lies, and the predictions that the real-router lab
+checks. Every other crate in the project uses this one, so there is one source of truth.
 
 ## Build
 
-Rust 1.80 or newer. The only dependencies are `serde` and `serde_json`.
+Rust 1.85 or newer. The only dependencies are `serde` and `serde_json`.
 
 ```powershell
 cargo build --release -p ospfag
@@ -12,98 +14,185 @@ cargo build --release -p ospfag
 
 The program is `target\release\ospfag.exe`.
 
+## The network file
+
+A network is one JSON file. This is the worked example (`inputs/worked_example_ii.json`), shortened:
+
+```json
+{
+  "routers":  [ {"id": "R1", "mgmt_from": ["DMZ"], "weakness": {"id": "weak-password", "p": 0.5}} ],
+  "links":    [ {"a": "R1", "b": "R2", "cost_ab": 5, "cost_ba": 5, "prefix": "10.255.12.0/29"} ],
+  "subnets":  [ {"id": "dmz", "zone": "DMZ", "router": "R1", "prefix": "10.1.0.0/24"} ],
+  "hosts":    [ {"id": "W", "subnet": "dmz", "services": [{"name": "http", "vuln": {"id": "CVE-W", "p": 0.9}}]} ],
+  "acls":     [ {"router": "R2", "src_zone": "DMZ", "dst_zone": "DC"} ],
+  "sessions": [ {"client": "A", "server": "D", "service": "login", "cleartext": true} ],
+  "attacker": "X",
+  "goals":    ["D"],
+  "params":   {"lie_p": 0.95, "reroute_p": 0.99, "sniff_p": 0.7, "login_p": 0.95}
+}
+```
+
+- **routers**: a weakness makes a router a possible target; `mgmt_from` lists the zones allowed to
+  reach its management login; `"stateful": true` makes it a stateful firewall.
+- **links**: one OSPF cost per direction (1 to 65535); optional `"area": N` (default 0).
+- **acls**: drop traffic from one zone to another at a router, for one service or (without
+  `service`) for all.
+- **sessions**: a client that logs in to a server; a cleartext session can be read by a router on
+  its path.
+- **params**: success probabilities of the router steps (lie, re-route, password read, login).
+
+The loader checks the file and rejects 13 kinds of mistakes with a clear message (for example a
+link to a missing router, a duplicate link, or a cost out of range). `ospfag validate FILE` runs
+the checks only.
+
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `analyze NET [--json OUT] [--check-undo] [--top K]` | Capability ladder C0 to C4, F1 and F2 for every goal: lowest level that reaches it, cost bracket, attack steps with their MITRE ATT&CK technique, scenario; with `--top K`, the K cheapest attack plans per goal at C2 |
-| `predict NET [--change SPEC]... --out OUT` | Routes, two-direction reach, must-reach, management access and on-path routers, as the lab checks them |
-| `generate [--seed N] [--access N] [--hosts N] [--dc N] [--acl-mode policy\|planted\|random] [--weak-frac F] [--vuln-frac F] [--sessions N] [--asym-frac F] [--cleartext-frac F] [--lie-p P] [--reroute-p P] [--sniff-p P] [--login-p P] [--stateful none\|edge\|edge+dc\|core] [--areas] -o OUT` | Company-style network maker (same seed, same bytes); `--areas` puts each distribution block in its own OSPF area |
-| `validate FILE...` | Runs every file check and prints the sizes |
-| `routers NET` | For each router alone: the goals its takeover makes reachable or cheaper, with no lies (C1), own-link lies (C3) and all lies (C4) |
-| `trace NET --level L --events EV --out OUT` | Applies a list of events and dumps every fact value after each one |
-| `bench NET --events EV [--full K] --out OUT` | Times what-if scenarios and checks the first K of each kind against a full rebuild |
-| `whatif NET --config SPEC... [--level L] [--all-routers]` | Configuration what-ifs: the goals whose cost changes, the time, and a check against a rebuild; `--all-routers` builds with every router prepared, so a router weakness can be added or removed in place |
-| `minlie NET R SRC DST [--protect A B]... [--protect-all] [--exclusive]` | The minimum lie (N3): the fewest of router R's own links to re-cost so that the traffic SRC -> DST (routers or subnets) passes R, with the exact range of working costs for one link, optionally keeping the protected flows' shortest paths |
+| `analyze NET [--json OUT] [--check-undo] [--top K]` | For every goal: the lowest attacker level that reaches it, the cost range, the attack steps with their ATT&CK technique, and the scenario. `--top K` adds the K cheapest plans at level C2. |
+| `predict NET [--change SPEC]... --out OUT` | Routes, reach in both directions, management access and on-path routers, in the form the lab checks |
+| `whatif NET --config SPEC... [--level L] [--all-routers]` | The goals whose cost changes after configuration changes, the time taken, and a check against a rebuild |
+| `minlie NET R SRC DST [--protect A B]... [--protect-all] [--exclusive]` | The fewest of router R's own links to re-cost so that SRC to DST traffic passes R, with the range of working costs; optionally other traffic must keep its paths |
+| `routers NET` | For each router alone: the goals its takeover makes reachable or cheaper, without lies (C1), with own-link lies (C3) and with all lies (C4) |
+| `generate [options] -o OUT` | Makes a company-style network (see below); the same seed always gives the same file |
+| `validate FILE...` | Checks files and prints their sizes |
+| `trace NET --level L --events EV --out OUT` | Applies a list of events and writes every fact value after each one |
+| `bench NET --events EV [--full K] --out OUT` | Times what-ifs and checks the first K of each kind against a rebuild |
 
-Change specs: `fail A B`, `cost A B N` (A's own cost towards B), `withdraw A B` (A stops advertising the A-B link), and for `predict` also `prefix R S` (router R advertises a more-specific prefix of subnet S).
+**Routing changes** (`--change`, event files): `fail A B` (the link goes down), `cost A B N` (A's
+cost towards B), `withdraw A B` (A stops announcing the link), and for `predict` also `prefix R S`
+(router R claims a more specific address range of subnet S).
 
-Configuration specs (`whatif --config`; `model::parse_config`): `vuln HOST SERVICE ID P`, `patch HOST SERVICE`, `deny R SRC_ZONE DST_ZONE SVC`, `undeny R SRC_ZONE DST_ZONE SVC`, `mgmt R ZONE allow|block`, `weakness R P` (new probability of an existing weakness), and with `--all-routers` also `weak R ID P` (R gets weakness ID with probability P) and `unweak R` (R's weakness is fixed).
+**Configuration changes** (`whatif --config`): `vuln HOST SERVICE ID P`, `patch HOST SERVICE`,
+`deny R SRC_ZONE DST_ZONE SERVICE`, `undeny R SRC_ZONE DST_ZONE SERVICE`, `mgmt R ZONE allow|block`,
+`weakness R P` (a new probability for an existing weakness). With `--all-routers` also
+`weak R ID P` (router R gets a weakness) and `unweak R` (its weakness is fixed).
 
-## OSPF areas
+**Network maker options** (`generate`): `--seed N`, `--access N` (access routers, one office each),
+`--hosts N`, `--dc N`, `--acl-mode policy|planted|random`, `--weak-frac F`, `--vuln-frac F`,
+`--sessions N`, `--asym-frac F`, `--cleartext-frac F`, `--lie-p P`, `--reroute-p P`, `--sniff-p P`,
+`--login-p P`, `--stateful none|edge|edge+dc|core`, `--areas` (each distribution block in its own
+OSPF area).
 
-A link may carry `"area": N` (default 0, the backbone) and a subnet `"area": N` (default: the lowest area of its router's links). A router in several areas is an area border router and must be in area 0 (no virtual links; the loader rejects anything else). Routing follows RFC 2328: a router in the destination's area that reaches it inside the area uses the area's shortest paths, whatever any other route costs; otherwise it uses the summaries of the area border routers (an area border router only those of the backbone), and equal costs over several border routers give equal-cost next hops. A router's own addresses (management, router-sourced traffic, and the prefixes of its prefix lies) are in its lowest area. Every reach search, index key and incremental update works per (router, area) target; a single-area network has one target per router and behaves exactly as before. The real-router lab and Batfish compare the routes with FRRouting, BIRD and Batfish (see their READMEs); `docs/proofs/theory.md` Section 1.10 has the definitions and the proof that forwarding stays loop-free.
+## Attacker levels
 
-## Configuration changes in place
-
-`Analyzer::apply_config` (for good) and `Analyzer::whatif_config` (apply, read the goals, undo) change a vulnerability, a deny rule, a management source or the probability of a router weakness without a rebuild:
-
-- a vulnerability replaces the host's exploit rule; when a subnet starts or stops needing flows for a service (a vulnerable host or a cleartext login server of it), those flows are switched on or off, with their rules;
-- a deny rule or management source resets the filter tables and re-checks every group with that zone pair (in either direction) or that management target; when a service gets its first deny rule, its flows move out of the groups it shared with unfiltered services;
-- a weakness probability replaces the router's take-over rule.
-
-Everything is logged, so undo restores the exact state (the state hash is checked).
-
-Adding or removing a router weakness changes which routers the attacker may control: the router's zones become traffic sources, it can read passwords on its paths, and it becomes a re-route point of every traffic group. `Analyzer::new_all` (and `whatif --all-routers`) builds these rules for every router in advance; only the take-over rule needs a weakness, so adding or removing one is a one-rule change (`ConfigChange::Takeover`). The prepared build is about twice as large; the attacker's values and the goal results are the same as with a normal build (`engine::attacker_values`; the prepared build also holds network facts of routers without a weakness). `ospfag-exp prepared` measures both.
-
-## Capability levels
-
-| Level | The attacker can also |
+| Level | What the attacker can also do |
 |---|---|
-| C0 | use hosts only |
-| C1 | take over weak routers, read cleartext passwords on paths through them |
-| C2 | make a taken-over router send traffic out of any of its links (local re-route) |
-| C3 | make one routing lie about its own links (cost to 1, cost to 65535, withdraw a link, all own costs to 1), in two stages: before the lie, then with it |
-| C4 | also advertise a more-specific prefix of another subnet (all its traffic comes to the liar, which answers for it), and stop lying afterwards: privileges won during the lie carry back into normal routing |
+| C0 | Use hosts only |
+| C1 | Take over weak routers and read cleartext passwords that pass through them |
+| C2 | Make a taken-over router send traffic out of any of its links |
+| C3 | Tell one lie about the router's own links: set a cost to 1 or 65535, withdraw a link, or set all its costs to 1. The analysis runs in two stages, before the lie and during it. |
+| C4 | Also claim a more specific address range of another subnet, so all its traffic comes to the liar, and stop lying afterwards. What the attacker won during the lie is kept. |
 | F1 | C1 plus one accidental link failure |
-| F2 | C1 plus two accidental link failures (every pair; networks with at most 64 links) |
+| F2 | C1 plus two accidental link failures (every pair, on networks with at most 64 links) |
 
-## Stateful routers
+## How it works
 
-A stateful router (`"stateful": true`) behaves like a real stateful firewall. Each connection takes one forward path and one return path (per-flow hashing). The connection works when the forward path passes the filters for new traffic, the return path passes the reply filters, and every stateful router is on both paths or on neither: a stateful firewall that sees only one direction drops the connection. Must-reach means every such pair works; on-path routers are those on forward paths of working connections. This is exact. The code does not list the paths: each router keeps the sets of stateful routers on the good paths from it to the destination, a dynamic program over the (acyclic) next-hop graph, so the cost grows with the number of stateful routers a connection can meet (at most 2^k sets), not with the number of equal-cost paths; a controlled router that sends traffic back towards the source is handled exactly as well (`docs/proofs/theory.md`, "Stateful sets"). Listing every path is kept as the reference (`reach::set_stateful_enumeration`, or the environment variable `OSPFAG_STATEFUL_ENUM`).
+### Routing and areas
 
-## Costs and bounds
+Every router computes its cheapest paths with all equal-cost next hops. A link or subnet can be in
+an OSPF area other than the backbone (area 0). Routing then follows RFC 2328: inside an area the
+area's own paths win; other areas are reached through the summaries of the area border routers; a
+border router must be in area 0 (virtual links are not supported). After a change, only the routers
+whose paths can change are updated, with the dynamic shortest-path method of Ramalingam and Reps.
 
-Every step costs `round(-ln(p) x 1,000,000)` whole units and counts as one step; bookkeeping steps (a foothold, using a reachable service) cost 0 and count as one step. Values are compared as (cost, steps) pairs, cost first, packed into one integer as cost x 2^20 + steps (`model::STEP`): a cheaper attack always wins, the number of steps only breaks ties, and every rule weight is still a positive integer, which the solvers need (`docs/proofs/theory.md`, Remark 5.6). An overflow stops the program instead of wrapping (`model::add_cost`). `model::set_legacy_costs` restores the retired Python version's rule (1 unit per bookkeeping step) only to replay its saved answers. Each goal gets a bracket: LB (max rule) <= UB (each step paid once) <= TREE (plain sum). In a staged scenario, UB pays a step that gains a privilege once over all stages, and a step that only sets up a network fact once per stage that uses it. With that rule, LB <= UB <= TREE is proved (`docs/proofs/theory.md`, Theorem 6.5).
+### Reach and stateful firewalls
 
-## Batch fallback
+Traffic that meets the same routers and filters is handled once, as a group. A connection works
+when the forward path passes the filters for new traffic and the return path passes the filters
+for replies. A stateful firewall must see both directions: it must be on both paths or on neither.
+The code does not list paths. Each router keeps the sets of stateful firewalls on the good paths
+from it, so the work grows with the number of firewalls a connection can meet, not with the number
+of paths. Listing every path is kept as the reference in the tests.
 
-`Analyzer::set_fallback(Some(theta))` makes a link change that must re-check more than a share theta of all traffic groups rebuild the analyzer from scratch instead of updating it (outside lie stages); the old analyzer is logged whole, so undo is still exact. A rebuild renumbers facts and rules, so the fallback is off by default (the Differential Dataflow baseline keeps rule ids across changes). Proposition 4.11 of `docs/proofs/theory.md` proves it never costs more than a constant factor above a full rebuild; `ospfag-exp crossover` measures where a rebuild would win.
+Each group records which routing entries it read. After a routing change, only the groups that read
+a changed entry are checked again.
 
-## Top plans and the minimum lie
+### Costs and the cost range
 
-`Analyzer::top_plans(goal, k)` gives the k cheapest attack plans of a goal in the current stage (K shortest hyperpaths under the sum rule, `solver::k_best_hyperpaths`, Nielsen, Andersen and Pretolani 2005, by Lawler's partitioning), each with its plain-sum and pay-once cost and its steps; plans that differ only in free bookkeeping steps count once. `minlie::min_lie` answers N3 (`docs/proofs/theory.md`, Section 7.6): without protected flows one changed link always suffices; with protected flows the conditions are difference constraints on the shifts of the router's link costs (Bellman-Ford), and the fewest changed links is found by trying sets of the router's links in order of size.
+A step that works with probability p costs `round(-ln(p) x 1,000,000)` units and counts as one
+step. Bookkeeping steps (a foothold, using a reachable service) cost 0 and count as one step. Costs
+are compared first by cost and then by number of steps. The code packs both into one whole number,
+cost x 2^20 + steps (`model::STEP`), which keeps every comparison exact. If a sum would overflow,
+the program stops instead of giving a wrong answer.
 
-## How we know it is right (`cargo test --release -p ospfag`)
+Each goal gets three values: **LB** (the max rule, never too high), **UB** (a real attack with each
+step paid once) and **TREE** (the plain sum, which can count a shared step several times). The order
+LB <= true cost <= UB <= TREE is proved, also for staged lies (`docs/proofs/theory.md`, Theorem 6.5).
+
+### Updates, what-ifs and undo
+
+`Analyzer::apply_link_changes` carries a change through all layers: routing, the groups that read a
+changed route, the attack steps of those groups, and the costs. A what-if applies the change, reads
+the goals and undoes it. Every layer logs what it replaced, so undo restores the exact state; the
+tests compare a hash of the whole state before and after.
+
+`Analyzer::set_fallback(Some(theta))` switches on the batch fallback: a change that must re-check
+more than a share theta of all groups rebuilds the analyzer instead. It is off by default, because
+a rebuild renumbers facts and rules. Proposition 4.11 of `docs/proofs/theory.md` proves that the
+fallback is exact and never costs more than a constant factor above a rebuild.
+
+### Configuration changes
+
+`Analyzer::apply_config` and `Analyzer::whatif_config` change a vulnerability, a filter, a
+management zone or a weakness probability without a rebuild. Adding or removing a router weakness
+changes which routers the attacker can control, so it needs a "prepared" build
+(`Analyzer::new_all`, `whatif --all-routers`), in which every router already has its rules. That
+build has about 2.5 times the rules of a normal one.
+
+### Top plans and the smallest lie
+
+`Analyzer::top_plans(goal, k)` lists the k cheapest attack plans of a goal (K shortest hyperpaths,
+Nielsen, Andersen and Pretolani 2005), each with its costs and steps. Plans that differ only in free
+bookkeeping steps count once.
+
+`minlie::min_lie` finds the smallest lie (N3). Without protected traffic one changed link is always
+enough, or no change works. With protected traffic, every condition is a simple inequality between
+two cost shifts, which the Bellman-Ford algorithm solves; the fewest changed links is found by trying
+sets of the router's links from small to large (`docs/proofs/theory.md`, Section 7.6).
+
+### ATT&CK labels
+
+`Analyzer::technique` gives each attack step a MITRE ATT&CK technique: T1190 or T1210 for exploits,
+T1078 for router take-over and login, T1040 for reading a password, T1557 for routing lies and T1599
+for re-routing. The labels are checked against MITRE's own data (`data/attack_check.md`).
+
+## Tests
+
+Run all tests with `cargo test --release -p ospfag` (63 tests in 13 files, about 30 seconds). Most
+tests run the fast code and a slow, independent reference on many random networks and require the
+same answer.
 
 | Test file | What it checks |
 |---|---|
-| `golden.rs` | The answers of the retired Python reference (`tests/golden/`): the ladder on 51 networks (every bound, step and scenario), traces of 60 runs with more than 100,000 fact values after every event, and 25 lab predictions. Only documented difference: a few staged upper bounds are higher by a few units (see above). |
-| `worked_example.rs` | The worked example of the report, number by number, and the prefix lie on it; the ATT&CK technique of each of its attack steps (`data/attack_labels.md`) |
-| `model_checks.rs` | 13 kinds of bad files are rejected; files round-trip; the network maker is deterministic and connected; the planted filter is on a real path |
-| `routing.rs` | SPF against Floyd-Warshall on 1,000 random networks with failures and one-sided withdrawals; incremental SPF (dynamic shortest paths per affected source) against full SPF after 10,000 random changes and after 60,000 batches of up to six changes |
-| `areas.rs` | Several OSPF areas: routes against an independent implementation written from RFC 2328 (link-state databases, summary-LSAs, Floyd-Warshall) on 400 random multi-area networks and 6 generated ones; the incremental update against a full computation after every change, with undo; the joined update, own-link lies, prefix lies and retreat against full rebuilds; intra-area preference and equal costs over two border routers; the virtual-link check |
-| `reach.rs` | The grouped reach search against a brute-force walk over every forwarding path, on 300 random networks and 150 multi-area ones (normal, management, re-route and prefix-lie groups; stateful routers judged per connection) |
-| `stateful.rs` | The two cases where the real-router lab showed the earlier stateful rule was wrong: a stateful router on one direction only, and a stateful router with equal-cost paths |
-| `stateful_sets.rs` | Stateful sets against listing every path on about 19,000 groups (400 dense random meshes with many stateful routers and every router a re-route point, a grid, a multi-area network); a 20 x 20 grid (about 3.5e10 shortest paths per direction) that must be evaluated in under a minute (0.012 s in the final run, `results/final_logs/grid_time.log`) |
-| `solver.rs` | LB <= exact pay-once optimum <= UB <= TREE on 3,000 random graphs (exact value by brute force); incremental solver equal to batch after every change; stages undo exactly; the packed (cost, steps) values equal an independent recursion over tuples on 2,000 random systems, and a cheaper derivation behind 500 free steps wins; the K cheapest hyperpaths equal brute force on 8,000 random systems; the Even-Shiloach levels (T7) equal a fresh breadth-first search after every deletion |
-| `engine.rs` | Joined update equal to a full rebuild after every change, with no stale group; what-ifs undo exactly; own-link and prefix lies equal a staged batch recomputation; the retreat stage equals a batch recomputation; ladder order C0 to C4; the outage of a lie equals independent predictions; the batch fallback at four thresholds (always, sometimes, never) equal to fresh builds with what-ifs, permanent and configuration changes and lies; F2 equal to the best fresh build over every pair of failures; top plans ordered, bracketed and with different steps |
-| `minlie.rs` | The minimum lie against brute force over every cost assignment of the router's links on 1,500 random networks (fewest changed links, every proposed change, the exact interval of working costs), and two hand-made cases: one change works when a protected flow's only shortest path uses the target's link, and two changes are needed when a protected flow has equal shortest paths over two of the router's links |
-| `config.rs` | Configuration changes at C0, C1 and C2 on 80 random networks: 2,400 what-ifs and 2,400 permanent changes, each equal to a fresh build, undo exact, no stale group, routing changes in between; lies after configuration changes equal a fresh analyzer and the staged batch; a bad change leaves the state unchanged; a router weakness added or removed in place (prepared build) equals a fresh normal build in 1,800 changes, and a normal build refuses it. Six deliberate bugs in the update were each caught by these tests. |
-| `n2_gadget.rs` | The Set Cover gadget of the N2 hardness proof: the fewest lies equals the set-cover number (ladder, every subset of sets, random instances, exhaustive multi-lie search) |
+| `golden.rs` | The saved answers of an earlier, independent Python version: the ladder on 51 networks, more than 100,000 fact values after every event of 60 traces, and 25 lab predictions |
+| `worked_example.rs` | Every number of the worked example by hand, the prefix lie, and the ATT&CK technique of each step |
+| `model_checks.rs` | 13 kinds of bad files are rejected; files load and save unchanged; the network maker is repeatable and connected |
+| `routing.rs` | Shortest paths against Floyd-Warshall on 1,000 random networks; the incremental update against a full computation after 10,000 changes and 60,000 batches of up to six changes |
+| `areas.rs` | Several areas against an independent RFC 2328 implementation on 400 random networks; updates, lies and undo against full rebuilds |
+| `reach.rs` | Reach against a brute-force walk over every path on 300 random and 150 multi-area networks |
+| `stateful.rs` | The two cases where the real-router lab showed that an earlier stateful rule was wrong |
+| `stateful_sets.rs` | Stateful sets against listing every path on about 19,000 groups; a 20 by 20 grid (about 3.5e10 paths per direction) in 0.012 s |
+| `solver.rs` | LB <= true cost <= UB <= TREE on 3,000 random graphs; the incremental solver equals the batch solver after every change; packed costs equal pairs; the K cheapest plans equal brute force on 8,000 systems; the decremental special case (T7) equals a fresh search after every deletion |
+| `engine.rs` | Every update equals a full rebuild; undo is exact; lies equal a staged recomputation; the batch fallback at four thresholds; F2 against every pair of failures; top plans in order |
+| `minlie.rs` | The smallest lie against brute force on 1,500 random networks, and two hand-made cases (one link is enough; two links are needed) |
+| `config.rs` | 2,400 configuration what-ifs and 2,400 permanent changes on 80 networks, each equal to a fresh build; 1,800 weakness changes in a prepared build. Six bugs planted on purpose were all caught. |
+| `n2_gadget.rs` | The hardness proof's Set Cover gadget: the fewest lies equals the set-cover number |
 
-The experiment runner (`crates/experiments`) adds a 100,000-change stress check (routing and configuration changes mixed; again with several areas, with router weaknesses added and removed in place, and with both) and exactness checks inside every timing experiment.
+The experiment runner (`crates/experiments`) adds four stress runs of 100,000 random changes each,
+and exactness checks inside every timing experiment.
 
-## Inside
+## Source files
 
-| Part | File |
+| File | Contents |
 |---|---|
-| Network file, checks, change specs | `model.rs` |
-| Network maker; random test networks | `generate.rs`, `testgen.rs` |
-| SPF with equal-cost next-hop sets, OSPF areas; incremental update (dynamic shortest paths) | `routing.rs` |
-| Traffic groups, blocked sets, two-direction reach, on-path, re-route search, stateful sets | `reach.rs` |
-| Incremental solver (Ramalingam and Reps) with stage floors; Knuth batch; witnesses; K cheapest hyperpaths; Even-Shiloach (T7) | `solver.rs` |
-| The minimum lie (N3) | `minlie.rs` |
-| Attack graph, joined update, what-ifs with undo, lies, prefix lies, retreat, ladder, criticality | `engine.rs` |
-| Lab predictions | `predict.rs` |
-| Event replay | `trace.rs` |
+| `model.rs` | The network file, its checks, change specs, step costs |
+| `routing.rs` | Shortest paths with equal-cost next hops, OSPF areas, the incremental update |
+| `reach.rs` | Traffic groups, two-direction reach, on-path routers, re-route search, stateful sets |
+| `solver.rs` | Knuth's batch solver, the incremental solver with stages, witnesses, K cheapest plans, the Even-Shiloach tree |
+| `engine.rs` | The attack graph, updates, what-ifs with undo, lies, the ladder, router criticality, ATT&CK labels |
+| `minlie.rs` | The smallest lie (N3) |
+| `predict.rs` | The predictions the lab checks |
+| `generate.rs`, `testgen.rs` | The network maker and the random test networks |
+| `trace.rs`, `fx.rs` | Event replay and a fast hash function |
+| `main.rs` | The command-line program |
