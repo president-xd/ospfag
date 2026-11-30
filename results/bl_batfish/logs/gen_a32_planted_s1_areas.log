@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/adapter/bf_adapter.py", line 130, in <module>
+    main(sys.argv[1], sys.argv[2])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/adapter/bf_adapter.py", line 118, in main
+    out["snapshots"].append(run_snapshot(bf, job, snap))
+                            ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/adapter/bf_adapter.py", line 61, in run_snapshot
+    rf = bf.q.routes(nodes="/^(" + "|".join(job["routers"]) + ")$/").answer().frame()
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/dist-packages/pybatfish/question/question.py", line 163, in answer
+    return session.answer_question(
+           ~~~~~~~~~~~~~~~~~~~~~~~^
+        question_str=self.json(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        extra_args=extra_args,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.14/dist-packages/pybatfish/client/session.py", line 666, in answer_question
+    workhelper.execute(work_item, self, background, extra_args)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/dist-packages/pybatfish/client/workhelper.py", line 123, in execute
+    raise BatfishException(
+        f"Work finished with status {status}\nwork_item: {work_item.to_json()}\ntask_details: {json.loads(task_details)}"
+    )
+pybatfish.exception.BatfishException: Work finished with status WorkStatusCode.REQUEUEFAILURE
+work_item: {"containerName": "ospfag-bl5", "id": "8c917582-3e92-4605-9ae7-8067a3a19545", "requestParams": {"answer": "", "questionname": "__routes_2496334a-a7c6-448a-9cd0-d47353e290fe", "testrig": "gen_a32_planted_s1_areas__base"}, "testrigName": "gen_a32_planted_s1_areas__base"}
+task_details: {'args': None, 'batches': [{'completed': 0, 'description': "Couldn't requeue after unblocking.\nCannot queue dataplane dependent work for 6b2cb9ac-19b3-4a54-b67b-6f1bb4e722ac: Status is DATAPLANING_FAIL but no incomplete dataplaning work exists", 'size': 0, 'startDate': '2026-11-29T23:44:05.484+00:00'}], 'errMessage': None, 'obtained': '2026-11-29T23:44:05.484+00:00', 'status': 'RequeueFailure', 'terminated': None}
