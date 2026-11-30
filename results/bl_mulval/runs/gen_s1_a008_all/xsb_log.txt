@@ -7,15 +7,15 @@ XSB Version 3.8.0 (Three-Buck Chuck) of October 28, 2017
 [Build date: 2026-11-28]
 
 | ?- [Compiling ./run]
-[run compiled, cpu time used: 0.0020 seconds]
+[run compiled, cpu time used: 0.0090 seconds]
 [run loaded]
 [libmulval loaded]
 [translate loaded]
 [attack_trace loaded]
 [auxiliary loaded]
-[/tmp/runs/gen_s1_a008_all/running_rules.P dynamically loaded, cpu time used: 0.0070 seconds]
-[/tmp/runs/gen_s1_a008_all/input.P dynamically loaded, cpu time used: 0.0720 seconds]
-[/opt/mulval/src/analyzer/advances_notrim.P dynamically loaded, cpu time used: 0.0000 seconds]
+[/tmp/runs/gen_s1_a008_all/running_rules.P dynamically loaded, cpu time used: 0.0060 seconds]
+[/tmp/runs/gen_s1_a008_all/input.P dynamically loaded, cpu time used: 0.0690 seconds]
+[/opt/mulval/src/analyzer/advances_notrim.P dynamically loaded, cpu time used: 0.0010 seconds]
 @@@@@@@@@@@@@@Done transforming in mode dynamic_decl
 
 [/tmp/runs/gen_s1_a008_all/dynamic_decl.gen dynamically loaded, cpu time used: 0.0020 seconds]
@@ -29,4 +29,4 @@ Running attack simulation...
 
 yes
 | ?- 
-End XSB (cputime 0.11 secs, elapsetime 0.12 secs)
+End XSB (cputime 0.11 secs, elapsetime 0.13 secs)
