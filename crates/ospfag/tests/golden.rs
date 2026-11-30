@@ -7,6 +7,9 @@
 //! docs/proofs/theory.md), where Python paid it once overall. That makes LB <= UB a theorem. Such
 //! steps weigh EPS = 1 unit (1e-6), so the UB of a traced lie may be higher by a few units only.
 //!
+//! Costs: Python gave bookkeeping steps a cost of 1 unit; the engine now compares (cost, steps) pairs
+//! exactly (model::STEP). These tests switch the old cost rule back on (`set_legacy_costs`).
+//!
 //! Stateful routers: Python used the old rule (a stateful router passes replies if it is on any
 //! permitted forward path). The real-router lab showed that rule is wrong, and the engine now
 //! judges stateful routers per connection (tests/stateful.rs, tests/reach.rs). These tests switch
@@ -31,6 +34,7 @@ fn index(kind: &str) -> Vec<String> {
 
 fn net(name: &str) -> model::Network {
     ospfag::reach::set_legacy_stateful(true);
+    model::set_legacy_costs(true);
     model::load(golden().join("nets").join(format!("{name}.json")).to_str().unwrap()).unwrap()
 }
 
