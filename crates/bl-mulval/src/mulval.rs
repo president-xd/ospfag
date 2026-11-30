@@ -26,6 +26,8 @@ pub struct RunOut {
     pub total_s: f64,
     pub xsb_s: f64,
     pub java_s: f64,
+    /// the same run timed on the host with a monotonic clock (Instant), docker exec included
+    pub host_s: f64,
     /// hosts H with an execCode(H, _) vertex in the attack graph
     pub exec: BTreeSet<String>,
     pub vertices: usize,
@@ -51,9 +53,34 @@ impl Container {
         docker(&["exec", CONTAINER, "cat", "/opt/ospfag/VERSIONS"]).unwrap_or_default()
     }
 
+    /// The fixed cost of one `docker exec -i` with a small input piped in, as `run` pays it: the
+    /// median of 9 runs of a command that does nothing, timed on the host with a monotonic clock.
+    pub fn exec_overhead(&self) -> Result<f64, String> {
+        let mut v = Vec::new();
+        for _ in 0..9 {
+            let t = std::time::Instant::now();
+            let mut child = Command::new("docker")
+                .args(["exec", "-i", CONTAINER, "sh", "-c", "cat > /dev/null; echo rc=0"])
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .spawn()
+                .map_err(|e| format!("docker exec: {e}"))?;
+            child.stdin.take().unwrap().write_all(b"attackerLocated(internet).\n").map_err(|e| e.to_string())?;
+            let out = child.wait_with_output().map_err(|e| format!("docker exec: {e}"))?;
+            if !out.status.success() {
+                return Err(format!("empty docker exec failed: {}", String::from_utf8_lossy(&out.stderr).trim()));
+            }
+            v.push(t.elapsed().as_secs_f64());
+        }
+        v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        Ok(v[v.len() / 2])
+    }
+
     /// Run MulVAL on `input`. With `out_dir`, the run directory is copied there and the attack
     /// graph is read; without it only the times are returned (repeat runs for timing).
     pub fn run(&self, name: &str, input: &str, out_dir: Option<&Path>) -> Result<RunOut, String> {
+        let t_host = std::time::Instant::now();
         let mut child = Command::new("docker")
             .args(["exec", "-i", CONTAINER, "/opt/ospfag/run_mulval.sh", name])
             .stdin(Stdio::piped())
@@ -66,10 +93,11 @@ impl Container {
         let writer = std::thread::spawn(move || stdin.write_all(&data));
         let out = child.wait_with_output().map_err(|e| format!("docker exec: {e}"))?;
         writer.join().map_err(|_| "stdin writer panicked")?.map_err(|e| format!("writing input: {e}"))?;
+        let host_s = t_host.elapsed().as_secs_f64();
         if !out.status.success() {
             return Err(format!("run_mulval.sh failed: {}", String::from_utf8_lossy(&out.stderr).trim()));
         }
-        let mut r = RunOut::default();
+        let mut r = RunOut { host_s, ..RunOut::default() };
         for line in String::from_utf8_lossy(&out.stdout).lines() {
             let Some((k, v)) = line.split_once('=') else { continue };
             let n: i64 = v.trim().parse().unwrap_or(-1);
