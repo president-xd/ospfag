@@ -1,0 +1,21 @@
+size 8 seed 0: 17 routers, build 0.003 s normal, 0.008 s prepared
+size 8 seed 1: 17 routers, build 0.004 s normal, 0.008 s prepared
+size 8 seed 2: 17 routers, build 0.002 s normal, 0.008 s prepared
+size 16 seed 0: 27 routers, build 0.006 s normal, 0.021 s prepared
+size 16 seed 1: 27 routers, build 0.007 s normal, 0.022 s prepared
+size 16 seed 2: 27 routers, build 0.005 s normal, 0.022 s prepared
+size 32 seed 0: 47 routers, build 0.021 s normal, 0.084 s prepared
+size 32 seed 1: 47 routers, build 0.024 s normal, 0.068 s prepared
+size 32 seed 2: 47 routers, build 0.021 s normal, 0.080 s prepared
+size 64 seed 0: 87 routers, build 0.090 s normal, 0.324 s prepared
+size 64 seed 1: 87 routers, build 0.090 s normal, 0.330 s prepared
+size 64 seed 2: 87 routers, build 0.068 s normal, 0.318 s prepared
+Every router prepared as a possible take-over: build size and time against a normal build, and a router weakness added or removed in place against a fresh normal build (medians per size; every what-if checked).
+
+| Access routers | Routers | Rules normal / prepared | Build normal / prepared (s) | Weakness what-if (ms) | Rebuild (ms) | Speed-up | Exact |
+|---|---|---|---|---|---|---|---|
+| 8 | 17 | 810 / 1779 | 0.003 / 0.008 | 0.55 | 3.2 | 5x | 51/51 |
+| 16 | 27 | 1482 / 4258 | 0.006 / 0.022 | 1.20 | 6.1 | 5x | 81/81 |
+| 32 | 47 | 5243 / 14454 | 0.021 / 0.080 | 4.74 | 21.7 | 4x | 141/141 |
+| 64 | 87 | 18450 / 46832 | 0.090 / 0.324 | 16.08 | 86.7 | 5x | 261/261 |
+
