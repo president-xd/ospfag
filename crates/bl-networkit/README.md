@@ -1,6 +1,6 @@
 # bl-networkit: baseline BL4 (NetworKit's dynamic shortest paths)
 
-BL4 compares our per-router SPF (`ospfag::routing::{compute, update}`, Part B) with NetworKit's
+BL4 compares our per-router shortest paths (`ospfag::routing::{compute, update}`) with NetworKit's
 dynamic shortest-path classes, on the routing graph only. It checks that the distances are equal
 after every event and times both sides.
 
