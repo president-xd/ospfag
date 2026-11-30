@@ -259,3 +259,30 @@ part G2 (timing steps again with a CPU speed check: the CPU was capped on mains 
 == report: D:/DAA-Research/dev-target/release/ospfag-exp report (start 2026-11-30T10:56:07Z)
    report: ok (end 2026-11-30T10:56:07Z)
 == part G2 done 2026-11-30T10:56:07Z
+part H (MulVAL timing again: two repeats in part G2 had negative container times from a wall-clock jump in Docker's VM; the driver now checks each run against a monotonic host clock and runs it again if impossible) started 2026-11-30T11:10:34Z
+   (on battery at 2026-11-30T11:10:34Z: waiting for mains power)
+   (ready at 2026-11-30T11:27:34Z: mains power, CPU OK 211)
+== bl_mulval: D:/DAA-Research/dev-target/release/bl-mulval bench --reps 3 --ladder-max-hosts 300 (start 2026-11-30T11:27:35Z, mains power, CPU check OK 211; background runs paused: Suspend 0)
+   (part H stopped by hand at 11:39:31Z: checking each run against the host clock showed that the container's wall clock also runs a few percent fast over long runs, so rejecting runs would bias the result. MulVAL is now timed on the host with a monotonic clock, minus the median time of an empty docker exec; part H2 below.)
+part H2 (MulVAL timing again, timed on the host with a monotonic clock minus the cost of an empty docker exec; the container wall clock jumps when Docker's VM syncs its time) started 2026-11-30T11:39:34Z
+== bl_mulval: D:/DAA-Research/dev-target/release/bl-mulval bench --reps 3 --ladder-max-hosts 300 (start 2026-11-30T11:40:23Z, mains power, CPU check OK 219; background runs paused: Suspend 0)
+   bl_mulval: ok (end 2026-11-30T11:50:43Z, on mains power throughout; CPU median 219% of base over 30 samples)
+== bl_mulval_summary: D:/DAA-Research/dev-target/release/bl-mulval summary (start 2026-11-30T11:50:57Z)
+   bl_mulval_summary: ok (end 2026-11-30T11:50:57Z)
+== plots: D:/DAA-Research/dev-target/release/ospfag-exp plots (start 2026-11-30T11:50:57Z)
+   plots: ok (end 2026-11-30T11:50:57Z)
+== report: D:/DAA-Research/dev-target/release/ospfag-exp report (start 2026-11-30T11:50:57Z)
+   report: ok (end 2026-11-30T11:50:57Z)
+== part H2 done 2026-11-30T11:50:57Z
+   (note, 11:53:41Z: in part H2 our own C0 builds inside bl-mulval ran about 3 times slower than in part G2 and than a direct measurement right after (gen_s1_a064: 0.079 s against 0.026 s and 0.028 s), on every network, so the MulVAL / ours ratios of H2 are not used; part H3 runs the same step again.)
+part H3 (MulVAL timing again, as part H2, timed on the host with a monotonic clock minus the cost of an empty docker exec; the container wall clock jumps when Docker's VM syncs its time) started 2026-11-30T11:53:45Z
+== bl_mulval: D:/DAA-Research/dev-target/release/bl-mulval bench --reps 3 --ladder-max-hosts 300 (start 2026-11-30T11:54:36Z, mains power, CPU check OK 219; background runs paused: Suspend 0)
+   bl_mulval: ok (end 2026-11-30T12:04:55Z, on mains power throughout; CPU median 220% of base over 30 samples)
+== bl_mulval_summary: D:/DAA-Research/dev-target/release/bl-mulval summary (start 2026-11-30T12:05:10Z)
+   bl_mulval_summary: ok (end 2026-11-30T12:05:10Z)
+== plots: D:/DAA-Research/dev-target/release/ospfag-exp plots (start 2026-11-30T12:05:10Z)
+   plots: ok (end 2026-11-30T12:05:10Z)
+== report: D:/DAA-Research/dev-target/release/ospfag-exp report (start 2026-11-30T12:05:10Z)
+   report: ok (end 2026-11-30T12:05:10Z)
+== part H3 done 2026-11-30T12:05:10Z
+   (note, 12:05:51Z: part H3 shows the same: our C0 builds inside the bench process are up to about 3 times slower than alone (not on every network; gen_s1_a032 was not). The H3 numbers are kept as measured; the MulVAL / ours ratios therefore understate the gap. Our build times measured alone are in the scaling experiment.)
