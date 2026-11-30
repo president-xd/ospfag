@@ -1,13 +1,18 @@
 {
   "machine": {
-    "date_utc": "2026-11-29T14:50:26Z",
+    "date_utc": "2026-11-30T03:12:17Z",
     "os": "windows",
     "arch": "x86_64",
     "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
     "threads": 12,
     "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
     "build": "release",
-    "single_threaded": true
+    "single_threaded": true,
+    "power": {
+      "source": "mains",
+      "battery_percent": 90,
+      "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
+    }
   },
   "params": {
     "seeds": 10,
@@ -22,6 +27,6 @@
     "n_sessions": 8,
     "weak_frac": 0.4,
     "max_lies": 3,
-    "workers": 20
+    "workers": 1
   }
 }
