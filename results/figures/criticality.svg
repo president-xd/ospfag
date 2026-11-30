@@ -21,48 +21,51 @@
 <text x="374.0" y="370.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle">rank correlation pair (one value per network)</text>
 <text x="14.0" y="183.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle" transform="rotate(-90 14.0 183.0)">Spearman rank correlation</text>
 <line x1="62.0" y1="183.0" x2="686.0" y2="183.0" stroke="#9a9a94" stroke-width="1" stroke-dasharray="4 3"/>
-<line x1="124.4" y1="30.0" x2="124.4" y2="32.9" stroke="#2a78d6" stroke-width="1.2"/>
-<line x1="124.4" y1="46.4" x2="124.4" y2="63.0" stroke="#2a78d6" stroke-width="1.2"/>
+<line x1="124.4" y1="30.0" x2="124.4" y2="31.6" stroke="#2a78d6" stroke-width="1.2"/>
+<line x1="124.4" y1="44.6" x2="124.4" y2="54.0" stroke="#2a78d6" stroke-width="1.2"/>
 <line x1="115.9" y1="30.0" x2="132.9" y2="30.0" stroke="#2a78d6" stroke-width="1.2"/>
-<line x1="115.9" y1="63.0" x2="132.9" y2="63.0" stroke="#2a78d6" stroke-width="1.2"/>
-<rect x="107.4" y="32.9" width="34.0" height="13.5" rx="2" fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="1.2"><title>median 0.96, quartiles 0.89 to 0.98, n = 30</title></rect>
-<line x1="107.4" y1="36.5" x2="141.4" y2="36.5" stroke="#1d1d1b" stroke-width="1.6"/>
-<circle cx="124.4" cy="126.7" r="2" fill="#2a78d6" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.37</title></circle>
-<circle cx="124.4" cy="124.3" r="2" fill="#2a78d6" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.38</title></circle>
+<line x1="115.9" y1="54.0" x2="132.9" y2="54.0" stroke="#2a78d6" stroke-width="1.2"/>
+<rect x="107.4" y="31.6" width="34.0" height="13.0" rx="2" fill="#2a78d6" fill-opacity="0.35" stroke="#2a78d6" stroke-width="1.2"><title>median 0.97, quartiles 0.90 to 0.99, n = 30</title></rect>
+<line x1="107.4" y1="35.1" x2="141.4" y2="35.1" stroke="#1d1d1b" stroke-width="1.6"/>
+<circle cx="124.4" cy="128.1" r="2" fill="#2a78d6" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.36</title></circle>
 <circle cx="124.4" cy="117.1" r="2" fill="#2a78d6" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.43</title></circle>
-<text x="144.4" y="40.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">0.96</text>
-<line x1="249.2" y1="53.9" x2="249.2" y2="94.8" stroke="#eb6834" stroke-width="1.2"/>
-<line x1="249.2" y1="126.8" x2="249.2" y2="168.2" stroke="#eb6834" stroke-width="1.2"/>
-<line x1="240.7" y1="53.9" x2="257.7" y2="53.9" stroke="#eb6834" stroke-width="1.2"/>
-<line x1="240.7" y1="168.2" x2="257.7" y2="168.2" stroke="#eb6834" stroke-width="1.2"/>
-<rect x="232.2" y="94.8" width="34.0" height="32.1" rx="2" fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="1.2"><title>median 0.51, quartiles 0.37 to 0.58, n = 30</title></rect>
-<line x1="232.2" y1="105.0" x2="266.2" y2="105.0" stroke="#1d1d1b" stroke-width="1.6"/>
-<circle cx="249.2" cy="206.3" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.15</title></circle>
-<circle cx="249.2" cy="187.6" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.03</title></circle>
+<circle cx="124.4" cy="90.2" r="2" fill="#2a78d6" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.61</title></circle>
+<text x="144.4" y="38.6" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">0.97</text>
+<line x1="249.2" y1="71.8" x2="249.2" y2="86.2" stroke="#eb6834" stroke-width="1.2"/>
+<line x1="249.2" y1="105.0" x2="249.2" y2="132.0" stroke="#eb6834" stroke-width="1.2"/>
+<line x1="240.7" y1="71.8" x2="257.7" y2="71.8" stroke="#eb6834" stroke-width="1.2"/>
+<line x1="240.7" y1="132.0" x2="257.7" y2="132.0" stroke="#eb6834" stroke-width="1.2"/>
+<rect x="232.2" y="86.2" width="34.0" height="18.8" rx="2" fill="#eb6834" fill-opacity="0.35" stroke="#eb6834" stroke-width="1.2"><title>median 0.57, quartiles 0.51 to 0.63, n = 30</title></rect>
+<line x1="232.2" y1="95.1" x2="266.2" y2="95.1" stroke="#1d1d1b" stroke-width="1.6"/>
 <circle cx="249.2" cy="184.2" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.01</title></circle>
-<text x="269.2" y="108.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">0.51</text>
-<line x1="374.0" y1="69.9" x2="374.0" y2="101.3" stroke="#1baf7a" stroke-width="1.2"/>
-<line x1="374.0" y1="137.0" x2="374.0" y2="188.0" stroke="#1baf7a" stroke-width="1.2"/>
+<circle cx="249.2" cy="172.9" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.07</title></circle>
+<circle cx="249.2" cy="145.9" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.24</title></circle>
+<circle cx="249.2" cy="141.7" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.27</title></circle>
+<circle cx="249.2" cy="134.2" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.32</title></circle>
+<circle cx="249.2" cy="53.9" r="2" fill="#eb6834" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.84</title></circle>
+<text x="269.2" y="98.6" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">0.57</text>
+<line x1="374.0" y1="69.9" x2="374.0" y2="89.3" stroke="#1baf7a" stroke-width="1.2"/>
+<line x1="374.0" y1="120.9" x2="374.0" y2="156.8" stroke="#1baf7a" stroke-width="1.2"/>
 <line x1="365.5" y1="69.9" x2="382.5" y2="69.9" stroke="#1baf7a" stroke-width="1.2"/>
-<line x1="365.5" y1="188.0" x2="382.5" y2="188.0" stroke="#1baf7a" stroke-width="1.2"/>
-<rect x="357.0" y="101.3" width="34.0" height="35.7" rx="2" fill="#1baf7a" fill-opacity="0.35" stroke="#1baf7a" stroke-width="1.2"><title>median 0.40, quartiles 0.30 to 0.53, n = 30</title></rect>
-<line x1="357.0" y1="121.4" x2="391.0" y2="121.4" stroke="#1d1d1b" stroke-width="1.6"/>
-<circle cx="374.0" cy="212.1" r="2" fill="#1baf7a" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.19</title></circle>
-<circle cx="374.0" cy="208.1" r="2" fill="#1baf7a" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.16</title></circle>
-<text x="394.0" y="124.9" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">0.40</text>
-<line x1="498.8" y1="155.2" x2="498.8" y2="204.9" stroke="#eda100" stroke-width="1.2"/>
-<line x1="498.8" y1="272.5" x2="498.8" y2="288.8" stroke="#eda100" stroke-width="1.2"/>
-<line x1="490.3" y1="155.2" x2="507.3" y2="155.2" stroke="#eda100" stroke-width="1.2"/>
-<line x1="490.3" y1="288.8" x2="507.3" y2="288.8" stroke="#eda100" stroke-width="1.2"/>
-<rect x="481.8" y="204.9" width="34.0" height="67.6" rx="2" fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="1.2"><title>median -0.31, quartiles -0.58 to -0.14, n = 19</title></rect>
-<line x1="481.8" y1="230.1" x2="515.8" y2="230.1" stroke="#1d1d1b" stroke-width="1.6"/>
-<text x="518.8" y="233.6" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">-0.31</text>
-<line x1="623.6" y1="316.4" x2="623.6" y2="320.6" stroke="#e87ba4" stroke-width="1.2"/>
-<line x1="623.6" y1="325.0" x2="623.6" y2="331.4" stroke="#e87ba4" stroke-width="1.2"/>
-<line x1="615.1" y1="316.4" x2="632.1" y2="316.4" stroke="#e87ba4" stroke-width="1.2"/>
-<line x1="615.1" y1="331.4" x2="632.1" y2="331.4" stroke="#e87ba4" stroke-width="1.2"/>
-<rect x="606.6" y="320.6" width="34.0" height="4.4" rx="2" fill="#e87ba4" fill-opacity="0.35" stroke="#e87ba4" stroke-width="1.2"><title>median -0.92, quartiles -0.93 to -0.90, n = 19</title></rect>
-<line x1="606.6" y1="323.9" x2="640.6" y2="323.9" stroke="#1d1d1b" stroke-width="1.6"/>
-<circle cx="623.6" cy="312.0" r="2" fill="#e87ba4" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.84</title></circle>
-<text x="643.6" y="327.4" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">-0.92</text>
+<line x1="365.5" y1="156.8" x2="382.5" y2="156.8" stroke="#1baf7a" stroke-width="1.2"/>
+<rect x="357.0" y="89.3" width="34.0" height="31.6" rx="2" fill="#1baf7a" fill-opacity="0.35" stroke="#1baf7a" stroke-width="1.2"><title>median 0.51, quartiles 0.41 to 0.61, n = 30</title></rect>
+<line x1="357.0" y1="105.2" x2="391.0" y2="105.2" stroke="#1d1d1b" stroke-width="1.6"/>
+<circle cx="374.0" cy="176.1" r="2" fill="#1baf7a" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.05</title></circle>
+<circle cx="374.0" cy="171.9" r="2" fill="#1baf7a" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>0.07</title></circle>
+<text x="394.0" y="108.7" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">0.51</text>
+<line x1="498.8" y1="129.0" x2="498.8" y2="184.0" stroke="#eda100" stroke-width="1.2"/>
+<line x1="498.8" y1="255.4" x2="498.8" y2="261.8" stroke="#eda100" stroke-width="1.2"/>
+<line x1="490.3" y1="129.0" x2="507.3" y2="129.0" stroke="#eda100" stroke-width="1.2"/>
+<line x1="490.3" y1="261.8" x2="507.3" y2="261.8" stroke="#eda100" stroke-width="1.2"/>
+<rect x="481.8" y="184.0" width="34.0" height="71.4" rx="2" fill="#eda100" fill-opacity="0.35" stroke="#eda100" stroke-width="1.2"><title>median -0.19, quartiles -0.47 to -0.01, n = 12</title></rect>
+<line x1="481.8" y1="212.0" x2="515.8" y2="212.0" stroke="#1d1d1b" stroke-width="1.6"/>
+<text x="518.8" y="215.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">-0.19</text>
+<line x1="623.6" y1="291.1" x2="623.6" y2="296.5" stroke="#e87ba4" stroke-width="1.2"/>
+<line x1="623.6" y1="306.3" x2="623.6" y2="314.0" stroke="#e87ba4" stroke-width="1.2"/>
+<line x1="615.1" y1="291.1" x2="632.1" y2="291.1" stroke="#e87ba4" stroke-width="1.2"/>
+<line x1="615.1" y1="314.0" x2="632.1" y2="314.0" stroke="#e87ba4" stroke-width="1.2"/>
+<rect x="606.6" y="296.5" width="34.0" height="9.8" rx="2" fill="#e87ba4" fill-opacity="0.35" stroke="#e87ba4" stroke-width="1.2"><title>median -0.78, quartiles -0.81 to -0.74, n = 12</title></rect>
+<line x1="606.6" y1="302.1" x2="640.6" y2="302.1" stroke="#1d1d1b" stroke-width="1.6"/>
+<circle cx="623.6" cy="227.7" r="2" fill="#e87ba4" fill-opacity="0.7" stroke="#ffffff" stroke-width="0.6"><title>-0.29</title></circle>
+<text x="643.6" y="305.6" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1d1d1b" text-anchor="start">-0.78</text>
 </svg>
