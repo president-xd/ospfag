@@ -1,0 +1,115 @@
+ Downloading crates ...
+  Downloaded triomphe v0.1.8
+   Compiling timely v0.12.0 (https://github.com/ddlog-dev/timely-dataflow?branch=ddlog-4#5b999d00)
+   Compiling num-rational v0.3.2
+   Compiling triomphe v0.1.8
+   Compiling rand_core v0.6.4
+   Compiling internment v0.5.6
+   Compiling nom v4.2.3
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.8
+   Compiling num v0.3.1
+   Compiling phf_generator v0.10.0
+   Compiling phf_macros v0.10.0
+   Compiling phf v0.10.1
+   Compiling differential-dataflow v0.12.0 (https://github.com/ddlog-dev/differential-dataflow?branch=ddlog-4#f225896b)
+   Compiling ddshow-types v0.1.1 (https://github.com/ddlog-dev/ddshow?branch=ddlog-4#376e0c80)
+   Compiling dogsdogsdogs v0.1.0 (https://github.com/ddlog-dev/differential-dataflow?branch=ddlog-4#f225896b)
+   Compiling ddlog_profiler v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/ddlog_profiler)
+   Compiling ddshow-sink v0.1.1 (https://github.com/ddlog-dev/ddshow?branch=ddlog-4#376e0c80)
+   Compiling differential_datalog v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/differential_datalog)
+warning: unused return value of `CString::from_raw` that must be used
+    --> differential_datalog/src/api/c_api.rs:1043:5
+     |
+1043 |     CString::from_raw(s);
+     |     ^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(unused_must_use)]` on by default
+     = note: call `drop(from_raw(ptr))` if you intend to drop the `CString`
+
+warning: unused return value of `Box::<T>::from_raw` that must be used
+    --> differential_datalog/src/api/c_api.rs:1137:9
+     |
+1137 |         Box::from_raw(delta);
+     |         ^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+
+warning: unused return value of `Box::<T>::from_raw` that must be used
+    --> differential_datalog/src/record/mod.rs:1177:5
+     |
+1177 |     Box::from_raw(rec);
+     |     ^^^^^^^^^^^^^^^^^^^
+     |
+     = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+
+   Compiling ddlog_rt v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/ddlog_rt)
+   Compiling ddlog_log v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/ddlog_log)
+   Compiling cmd_parser v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/cmd_parser)
+   Compiling ddlog_bigint v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/ddlog_bigint)
+warning: unused return value of `Box::<T>::from_raw` that must be used
+   --> types/ddlog_bigint/ddlog_bigint.rs:661:9
+    |
+661 |         Box::from_raw(x);
+    |         ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_must_use)]` on by default
+    = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+
+warning: unused return value of `Box::<T>::from_raw` that must be used
+   --> types/ddlog_bigint/ddlog_bigint.rs:680:9
+    |
+680 |         Box::from_raw(x);
+    |         ^^^^^^^^^^^^^^^^^
+    |
+    = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+
+   Compiling ddlog_std v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/ddlog_std)
+warning: `ddlog_bigint` (lib) generated 2 warnings
+   Compiling debug v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/debug)
+   Compiling internment v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/internment)
+   Compiling types__regex v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/regex)
+   Compiling types v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types)
+warning: `differential_datalog` (lib) generated 3 warnings
+   Compiling routing v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog)
+error[E0425]: cannot find function `root_as___commands_unchecked` in module `fb`
+   --> src/flatbuf.rs:607:38
+    |
+607 |     if let Some(cmds) = unsafe { fb::root_as___commands_unchecked(buf) }.commands() {
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in `fb`
+
+error[E0423]: expected function, found module `flatbuffers::get_root`
+    --> src/flatbuf_generated.rs:5546:3
+     |
+5546 |   flatbuffers::get_root::<__Commands<'a>>(buf)
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not a function
+
+error[E0425]: cannot find function `get_size_prefixed_root` in crate `flatbuffers`
+    --> src/flatbuf_generated.rs:5551:16
+     |
+5551 |     flatbuffers::get_size_prefixed_root::<__Commands<'a>>(buf)
+     |                  ^^^^^^^^^^^^^^^^^^^^^^ help: a function with a similar name exists: `size_prefixed_root`
+     |
+    ::: /root/.cargo/registry/src/github.com-1ecc6299db9ec823/flatbuffers-2.1.2/src/get_root.rs:56:1
+     |
+56   | / pub fn size_prefixed_root<'buf, T>(data: &'buf [u8]) -> Result<T::Inner, InvalidFlatbuffer>
+57   | | where
+58   | |     T: 'buf + Follow<'buf> + Verifiable,
+     | |________________________________________- similarly named function `size_prefixed_root` defined here
+
+error[E0603]: module `get_root` is private
+    --> src/flatbuf_generated.rs:5546:16
+     |
+5546 |   flatbuffers::get_root::<__Commands<'a>>(buf)
+     |                ^^^^^^^^ private module
+     |
+note: the module `get_root` is defined here
+    --> /root/.cargo/registry/src/github.com-1ecc6299db9ec823/flatbuffers-2.1.2/src/lib.rs:40:1
+     |
+40   | mod get_root;
+     | ^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0423, E0425, E0603.
+For more information about an error, try `rustc --explain E0423`.
+error: could not compile `routing` due to 4 previous errors
+exit 101
