@@ -13,6 +13,8 @@ use std::process::Command;
 
 pub const REPETITA_COMMIT: &str = "9426854a948663a363b8afaad1417e95b188ec4d";
 pub const ZOO_COMMIT: &str = "51118849b99534f01010d885d66321433a7eef9e";
+/// mitre-attack/attack-stix-data at "chore(release): prepare ATT&CK 20.1" (2026-11-05).
+pub const ATTACK_COMMIT: &str = "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7";
 /// The six Rocketfuel ISP maps with inferred link weights in REPETITA (data/2016RocketFuelUCL).
 pub const RF_ASES: [&str; 6] = ["1221", "1239", "1755", "3257", "3967", "6461"];
 /// NVD yearly feeds taken by default (recent years only, as agreed).
@@ -50,6 +52,14 @@ pub fn items(nvd_from: u32, nvd_to: u32) -> Vec<Item> {
                   stem: Some("graphml".into()), ext: "tar.gz", live: false });
     v.push(Item { key: "zoo/LICENSE".into(), source: "topology-zoo", url: format!("{zoo}/LICENSE"),
                   stem: Some("LICENSE".into()), ext: "txt", live: false });
+    v.push(Item {
+        key: crate::attack::KEY.into(),
+        source: "mitre-attack",
+        url: format!("https://raw.githubusercontent.com/mitre-attack/attack-stix-data/{ATTACK_COMMIT}/enterprise-attack/enterprise-attack-20.1.json"),
+        stem: Some("enterprise-attack-20.1".into()),
+        ext: "json",
+        live: false,
+    });
     v.push(Item {
         key: "kev".into(),
         source: "kev",
@@ -89,6 +99,10 @@ pub fn licence(source: &str) -> &'static str {
         "epss" => "FIRST / Empirical Security: scores are published daily, free of charge, with no registration; no explicit \
             licence is stated on first.org/epss/data. Cite Jacobs et al., EPSS. A score is a 30-day probability of \
             exploitation activity in the wild.",
+        "mitre-attack" => "ATT&CK terms of use (attack.mitre.org/resources/legal-and-branding/terms-of-use/): MITRE grants a \
+            non-exclusive, royalty-free license to use ATT&CK for research, development, and commercial purposes, provided \
+            MITRE's copyright designation and the license are reproduced. (c) 2026 The MITRE Corporation. This work is \
+            reproduced and distributed with the permission of The MITRE Corporation.",
         "nvd" => "NVD data is a US Government work. NVD's terms of use ask products to show: \"This product uses data from the \
             NVD API but is not endorsed or certified by the NVD.\"",
         _ => "",
@@ -222,7 +236,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
         }
         std::fs::rename(&tmp, &dest).map_err(|e| e.to_string())?;
         let mut note = String::new();
-        if it.source == "repetita" || it.source == "topology-zoo" {
+        if it.source == "repetita" || it.source == "topology-zoo" || it.source == "mitre-attack" {
             note = "pinned to a git commit".into();
         }
         man.entries.push(Entry {
@@ -301,10 +315,11 @@ pub fn write_markdown(root: &Path, man: &Manifest) -> Result<(), String> {
         download anything missing. GitHub sources are pinned to a commit and come back byte for byte. KEV, EPSS and NVD \
         are live feeds: a missing file is re-downloaded (EPSS from its dated URL, which is stable), and if the content \
         changed it is kept as a new dated snapshot. `fetch --refresh` takes new snapshots of the live feeds.\n");
-    s.push_str(&format!("- Pinned commits: REPETITA `{REPETITA_COMMIT}`, Internet Topology Zoo `{ZOO_COMMIT}`.\n\n"));
+    s.push_str(&format!("- Pinned commits: REPETITA `{REPETITA_COMMIT}`, Internet Topology Zoo `{ZOO_COMMIT}`, \
+        ATT&CK STIX data (mitre-attack/attack-stix-data) `{ATTACK_COMMIT}`.\n\n"));
     let total: u64 = man.entries.iter().map(|e| e.bytes).sum();
     s.push_str(&format!("Total: {} files, {}.\n\n", man.entries.len(), human(total)));
-    for src in ["repetita", "topology-zoo", "kev", "epss", "nvd"] {
+    for src in ["repetita", "topology-zoo", "mitre-attack", "kev", "epss", "nvd"] {
         let rows: Vec<&Entry> = man.entries.iter().filter(|e| e.source == src).collect();
         if rows.is_empty() {
             continue;
