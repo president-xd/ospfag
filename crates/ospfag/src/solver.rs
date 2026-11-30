@@ -1,10 +1,10 @@
 //! Solvers (Parts F and G): incremental DynamicSWSF-FP (Ramalingam & Reps) with stage floors,
 //! Knuth's batch method, and witnesses. Facts and rules are dense integer ids; costs are i64.
 
-use crate::model::INF;
+use crate::model::{add_cost, INF};
 use std::cmp::Reverse;
 use crate::fx::FxMap;
-use std::collections::BinaryHeap;
+use std::collections::{BTreeMap, BinaryHeap};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Sem {
@@ -120,6 +120,10 @@ impl DynamicSolver {
         self.mark(f);
     }
 
+    pub fn in_stage(&self) -> bool {
+        self.stage
+    }
+
     pub fn begin_stage(&mut self) {
         assert!(!self.stage);
         self.stage = true;
@@ -159,7 +163,7 @@ impl DynamicSolver {
                 return INF;
             }
             match self.sem {
-                Sem::Sum => acc += v,
+                Sem::Sum => acc = add_cost(acc, v),
                 Sem::Max => {
                     if v > acc {
                         acc = v
@@ -167,7 +171,7 @@ impl DynamicSolver {
                 }
             }
         }
-        rule.w + acc
+        add_cost(rule.w, acc)
     }
 
     fn rhs(&mut self, f: u32) -> i64 {
@@ -303,12 +307,12 @@ pub fn knuth(n_facts: usize, rules: &[Rule], init: &[(u32, i64)], sem: Sem) -> V
                     let mut acc = 0i64;
                     for &x in &r.body {
                         match sem {
-                            Sem::Sum => acc += fin[x as usize],
+                            Sem::Sum => acc = add_cost(acc, fin[x as usize]),
                             Sem::Max => acc = acc.max(fin[x as usize]),
                         }
                     }
                     tie += 1;
-                    heap.push(Reverse((r.w + acc, tie, r.head)));
+                    heap.push(Reverse((add_cost(r.w, acc), tie, r.head)));
                 }
             }
         }
@@ -364,7 +368,192 @@ pub fn tree_rules(t: &Tree, rids: &mut Vec<u32>, carried: &mut Vec<u32>) {
 
 pub fn tree_sum(t: &Tree, s: &DynamicSolver) -> i64 {
     match t {
-        Tree::Rule(rid, kids) => s.rules[*rid as usize].as_ref().unwrap().w + kids.iter().map(|k| tree_sum(k, s)).sum::<i64>(),
+        Tree::Rule(rid, kids) => kids.iter().fold(s.rules[*rid as usize].as_ref().unwrap().w, |a, k| add_cost(a, tree_sum(k, s))),
         Tree::Init(_, v) | Tree::Carried(_, v) => *v,
+    }
+}
+
+/// One attack plan of `k_best_hyperpaths`: its cost under the sum rule (the derivation tree with
+/// repeats, as TREE), the chosen rule (index into the rule list) of every derived fact it uses, in
+/// back-order (each fact after a rule that needs it; the goal first).
+#[derive(Clone, Debug)]
+pub struct Hyperpath {
+    pub cost: i64,
+    pub choice: Vec<(u32, usize)>,
+}
+
+/// The k cheapest hyperpaths to `goal` under the sum rule, in order of cost: the K shortest
+/// hyperpaths of Nielsen, Andersen and Pretolani (2005) by Lawler's partitioning. A hyperpath picks one
+/// rule for every derived fact it needs (facts with an initial value are its sources); its cost is the
+/// sum rule's value of that choice. Each subproblem fixes the rules of the first i-1 facts of the
+/// parent plan in back-order and forbids the rule of the i-th; Knuth's method solves it on the rules
+/// left. Ties in cost are broken by the order in which plans were found.
+pub fn k_best_hyperpaths(n_facts: usize, rules: &[Rule], init: &[(u32, i64)], goal: u32, k: usize) -> Vec<Hyperpath> {
+    let mut ini = vec![INF; n_facts];
+    for &(f, v) in init {
+        ini[f as usize] = ini[f as usize].min(v);
+    }
+    // the best plan under constraints: fixed[f] = the only rule allowed for f; forbidden (f, rule)
+    let solve = |fixed: &BTreeMap<u32, usize>, forbidden: &[(u32, usize)]| -> Option<Hyperpath> {
+        let keep: Vec<usize> = (0..rules.len())
+            .filter(|&i| {
+                let h = rules[i].head;
+                fixed.get(&h).is_none_or(|&r| r == i) && !forbidden.contains(&(h, i))
+            })
+            .collect();
+        let sub: Vec<Rule> = keep.iter().map(|&i| rules[i].clone()).collect();
+        let val = knuth(n_facts, &sub, init, Sem::Sum);
+        if val[goal as usize] == INF {
+            return None;
+        }
+        // read the plan back from the goal: a fact at its initial value is a source; otherwise the
+        // first kept rule that attains its value (every body value is then smaller, so no cycle)
+        let mut choice = Vec::new();
+        let mut seen = vec![false; n_facts];
+        let mut queue = std::collections::VecDeque::from([goal]);
+        seen[goal as usize] = true;
+        while let Some(f) = queue.pop_front() {
+            if ini[f as usize] == val[f as usize] {
+                continue;
+            }
+            let (j, r) = sub
+                .iter()
+                .enumerate()
+                .find(|(_, r)| r.head == f && r.body.iter().all(|&b| val[b as usize] != INF)
+                    && r.body.iter().fold(r.w, |a, &b| crate::model::add_cost(a, val[b as usize])) == val[f as usize])
+                .expect("a derived fact has a rule that attains its value");
+            choice.push((f, keep[j]));
+            for &b in &r.body {
+                if !seen[b as usize] {
+                    seen[b as usize] = true;
+                    queue.push_back(b);
+                }
+            }
+        }
+        Some(Hyperpath { cost: val[goal as usize], choice })
+    };
+    type Cand = (Hyperpath, BTreeMap<u32, usize>, Vec<(u32, usize)>);
+    let mut heap: BinaryHeap<Reverse<(i64, u64)>> = BinaryHeap::new();
+    let mut cands: Vec<Option<Cand>> = Vec::new();
+    let mut out = Vec::new();
+    if let Some(p) = solve(&BTreeMap::new(), &[]) {
+        heap.push(Reverse((p.cost, 0)));
+        cands.push(Some((p, BTreeMap::new(), Vec::new())));
+    }
+    while out.len() < k {
+        let Some(Reverse((_, id))) = heap.pop() else { break };
+        let (p, fixed, forbidden) = cands[id as usize].take().unwrap();
+        let mut fx = fixed.clone();
+        for &(f, r) in &p.choice {
+            if !fixed.contains_key(&f) {
+                let mut fb = forbidden.clone();
+                fb.push((f, r));
+                if let Some(q) = solve(&fx, &fb) {
+                    heap.push(Reverse((q.cost, cands.len() as u64)));
+                    cands.push(Some((q, fx.clone(), fb)));
+                }
+            }
+            fx.insert(f, r);
+        }
+        out.push(p);
+    }
+    out
+}
+
+/// T7, the decremental special case (Shiloach and Even 1981; theory.md, O4): distances in steps from a
+/// source in a directed graph without AND nodes (an OR-only attack graph with every step counted as 1)
+/// under edge deletions only (a campaign that only patches). Every vertex keeps its level and a
+/// pointer into its in-edges; a level only grows, each growth rescans the in-edges once, and a level
+/// above n means unreachable, so all deletions together cost O(m n).
+pub struct EsTree {
+    inn: Vec<Vec<(usize, bool)>>,
+    out: Vec<Vec<usize>>,
+    level: Vec<usize>,
+    ptr: Vec<usize>,
+    src: usize,
+}
+
+impl EsTree {
+    pub const UNREACHED: usize = usize::MAX;
+
+    pub fn new(n: usize, edges: &[(usize, usize)], src: usize) -> EsTree {
+        let mut inn = vec![Vec::new(); n];
+        let mut out = vec![Vec::new(); n];
+        for &(u, v) in edges {
+            inn[v].push((u, true));
+            out[u].push(v);
+        }
+        let mut level = vec![Self::UNREACHED; n];
+        level[src] = 0;
+        let mut q = std::collections::VecDeque::from([src]);
+        while let Some(u) = q.pop_front() {
+            for &v in &out[u] {
+                if level[v] == Self::UNREACHED {
+                    level[v] = level[u] + 1;
+                    q.push_back(v);
+                }
+            }
+        }
+        EsTree { inn, out, level, ptr: vec![0; n], src }
+    }
+
+    pub fn level(&self, v: usize) -> usize {
+        self.level[v]
+    }
+
+    /// Delete one copy of the edge u -> v (if present) and repair the levels.
+    pub fn delete(&mut self, u: usize, v: usize) {
+        let Some(e) = self.inn[v].iter_mut().find(|(w, alive)| *w == u && *alive) else { return };
+        e.1 = false;
+        if let Some(i) = self.out[u].iter().position(|&x| x == v) {
+            self.out[u].swap_remove(i);
+        }
+        let n = self.level.len();
+        // vertices whose support may be gone, by level (a bucket queue)
+        let mut buckets: Vec<Vec<usize>> = vec![Vec::new(); n + 2];
+        if self.level[v] != Self::UNREACHED && v != self.src {
+            buckets[self.level[v]].push(v);
+        }
+        let mut b = 0;
+        while b < buckets.len() {
+            let Some(x) = buckets[b].pop() else {
+                b += 1;
+                continue;
+            };
+            if self.level[x] != b {
+                continue; // already moved on
+            }
+            loop {
+                let lx = self.level[x];
+                // look for an in-neighbour one level below, from the pointer on
+                let mut found = false;
+                while self.ptr[x] < self.inn[x].len() {
+                    let (w, alive) = self.inn[x][self.ptr[x]];
+                    if alive && self.level[w] != Self::UNREACHED && self.level[w] + 1 == lx {
+                        found = true;
+                        break;
+                    }
+                    self.ptr[x] += 1;
+                }
+                if found {
+                    break;
+                }
+                // no support at this level: x goes one level down the tree, its children may lose theirs
+                self.ptr[x] = 0;
+                if lx + 1 > n {
+                    self.level[x] = Self::UNREACHED;
+                } else {
+                    self.level[x] = lx + 1;
+                }
+                for &y in &self.out[x] {
+                    if self.level[y] != Self::UNREACHED && self.level[y] == lx + 1 && y != self.src {
+                        buckets[lx + 1].push(y);
+                    }
+                }
+                if self.level[x] == Self::UNREACHED {
+                    break;
+                }
+            }
+        }
     }
 }
