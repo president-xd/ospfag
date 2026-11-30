@@ -4,9 +4,9 @@ Every downloaded file, with where it came from, when, its size and SHA-256. Gene
 
 - Raw files live in `data/raw/<source>/` as `<name>_<download date>.<ext>` and are never edited.
 - Rerun `target/ingest/release/ospfag-ingest fetch` (from the project root) to check every hash and download anything missing. GitHub sources are pinned to a commit and come back byte for byte. KEV, EPSS and NVD are live feeds: a missing file is re-downloaded (EPSS from its dated URL, which is stable), and if the content changed it is kept as a new dated snapshot. `fetch --refresh` takes new snapshots of the live feeds.
-- Pinned commits: REPETITA `9426854a948663a363b8afaad1417e95b188ec4d`, Internet Topology Zoo `51118849b99534f01010d885d66321433a7eef9e`.
+- Pinned commits: REPETITA `9426854a948663a363b8afaad1417e95b188ec4d`, Internet Topology Zoo `51118849b99534f01010d885d66321433a7eef9e`, ATT&CK STIX data (mitre-attack/attack-stix-data) `f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7`.
 
-Total: 61 files, 245.7 MiB.
+Total: 62 files, 298.5 MiB.
 
 ## repetita
 
@@ -30,6 +30,14 @@ Licence / terms: Creative Commons Attribution 4.0 International (LICENSE file in
 |---|---|---|---|---|---|
 | `data/raw/topology-zoo/graphml_2026-11-28.tar.gz` | https://raw.githubusercontent.com/mroughan/InternetTopologyZoo/51118849b99534f01010d885d66321433a7eef9e/graphml.tar.gz | 2026-11-28T22:54:36Z | 502729 | `7fba0617df71911a30df116478d1fc75758963c7b2569dd81818f47cf5b814c1` | pinned to a git commit |
 | `data/raw/topology-zoo/LICENSE_2026-11-28.txt` | https://raw.githubusercontent.com/mroughan/InternetTopologyZoo/51118849b99534f01010d885d66321433a7eef9e/LICENSE | 2026-11-28T22:54:37Z | 14528 | `ea6250adc8affe14f68e97532da2ae64224d31e13363c9c89040810cbd8c06c9` | pinned to a git commit |
+
+## mitre-attack
+
+Licence / terms: ATT&CK terms of use (attack.mitre.org/resources/legal-and-branding/terms-of-use/): MITRE grants a non-exclusive, royalty-free license to use ATT&CK for research, development, and commercial purposes, provided MITRE's copyright designation and the license are reproduced. (c) 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.
+
+| File | URL | Downloaded (UTC) | Size (bytes) | SHA-256 | Note |
+|---|---|---|---|---|---|
+| `data/raw/mitre-attack/enterprise-attack-20.1_2026-11-30.json` | https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack-20.1.json | 2026-11-30T02:57:42Z | 55277605 | `539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5` | pinned to a git commit |
 
 ## kev
 
