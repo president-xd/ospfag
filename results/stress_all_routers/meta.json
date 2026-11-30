@@ -1,0 +1,23 @@
+{
+  "machine": {
+    "date_utc": "2026-11-29T14:44:17Z",
+    "os": "windows",
+    "arch": "x86_64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threads": 12,
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "build": "release",
+    "single_threaded": true
+  },
+  "params": {
+    "seeds": 10,
+    "networks": 10,
+    "changes": 1000,
+    "level": "C2",
+    "max_routers": 6,
+    "scenario_every": 25,
+    "config_share": 0.3,
+    "areas": false,
+    "all_routers": true
+  }
+}
