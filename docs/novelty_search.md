@@ -1,6 +1,6 @@
 # Novelty search: full-text searches for the gap claim (2026-11-30)
 
-The research report (`../Network Attack Path Analysis Research Gaps v2.pdf`, Sections 4.1 and 7.1)
+The research-gap report that this project follows (version 2, Sections 4.1 and 7.1; not part of this repository)
 asked for full-text searches of IEEE Xplore and the ACM Digital Library before the claim "no
 published attack-path analysis computes reachability from OSPF routing state, treats router
 take-over and OSPF lies as attack steps, and updates attack costs incrementally with a proven
