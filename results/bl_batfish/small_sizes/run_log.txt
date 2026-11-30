@@ -1,0 +1,132 @@
+skip predict_5: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_6: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_7: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_9: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_10: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_12: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_14: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_15: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_19: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_21: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_22: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_23: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand3: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand4: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand5: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand12: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand16: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand18: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand21: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand22: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand23: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand25: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand26: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand28: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand30: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand33: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand35: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand37: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand39: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_0: same content as ent0_planted
+skip trace_C1_1: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_2: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_5: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_7: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_8: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_11: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_13: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_14: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_16: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_17: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C2_0: same content as ent0_planted
+skip trace_C2_1: same content as trace_C1_1
+skip trace_C2_2: same content as trace_C1_2
+skip trace_C2_3: same content as trace_C1_3
+skip trace_C2_4: same content as trace_C1_4
+skip trace_C2_5: same content as trace_C1_5
+skip trace_C2_6: same content as trace_C1_6
+skip trace_C2_7: same content as trace_C1_7
+skip trace_C2_8: same content as trace_C1_8
+skip trace_C2_9: same content as trace_C1_9
+skip trace_C2_10: same content as trace_C1_10
+skip trace_C2_11: same content as trace_C1_11
+skip trace_C2_12: same content as trace_C1_12
+skip trace_C2_13: same content as trace_C1_13
+skip trace_C2_14: same content as trace_C1_14
+skip trace_C2_15: same content as trace_C1_15
+skip trace_C2_16: same content as trace_C1_16
+skip trace_C2_17: same content as trace_C1_17
+skip trace_C2_18: same content as trace_C1_18
+skip trace_C2_19: same content as trace_C1_19
+66 networks to check
+worked_example_ii        snapshots 5  routes 70/70  reach 300/300  mgmt 20/20  fwd 300/300  batfish 22.3 s (wall 25.0 s)
+worked_example_i         snapshots 5  routes 70/70  reach 300/300  mgmt 20/20  fwd 300/300  batfish 19.0 s (wall 21.5 s)
+ent0_planted             snapshots 5  routes 950/950  reach 1400/1400  mgmt 80/80  fwd 1400/1400  batfish 41.4 s (wall 44.5 s)
+ent0_policy              snapshots 5  routes 950/950  reach 1400/1400  mgmt 80/80  fwd 1400/1400  batfish 40.9 s (wall 43.7 s)
+ent0_random              snapshots 5  routes 950/950  reach 1400/1400  mgmt 160/160  fwd 1400/1400  batfish 41.0 s (wall 44.0 s)
+ent1_planted             snapshots 5  routes 950/950  reach 1400/1400  mgmt 200/200  fwd 1400/1400  batfish 50.9 s (wall 53.9 s)
+ent1_policy              snapshots 5  routes 950/950  reach 1400/1400  mgmt 200/200  fwd 1400/1400  batfish 43.4 s (wall 46.4 s)
+ent1_random              snapshots 5  routes 950/950  reach 1400/1400  mgmt 160/160  fwd 1400/1400  batfish 44.3 s (wall 47.2 s)
+ent2_planted             snapshots 5  routes 950/950  reach 1400/1400  mgmt 160/160  fwd 1400/1400  batfish 43.2 s (wall 46.1 s)
+ent2_policy              snapshots 5  routes 950/950  reach 1400/1400  mgmt 160/160  fwd 1400/1400  batfish 42.1 s (wall 45.0 s)
+ent2_random              snapshots 5  routes 950/950  reach 1400/1400  mgmt 320/320  fwd 1400/1400  batfish 45.5 s (wall 48.6 s)
+ent8_0                   snapshots 5  routes 2320/2320  reach 3300/3300  mgmt 540/540  fwd 3300/3300  batfish 66.7 s (wall 70.1 s)
+ent8_1                   snapshots 5  routes 2320/2320  reach 3300/3300  mgmt 360/360  fwd 3300/3300  batfish 67.9 s (wall 71.0 s)
+predict_0                snapshots 5  routes 140/140  reach 50/50  mgmt 50/50  fwd 50/50  batfish 14.8 s (wall 17.5 s)
+predict_1                snapshots 5  routes 200/200  reach 50/50  mgmt 20/20  fwd 50/50  batfish 13.1 s (wall 16.0 s)
+predict_2                snapshots 4  routes 24/24  reach 240/240  mgmt 0/0  fwd 240/240  batfish 15.6 s (wall 18.3 s)
+predict_3                snapshots 4  routes 16/16  reach 40/40  mgmt 8/8  fwd 40/40  batfish 9.1 s (wall 11.8 s)
+predict_4                snapshots 5  routes 275/275  reach 500/500  mgmt 75/75  fwd 500/500  batfish 27.4 s (wall 30.2 s)
+predict_8                snapshots 5  routes 60/60  reach 150/150  mgmt 15/15  fwd 150/150  batfish 16.1 s (wall 19.1 s)
+predict_11               snapshots 5  routes 250/250  reach 300/300  mgmt 80/80  fwd 300/300  batfish 21.2 s (wall 24.0 s)
+predict_13               snapshots 5  routes 180/180  reach 300/300  mgmt 20/20  fwd 300/300  batfish 22.6 s (wall 25.4 s)
+predict_16               snapshots 5  routes 180/180  reach 300/300  mgmt 60/60  fwd 300/300  batfish 20.4 s (wall 23.1 s)
+predict_17               snapshots 5  routes 80/80  reach 500/500  mgmt 25/25  fwd 500/500  batfish 25.2 s (wall 28.1 s)
+predict_18               snapshots 5  routes 275/275  reach 500/500  mgmt 125/125  fwd 500/500  batfish 29.2 s (wall 31.9 s)
+predict_20               snapshots 5  routes 275/275  reach 500/500  mgmt 50/50  fwd 500/500  batfish 32.8 s (wall 35.8 s)
+predict_24               snapshots 5  routes 140/140  reach 50/50  mgmt 0/0  fwd 50/50  batfish 11.8 s (wall 15.5 s)
+rand0                    snapshots 5  routes 180/180  reach 300/300  mgmt 20/20  fwd 300/300  batfish 19.9 s (wall 22.5 s)
+rand1                    snapshots 5  routes 80/80  reach 500/500  mgmt 25/25  fwd 500/500  batfish 23.4 s (wall 26.1 s)
+rand2                    snapshots 4  routes 24/24  reach 240/240  mgmt 16/16  fwd 240/240  batfish 18.6 s (wall 21.8 s)
+rand6                    snapshots 5  routes 200/200  reach 50/50  mgmt 30/30  fwd 50/50  batfish 14.1 s (wall 17.2 s)
+rand7                    snapshots 5  routes 105/105  reach 150/150  mgmt 30/30  fwd 150/150  batfish 16.4 s (wall 19.2 s)
+rand8                    snapshots 5  routes 50/50  reach 50/50  mgmt 10/10  fwd 50/50  batfish 12.4 s (wall 15.2 s)
+rand9                    snapshots 5  routes 140/140  reach 50/50  mgmt 30/30  fwd 50/50  batfish 14.6 s (wall 17.6 s)
+rand10                   snapshots 5  routes 275/275  reach 500/500  mgmt 100/100  fwd 500/500  batfish 27.3 s (wall 30.2 s)
+rand11                   snapshots 5  routes 140/140  reach 50/50  mgmt 10/10  fwd 50/50  batfish 12.0 s (wall 15.0 s)
+rand13                   snapshots 5  routes 105/105  reach 150/150  mgmt 15/15  fwd 150/150  batfish 16.0 s (wall 18.8 s)
+rand14                   snapshots 4  routes 28/28  reach 400/400  mgmt 40/40  fwd 400/400  batfish 20.0 s (wall 22.7 s)
+rand15                   snapshots 5  routes 70/70  reach 300/300  mgmt 20/20  fwd 300/300  batfish 19.6 s (wall 22.2 s)
+rand17                   snapshots 5  routes 200/200  reach 50/50  mgmt 30/30  fwd 50/50  batfish 13.0 s (wall 15.9 s)
+rand19                   snapshots 4  routes 24/24  reach 240/240  mgmt 0/0  fwd 240/240  batfish 16.0 s (wall 18.7 s)
+rand20                   snapshots 5  routes 70/70  reach 300/300  mgmt 20/20  fwd 300/300  batfish 18.9 s (wall 21.6 s)
+rand24                   snapshots 5  routes 140/140  reach 50/50  mgmt 20/20  fwd 50/50  batfish 12.6 s (wall 15.2 s)
+rand27                   snapshots 5  routes 160/160  reach 150/150  mgmt 45/45  fwd 150/150  batfish 18.6 s (wall 21.3 s)
+rand29                   snapshots 5  routes 225/225  reach 150/150  mgmt 45/45  fwd 150/150  batfish 18.8 s (wall 21.7 s)
+rand31                   snapshots 4  routes 16/16  reach 40/40  mgmt 8/8  fwd 40/40  batfish 10.0 s (wall 13.1 s)
+rand32                   snapshots 4  routes 20/20  reach 120/120  mgmt 0/0  fwd 120/120  batfish 12.2 s (wall 15.0 s)
+rand34                   snapshots 5  routes 200/200  reach 50/50  mgmt 20/20  fwd 50/50  batfish 13.3 s (wall 16.3 s)
+rand36                   snapshots 5  routes 135/135  reach 500/500  mgmt 25/25  fwd 500/500  batfish 24.5 s (wall 27.3 s)
+rand38                   snapshots 5  routes 160/160  reach 150/150  mgmt 45/45  fwd 150/150  batfish 17.5 s (wall 20.4 s)
+trace_C1_3               snapshots 5  routes 950/950  reach 1400/1400  mgmt 280/280  fwd 1400/1400  batfish 48.2 s (wall 51.5 s)
+trace_C1_4               snapshots 5  routes 200/200  reach 500/500  mgmt 25/25  fwd 500/500  batfish 24.4 s (wall 27.2 s)
+trace_C1_6               snapshots 5  routes 950/950  reach 1400/1400  mgmt 200/200  fwd 1400/1400  batfish 46.8 s (wall 49.8 s)
+trace_C1_9               snapshots 5  routes 950/950  reach 1400/1400  mgmt 200/200  fwd 1400/1400  batfish 43.2 s (wall 46.1 s)
+trace_C1_10              snapshots 5  routes 225/225  reach 150/150  mgmt 60/60  fwd 150/150  batfish 20.0 s (wall 22.8 s)
+trace_C1_12              snapshots 5  routes 950/950  reach 1400/1400  mgmt 200/200  fwd 1400/1400  batfish 46.2 s (wall 49.2 s)
+trace_C1_15              snapshots 5  routes 950/950  reach 1400/1400  mgmt 280/280  fwd 1400/1400  batfish 47.9 s (wall 51.1 s)
+trace_C1_18              snapshots 5  routes 950/950  reach 1400/1400  mgmt 240/240  fwd 1400/1400  batfish 47.0 s (wall 50.1 s)
+trace_C1_19              snapshots 4  routes 28/28  reach 400/400  mgmt 20/20  fwd 400/400  batfish 19.8 s (wall 22.6 s)
+we_i                     snapshots 5  routes 70/70  reach 300/300  mgmt 20/20  fwd 300/300  batfish 19.9 s (wall 23.2 s)
+we_ii                    snapshots 5  routes 70/70  reach 300/300  mgmt 20/20  fwd 300/300  batfish 20.5 s (wall 23.3 s)
+gen_a16_planted_s1       snapshots 5  routes 6110/6110  reach 9500/9500  mgmt 1000/1000  fwd 9500/9500  batfish 131.5 s (wall 135.2 s)
+gen_a16_random_s2        snapshots 5  routes 6110/6110  reach 9500/9500  mgmt 900/900  fwd 9500/9500  batfish 127.8 s (wall 131.5 s)
+gen_a32_planted_s1       snapshots 5  routes 19090/19090  reach 31500/31500  mgmt 3780/3780  fwd 31500/31500  batfish 265.4 s (wall 270.8 s)
+gen_a32_random_s2        snapshots 5  routes 19090/19090  reach 31500/31500  mgmt 2340/2340  fwd 31500/31500  batfish 258.6 s (wall 264.0 s)
+gen_a64_planted_s1       snapshots 5  routes 66650/66650  reach 113900/113900  mgmt 9180/9180  fwd 113900/113900  batfish 676.6 s (wall 692.8 s)
+gen_a64_random_s2        snapshots 5  routes 66650/66650  reach 113900/113900  mgmt 6460/6460  fwd 113900/113900  batfish 583.0 s (wall 595.3 s)
+
+real	64m49.236s
+user	0m0.015s
+sys	0m0.000s
+exit=0
