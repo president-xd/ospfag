@@ -1,4 +1,4 @@
-# Lab limits (Rust driver `ospfag-lab`)
+# Lab limits
 
 ## What is and is not checked
 
@@ -45,7 +45,7 @@ Not checked:
   only as a diagnostic; it is not the model's rule. Only TCP connections are tracked; RELATED
   (ICMP errors) and UDP are not exercised.
 
-## Lab problems found and fixed while porting (not model bugs)
+## Lab problems found and fixed (not model errors)
 
 * **Local routes of a prefix lie.** With only `ip route add local S/24 dev lo`, the liar forwarded the
   hijacked traffic into its dummy interface: without custom `ip rule`s the kernel keeps the `local`
