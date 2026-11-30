@@ -1,0 +1,27 @@
+21:58:42 === gen_a16_planted_s1_areas.json scenario=withdraw D4 C2 run=1 ports=16 tries=3 conntrack=strict model=per-connection
+21:58:46 created 71 networks (plain bridge, no NAT, no host address)
+21:59:07 started 27 routers and sidecars
+21:59:15 started 20 probe hosts
+21:59:24 routers configured, filters installed
+21:59:25   [build] poll 1 t=1.1s routers not Full/expected: 27 stable polls: 0
+21:59:33   [build] poll 5 t=8.9s routers not Full/expected: 27 stable polls: 0
+21:59:43   [build] poll 10 t=18.9s routers not Full/expected: 0 stable polls: 0
+21:59:47   [build] poll 12 t=22.9s routers not Full/expected: 0 stable polls: 1
+21:59:49   [build] poll 13 t=25.0s routers not Full/expected: 0 stable polls: 2
+21:59:51   [build] poll 14 t=27.0s routers not Full/expected: 0 stable polls: 3
+21:59:51 converged (build) after 27.0 s, 14 polls
+21:59:51 applied event: withdraw D4 C2
+21:59:52   [after withdraw D4 C2] poll 1 t=1.0s routers not Full/expected: 1 stable polls: 0
+22:00:00   [after withdraw D4 C2] poll 5 t=8.8s routers not Full/expected: 1 stable polls: 0
+22:00:10   [after withdraw D4 C2] poll 10 t=18.9s routers not Full/expected: 1 stable polls: 0
+22:00:20   [after withdraw D4 C2] poll 15 t=29.0s routers not Full/expected: 1 stable polls: 0
+22:00:30   [after withdraw D4 C2] poll 20 t=39.0s routers not Full/expected: 1 stable polls: 0
+22:00:32   [after withdraw D4 C2] poll 21 t=41.0s routers not Full/expected: 0 stable polls: 1
+22:00:34   [after withdraw D4 C2] poll 22 t=43.1s routers not Full/expected: 0 stable polls: 2
+22:00:36   [after withdraw D4 C2] poll 23 t=45.0s routers not Full/expected: 0 stable polls: 3
+22:00:36 converged (after withdraw D4 C2) after 45.0 s, 23 polls
+22:03:51 probed 2100 (src, dst, port) checks x 16 source ports in 194.9 s
+22:04:06 captured 4 sessions on 27 routers in 14.9 s
+22:04:11 phase 1 (withdraw D4 C2): 0 differences
+22:04:11 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 329.0 s
+22:04:45 teardown: removed 74 containers, 71 networks
