@@ -1,0 +1,1 @@
+100000 random changes (69768 routing, 30232 configuration) checked against full recomputation: 0 differences. 1055 random lie scenarios (own-link or prefix, with retreat) checked against batch recomputation: 0 differences.
