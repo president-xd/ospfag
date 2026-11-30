@@ -60,7 +60,9 @@ and compares. It removes the container at the end unless `--keep` is given.
   ESTABLISHED. 20,642 traceroute questions, none of them reached `maxTraces`.
 - An earlier full run had 20 differences, all caused by Batfish's default `maxTraces` (see
   Questions below).
-- Totals: Batfish 4,660 s (1.29 h) for all 452 snapshots; our `predict` 8.4 s, about 560 times less.
+- Totals: Batfish 4,662 s (1.30 h) for all 452 snapshots; our `predict` 8.4 s in that run, about 560 times
+  less. With the final code (exact costs), replayed from the saved answers (`run --from-raw`) on 2026-11-30 with
+  the CPU at full speed, our `predict` took 2.4 s for the same snapshots, and every check still agrees.
   The whole run took 86 minutes (2026-11-29 22:45 to 2026-11-30 00:11 UTC), alone on the machine and
   on mains power (`results/final_logs/steps.txt`).
 
