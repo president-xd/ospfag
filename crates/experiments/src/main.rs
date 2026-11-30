@@ -12,20 +12,29 @@
 //!                                                            plans with up to k lies, searched exhaustively (resumable)
 //!   stateful     [--sizes 8 16] [--seeds 20]                 the same networks with stateful edge / data-centre firewalls
 //!   prepared     [--sizes 8 16 32 64] [--seeds 3]            every router prepared: router weakness added or removed in place
+//!   crossover    [--sizes 16 64 256] [--seeds 10]            batches of link changes: incremental against a rebuild, batch fallback
+//!   bl6          [--sizes 4 8 16 32 64] [--seeds 10]         baseline BL6: Levner and Tsadikovich's AND/OR path algorithm
+//!   minlie       [--sizes 8 16] [--seeds 10]                 the minimum lie (N3): fewest own links to re-cost, free and quiet
+//!   scale        [--sizes 16 64 256] [--hosts 3 30 120 390] [--seeds 10]
+//!                                                            up to 100,000 hosts: graph size, times, peak memory (child processes)
 //!   plots        figures from results/*.csv into results/figures/*.svg
 //!   report       results/RESULTS.md from results/
 //!   all          every experiment with its defaults, then plots and report
 //!
 //! Every run is single-threaded and writes meta.json (machine, date, parameters) next to its CSVs.
 
+mod bl6;
 mod criticality;
+mod crossover;
 mod exact;
 mod ladder;
+mod minlie;
 mod multilie;
 mod plots;
 mod prepared;
 mod realmaps;
 mod report;
+mod scale;
 mod scaling;
 mod sensitivity;
 mod stateful;
@@ -54,6 +63,11 @@ fn main() {
         "multilie" => multilie::run(rest),
         "stateful" => stateful::run(rest),
         "prepared" => prepared::run(rest),
+        "crossover" => crossover::run(rest),
+        "bl6" => bl6::run(rest),
+        "minlie" => minlie::run(rest),
+        "scale" => scale::run(rest),
+        "scale-one" => scale::one(rest),
         "plots" => plots::all(),
         "report" => report::write(),
         "all" => (|| {
@@ -67,6 +81,11 @@ fn main() {
             exact::run(&[])?;
             multilie::run(&[])?;
             stateful::run(&[])?;
+            prepared::run(&[])?;
+            crossover::run(&[])?;
+            minlie::run(&[])?;
+            bl6::run(&[])?;
+            scale::run(&[])?;
             plots::all()?;
             report::write()
         })(),
