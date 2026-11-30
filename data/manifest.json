@@ -670,6 +670,17 @@
    "bytes": 7710425,
    "sha256": "c3de3cc374824b9339d079d9a6d8af452656fbb52d266facd1b9e9465701064e",
    "note": "gzSize matches nvdcve-2.0-2017_2026-11-29.meta"
+  },
+  {
+   "key": "attack/enterprise-20.1",
+   "source": "mitre-attack",
+   "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack-20.1.json",
+   "final_url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/enterprise-attack/enterprise-attack-20.1.json",
+   "file": "data/raw/mitre-attack/enterprise-attack-20.1_2026-11-30.json",
+   "downloaded_utc": "2026-11-30T02:57:42Z",
+   "bytes": 55277605,
+   "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+   "note": "pinned to a git commit"
   }
  ]
 }
