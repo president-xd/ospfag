@@ -1,4 +1,4 @@
-size=4 seed=0: routers=11 rules=540 events=109 build=0.002s (0s)
+size=4 seed=0: routers=11 rules=540 events=109 build=0.003s (0s)
 size=4 seed=1: routers=11 rules=349 events=101 build=0.001s (0s)
 size=4 seed=2: routers=11 rules=419 events=107 build=0.001s (0s)
 size=4 seed=3: routers=11 rules=412 events=107 build=0.001s (0s)
@@ -10,7 +10,7 @@ size=4 seed=8: routers=11 rules=557 events=109 build=0.002s (1s)
 size=4 seed=9: routers=11 rules=277 events=90 build=0.001s (1s)
 size=8 seed=0: routers=17 rules=810 events=120 build=0.003s (1s)
 size=8 seed=1: routers=17 rules=1096 events=120 build=0.004s (1s)
-size=8 seed=2: routers=17 rules=655 events=120 build=0.003s (1s)
+size=8 seed=2: routers=17 rules=655 events=120 build=0.002s (1s)
 size=8 seed=3: routers=17 rules=777 events=120 build=0.003s (1s)
 size=8 seed=4: routers=17 rules=817 events=120 build=0.003s (2s)
 size=8 seed=5: routers=17 rules=638 events=120 build=0.002s (2s)
@@ -18,10 +18,10 @@ size=8 seed=6: routers=17 rules=781 events=120 build=0.003s (2s)
 size=8 seed=7: routers=17 rules=1047 events=120 build=0.004s (2s)
 size=8 seed=8: routers=17 rules=668 events=120 build=0.002s (2s)
 size=8 seed=9: routers=17 rules=554 events=120 build=0.002s (2s)
-size=16 seed=0: routers=27 rules=1482 events=120 build=0.006s (2s)
-size=16 seed=1: routers=27 rules=1977 events=120 build=0.007s (3s)
+size=16 seed=0: routers=27 rules=1482 events=120 build=0.005s (2s)
+size=16 seed=1: routers=27 rules=1977 events=120 build=0.031s (3s)
 size=16 seed=2: routers=27 rules=1453 events=120 build=0.005s (3s)
-size=16 seed=3: routers=27 rules=2031 events=120 build=0.008s (3s)
+size=16 seed=3: routers=27 rules=2031 events=120 build=0.008s (4s)
 size=16 seed=4: routers=27 rules=2225 events=120 build=0.008s (4s)
 size=16 seed=5: routers=27 rules=1313 events=120 build=0.005s (4s)
 size=16 seed=6: routers=27 rules=2050 events=120 build=0.008s (5s)
@@ -29,72 +29,72 @@ size=16 seed=7: routers=27 rules=1414 events=120 build=0.005s (5s)
 size=16 seed=8: routers=27 rules=2194 events=120 build=0.008s (5s)
 size=16 seed=9: routers=27 rules=1657 events=120 build=0.006s (5s)
 size=32 seed=0: routers=47 rules=5186 events=120 build=0.021s (7s)
-size=32 seed=1: routers=47 rules=5672 events=120 build=0.024s (8s)
-size=32 seed=2: routers=47 rules=5243 events=120 build=0.022s (9s)
-size=32 seed=3: routers=47 rules=4674 events=120 build=0.020s (10s)
-size=32 seed=4: routers=47 rules=3821 events=120 build=0.015s (10s)
+size=32 seed=1: routers=47 rules=5672 events=120 build=0.025s (8s)
+size=32 seed=2: routers=47 rules=5243 events=120 build=0.021s (9s)
+size=32 seed=3: routers=47 rules=4674 events=120 build=0.019s (10s)
+size=32 seed=4: routers=47 rules=3821 events=120 build=0.015s (11s)
 size=32 seed=5: routers=47 rules=4578 events=120 build=0.019s (11s)
-size=32 seed=6: routers=47 rules=6474 events=120 build=0.027s (13s)
-size=32 seed=7: routers=47 rules=4347 events=120 build=0.017s (13s)
+size=32 seed=6: routers=47 rules=6474 events=120 build=0.026s (13s)
+size=32 seed=7: routers=47 rules=4347 events=120 build=0.018s (14s)
 size=32 seed=8: routers=47 rules=5251 events=120 build=0.021s (15s)
-size=32 seed=9: routers=47 rules=5044 events=120 build=0.019s (16s)
-size=64 seed=0: routers=87 rules=18450 events=120 build=0.088s (20s)
-size=64 seed=1: routers=87 rules=19246 events=120 build=0.090s (24s)
-size=64 seed=2: routers=87 rules=14498 events=120 build=0.067s (28s)
-size=64 seed=3: routers=87 rules=16762 events=120 build=0.075s (31s)
-size=64 seed=4: routers=87 rules=18317 events=120 build=0.089s (36s)
-size=64 seed=5: routers=87 rules=15582 events=120 build=0.070s (39s)
-size=64 seed=6: routers=87 rules=16067 events=120 build=0.084s (42s)
-size=64 seed=7: routers=87 rules=19284 events=120 build=0.095s (47s)
-size=64 seed=8: routers=87 rules=16860 events=120 build=0.081s (52s)
-size=64 seed=9: routers=87 rules=18651 events=120 build=0.107s (56s)
-size=128 seed=0: routers=167 rules=67047 events=120 build=0.398s (74s)
-size=128 seed=1: routers=167 rules=62422 events=120 build=0.373s (92s)
-size=128 seed=2: routers=167 rules=65236 events=120 build=0.395s (110s)
-size=128 seed=3: routers=167 rules=66084 events=120 build=0.401s (129s)
-size=128 seed=4: routers=167 rules=53534 events=120 build=0.308s (143s)
-size=128 seed=5: routers=167 rules=65856 events=120 build=0.494s (163s)
-size=128 seed=6: routers=167 rules=66225 events=120 build=0.406s (183s)
-size=128 seed=7: routers=167 rules=67311 events=120 build=0.429s (202s)
-size=128 seed=8: routers=167 rules=57180 events=120 build=0.322s (218s)
-size=128 seed=9: routers=167 rules=75318 events=120 build=0.471s (240s)
-size=256 seed=0: routers=327 rules=262175 events=120 build=2.733s (343s)
-size=256 seed=1: routers=327 rules=249911 events=120 build=2.153s (443s)
-size=256 seed=2: routers=327 rules=232511 events=120 build=2.040s (560s)
-size=256 seed=3: routers=327 rules=237141 events=120 build=2.174s (653s)
-size=256 seed=4: routers=327 rules=268824 events=120 build=2.418s (859s)
-size=256 seed=5: routers=327 rules=265177 events=120 build=7.999s (1208s)
-size=256 seed=6: routers=327 rules=243717 events=120 build=7.536s (1541s)
-size=256 seed=7: routers=327 rules=223067 events=120 build=6.272s (1810s)
-size=256 seed=8: routers=327 rules=263007 events=120 build=2.281s (1922s)
-size=256 seed=9: routers=327 rules=246906 events=120 build=2.167s (2019s)
+size=32 seed=9: routers=47 rules=5044 events=120 build=0.019s (15s)
+size=64 seed=0: routers=87 rules=18450 events=120 build=0.096s (20s)
+size=64 seed=1: routers=87 rules=19246 events=120 build=0.089s (24s)
+size=64 seed=2: routers=87 rules=14498 events=120 build=0.067s (27s)
+size=64 seed=3: routers=87 rules=16762 events=120 build=0.075s (30s)
+size=64 seed=4: routers=87 rules=18317 events=120 build=0.091s (35s)
+size=64 seed=5: routers=87 rules=15582 events=120 build=0.071s (38s)
+size=64 seed=6: routers=87 rules=16067 events=120 build=0.073s (41s)
+size=64 seed=7: routers=87 rules=19284 events=120 build=0.094s (46s)
+size=64 seed=8: routers=87 rules=16860 events=120 build=0.081s (50s)
+size=64 seed=9: routers=87 rules=18651 events=120 build=0.091s (54s)
+size=128 seed=0: routers=167 rules=67047 events=120 build=0.392s (74s)
+size=128 seed=1: routers=167 rules=62422 events=120 build=0.363s (92s)
+size=128 seed=2: routers=167 rules=65236 events=120 build=0.401s (109s)
+size=128 seed=3: routers=167 rules=66084 events=120 build=0.407s (128s)
+size=128 seed=4: routers=167 rules=53534 events=120 build=0.300s (143s)
+size=128 seed=5: routers=167 rules=65856 events=120 build=0.403s (161s)
+size=128 seed=6: routers=167 rules=66225 events=120 build=0.388s (180s)
+size=128 seed=7: routers=167 rules=67311 events=120 build=0.399s (199s)
+size=128 seed=8: routers=167 rules=57180 events=120 build=0.330s (214s)
+size=128 seed=9: routers=167 rules=75318 events=120 build=0.463s (235s)
+size=256 seed=0: routers=327 rules=262175 events=120 build=2.228s (339s)
+size=256 seed=1: routers=327 rules=249911 events=120 build=2.090s (435s)
+size=256 seed=2: routers=327 rules=232511 events=120 build=2.003s (521s)
+size=256 seed=3: routers=327 rules=237141 events=120 build=2.017s (609s)
+size=256 seed=4: routers=327 rules=268824 events=120 build=2.353s (713s)
+size=256 seed=5: routers=327 rules=265177 events=120 build=2.301s (820s)
+size=256 seed=6: routers=327 rules=243717 events=120 build=2.073s (911s)
+size=256 seed=7: routers=327 rules=223067 events=120 build=1.819s (995s)
+size=256 seed=8: routers=327 rules=263007 events=120 build=2.188s (1097s)
+size=256 seed=9: routers=327 rules=246906 events=120 build=2.152s (1195s)
 
-8241 events, 1680 checked against full recomputation, 1680 exact (2019s)
-size 4 fail: median speed-up 14.6x
-size 4 lie: median speed-up 10.5x
-size 4 prefix: median speed-up 11.6x
-size 4 config: median speed-up 26.4x
-size 8 fail: median speed-up 18.9x
-size 8 lie: median speed-up 15.3x
-size 8 prefix: median speed-up 18.5x
-size 8 config: median speed-up 40.9x
-size 16 fail: median speed-up 41.2x
-size 16 lie: median speed-up 26.7x
-size 16 prefix: median speed-up 27.8x
-size 16 config: median speed-up 80.5x
-size 32 fail: median speed-up 57.6x
-size 32 lie: median speed-up 48.4x
-size 32 prefix: median speed-up 35.9x
-size 32 config: median speed-up 156.6x
-size 64 fail: median speed-up 140.6x
-size 64 lie: median speed-up 108.2x
-size 64 prefix: median speed-up 56.9x
-size 64 config: median speed-up 318.2x
-size 128 fail: median speed-up 209.4x
-size 128 lie: median speed-up 212.0x
-size 128 prefix: median speed-up 70.6x
-size 128 config: median speed-up 352.5x
-size 256 fail: median speed-up 551.7x
-size 256 lie: median speed-up 332.8x
-size 256 prefix: median speed-up 97.4x
-size 256 config: median speed-up 497.9x
+8241 events, 1680 checked against full recomputation, 1680 exact (1195s)
+size 4 fail: median speed-up 13.7x
+size 4 lie: median speed-up 11.7x
+size 4 prefix: median speed-up 11.5x
+size 4 config: median speed-up 25.8x
+size 8 fail: median speed-up 17.4x
+size 8 lie: median speed-up 14.4x
+size 8 prefix: median speed-up 17.3x
+size 8 config: median speed-up 35.0x
+size 16 fail: median speed-up 41.5x
+size 16 lie: median speed-up 26.3x
+size 16 prefix: median speed-up 27.3x
+size 16 config: median speed-up 78.6x
+size 32 fail: median speed-up 62.2x
+size 32 lie: median speed-up 46.8x
+size 32 prefix: median speed-up 37.8x
+size 32 config: median speed-up 159.6x
+size 64 fail: median speed-up 143.4x
+size 64 lie: median speed-up 114.0x
+size 64 prefix: median speed-up 54.9x
+size 64 config: median speed-up 305.4x
+size 128 fail: median speed-up 215.0x
+size 128 lie: median speed-up 201.8x
+size 128 prefix: median speed-up 66.1x
+size 128 config: median speed-up 368.4x
+size 256 fail: median speed-up 541.5x
+size 256 lie: median speed-up 312.6x
+size 256 prefix: median speed-up 96.1x
+size 256 config: median speed-up 436.9x
