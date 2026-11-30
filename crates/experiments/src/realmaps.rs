@@ -25,7 +25,10 @@ pub fn run(args: &[String]) -> Result<(), String> {
         .filter(|p| p.extension().is_some_and(|x| x == "json") && p.to_string_lossy().contains(&only))
         .collect();
     files.sort();
-    let out = results().join("realmaps");
+    let out = arg(args, "--out").map_or_else(|| results().join("realmaps"), |o| results().join(o));
+    if args.iter().any(|a| a == "--summary-only") {
+        return summary(&out); // the summary again from the CSV files of an earlier run
+    }
     write_meta(&out, json!({"inputs": dir.to_string_lossy(), "files": files.len(), "events": n_events, "full": n_full,
                             "only": only}))?;
     let (mut goals, mut nets, mut events) = (Vec::new(), Vec::new(), Vec::new());
@@ -85,14 +88,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
         write_csv(&out.join("networks.csv"), &nets)?;
         write_csv(&out.join("events.csv"), &events)?;
     }
-    summary()?;
+    summary(&out)?;
     let bad = events.iter().filter(|r| r.has("exact") && r.get("exact") != "true").count();
     if bad > 0 { Err(format!("{bad} events differ from full recomputation")) } else { Ok(()) }
 }
 
-/// results/realmaps/summary.md, one row per map (all filter placements and seeds together).
-pub fn summary() -> Result<(), String> {
-    let dir = results().join("realmaps");
+/// summary.md in the output folder (results/realmaps, or the folder of --out), one row per map (all
+/// filter placements and seeds together).
+pub fn summary(dir: &std::path::Path) -> Result<(), String> {
     let (Some(nets), Some(goals), Some(events)) =
         (read_csv(&dir.join("networks.csv")), read_csv(&dir.join("goals.csv")), read_csv(&dir.join("events.csv")))
     else {
@@ -101,10 +104,17 @@ pub fn summary() -> Result<(), String> {
     let mut maps: Vec<(String, String, i64)> = nets.iter().map(|n| (n.get("dataset").into(), n.get("map").into(), n.i("routers"))).collect();
     maps.sort_by(|a, b| (&a.0, a.2, &a.1).cmp(&(&b.0, b.2, &b.1)));
     maps.dedup();
-    let mut l = vec![
+    let intro = if nets.iter().all(|n| n.get("dataset") == "synthetic") {
+        "Synthetic router graphs (`inputs/synthetic/INDEX.md`): Barabasi-Albert, Holme-Kim, grid mesh and Erdos-Renyi, about 50, 100 and \
+         200 routers, two graph seeds each, link costs drawn from 1..20, with the enterprise parts of the real-map networks (filters \
+         planted, seed 1). Vulnerability probabilities are EPSS scores of real CVEs matched to each service.\n"
+    } else {
         "Each map is used with three filter placements (policy, planted, random) and two seeds (where the enterprise parts sit). \
          Vulnerability probabilities are EPSS scores of real CVEs matched to each service (see `crates/ingest/README.md`). \
-         Rocketfuel costs are inferred OSPF weights; Topology Zoo costs are great-circle distances.\n".to_string(),
+         Rocketfuel costs are inferred OSPF weights; Topology Zoo costs are great-circle distances.\n"
+    };
+    let mut l = vec![
+        intro.to_string(),
         "| Dataset | Map | Routers | Links | Networks | Goals | First reached at C0 / C1 / C2 / C3 / C4 / never | Cheaper with a lie (C3 < C2) | \
          Cheaper at C4 (C4 < C3) | Ladder (median s) | What-if fail / lie / prefix / config (median ms) | Speed-up fail / lie / prefix / config (median) | Exact |"
             .to_string(),
