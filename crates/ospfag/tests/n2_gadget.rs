@@ -5,7 +5,7 @@
 
 use ospfag::engine::{ladder, Analyzer, Fact};
 use ospfag::generate::Rng;
-use ospfag::model::{from_value, Network, INF};
+use ospfag::model::{cost_part, from_value, steps_part, Network, INF};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap};
 
@@ -118,16 +118,17 @@ fn t_n2_1_single_lie_ladder() {
         assert_eq!(out.lies, 3 * sets.len() + 4 * sum, "{name}: lies");
         assert_eq!(out.prefix_lies, sets.len() * (1 + 2 * m), "{name}: prefix lies");
         assert_eq!(out.failures, 1 + 3 * m + sets.len() + 2 * sum, "{name}: failures");
-        // Section 5.1 regression values. The doc's UB is the union bound; the per-stage bound
-        // (UB_sep) may be higher by a few EPS steps that only establish network facts.
+        // Section 5.1 regression values, as (cost in whole units, number of steps). The doc's UB is the
+        // union bound; the per-stage bound (UB_sep) may pay a few more steps that only establish network
+        // facts, which cost nothing, so its cost equals the union cost.
         if let Some(r) = c3 {
             let (lb, ub_union, tree) = match name {
-                "I5" => (1152411, 1152414, 1845565),
-                "I2" => (1203706, 1560386, 3691130),
+                "I5" => ((1152408, 7), 1152408, (1845555, 15)),
+                "I2" => ((1203701, 10), 1560376, (3691110, 30)),
                 _ => unreachable!(),
             };
-            assert_eq!((r.lb, r.tree), (lb, tree), "{name}");
-            assert!(r.ub >= ub_union && r.ub <= ub_union + 10, "{name}: UB {} against union {ub_union}", r.ub);
+            assert_eq!(((cost_part(r.lb), steps_part(r.lb)), (cost_part(r.tree), steps_part(r.tree))), (lb, tree), "{name}");
+            assert_eq!(cost_part(r.ub), ub_union, "{name}: UB {} against union {ub_union}", r.ub);
             assert!(r.lb <= r.ub && r.ub <= r.tree);
         }
     }
