@@ -12,9 +12,9 @@
 //!     retreat stage for prefix lies). Writing values out by name is not timed.
 
 use crate::util::{list, median, num, arg, results, write_csv, write_meta, Row};
-use ospfag::engine::{retreat_full_values, staged_full_prefix, staged_full_values, Action, Analyzer, Fact};
+use ospfag::engine::{retreat_full_values, staged_full_prefix, staged_full_values, Action, Analyzer, Fact, GoalRes};
 use ospfag::generate::{enterprise, Opts, Rng};
-use ospfag::model::{from_value, Change, ConfigChange, Network, INF};
+use ospfag::model::{cost_part, from_value, Change, ConfigChange, Network, INF};
 use ospfag::testgen::random_config;
 use serde_json::json;
 use std::time::Instant;
@@ -95,6 +95,7 @@ pub fn measure(net: &Network, rng_seed: u64, n_events: usize, n_full: usize) -> 
     let t = Instant::now();
     let mut a = Analyzer::new(net, "C2");
     let build = t.elapsed().as_secs_f64();
+    let base = a.goal_results();
     let mut rng = Rng::new(rng_seed);
     let fails = a.failures();
     let (mut lies, mut prefixes) = (Vec::new(), Vec::new());
@@ -126,13 +127,26 @@ pub fn measure(net: &Network, rng_seed: u64, n_events: usize, n_full: usize) -> 
         let k = ev.kind();
         let p0 = a.prof;
         let t0 = Instant::now();
-        let (stats, name) = match ev {
-            Ev::Fail(n, ch) => (a.whatif_links(ch, false, false).stats, n),
-            Ev::Lie(r, n, ch) => (a.whatif_lie(*r, n, ch, false, false).unwrap().stats, n),
-            Ev::Prefix(r, n, s) => (a.run_scenario(*r, n, Action::Prefix(*s), true, false, false).unwrap().stats, n),
-            Ev::Config(n, c) => (a.whatif_config(c, false, false).expect("configuration what-if").stats, n),
+        let (stats, goals, name) = match ev {
+            Ev::Fail(n, ch) => {
+                let w = a.whatif_links(ch, false, false);
+                (w.stats, w.goals, n)
+            }
+            Ev::Lie(r, n, ch) => {
+                let w = a.whatif_lie(*r, n, ch, false, false).unwrap();
+                (w.stats, w.goals, n)
+            }
+            Ev::Prefix(r, n, s) => {
+                let sc = a.run_scenario(*r, n, Action::Prefix(*s), true, false, false).unwrap();
+                (sc.stats, sc.best, n)
+            }
+            Ev::Config(n, c) => {
+                let w = a.whatif_config(c, false, false).expect("configuration what-if");
+                (w.stats, w.goals, n)
+            }
         };
         let whatif_s = t0.elapsed().as_secs_f64();
+        let q6 = bracket_change(&base, &goals);
         for (x, (now, before)) in prof_events.iter_mut().zip(a.prof.iter().zip(p0.iter())) {
             *x += now - before;
         }
@@ -144,6 +158,9 @@ pub fn measure(net: &Network, rng_seed: u64, n_events: usize, n_full: usize) -> 
         row.set("sum_pops", stats.sum.pops).set("sum_rhs", stats.sum.rhs).set("max_pops", stats.max.pops);
         row.set("max_rhs", stats.max.rhs).set("delta", stats.sum.delta).set("changed_facts", stats.sum.changed_facts);
         row.set("rules", a.rule_count());
+        // Q6: how the cost bracket of the goals moved (cost units of -ln p; outside the timing)
+        row.set("goals", base.len()).set("goals_changed", q6.0).set("goals_new", q6.1).set("goals_lost", q6.2);
+        row.set("max_lb_change", q6.3).set("max_ub_change", q6.4);
         if left[k] > 0 {
             left[k] -= 1;
             let (full_s, exact) = check(&mut a, ev);
@@ -156,6 +173,35 @@ pub fn measure(net: &Network, rng_seed: u64, n_events: usize, n_full: usize) -> 
         ir.set(&format!("prof_{name}_s"), prof_events[k]);
     }
     (rows, ir)
+}
+
+/// Q6: goals whose bracket changed, became reachable, or stopped being reachable, and the largest
+/// change of LB and of UB (in cost units) among goals reachable before and after.
+fn bracket_change(base: &[(String, Option<GoalRes>)], after: &[(String, Option<GoalRes>)]) -> (usize, usize, usize, f64, f64) {
+    let (mut changed, mut new, mut lost, mut dlb, mut dub) = (0, 0, 0, 0.0f64, 0.0f64);
+    for ((g0, b), (g1, x)) in base.iter().zip(after) {
+        assert_eq!(g0, g1, "goal order");
+        match (b, x) {
+            (None, Some(_)) => {
+                new += 1;
+                changed += 1;
+            }
+            (Some(_), None) => {
+                lost += 1;
+                changed += 1;
+            }
+            (Some(b), Some(x)) => {
+                let (l0, u0, l1, u1) = (cost_part(b.lb), cost_part(b.ub), cost_part(x.lb), cost_part(x.ub));
+                if (l0, u0) != (l1, u1) {
+                    changed += 1;
+                }
+                dlb = dlb.max((l1 - l0).abs() as f64 / 1e6);
+                dub = dub.max((u1 - u0).abs() as f64 / 1e6);
+            }
+            (None, None) => {}
+        }
+    }
+    (changed, new, lost, dlb, dub)
 }
 
 /// BL1 time (fresh build on the changed network) and exactness of every fact value.
