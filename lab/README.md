@@ -448,6 +448,27 @@ Run on real routers with the scenarios where Batfish differs most:
 6 runs, 5,880 checks, 0 differences: FRR and BIRD route as the model does (for example A1 in area 2
 reaches office2 in area 1 through border router D2), so the difference is Batfish's.
 
+### The multi-area network where Batfish's OSPF does not converge (`inputs/lab/gen_a16_planted_s1_areas.json`, 27 routers)
+
+The 16-access multi-area network of the Batfish corpus (`results/bl_batfish/nets/`), on which Batfish
+stops with `BdpOscillationException` ("OSPF did not converge after 100000 iterations") while computing
+its data plane, so it cannot be compared there (see `baselines/batfish/README.md`). Run on real routers
+with the base network and the six changes of the Batfish corpus for this network (2026-11-29, 20:55 to
+22:10 UTC; 74 containers and 71 Docker networks per run, 274 to 329 s per run):
+
+| scenario | runs (frr / bird) | routes | reach ok | reach must | answers | mgmt | session ok | on-path | hijack | differences per run |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 1 / 1 | 520/520 | 1900/1900 | 1900/1900 | 2104/2104 | 200/200 | 4/4 | 4/4 | 0/0 | 0 |
+| fail C1 C2 | 1 / 1 | 520/520 | 1900/1900 | 1900/1900 | 2104/2104 | 200/200 | 4/4 | 4/4 | 0/0 | 0 |
+| fail A7 D4 | 1 / 1 | 520/520 | 1900/1900 | 1900/1900 | 2104/2104 | 200/200 | 4/4 | 4/4 | 0/0 | 0 |
+| cost A3 D4 1 | 1 / 1 | 520/520 | 1900/1900 | 1900/1900 | 2104/2104 | 200/200 | 4/4 | 4/4 | 0/0 | 0 |
+| cost D3 A11 54 | 1 / 1 | 520/520 | 1900/1900 | 1900/1900 | 2104/2104 | 200/200 | 4/4 | 4/4 | 0/0 | 0 |
+| withdraw D4 C2 | 1 / 1 | 520/520 | 1900/1900 | 1900/1900 | 2104/2104 | 200/200 | 4/4 | 4/4 | 0/0 | 0 |
+| prefix D3 office9 | 1 / 1 | 572/572 | 1900/1900 | 1900/1900 | 2104/2104 | 200/200 | 4/4 | 4/4 | 95/95 | 0 |
+
+14 runs, 93,142 checks, 0 differences: FRR and BIRD converge on this network and route as the model
+does, so the network is valid OSPF and the failure is in Batfish's own OSPF computation.
+
 ### A real exploit and a pivot (`ospfag-lab exploit`)
 
 `ospfag-lab exploit NET.json [--router-impl frr|bird|mixed]` builds the lab and converges as
@@ -501,6 +522,9 @@ fixed and rerun, and only the rerun is kept.
   scenario and implementation (24 on the 3-area network with FRR, BIRD and mixed, 6 on the Batfish
   corpus network with FRR and BIRD), 70,839 checks, 0 differences. With them the lab has 156
   measured runs and 243,873 checks, all equal.
+* The multi-area network on which Batfish's OSPF does not converge (added that evening): 14 more runs,
+  the base network and its six Batfish corpus changes with FRR and BIRD, 93,142 checks, 0 differences.
+  With them the lab has 170 measured runs and 337,015 checks, all equal.
 * The real exploit (`ospfag-lab exploit`): 3 runs (FRR, BIRD, mixed), 42 checks each, all equal;
   12 exploit or pivot steps worked in each run, and every one the model predicted as blocked failed.
 * The two stateful findings of the first set of runs (old model) are fixed in the core and recorded
