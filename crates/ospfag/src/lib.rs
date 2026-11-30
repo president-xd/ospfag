@@ -6,6 +6,7 @@
 pub mod engine;
 pub mod fx;
 pub mod generate;
+pub mod minlie;
 pub mod model;
 pub mod predict;
 pub mod reach;
