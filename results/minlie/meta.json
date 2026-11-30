@@ -1,0 +1,32 @@
+{
+  "machine": {
+    "date_utc": "2026-11-30T10:13:57Z",
+    "os": "windows",
+    "arch": "x86_64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threads": 12,
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "build": "release",
+    "single_threaded": true,
+    "power": {
+      "source": "mains",
+      "battery_percent": 100,
+      "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
+    }
+  },
+  "params": {
+    "sizes": [
+      8,
+      16
+    ],
+    "seeds": 10,
+    "modes": [
+      "planted",
+      "policy"
+    ],
+    "n_sessions": 8,
+    "weak_frac": 0.4,
+    "target": "router of the session client -> router of the session server, shared variant",
+    "stealth": "every other ordered pair of subnet routers keeps its set of shortest paths"
+  }
+}
