@@ -60,6 +60,46 @@ pub struct ReachCalc {
     /// List every forwarding path for stateful routers (the reference method) instead of working
     /// with sets of stateful routers. Set by `set_stateful_enumeration` or OSPFAG_STATEFUL_ENUM.
     enumerate_paths: bool,
+    /// Scratch space of the common case (no stateful router): stamped visited sets of the forward
+    /// and return searches, the on-path marks, the visited lists, the queue and the DFS stack. They
+    /// are reused, so one evaluation allocates nothing of size n (theory.md, Corollary 4.9).
+    vf: Mark,
+    vr: Mark,
+    on: Mark,
+    done: Mark,
+    fl: Vec<usize>,
+    rl: Vec<usize>,
+    q: VecDeque<usize>,
+    stack: Vec<(usize, usize)>,
+    /// Marker table over the key space, for comparing two key sets without sorting them.
+    kset: Mark,
+}
+
+/// A set over 0..space cleared in O(1) by a new stamp: x is in the set iff mark[x] == stamp.
+struct Mark {
+    mark: Vec<u32>,
+    stamp: u32,
+}
+
+impl Mark {
+    fn new(space: usize) -> Self {
+        Mark { mark: vec![0; space], stamp: 0 }
+    }
+    fn start(&mut self) {
+        self.stamp = self.stamp.wrapping_add(1);
+        if self.stamp == 0 {
+            self.mark.fill(0);
+            self.stamp = 1;
+        }
+    }
+    #[inline]
+    fn has(&self, x: usize) -> bool {
+        self.mark[x] == self.stamp
+    }
+    #[inline]
+    fn put(&mut self, x: usize) {
+        self.mark[x] = self.stamp;
+    }
 }
 
 /// Upper limit on listed forwarding paths in one per-connection evaluation.
@@ -133,7 +173,100 @@ impl ReachCalc {
                     keys: Keys::new(n * nt + n), legacy_stateful: LEGACY_STATEFUL.load(std::sync::atomic::Ordering::SeqCst)
                         || std::env::var("OSPFAG_LEGACY_STATEFUL").is_ok(),
                     enumerate_paths: STATEFUL_ENUM.load(std::sync::atomic::Ordering::SeqCst)
-                        || std::env::var("OSPFAG_STATEFUL_ENUM").is_ok() }
+                        || std::env::var("OSPFAG_STATEFUL_ENUM").is_ok(),
+                    vf: Mark::new(n), vr: Mark::new(n), on: Mark::new(n), done: Mark::new(n), fl: Vec::new(), rl: Vec::new(),
+                    q: VecDeque::new(), stack: Vec::new(), kset: Mark::new(n * nt + n) }
+    }
+
+    /// Whether two key lists hold the same set of keys (each list has no repeats), with the marker
+    /// table instead of sorting: O(|a| + |b|).
+    pub fn same_key_set(&mut self, a: &[u64], b: &[u64]) -> bool {
+        if a.len() != b.len() {
+            return false;
+        }
+        self.kset.start();
+        for &k in a {
+            self.kset.put(k as usize);
+        }
+        b.iter().all(|&k| self.kset.has(k as usize))
+    }
+
+    /// The normal (exhaustive, no free router) search of `bfs` with a stamped visited set: the
+    /// visited routers go into `list` in discovery order. Returns whether dst was reached.
+    #[allow(clippy::too_many_arguments)]
+    fn bfs_fast(r: &Routing, src: usize, dst: usize, dt: usize, blocked: &[bool], keys: &mut Keys, seen: &mut Mark,
+                list: &mut Vec<usize>, q: &mut VecDeque<usize>) -> bool {
+        seen.start();
+        list.clear();
+        q.clear();
+        if blocked[src] {
+            return false;
+        }
+        seen.put(src);
+        list.push(src);
+        q.push_back(src);
+        let mut ok = false;
+        while let Some(u) = q.pop_front() {
+            if u == dst {
+                ok = true;
+                continue;
+            }
+            keys.push(key_nh(r.nt, u, dt));
+            for &v in r.nh(u, dt) {
+                let v = v as usize;
+                if !seen.has(v) && !blocked[v] {
+                    seen.put(v);
+                    list.push(v);
+                    q.push_back(v);
+                }
+            }
+        }
+        ok
+    }
+
+    /// The on-path set of `on_path` (routers of the visited set that reach dst inside it along next
+    /// hops), by one memoized depth-first pass over the visited routers: each router is finished once
+    /// and each next-hop list is scanned once, so the cost is O(visited + scanned), not O(n) per pass.
+    #[allow(clippy::too_many_arguments)]
+    fn on_path_fast(r: &Routing, seen: &Mark, list: &[usize], dst: usize, dt: usize, on: &mut Mark, done: &mut Mark,
+                    stack: &mut Vec<(usize, usize)>) {
+        on.start();
+        done.start();
+        for &s in list {
+            if done.has(s) {
+                continue;
+            }
+            stack.clear();
+            stack.push((s, 0));
+            while let Some(&(u, i)) = stack.last() {
+                let nh = r.nh(u, dt);
+                if u != dst && i < nh.len() {
+                    stack.last_mut().unwrap().1 += 1;
+                    let v = nh[i] as usize;
+                    if !seen.has(v) {
+                        continue;
+                    }
+                    if done.has(v) {
+                        if on.has(v) {
+                            on.put(u);
+                        }
+                        continue;
+                    }
+                    stack.push((v, 0)); // the next-hop graph is acyclic (Lemma 1.4), so no cycle
+                } else {
+                    if u == dst {
+                        on.put(u);
+                    }
+                    done.put(u);
+                    stack.pop();
+                    if on.has(u) {
+                        if let Some(&(p, _)) = stack.last() {
+                            on.put(p);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /// New filter tables (deny rules, services named in deny rules, management sources); every
@@ -422,6 +555,41 @@ impl ReachCalc {
             list.sort_unstable();
             self.keys = keys;
             return GroupResult { fwd, ret: ok, ok, must: must && need_must, onpath, free_ok, keys: list };
+        }
+        if !self.blocked[g].any_stateful {
+            // the common case: stamped visited sets, the on-path set by one memoized pass, and keys
+            // in discovery order compared as sets (theory.md, Corollary 4.9); the same answers as below
+            let mut keys = std::mem::replace(&mut self.keys, Keys::new(0));
+            keys.start();
+            let (mut fl, mut rl, mut q, mut stack) =
+                (std::mem::take(&mut self.fl), std::mem::take(&mut self.rl), std::mem::take(&mut self.q), std::mem::take(&mut self.stack));
+            let b = &self.blocked[g];
+            let fok = Self::bfs_fast(r, g.sr, g.dr, g.dt, &b.fwd, &mut keys, &mut self.vf, &mut fl, &mut q);
+            let rok = Self::bfs_fast(r, g.dr, g.sr, g.st, &b.ret, &mut keys, &mut self.vr, &mut rl, &mut q);
+            let ok = fok && rok;
+            let mut onpath = Vec::new();
+            if ok && need_onpath {
+                Self::on_path_fast(r, &self.vf, &fl, g.dr, g.dt, &mut self.on, &mut self.done, &mut stack);
+                onpath = fl.iter().copied().filter(|&u| self.on.has(u)).collect();
+                onpath.sort_unstable();
+            }
+            let must = ok && need_must && Self::must(r, g.sr, g.dr, g.dt, &b.fwd) && Self::must(r, g.dr, g.sr, g.st, &b.ret);
+            let mut free_ok = Vec::new();
+            if with_free && !ok {
+                let mut cand: Vec<usize> = fl.iter().chain(rl.iter()).copied().filter(|&c| self.controllable[c]).collect();
+                cand.sort_unstable();
+                cand.dedup();
+                for c in cand {
+                    let (f2, r2, ..) = self.both(g, r, Some(c), &mut keys, false);
+                    if f2.ok && r2.ok {
+                        free_ok.push(c);
+                    }
+                }
+            }
+            let list = keys.list.clone();
+            self.keys = keys;
+            (self.fl, self.rl, self.q, self.stack) = (fl, rl, q, stack);
+            return GroupResult { fwd: fok, ret: rok, ok, must, onpath, free_ok, keys: list };
         }
         let mut keys = std::mem::replace(&mut self.keys, Keys::new(0));
         keys.start();
