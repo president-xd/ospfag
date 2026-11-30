@@ -19,7 +19,7 @@ use crate::util::{median, num, results, sorted, write_csv, write_meta, Row};
 use good_lp::{constraint, microlp, variable, variables, Expression, Solution, SolverModel, Variable};
 use ospfag::engine::{Analyzer, Fact};
 use ospfag::generate::{enterprise, Opts};
-use ospfag::model::{from_value, INF};
+use ospfag::model::{cost_part, from_value, INF};
 use ospfag::testgen::random_network;
 use serde_json::json;
 use std::collections::{BTreeSet, HashMap};
@@ -72,7 +72,9 @@ pub fn ilp(c: &Cone) -> Result<i64, String> {
     let x: Vec<Variable> = c.rules.iter().map(|_| vars.add(variable().binary())).collect();
     let y: Vec<Variable> = facts.iter().map(|_| vars.add(variable().binary())).collect();
     let t: Vec<Variable> = facts.iter().map(|_| vars.add(variable().min(0.0).max(big))).collect();
-    let objective: Expression = c.rules.iter().zip(&x).map(|(r, &xv)| r.3 as f64 * xv).sum();
+    // the cost of a rule without its step count (packed weights are too large for a float solver to
+    // separate steps); the lexicographically least set has the least cost, so the costs agree
+    let objective: Expression = c.rules.iter().zip(&x).map(|(r, &xv)| cost_part(r.3) as f64 * xv).sum();
     let mut m = vars.minimise(objective).using(microlp);
     m = m.with(constraint!(y[fi[&c.g]] == 1.0));
     m = m.with(constraint!(t[fi[&c.start]] == 0.0));
@@ -92,7 +94,7 @@ pub fn ilp(c: &Cone) -> Result<i64, String> {
         }
     }
     let sol = m.solve().map_err(|e| format!("ILP: {e}"))?;
-    let v: f64 = c.rules.iter().zip(&x).map(|(r, &xv)| r.3 as f64 * sol.value(xv).round()).sum();
+    let v: f64 = c.rules.iter().zip(&x).map(|(r, &xv)| cost_part(r.3) as f64 * sol.value(xv).round()).sum();
     Ok(v.round() as i64)
 }
 
@@ -308,12 +310,14 @@ pub fn run(args: &[String]) -> Result<(), String> {
         for (g, r) in a.goal_results() {
             let Some(r) = r else { continue };
             let gf = a.fact_id[&Fact::Exec(a.syms.get(&g))];
-            let (o, how, bnb_s, ilp_s): (Option<i64>, &str, f64, String) = if r.lb == r.ub {
-                (Some(r.ub), "bracket", 0.0, String::new())
+            // all costs below are whole cost units (the step counts of packed values are dropped)
+            let (lb, ub, tree) = (cost_part(r.lb), cost_part(r.ub), cost_part(r.tree));
+            let (o, how, bnb_s, ilp_s): (Option<i64>, &str, f64, String) = if lb == ub {
+                (Some(ub), "bracket", 0.0, String::new())
             } else {
                 let c = cone(&a, gf);
                 let t = Instant::now();
-                let b = bnb(&c, r.ub);
+                let b = bnb(&c, r.ub).map(cost_part);
                 let bnb_s = t.elapsed().as_secs_f64();
                 let t = Instant::now();
                 let i = ilp_limited(&c, ILP_LIMIT).map_err(|e| format!("{name} {g}: {e}"))?;
@@ -327,13 +331,13 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 }
             };
             if let Some(o) = o {
-                if !(r.lb <= o && o <= r.ub) {
-                    return Err(format!("{name} {g}: OPT {o} outside the bracket [{}, {}]", r.lb, r.ub));
+                if !(lb <= o && o <= ub) {
+                    return Err(format!("{name} {g}: OPT {o} outside the bracket [{lb}, {ub}]"));
                 }
             }
             let mut row = Row::new();
-            row.set("network", name).set("goal", &g).set("lb", r.lb).set("opt", o.map_or(String::new(), |v| v.to_string()));
-            row.set("ub", r.ub).set("tree", r.tree).set("method", how).set("bnb_s", bnb_s).set("ilp_s", ilp_s);
+            row.set("network", name).set("goal", &g).set("lb", lb).set("opt", o.map_or(String::new(), |v| v.to_string()));
+            row.set("ub", ub).set("tree", tree).set("method", how).set("bnb_s", bnb_s).set("ilp_s", ilp_s);
             rows.push(row);
         }
         println!("{name}: done ({:.0}s)", t0.elapsed().as_secs_f64());
