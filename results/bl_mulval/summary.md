@@ -15,12 +15,12 @@ Timing: MulVAL's full run inside the container (`graph_gen.sh -l`: XSB reasoning
 
 | Network | Routers | Hosts | hacl facts | MulVAL (s) | Ours, C0 build (s) | MulVAL / ours |
 |---|---|---|---|---|---|---|
-| gen_s1_a004 | 11 | 22 | 555 | 0.457 | 0.00068 | 672x |
-| gen_s1_a008 | 17 | 34 | 1263 | 0.616 | 0.00124 | 497x |
-| gen_s1_a016 | 27 | 58 | 3543 | 1.056 | 0.00336 | 314x |
-| gen_s1_a032 | 47 | 106 | 11559 | 2.270 | 0.00823 | 276x |
-| gen_s1_a064 | 87 | 202 | 41415 | 7.904 | 0.07112 | 111x |
-| gen_s1_a128 | 167 | 394 | 156423 | 26.230 | 0.33136 | 79x |
-| gen_s1_a256 | 327 | 778 | 607623 | 105.530 | 1.93706 | 54x |
+| gen_s1_a004 | 11 | 22 | 555 | 0.268 | 0.00091 | 294x |
+| gen_s1_a008 | 17 | 34 | 1263 | 0.355 | 0.00209 | 170x |
+| gen_s1_a016 | 27 | 58 | 3543 | 0.599 | 0.00222 | 270x |
+| gen_s1_a032 | 47 | 106 | 11559 | 1.507 | 0.00564 | 267x |
+| gen_s1_a064 | 87 | 202 | 41415 | 4.596 | 0.02624 | 175x |
+| gen_s1_a128 | 167 | 394 | 156423 | 17.112 | 0.10732 | 159x |
+| gen_s1_a256 | 327 | 778 | 607623 | 73.406 | 0.59574 | 123x |
 
-On the 55 smaller networks (worked examples, golden and inputs/), MulVAL takes a median 0.27 s, mostly the fixed cost of starting XSB and Java. Machine shared with other jobs during this run; see `bench_log.txt` for every repeat.
+On the 55 smaller networks (worked examples, golden and inputs/), MulVAL takes a median 0.18 s, mostly the fixed cost of starting XSB and Java. Every repeat is in `bench_log.txt`; the conditions of the final run (power, other jobs) are in `results/final_logs/steps.txt`.
