@@ -1,32 +1,42 @@
-# Real router lab (Part L): `ospfag-lab`
+# Real-router lab: `ospfag-lab`
 
-`ospfag-lab` (crate `crates/lab`) builds the network of an ospfag network file out of real
-routers in Docker (FRRouting, BIRD 2, or both mixed), observes what the real network does, and compares it with the
-predictions of the core library (`ospfag::predict::predict`, the same JSON as
-`ospfag predict NET --change SPEC --out F`). It never changes the prediction code; it only reads
-the model's network loader, change parser and service-port table (`ospfag::model`), so that both
-sides use the same files, events and ports.
+The lab checks the model against real routers. `ospfag-lab` (crate `crates/lab`) takes an ospfag
+network file, builds the same network out of real routers in Docker (FRRouting, BIRD 2, or both
+mixed), watches what the real network does, and compares it with the model's predictions
+(`ospfag::predict::predict`, the same output as `ospfag predict`).
 
-It replaced the Python lab (deleted on 2026-11-29 with the rest of the Python version) feature for feature and adds:
-identity answers (every listener answers with its own name and the probe records who answered),
-stateful routers (conntrack), prefix-lie scenarios, networks with several OSPF areas, and a real
-exploit with a pivot (`ospfag-lab exploit`, below). The Python lab's last results are kept
-under `results/lab/python_lab/`.
+The lab never changes the prediction code. It only uses the model's file loader, change parser and
+service ports, so both sides work from the same files and events.
+
+## Summary of results
+
+- **170 runs, 337,015 checks, 0 differences.** Routes, reach in both directions, management access,
+  routers on the path of each login, and who answers under a prefix lie, on FRRouting, BIRD, and
+  both mixed in one network.
+- **Networks:** the worked example, a stateful-firewall example, a 22-router company network, and
+  three networks with several OSPF areas (two of them are where Batfish differs from the model or
+  does not finish).
+- **Changes:** link failures, cost changes, withdrawals, prefix lies, and lying then stopping.
+- **One real exploit:** CVE-2021-41773 against Apache 2.4.49, sent through the real routers from every
+  subnet, then a pivot from the hacked server to every other subnet and service. 3 runs, 42 checks
+  each, all as predicted.
+- **The lab found two real errors** in an early version of the model (stateful firewalls). Both were
+  fixed in the model and now have their own tests (`results/lab/model_bugs.md`).
 
 ## Build
 
-```
-# from D:\DAA-Research\project (PowerShell: $env:CARGO_TARGET_DIR = "target/lab")
-CARGO_TARGET_DIR=target/lab cargo build --release -p ospfag-lab
+```powershell
+$env:CARGO_TARGET_DIR = "target/lab"
+cargo build --release -p ospfag-lab
 ```
 
 `build.rs` also builds the probe agent (`crates/lab/agent`, no dependencies) as a static
 `x86_64-unknown-linux-musl` binary with `rust-lld` and embeds it in the driver; the driver copies
 it into every netshoot container. This needs the musl standard library
-(`rustup target add x86_64-unknown-linux-musl`, already installed here) and nothing else; the
-agent is built with `--offline`.
+(`rustup target add x86_64-unknown-linux-musl`) and nothing else; the agent is built with
+`--offline`.
 
-## Images (pinned, already pulled; nothing else is downloaded)
+## Docker images (pinned)
 
 | image | use |
 |---|---|
@@ -36,7 +46,7 @@ agent is built with `--offline`.
 
 ## How to run
 
-From `D:\DAA-Research\project`, Docker Desktop running. Everything in `results/lab/` (about 5
+From the project root, with Docker running. Everything in `results/lab/` (about 5
 hours): `sh lab/run_all.sh` (Git Bash). Single commands:
 
 ```
@@ -296,7 +306,7 @@ Every difference gets exactly one category, decided in this order (`categorize()
 A `model bug` from these rules is a claim to verify by hand (reproduce with the predictor alone);
 the ones found are written up in `results/lab/model_bugs.md`.
 
-## Results (2026-11-29, Rust driver, fixed core)
+## Detailed results
 
 All runs: `sh lab/run_all.sh` (console logs `results/lab/*_console.log`), started 01:35 UTC on
 2026-11-29 and finished 08:54 UTC, with the core's per-connection stateful rule and the lab's
@@ -360,7 +370,7 @@ R1 -> R2 costs 10 and R3 -> R4 costs 5 (all other directions 1), so paths betwee
 asymmetric; R5 hangs off R2; subnets a (R1), b (R3), c (R5); deny `A -> C *` on R2; management on
 R2 from C and on R3 from A.
 
-All runs with the fixed core (per-connection stateful rule) and the default `--conntrack strict`.
+All runs use the current model (stateful firewalls judged per connection) and the default `--conntrack strict`.
 
 * baseline: `a -> b` goes R1-R4-R3, its replies R3-R2-R1: the stateful R2 is on the return path
   only, **no session** (16 timeouts on every service; also management a -> R3); `b -> a` is the
@@ -505,7 +515,7 @@ The first runs of this command failed every exploit because the configuration ed
 tab-indented `LoadModule cgid_module` line of the image (Apache then served `/bin/sh` as a file);
 fixed and rerun, and only the rerun is kept.
 
-## Done-when evidence (2026-11-29, rerun with the fixed core)
+## Evidence checklist
 
 * 127 runs (`results/lab/*/*/run*/summary.json`): 126 measured runs (42 FRR, 42 BIRD, 42 mixed)
   and the `--internal` diagnostic, all with `conntrack: strict` and
