@@ -1,6 +1,6 @@
 //! ospfag: the OSPF-aware attack-graph analyzer.
 //!
-//!   analyze  NET [--json OUT] [--check-undo]       capability ladder C0..C4 and F1
+//!   analyze  NET [--json OUT] [--check-undo] [--top K]   capability ladder C0..C4, F1 and F2; with --top, the K cheapest plans per goal at C2
 //!   predict  NET [--change SPEC]... --out OUT      routes, two-direction reach, on-path (for the lab)
 //!   generate [options] -o OUT                      company-style network maker
 //!   validate FILE...                               file checks
@@ -12,6 +12,11 @@
 //!                                                  management source, weakness), checked against a rebuild;
 //!                                                  --all-routers prepares every router, so a weakness can
 //!                                                  also be added or removed in place ("weak R ID P", "unweak R")
+//!   minlie   NET R SRC DST [--protect A B]... [--protect-all] [--exclusive]
+//!                                                  the minimum own-link cost lie by router R that puts the
+//!                                                  traffic SRC -> DST (routers or subnets) through R, keeping
+//!                                                  the protected flows' shortest paths (all subnet pairs with
+//!                                                  --protect-all)
 //!
 //! Tests: crates/ospfag/tests (including the saved answers of the retired Python reference).
 
@@ -39,11 +44,14 @@ fn args_all(args: &[String], name: &str) -> Vec<String> {
     out
 }
 
-fn goal_json(r: &Option<GoalRes>) -> Value {
+fn goal_json(r: &Option<GoalRes>, a: &Analyzer) -> Value {
+    let tech = |l: &str| a.technique(l).map_or(Value::Null, |(id, name)| json!(format!("{id} {name}")));
     match r {
         None => Value::Null,
-        Some(g) => json!({"lb": g.lb, "ub": g.ub, "tree": g.tree, "scenario": g.scenario,
-                          "steps": g.steps.iter().map(|(l, w)| json!([l, w])).collect::<Vec<_>>()}),
+        // costs in whole units of -ln p (1e-6); "steps" counts the steps of the pay-once witness
+        Some(g) => json!({"lb": model::cost_part(g.lb), "ub": model::cost_part(g.ub), "tree": model::cost_part(g.tree),
+                          "ub_steps": model::steps_part(g.ub), "scenario": g.scenario,
+                          "steps": g.steps.iter().map(|(l, w)| json!([l, model::cost_part(*w), tech(l)])).collect::<Vec<_>>()}),
     }
 }
 
@@ -68,29 +76,49 @@ fn changes_of(ev: &Value) -> Result<Vec<Change>, String> {
 fn cmd_analyze(args: &[String]) -> Result<(), String> {
     let net = model::load(&args[0])?;
     let out = ladder(&net, args.iter().any(|a| a == "--check-undo"));
+    let labeller = Analyzer::new(&net, "C0"); // only for ATT&CK labels of the steps
     let mut levels = Map::new();
     for (lv, res) in &out.levels {
         let mut m = Map::new();
         for (g, r) in res {
-            m.insert(g.clone(), goal_json(r));
+            m.insert(g.clone(), goal_json(r, &labeller));
         }
         levels.insert(lv.clone(), Value::Object(m));
     }
     let first: Map<String, Value> = out.first.iter().map(|(g, l)| (g.clone(), json!(l))).collect();
     let v = json!({"levels": levels, "first_level": first,
-                   "scenarios": {"lies": out.lies, "prefix_lies": out.prefix_lies, "failures": out.failures},
+                   "scenarios": {"lies": out.lies, "prefix_lies": out.prefix_lies, "failures": out.failures, "failure_pairs": out.failure_pairs},
                    "seconds": out.seconds});
     println!("Network: {}", net.name);
-    println!("Scenarios tried: {} own-link lies, {} prefix lies, {} link failures ({:.3} s)", out.lies,
-             out.prefix_lies, out.failures, out.seconds);
+    println!("Scenarios tried: {} own-link lies, {} prefix lies, {} link failures, {} pairs of link failures ({:.3} s)", out.lies,
+             out.prefix_lies, out.failures, out.failure_pairs, out.seconds);
     for (g, l) in &out.first {
         let lv = l.clone().unwrap_or_else(|| "none".into());
         let r = l.as_ref().and_then(|l| out.levels[l].iter().find(|(x, _)| x == g).and_then(|(_, r)| r.clone()));
         match r {
             Some(r) => println!("  {g}: first reached at {lv}; cost in [{:.3}, {:.3}], plain sum {:.3}",
-                                r.lb as f64 / 1e6, r.ub as f64 / 1e6, r.tree as f64 / 1e6),
+                                model::to_cost(r.lb), model::to_cost(r.ub), model::to_cost(r.tree)),
             None => println!("  {g}: not reachable"),
         }
+    }
+    let mut v = v;
+    if let Some(k) = arg(args, "--top") {
+        // the k cheapest single-stage plans per goal at C2 (no lie), ranked by the plain sum
+        let k: usize = k.parse().map_err(|_| format!("--top: not a number: {k}"))?;
+        let a = Analyzer::new(&net, "C2");
+        let mut tops = Map::new();
+        for g in &net.goals {
+            let plans = a.top_plans(g, k);
+            println!("  {g}: {} cheapest plans at C2 (ranked by plain sum; pay-once cost in brackets)", plans.len());
+            for (i, p) in plans.iter().enumerate() {
+                let names: Vec<&str> = p.steps.iter().map(|(l, _)| l.as_str()).collect();
+                println!("    {}. {:.3} [{:.3}]: {}", i + 1, model::to_cost(p.tree), model::to_cost(p.pay_once), names.join("; "));
+            }
+            tops.insert(g.clone(), json!(plans.iter().map(|p| json!({"tree": model::cost_part(p.tree), "pay_once": model::cost_part(p.pay_once),
+                "steps": p.steps.iter().map(|(l, w)| json!([l, model::cost_part(*w),
+                    a.technique(l).map_or(Value::Null, |(id, name)| json!(format!("{id} {name}")))])).collect::<Vec<_>>()})).collect::<Vec<_>>()));
+        }
+        v["top_plans_C2"] = Value::Object(tops);
     }
     if let Some(p) = arg(args, "--json") {
         std::fs::write(&p, serde_json::to_string_pretty(&v).unwrap()).map_err(|e| e.to_string())?;
@@ -122,6 +150,53 @@ fn cmd_trace(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn cmd_minlie(args: &[String]) -> Result<(), String> {
+    if args.len() < 4 {
+        return Err("usage: ospfag minlie NET R SRC DST [--protect A B]... [--protect-all] [--exclusive]".into());
+    }
+    let net = model::load(&args[0])?;
+    // a subnet name stands for its router
+    let router = |x: &str| net.subnets.get(x).map_or(x.to_string(), |s| s.router.clone());
+    let (r, s, t) = (router(&args[1]), router(&args[2]), router(&args[3]));
+    let mut protected: Vec<(String, String)> = Vec::new();
+    let mut i = 4;
+    while i < args.len() {
+        if args[i] == "--protect" && i + 2 < args.len() {
+            protected.push((router(&args[i + 1]), router(&args[i + 2])));
+            i += 3;
+        } else {
+            i += 1;
+        }
+    }
+    if args.iter().any(|x| x == "--protect-all") {
+        let rs: std::collections::BTreeSet<String> = net.subnets.values().map(|x| x.router.clone()).collect();
+        for a in &rs {
+            for b in &rs {
+                if a != b && (a, b) != (&s, &t) {
+                    protected.push((a.clone(), b.clone()));
+                }
+            }
+        }
+    }
+    let ex = args.iter().any(|x| x == "--exclusive");
+    match ospfag::minlie::min_lie(&net, &r, &s, &t, &protected, ex)? {
+        ospfag::minlie::MinLie::Already => println!("{s} -> {t} already passes {r}"),
+        ospfag::minlie::MinLie::Impossible { exhaustive } => println!("no change of {r}'s own costs puts {s} -> {t} on {r} with {} protected flows kept{}",
+            protected.len(), if exhaustive { "" } else { " (sets of at most three links tried)" }),
+        ospfag::minlie::MinLie::Change { count, options, exhaustive } => {
+            println!("fewest changed links: {count}{} ({} protected flows kept)", if exhaustive { "" } else { " (sets of at most three links tried)" }, protected.len());
+            for o in options {
+                let l: Vec<String> = o.links.iter().map(|(v, _, old, new)| format!("cost {r}->{v} {old} -> {new}")).collect();
+                match o.interval {
+                    Some((lo, hi)) => println!("  {} (any new cost from {lo} to {hi})", l.join(", ")),
+                    None => println!("  {}", l.join(", ")),
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
 fn cmd_whatif(args: &[String]) -> Result<(), String> {
     let net = model::load(&args[0])?;
     let level = arg(args, "--level").unwrap_or_else(|| "C2".into());
@@ -136,7 +211,7 @@ fn cmd_whatif(args: &[String]) -> Result<(), String> {
              t.elapsed().as_secs_f64());
     let base = a.goal_results();
     let show = |r: &Option<GoalRes>| match r {
-        Some(r) => format!("[{:.3}, {:.3}]", r.lb as f64 / 1e6, r.ub as f64 / 1e6),
+        Some(r) => format!("[{:.3}, {:.3}]", model::to_cost(r.lb), model::to_cost(r.ub)),
         None => "unreachable".into(),
     };
     for spec in &specs {
@@ -298,6 +373,7 @@ fn main() {
         "trace" => cmd_trace(rest),
         "bench" => cmd_bench(rest),
         "whatif" => cmd_whatif(rest),
+        "minlie" => cmd_minlie(rest),
         c => Err(format!("unknown command {c}")),
     };
     if let Err(e) = r {
