@@ -1,0 +1,154 @@
+size 16 hosts/subnet 3 seed 0: 58 hosts, 1482 rules, build 0.01 s, peak 10 MB
+size 16 hosts/subnet 3 seed 1: 58 hosts, 1977 rules, build 0.01 s, peak 11 MB
+size 16 hosts/subnet 3 seed 2: 58 hosts, 1453 rules, build 0.01 s, peak 10 MB
+size 16 hosts/subnet 3 seed 3: 58 hosts, 2031 rules, build 0.01 s, peak 12 MB
+size 16 hosts/subnet 3 seed 4: 58 hosts, 2225 rules, build 0.01 s, peak 12 MB
+size 16 hosts/subnet 3 seed 5: 58 hosts, 1313 rules, build 0.01 s, peak 9 MB
+size 16 hosts/subnet 3 seed 6: 58 hosts, 2050 rules, build 0.01 s, peak 12 MB
+size 16 hosts/subnet 3 seed 7: 58 hosts, 1414 rules, build 0.01 s, peak 9 MB
+size 16 hosts/subnet 3 seed 8: 58 hosts, 2194 rules, build 0.01 s, peak 12 MB
+size 16 hosts/subnet 3 seed 9: 58 hosts, 1657 rules, build 0.01 s, peak 10 MB
+size 16 hosts/subnet 30 seed 0: 571 hosts, 2862 rules, build 0.01 s, peak 14 MB
+size 16 hosts/subnet 30 seed 1: 571 hosts, 2509 rules, build 0.01 s, peak 13 MB
+size 16 hosts/subnet 30 seed 2: 571 hosts, 3178 rules, build 0.01 s, peak 14 MB
+size 16 hosts/subnet 30 seed 3: 571 hosts, 2652 rules, build 0.01 s, peak 13 MB
+size 16 hosts/subnet 30 seed 4: 571 hosts, 2894 rules, build 0.01 s, peak 14 MB
+size 16 hosts/subnet 30 seed 5: 571 hosts, 2725 rules, build 0.01 s, peak 13 MB
+size 16 hosts/subnet 30 seed 6: 571 hosts, 2228 rules, build 0.01 s, peak 12 MB
+size 16 hosts/subnet 30 seed 7: 571 hosts, 3239 rules, build 0.01 s, peak 14 MB
+size 16 hosts/subnet 30 seed 8: 571 hosts, 2686 rules, build 0.01 s, peak 13 MB
+size 16 hosts/subnet 30 seed 9: 571 hosts, 2621 rules, build 0.01 s, peak 13 MB
+size 16 hosts/subnet 120 seed 0: 2281 hosts, 4776 rules, build 0.01 s, peak 19 MB
+size 16 hosts/subnet 120 seed 1: 2281 hosts, 4963 rules, build 0.01 s, peak 20 MB
+size 16 hosts/subnet 120 seed 2: 2281 hosts, 5460 rules, build 0.01 s, peak 22 MB
+size 16 hosts/subnet 120 seed 3: 2281 hosts, 5424 rules, build 0.03 s, peak 22 MB
+size 16 hosts/subnet 120 seed 4: 2281 hosts, 5281 rules, build 0.01 s, peak 21 MB
+size 16 hosts/subnet 120 seed 5: 2281 hosts, 5839 rules, build 0.02 s, peak 22 MB
+size 16 hosts/subnet 120 seed 6: 2281 hosts, 5503 rules, build 0.01 s, peak 22 MB
+size 16 hosts/subnet 120 seed 7: 2281 hosts, 4766 rules, build 0.01 s, peak 19 MB
+size 16 hosts/subnet 120 seed 8: 2281 hosts, 4927 rules, build 0.01 s, peak 20 MB
+size 16 hosts/subnet 120 seed 9: 2281 hosts, 5053 rules, build 0.01 s, peak 20 MB
+size 16 hosts/subnet 390 seed 0: 7411 hosts, 12370 rules, build 0.03 s, peak 43 MB
+size 16 hosts/subnet 390 seed 1: 7411 hosts, 12372 rules, build 0.03 s, peak 43 MB
+size 16 hosts/subnet 390 seed 2: 7411 hosts, 12766 rules, build 0.03 s, peak 44 MB
+size 16 hosts/subnet 390 seed 3: 7411 hosts, 13243 rules, build 0.03 s, peak 45 MB
+size 16 hosts/subnet 390 seed 4: 7411 hosts, 12590 rules, build 0.03 s, peak 44 MB
+size 16 hosts/subnet 390 seed 5: 7411 hosts, 13340 rules, build 0.03 s, peak 45 MB
+size 16 hosts/subnet 390 seed 6: 7411 hosts, 12582 rules, build 0.03 s, peak 44 MB
+size 16 hosts/subnet 390 seed 7: 7411 hosts, 12501 rules, build 0.03 s, peak 43 MB
+size 16 hosts/subnet 390 seed 8: 7411 hosts, 12396 rules, build 0.03 s, peak 43 MB
+size 16 hosts/subnet 390 seed 9: 7411 hosts, 12810 rules, build 0.03 s, peak 44 MB
+size 64 hosts/subnet 3 seed 0: 202 hosts, 18450 rules, build 0.09 s, peak 57 MB
+size 64 hosts/subnet 3 seed 1: 202 hosts, 19246 rules, build 0.09 s, peak 58 MB
+size 64 hosts/subnet 3 seed 2: 202 hosts, 14498 rules, build 0.07 s, peak 46 MB
+size 64 hosts/subnet 3 seed 3: 202 hosts, 16762 rules, build 0.09 s, peak 53 MB
+size 64 hosts/subnet 3 seed 4: 202 hosts, 18317 rules, build 0.09 s, peak 56 MB
+size 64 hosts/subnet 3 seed 5: 202 hosts, 15582 rules, build 0.07 s, peak 51 MB
+size 64 hosts/subnet 3 seed 6: 202 hosts, 16067 rules, build 0.08 s, peak 52 MB
+size 64 hosts/subnet 3 seed 7: 202 hosts, 19284 rules, build 0.10 s, peak 59 MB
+size 64 hosts/subnet 3 seed 8: 202 hosts, 16860 rules, build 0.08 s, peak 54 MB
+size 64 hosts/subnet 3 seed 9: 202 hosts, 18651 rules, build 0.09 s, peak 58 MB
+size 64 hosts/subnet 30 seed 0: 2011 hosts, 19425 rules, build 0.08 s, peak 60 MB
+size 64 hosts/subnet 30 seed 1: 2011 hosts, 23001 rules, build 0.11 s, peak 67 MB
+size 64 hosts/subnet 30 seed 2: 2011 hosts, 26786 rules, build 0.12 s, peak 75 MB
+size 64 hosts/subnet 30 seed 3: 2011 hosts, 23215 rules, build 0.10 s, peak 67 MB
+size 64 hosts/subnet 30 seed 4: 2011 hosts, 21695 rules, build 0.10 s, peak 65 MB
+size 64 hosts/subnet 30 seed 5: 2011 hosts, 23456 rules, build 0.10 s, peak 68 MB
+size 64 hosts/subnet 30 seed 6: 2011 hosts, 23580 rules, build 0.10 s, peak 68 MB
+size 64 hosts/subnet 30 seed 7: 2011 hosts, 25338 rules, build 0.12 s, peak 72 MB
+size 64 hosts/subnet 30 seed 8: 2011 hosts, 22316 rules, build 0.10 s, peak 65 MB
+size 64 hosts/subnet 30 seed 9: 2011 hosts, 22876 rules, build 0.10 s, peak 67 MB
+size 64 hosts/subnet 120 seed 0: 8041 hosts, 28386 rules, build 0.11 s, peak 85 MB
+size 64 hosts/subnet 120 seed 1: 8041 hosts, 37592 rules, build 0.16 s, peak 111 MB
+size 64 hosts/subnet 120 seed 2: 8041 hosts, 34856 rules, build 0.14 s, peak 97 MB
+size 64 hosts/subnet 120 seed 3: 8041 hosts, 29882 rules, build 0.12 s, peak 88 MB
+size 64 hosts/subnet 120 seed 4: 8041 hosts, 33446 rules, build 0.14 s, peak 96 MB
+size 64 hosts/subnet 120 seed 5: 8041 hosts, 33601 rules, build 0.14 s, peak 96 MB
+size 64 hosts/subnet 120 seed 6: 8041 hosts, 31313 rules, build 0.12 s, peak 90 MB
+size 64 hosts/subnet 120 seed 7: 8041 hosts, 32974 rules, build 0.14 s, peak 95 MB
+size 64 hosts/subnet 120 seed 8: 8041 hosts, 30981 rules, build 0.12 s, peak 91 MB
+size 64 hosts/subnet 120 seed 9: 8041 hosts, 32696 rules, build 0.13 s, peak 94 MB
+size 64 hosts/subnet 390 seed 0: 26131 hosts, 56776 rules, build 0.22 s, peak 161 MB
+size 64 hosts/subnet 390 seed 1: 26131 hosts, 55751 rules, build 0.22 s, peak 159 MB
+size 64 hosts/subnet 390 seed 2: 26131 hosts, 58579 rules, build 0.22 s, peak 165 MB
+size 64 hosts/subnet 390 seed 3: 26131 hosts, 58113 rules, build 0.22 s, peak 164 MB
+size 64 hosts/subnet 390 seed 4: 26131 hosts, 61041 rules, build 0.23 s, peak 169 MB
+size 64 hosts/subnet 390 seed 5: 26131 hosts, 59988 rules, build 0.23 s, peak 167 MB
+size 64 hosts/subnet 390 seed 6: 26131 hosts, 57190 rules, build 0.22 s, peak 162 MB
+size 64 hosts/subnet 390 seed 7: 26131 hosts, 56911 rules, build 0.21 s, peak 162 MB
+size 64 hosts/subnet 390 seed 8: 26131 hosts, 56423 rules, build 0.21 s, peak 160 MB
+size 64 hosts/subnet 390 seed 9: 26131 hosts, 57040 rules, build 0.21 s, peak 162 MB
+size 256 hosts/subnet 3 seed 0: 778 hosts, 262175 rules, build 2.35 s, peak 932 MB
+size 256 hosts/subnet 3 seed 1: 778 hosts, 249911 rules, build 2.18 s, peak 889 MB
+size 256 hosts/subnet 3 seed 2: 778 hosts, 232511 rules, build 1.97 s, peak 836 MB
+size 256 hosts/subnet 3 seed 3: 778 hosts, 237141 rules, build 2.01 s, peak 828 MB
+size 256 hosts/subnet 3 seed 4: 778 hosts, 268824 rules, build 2.48 s, peak 947 MB
+size 256 hosts/subnet 3 seed 5: 778 hosts, 265177 rules, build 2.35 s, peak 949 MB
+size 256 hosts/subnet 3 seed 6: 778 hosts, 243717 rules, build 2.15 s, peak 847 MB
+size 256 hosts/subnet 3 seed 7: 778 hosts, 223067 rules, build 1.88 s, peak 802 MB
+size 256 hosts/subnet 3 seed 8: 778 hosts, 263007 rules, build 2.33 s, peak 921 MB
+size 256 hosts/subnet 3 seed 9: 778 hosts, 246906 rules, build 2.19 s, peak 879 MB
+size 256 hosts/subnet 30 seed 0: 7771 hosts, 298697 rules, build 2.66 s, peak 1017 MB
+size 256 hosts/subnet 30 seed 1: 7771 hosts, 260985 rules, build 2.20 s, peak 887 MB
+size 256 hosts/subnet 30 seed 2: 7771 hosts, 328401 rules, build 2.96 s, peak 1088 MB
+size 256 hosts/subnet 30 seed 3: 7771 hosts, 297977 rules, build 2.64 s, peak 1013 MB
+size 256 hosts/subnet 30 seed 4: 7771 hosts, 310270 rules, build 2.70 s, peak 1030 MB
+size 256 hosts/subnet 30 seed 5: 7771 hosts, 318776 rules, build 3.01 s, peak 1071 MB
+size 256 hosts/subnet 30 seed 6: 7771 hosts, 320947 rules, build 2.90 s, peak 1087 MB
+size 256 hosts/subnet 30 seed 7: 7771 hosts, 315790 rules, build 2.67 s, peak 1068 MB
+size 256 hosts/subnet 30 seed 8: 7771 hosts, 294818 rules, build 2.53 s, peak 1001 MB
+size 256 hosts/subnet 30 seed 9: 7771 hosts, 284691 rules, build 2.36 s, peak 968 MB
+size 256 hosts/subnet 120 seed 0: 31081 hosts, 327572 rules, build 2.66 s, peak 1074 MB
+size 256 hosts/subnet 120 seed 1: 31081 hosts, 380197 rules, build 3.24 s, peak 1252 MB
+size 256 hosts/subnet 120 seed 2: 31081 hosts, 323830 rules, build 2.62 s, peak 1059 MB
+size 256 hosts/subnet 120 seed 3: 31081 hosts, 340225 rules, build 2.84 s, peak 1129 MB
+size 256 hosts/subnet 120 seed 4: 31081 hosts, 331768 rules, build 2.69 s, peak 1091 MB
+size 256 hosts/subnet 120 seed 5: 31081 hosts, 352242 rules, build 2.92 s, peak 1145 MB
+size 256 hosts/subnet 120 seed 6: 31081 hosts, 328548 rules, build 2.67 s, peak 1080 MB
+size 256 hosts/subnet 120 seed 7: 31081 hosts, 375745 rules, build 3.26 s, peak 1233 MB
+size 256 hosts/subnet 120 seed 8: 31081 hosts, 317444 rules, build 2.55 s, peak 1058 MB
+size 256 hosts/subnet 120 seed 9: 31081 hosts, 319768 rules, build 2.56 s, peak 1060 MB
+size 256 hosts/subnet 390 seed 0: 101011 hosts, 436367 rules, build 3.64 s, peak 1375 MB
+size 256 hosts/subnet 390 seed 1: 101011 hosts, 431764 rules, build 3.67 s, peak 1379 MB
+size 256 hosts/subnet 390 seed 2: 101011 hosts, 448187 rules, build 8.96 s, peak 1426 MB
+size 256 hosts/subnet 390 seed 3: 101011 hosts, 447986 rules, build 3.81 s, peak 1423 MB
+size 256 hosts/subnet 390 seed 4: 101011 hosts, 420814 rules, build 3.51 s, peak 1330 MB
+size 256 hosts/subnet 390 seed 5: 101011 hosts, 441604 rules, build 3.72 s, peak 1411 MB
+size 256 hosts/subnet 390 seed 6: 101011 hosts, 437253 rules, build 3.84 s, peak 1391 MB
+size 256 hosts/subnet 390 seed 7: 101011 hosts, 436933 rules, build 3.64 s, peak 1378 MB
+size 256 hosts/subnet 390 seed 8: 101011 hosts, 439306 rules, build 3.74 s, peak 1394 MB
+size 256 hosts/subnet 390 seed 9: 101011 hosts, 424549 rules, build 3.51 s, peak 1353 MB
+Hosts per subnet against graph size, time and peak memory (planted filters, level C2; medians over the seeds; every configuration in its own process, peak working set; the base line is a process that only makes the network).
+
+| Routers | Hosts | Rules | Facts | Groups | Build (s) | What-if, link failure (ms) | What-if, configuration (ms) | Fresh build (s) | Peak memory (MB) | Base line (MB) | Exact |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 27 | 58 | 1817 | 1114 | 984 | 0.007 | 0.129 | 0.064 | 0.008 | 11 | 5 | 40/40 |
+| 27 | 571 | 2706 | 1721 | 1073 | 0.009 | 0.240 | 0.175 | 0.008 | 13 | 7 | 40/40 |
+| 27 | 2281 | 5167 | 3418 | 1076 | 0.012 | 0.667 | 0.529 | 0.012 | 21 | 13 | 40/40 |
+| 27 | 7411 | 12586 | 8594 | 1138 | 0.028 | 2.230 | 2.194 | 0.028 | 44 | 30 | 40/40 |
+| 87 | 202 | 17588 | 10140 | 9731 | 0.090 | 0.516 | 0.275 | 0.089 | 55 | 6 | 40/40 |
+| 87 | 2011 | 23108 | 13236 | 11000 | 0.103 | 0.637 | 0.301 | 0.103 | 67 | 12 | 40/40 |
+| 87 | 8041 | 32835 | 20046 | 11751 | 0.133 | 1.414 | 0.734 | 0.133 | 94 | 31 | 40/40 |
+| 87 | 26131 | 57115 | 37442 | 11231 | 0.215 | 2.940 | 2.586 | 0.213 | 162 | 87 | 40/40 |
+| 327 | 778 | 248408 | 136406 | 134566 | 2.184 | 3.766 | 3.773 | 2.179 | 884 | 10 | 40/40 |
+| 327 | 7771 | 304484 | 166073 | 157190 | 2.664 | 5.335 | 2.533 | 2.698 | 1023 | 32 | 40/40 |
+| 327 | 31081 | 330158 | 186799 | 155058 | 2.677 | 4.082 | 1.311 | 2.682 | 1085 | 104 | 40/40 |
+| 327 | 101011 | 437093 | 261455 | 159942 | 3.693 | 6.266 | 3.716 | 3.668 | 1385 | 322 | 40/40 |
+
+The same over the seeds as mean ± half-width of the 95% confidence interval (standard deviation in brackets):
+
+| Routers | Hosts | Build (s) | What-if, link failure (ms) | Peak memory (MB) |
+|---|---|---|---|---|
+| 27 | 58 | 0.007 ± 0.001 (sd 0.001) | 0.144 ± 0.047 (sd 0.065) | 11 ± 1 (sd 1) |
+| 27 | 571 | 0.009 ± 0.001 (sd 0.001) | 0.262 ± 0.040 (sd 0.056) | 13 ± 0 (sd 1) |
+| 27 | 2281 | 0.014 ± 0.004 (sd 0.005) | 0.706 ± 0.081 (sd 0.113) | 21 ± 1 (sd 1) |
+| 27 | 7411 | 0.029 ± 0.001 (sd 0.002) | 2.274 ± 0.141 (sd 0.197) | 44 ± 1 (sd 1) |
+| 87 | 202 | 0.086 ± 0.006 (sd 0.009) | 0.543 ± 0.129 (sd 0.180) | 54 ± 3 (sd 4) |
+| 87 | 2011 | 0.104 ± 0.008 (sd 0.011) | 0.769 ± 0.284 (sd 0.396) | 67 ± 3 (sd 4) |
+| 87 | 8041 | 0.131 ± 0.011 (sd 0.016) | 1.486 ± 0.311 (sd 0.435) | 94 ± 5 (sd 7) |
+| 87 | 26131 | 0.217 ± 0.005 (sd 0.006) | 3.074 ± 0.361 (sd 0.505) | 163 ± 2 (sd 3) |
+| 327 | 778 | 2.188 ± 0.137 (sd 0.192) | 5.373 ± 2.559 (sd 3.578) | 883 ± 38 (sd 53) |
+| 327 | 7771 | 2.664 ± 0.183 (sd 0.256) | 5.269 ± 1.132 (sd 1.582) | 1023 ± 45 (sd 62) |
+| 327 | 31081 | 2.800 ± 0.188 (sd 0.262) | 6.092 ± 3.505 (sd 4.900) | 1118 ± 51 (sd 72) |
+| 327 | 101011 | 4.204 ± 1.199 (sd 1.676) | 6.544 ± 0.681 (sd 0.952) | 1386 ± 21 (sd 30) |
+
