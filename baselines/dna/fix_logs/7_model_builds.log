@@ -1,0 +1,50 @@
+ Downloading crates ...
+  Downloaded flatbuffers v2.0.0
+warning: unused return value of `CString::from_raw` that must be used
+    --> differential_datalog/src/api/c_api.rs:1043:5
+     |
+1043 |     CString::from_raw(s);
+     |     ^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(unused_must_use)]` on by default
+     = note: call `drop(from_raw(ptr))` if you intend to drop the `CString`
+
+warning: unused return value of `Box::<T>::from_raw` that must be used
+    --> differential_datalog/src/api/c_api.rs:1137:9
+     |
+1137 |         Box::from_raw(delta);
+     |         ^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+
+warning: unused return value of `Box::<T>::from_raw` that must be used
+    --> differential_datalog/src/record/mod.rs:1177:5
+     |
+1177 |     Box::from_raw(rec);
+     |     ^^^^^^^^^^^^^^^^^^^
+     |
+     = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+
+warning: `differential_datalog` (lib) generated 3 warnings
+warning: unused return value of `Box::<T>::from_raw` that must be used
+   --> types/ddlog_bigint/ddlog_bigint.rs:661:9
+    |
+661 |         Box::from_raw(x);
+    |         ^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_must_use)]` on by default
+    = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+
+warning: unused return value of `Box::<T>::from_raw` that must be used
+   --> types/ddlog_bigint/ddlog_bigint.rs:680:9
+    |
+680 |         Box::from_raw(x);
+    |         ^^^^^^^^^^^^^^^^^
+    |
+    = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+
+warning: `ddlog_bigint` (lib) generated 2 warnings
+   Compiling routing v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog)
+   Compiling flatbuffers v2.0.0
+    Finished release [optimized] target(s) in 12.68s
+exit 0
