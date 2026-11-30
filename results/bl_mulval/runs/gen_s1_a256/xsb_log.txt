@@ -1,4 +1,4 @@
-[xsb_configuration loaded]
+[xsb_configuration loaded, cpu time used: 0.0010 seconds]
 [sysinitrc loaded]
 [xsbbrat loaded]
 
@@ -7,18 +7,18 @@ XSB Version 3.8.0 (Three-Buck Chuck) of October 28, 2017
 [Build date: 2026-11-28]
 
 | ?- [Compiling ./run]
-[run compiled, cpu time used: 0.0060 seconds]
+[run compiled, cpu time used: 0.0080 seconds]
 [run loaded]
 [libmulval loaded]
 [translate loaded]
 [attack_trace loaded]
 [auxiliary loaded]
-[/tmp/runs/gen_s1_a256/running_rules.P dynamically loaded, cpu time used: 0.0060 seconds]
-[/tmp/runs/gen_s1_a256/input.P dynamically loaded, cpu time used: 30.3420 seconds]
+[/tmp/runs/gen_s1_a256/running_rules.P dynamically loaded, cpu time used: 0.0070 seconds]
+[/tmp/runs/gen_s1_a256/input.P dynamically loaded, cpu time used: 31.8410 seconds]
 [/opt/mulval/src/analyzer/advances_notrim.P dynamically loaded, cpu time used: 0.0000 seconds]
 @@@@@@@@@@@@@@Done transforming in mode dynamic_decl
 
-[/tmp/runs/gen_s1_a256/dynamic_decl.gen dynamically loaded, cpu time used: 0.0010 seconds]
+[/tmp/runs/gen_s1_a256/dynamic_decl.gen dynamically loaded, cpu time used: 0.0020 seconds]
 @@@@@@@@@@@@@@Done transforming in mode completeTrace2
 
 @@@@@@@@@@@@@@Done transforming in mode completeTrace2
@@ -29,4 +29,4 @@ Running attack simulation...
 
 yes
 | ?- 
-End XSB (cputime 34.03 secs, elapsetime 35.14 secs)
+End XSB (cputime 35.73 secs, elapsetime 36.99 secs)
