@@ -5,8 +5,9 @@ This crate runs exactly the analyzer's ground rules in **Differential Dataflow**
 values up to date under the same link changes, and compares values and update times with our
 solver.
 
-Versions: `differential-dataflow = 0.26.1`, `timely = 0.32.0` (crates.io, pinned with `=`),
-Rust 1.98.0, one timely worker thread (our solver is single-threaded too).
+Versions: `differential-dataflow = 0.26.1`, `timely = 0.32.0` (crates.io, pinned with `=`), one
+timely worker thread (our solver is single-threaded too). The final results were made with rustc
+1.100.1.
 
 ## What is computed
 
@@ -138,61 +139,51 @@ policy/planted/random by seed), saves them in `results/bl_ddflow/nets/`, and wri
 `events.csv` (one row per event), `runs.csv` (one row per network and level, with from-scratch
 times), `summary.md` and `summary.json`.
 
-## Results (2026-11-29, `results/bl_ddflow/`)
+## Results
 
-Full tables: `summary.md` (also `summary.json`); rows: `events.csv` (10,896 events), `runs.csv`
-(768 runs); logs: `bench_log.txt`, `check_golden_*.txt`. The bench ran alone on the machine, on
-mains power; times are minima over 3 repeats of identical runs.
+Final run on 2026-11-30, alone on the machine, on mains power, with the CPU at full speed; every
+time is the minimum over 3 identical runs. Full tables: `results/bl_ddflow/summary.md` (sum rule),
+`results/bl_ddflow/max/summary.md` (max rule), and `lies/summary.md` and `max/lies/summary.md` in the
+same folders for the staged lies.
 
-**Correctness: exact everywhere.** 0 differing facts in 768 bench runs / 10,896 events
-(118 golden networks x C0..C2 x 2 walks x 12 events; 30 generated networks with 11 to 167 routers
-x 2 walks x 40 events), plus `check` on all golden networks with 20 events per walk (354 runs,
-7,080 events each walk). Every event also matched the stand-alone solver and Knuth. 2,808 events
-removed rules. Negative control (`--no-retract`): 329 of 354 runs then differ, so the check does
-see retractions.
+**Same values everywhere.** 768 runs and 10,896 events (118 saved test networks at levels C0 to C2,
+and 30 generated networks with 11 to 167 routers, both walks): 0 differing facts, under the sum rule
+and under the max rule. Every event also matched our stand-alone solver and Knuth's method. A
+negative control (`--no-retract`, DD is never told about removed rules) makes 329 of 354 runs
+differ, so the comparison does see removed rules (check run of 2026-11-29).
 
-**Update time, events that change at least one rule** (both walks, medians, ms):
+**Update time** for events that change at least one rule (medians, ms):
 
-| routers | events | DD | ours (sum solver) | DD / ours | engine total (`Stats.seconds`) | network + DD |
+| Routers | Events | DD | Our solver | DD / ours | Our whole engine update | Engine with DD instead |
 |---:|---:|---:|---:|---:|---:|---:|
-| 11 | 224 | 0.60 | 0.0022 | 269x | 0.08 | 0.67 |
-| 27 | 195 | 0.53 | 0.0025 | 208x | 0.27 | 0.78 |
-| 47 | 180 | 0.59 | 0.0048 | 123x | 0.49 | 1.31 |
-| 87 | 173 | 0.57 | 0.0058 | 91x | 1.22 | 2.21 |
-| 167 | 92 | 0.62 | 0.0091 | 59x | 11.2 | 11.9 |
+| 11 | 224 | 0.60 | 0.0021 | 269x | 0.08 | 0.67 |
+| 17 | 225 | 0.51 | 0.0017 | 260x | 0.14 | 0.66 |
+| 27 | 195 | 0.52 | 0.0021 | 255x | 0.23 | 0.71 |
+| 47 | 180 | 0.56 | 0.0035 | 143x | 0.39 | 1.17 |
+| 87 | 173 | 0.56 | 0.0056 | 96x | 1.01 | 2.03 |
+| 167 | 92 | 0.63 | 0.0091 | 58x | 9.95 | 10.98 |
 
-**From scratch** (medians, ms): at 87 routers DD 16.3, Knuth 0.80, our incremental solver given all
-rules 4.5, full engine build 87; at 167 routers DD 63.5, Knuth 3.1, ours 25.2, engine 383.
+**From scratch** (medians, ms): at 87 routers DD 16.5, Knuth 0.78, our incremental solver given all
+rules 4.7, the full engine build 85; at 167 routers DD 62.7, Knuth 3.1, ours 26.7, the engine 380.
 
-How to read it:
+What this means:
 
-- DD gives exactly our values, so "just use a Datalog engine" is possible for the sum values of
-  permanent changes. Per update it is 59x to 269x slower than our solver (median); loading from
-  scratch it is 20x to 71x slower than Knuth.
-- DD needs about 0.4 ms even for a change of 1 to 3 values (0.03 to 0.11 ms for an epoch with no
-  input change), and the gap shrinks as changes grow: 186x for 1-3 changed values, 42x for 31-300,
-  11x above 300 (`summary.md`). For the largest events (about 670 rules
-  removed, 679 values changed, 167 routers) DD took 8 to 9 ms, our solver 0.8 ms and Knuth from
-  scratch 3.2 ms, so DD's update was slower than recomputing from scratch.
-- Retractions were not a pathology for DD on these networks (derivations are shallow): events with
-  removals cost it about the same as insertion-only events relative to our solver (154x vs 154x).
-  So the measured gap is constant overhead plus a per-value factor, not unbounded retraction work.
-- Inside our engine the solvers are a small part of an update (median 0.004 to 0.014 ms of 0.08 to
-  11 ms); the network part (routing, reach re-checks, rule refresh) dominates. Putting DD in place of
-  our solvers would have made the median update 1.8x slower at 87 routers (2.2 vs 1.2 ms) and 1.06x
-  slower at 167 routers (11.9 vs 11.2 ms), for the sum values only.
+- DD gives exactly our values, so running the rules in an incremental Datalog engine is possible.
+  But per update it is a median 58 to 269 times slower than our solver, and 20 to 72 times slower
+  than Knuth's method when loading from scratch.
+- DD has a fixed cost of about 0.4 ms even when only 1 to 3 values change, so the gap shrinks as
+  changes grow: 224 times for 1 to 3 changed values, 41 times for 31 to 300, 10 times above 300. For
+  the largest events (about 670 rules changed at 167 routers) DD took 8.4 ms, our solver 0.9 ms,
+  and Knuth from scratch 3.2 ms, so DD was slower than starting again.
+- Removed rules are not a special problem for DD here: events with removals cost it about the same,
+  compared with our solver, as events that only add rules (172 times against 184 times).
+- Inside our engine the solvers are a small part of an update; routing and reach re-checks take
+  most of the time. With DD in place of our solvers the median update would be 2.0 times slower at
+  87 routers (2.03 against 1.01 ms) and 1.1 times slower at 167 routers.
 
-
-**Staged own-link lies** (`results/bl_ddflow/lies/`, `results/bl_ddflow/max/lies/`): 102 networks
-with lies (the golden networks and the three generated ones), 476 lies. Under the sum rule and under
-the max rule, DD gives the staged batch values for all 476 lies and returns to the sigma0 values
-exactly for all 476 when the difference is taken back. A lie is a small difference (median 0 rules
-removed, 1 added, plus the carried-in privileges as new initial values). DD needs a median 0.8 ms
-per lie on the golden networks and 4.8 ms on the generated ones, under either rule, while our whole
-what-if of the same lie (routing, reach, rules, both solvers, every goal, undo) takes 0.06 ms and
-0.27 to 0.29 ms: about 14 and 17 times less. These are the medians of three runs per rule, each alone
-on the machine and on mains power: the final runs in `results/bl_ddflow/lies/` and
-`results/bl_ddflow/max/lies/`, and two repeats of each in `results/bl_ddflow/lies_repeats/`. The
-final sum-rule run started 35 s after the machine went back to mains power and was slower on the
-generated networks (DD 13.4 ms, ours 0.60 ms); its two repeats gave 4.8 ms and 0.27 to 0.29 ms, as
-the max-rule runs did.
+**Staged lies.** 102 networks with lies, 476 lies. Under the sum rule and under the max rule, DD gives
+the staged batch values for all 476 lies, and gets back to the values before the lie exactly when the
+change is taken back. A lie is a small change (a median of 0 rules removed and 1 added). DD needs a
+median 0.8 ms per lie on the saved test networks and 4.7 ms on the generated ones, while our whole
+what-if of the same lie (routing, reach, rules, both solvers, every goal, undo) takes 0.05 ms and
+0.23 to 0.25 ms: about 15 and 19 to 20 times less.
