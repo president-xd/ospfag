@@ -1,0 +1,17 @@
+same  results/bl_ddflow/lies/lies.csv
+DIFF  results/bl_ddflow/lies/summary.md
+same  results/bl_ddflow/max/lies/lies.csv
+DIFF  results/bl_ddflow/max/lies/summary.md
+same  results/criticality/correlation.csv
+same  results/criticality/routers.csv
+same  results/ladder/goals.csv
+same  results/ladder/networks.csv
+same  results/multilie/goals.csv
+same  results/multilie/summary.md
+same  results/sensitivity/goals.csv
+same  results/sensitivity/points.csv
+same  results/sensitivity/summary.md
+same  results/stress/summary.txt
+same  results/visibility/goals.csv
+same  results/visibility/summary.md
+14 files equal apart from time columns, 2 different
