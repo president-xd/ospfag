@@ -1,0 +1,200 @@
+skip predict_5: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_6: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_7: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_9: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_10: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_12: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_14: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_15: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_19: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_21: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_22: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_23: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand3: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand4: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand5: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand12: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand16: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand18: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand21: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand22: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand23: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand25: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand26: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand28: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand30: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand33: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand35: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand37: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand39: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_0: same content as ent0_planted
+skip trace_C1_1: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_2: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_5: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_7: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_8: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_11: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_13: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_14: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_16: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_17: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C2_0: same content as ent0_planted
+skip trace_C2_1: same content as trace_C1_1
+skip trace_C2_2: same content as trace_C1_2
+skip trace_C2_3: same content as trace_C1_3
+skip trace_C2_4: same content as trace_C1_4
+skip trace_C2_5: same content as trace_C1_5
+skip trace_C2_6: same content as trace_C1_6
+skip trace_C2_7: same content as trace_C1_7
+skip trace_C2_8: same content as trace_C1_8
+skip trace_C2_9: same content as trace_C1_9
+skip trace_C2_10: same content as trace_C1_10
+skip trace_C2_11: same content as trace_C1_11
+skip trace_C2_12: same content as trace_C1_12
+skip trace_C2_13: same content as trace_C1_13
+skip trace_C2_14: same content as trace_C1_14
+skip trace_C2_15: same content as trace_C1_15
+skip trace_C2_16: same content as trace_C1_16
+skip trace_C2_17: same content as trace_C1_17
+skip trace_C2_18: same content as trace_C1_18
+skip trace_C2_19: same content as trace_C1_19
+69 networks for DNA
+worked_example_ii exit 0 wall_s 3.06959
+worked_example_i exit 0 wall_s 2.72847
+ent0_planted exit 0 wall_s 4.41442
+ent0_policy exit 0 wall_s 4.95008
+ent0_random exit 0 wall_s 4.64778
+ent1_planted exit 0 wall_s 4.82746
+ent1_policy exit 0 wall_s 2.23366
+ent1_random exit 0 wall_s 4.59677
+ent2_planted exit 0 wall_s 4.27382
+ent2_policy exit 0 wall_s 4.41871
+ent2_random exit 0 wall_s 4.67589
+ent8_0 exit 0 wall_s 6.3151
+ent8_1 exit 0 wall_s 3.78001
+predict_0 exit 0 wall_s 3.08173
+predict_1 exit 0 wall_s 3.20415
+predict_2 exit 0 wall_s 2.46578
+predict_3 exit 0 wall_s 2.45068
+predict_4 exit 0 wall_s 3.40302
+predict_8 exit 0 wall_s 2.65177
+predict_11 exit 0 wall_s 3.19907
+predict_13 exit 0 wall_s 3.01194
+predict_16 exit 0 wall_s 3.00087
+predict_17 exit 0 wall_s 0.567647
+predict_18 exit 0 wall_s 3.39228
+predict_20 exit 0 wall_s 3.49267
+predict_24 exit 0 wall_s 3.12271
+rand0 exit 0 wall_s 3.06835
+rand1 exit 0 wall_s 2.67546
+rand2 exit 0 wall_s 2.58117
+rand6 exit 0 wall_s 3.09696
+rand7 exit 0 wall_s 2.808
+rand8 exit 0 wall_s 2.68493
+rand9 exit 0 wall_s 1.05881
+rand10 exit 0 wall_s 3.22863
+rand11 exit 0 wall_s 2.98787
+rand13 exit 0 wall_s 2.76292
+rand14 exit 0 wall_s 2.55084
+rand15 exit 0 wall_s 2.71554
+rand17 exit 0 wall_s 3.12634
+rand19 exit 0 wall_s 2.50794
+rand20 exit 0 wall_s 2.71522
+rand24 exit 0 wall_s 2.96272
+rand27 exit 0 wall_s 0.835728
+rand29 exit 0 wall_s 3.26557
+rand31 exit 0 wall_s 2.47028
+rand32 exit 0 wall_s 2.51084
+rand34 exit 0 wall_s 3.33055
+rand36 exit 0 wall_s 2.98486
+rand38 exit 0 wall_s 3.01659
+trace_C1_3 exit 0 wall_s 4.44099
+trace_C1_4 exit 0 wall_s 3.192
+trace_C1_6 exit 0 wall_s 2.45732
+trace_C1_9 exit 0 wall_s 4.58767
+trace_C1_10 exit 0 wall_s 3.02236
+trace_C1_12 exit 0 wall_s 4.50989
+trace_C1_15 exit 0 wall_s 4.49628
+trace_C1_18 exit 0 wall_s 5.05525
+trace_C1_19 exit 0 wall_s 2.53275
+we_i exit 0 wall_s 2.70072
+we_ii exit 0 wall_s 0.627196
+gen_a16_planted_s1 exit 0 wall_s 10.1373
+gen_a16_random_s2 exit 0 wall_s 10.8577
+gen_a16_planted_s1_areas exit 0 wall_s 7.94112
+gen_a32_planted_s1 exit 0 wall_s 22.1124
+gen_a32_random_s2 exit 0 wall_s 19.4205
+gen_a32_planted_s1_areas exit 0 wall_s 19.8563
+gen_a64_planted_s1 exit 0 wall_s 69.6412
+gen_a64_random_s2 exit 0 wall_s 72.0607
+gen_a64_planted_s1_areas exit 0 wall_s 70.3457
+docker run: exit Some(0), 504.0 s
+worked_example_ii          ok  base routes 14/14  failure routes 42/42  restored 3/3
+worked_example_i           ok  base routes 14/14  failure routes 42/42  restored 3/3
+ent0_planted               ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+ent0_policy                ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+ent0_random                ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+ent1_planted               ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+ent1_policy                ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+ent1_random                ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+ent2_planted               ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+ent2_policy                ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+ent2_random                ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+ent8_0                     ok  base routes 464/464  failure routes 14384/14384  restored 31/31
+ent8_1                     ok  base routes 464/464  failure routes 14384/14384  restored 31/31
+predict_0                  ok  base routes 28/28  failure routes 168/168  restored 6/6
+predict_1                  ok  base routes 40/40  failure routes 320/320  restored 8/8
+predict_2                  ok  base routes 6/6  failure routes 6/6  restored 1/1
+predict_3                  ok  base routes 4/4  failure routes 4/4  restored 1/1
+predict_4                  ok  base routes 55/55  failure routes 385/385  restored 7/7
+predict_8                  ok  base routes 12/12  failure routes 24/24  restored 2/2
+predict_11                 ok  base routes 50/50  failure routes 350/350  restored 7/7
+predict_13                 ok  base routes 36/36  failure routes 216/216  restored 6/6
+predict_16                 ok  base routes 36/36  failure routes 144/144  restored 4/4
+predict_17                 ok  base routes 16/16  failure routes 48/48  restored 3/3
+predict_18                 ok  base routes 55/55  failure routes 385/385  restored 7/7
+predict_20                 ok  base routes 55/55  failure routes 385/385  restored 7/7
+predict_24                 ok  base routes 28/28  failure routes 224/224  restored 8/8
+rand0                      ok  base routes 36/36  failure routes 252/252  restored 7/7
+rand1                      ok  base routes 16/16  failure routes 32/32  restored 2/2
+rand2                      ok  base routes 6/6  failure routes 6/6  restored 1/1
+rand6                      ok  base routes 40/40  failure routes 240/240  restored 6/6
+rand7                      ok  base routes 21/21  failure routes 63/63  restored 3/3
+rand8                      ok  base routes 10/10  failure routes 30/30  restored 3/3
+rand9                      ok  base routes 28/28  failure routes 224/224  restored 8/8
+rand10                     ok  base routes 55/55  failure routes 330/330  restored 6/6
+rand11                     ok  base routes 28/28  failure routes 140/140  restored 5/5
+rand13                     ok  base routes 21/21  failure routes 63/63  restored 3/3
+rand14                     ok  base routes 7/7  failure routes 7/7  restored 1/1
+rand15                     ok  base routes 14/14  failure routes 28/28  restored 2/2
+rand17                     ok  base routes 40/40  failure routes 360/360  restored 9/9
+rand19                     ok  base routes 6/6  failure routes 6/6  restored 1/1
+rand20                     ok  base routes 14/14  failure routes 28/28  restored 2/2
+rand24                     ok  base routes 28/28  failure routes 112/112  restored 4/4
+rand27                     ok  base routes 32/32  failure routes 128/128  restored 4/4
+rand29                     ok  base routes 45/45  failure routes 315/315  restored 7/7
+rand31                     ok  base routes 4/4  failure routes 4/4  restored 1/1
+rand32                     ok  base routes 5/5  failure routes 5/5  restored 1/1
+rand34                     ok  base routes 40/40  failure routes 240/240  restored 6/6
+rand36                     ok  base routes 27/27  failure routes 81/81  restored 3/3
+rand38                     ok  base routes 32/32  failure routes 160/160  restored 5/5
+trace_C1_3                 ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+trace_C1_4                 ok  base routes 40/40  failure routes 160/160  restored 4/4
+trace_C1_6                 ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+trace_C1_9                 ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+trace_C1_10                ok  base routes 45/45  failure routes 225/225  restored 5/5
+trace_C1_12                ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+trace_C1_15                ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+trace_C1_18                ok  base routes 190/190  failure routes 3610/3610  restored 19/19
+trace_C1_19                ok  base routes 7/7  failure routes 7/7  restored 1/1
+we_i                       ok  base routes 14/14  failure routes 42/42  restored 3/3
+we_ii                      ok  base routes 14/14  failure routes 42/42  restored 3/3
+gen_a16_planted_s1         ok  base routes 1222/1222  failure routes 62322/62322  restored 51/51
+gen_a16_random_s2          ok  base routes 1222/1222  failure routes 62322/62322  restored 51/51
+gen_a16_planted_s1_areas   ok  base routes 1171/1222  failure routes 59478/62322  restored 51/51
+gen_a32_planted_s1         ok  base routes 3818/3818  failure routes 347438/347438  restored 91/91
+gen_a32_random_s2          ok  base routes 3818/3818  failure routes 347438/347438  restored 91/91
+gen_a32_planted_s1_areas   ok  base routes 3543/3818  failure routes 322553/347438  restored 91/91
+gen_a64_planted_s1         ok  base routes 13330/13330  failure routes 2279430/2279430  restored 171/171
+gen_a64_random_s2          ok  base routes 13330/13330  failure routes 2279430/2279430  restored 171/171
+gen_a64_planted_s1_areas   ok  base routes 12658/13330  failure routes 2164911/2279430  restored 171/171
