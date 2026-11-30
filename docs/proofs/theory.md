@@ -1452,7 +1452,9 @@ does not prove, hardness of the integer version of N3.
   final Dijkstra); `tests/routing.rs` compares it with a fresh computation after 60,000 batches of
   up to six random changes (a test that also caught a first version which missed a cost decrease
   next to a removal). The remaining routing work is the $O(n |\Delta|)$ scan for flagged sources
-  and the next-hop rows.
+  and the next-hop rows. In the final scaling run routing is a median 11% of the profiled what-if
+  time at 87 routers and 5% at 327 (`results/RESULTS.md`, scaling); reach re-checks take most of
+  the rest.
 * **G3 (implementation terms).** The clean N1 form needs the changes of Corollary 4.9(iv); rule
   removal is linear in index-list lengths ($R_\delta$).
 * **G4 (UB tie-breaking).** UB of an incremental state and of a fresh build can differ when
