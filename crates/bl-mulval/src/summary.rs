@@ -108,7 +108,8 @@ pub fn write(dir: &Path) -> Result<(), String> {
     let small: Vec<f64> = tim.iter().filter(|r| !g(r, "network").starts_with("gen_")).filter_map(|r| g(r, "mulval_min_s").parse().ok()).collect();
     l.push(format!(
         "\nOn the {} smaller networks (worked examples, golden and inputs/), MulVAL takes a median {:.2} s, mostly the fixed cost \
-         of starting XSB and Java. Machine shared with other jobs during this run; see `bench_log.txt` for every repeat.\n",
+         of starting XSB and Java. Every repeat is in `bench_log.txt`; the conditions of the final run (power, other jobs) are in \
+         `results/final_logs/steps.txt`.\n",
         small.len(),
         median(small)
     ));
