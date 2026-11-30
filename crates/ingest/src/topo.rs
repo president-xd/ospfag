@@ -561,6 +561,12 @@ fn build(t: &Topo, cat: &Catalog, seed: u64, mode: &str, rule: &str) -> Result<V
     }))
 }
 
+/// One network on a router graph, with the enterprise parts (used by `synthetic`).
+pub fn build_net(root: &Path, t: &Topo, seed: u64, mode: &str, rule: &str) -> Result<Value, String> {
+    let cat = load_catalog(root, rule)?;
+    build(t, &cat, seed, mode, rule)
+}
+
 pub fn file_name(t: &Topo, mode: &str, seed: u64, rule: &str) -> String {
     let net = if t.dataset == "rocketfuel" { format!("rf-{}", t.name) } else { format!("zoo-{}", t.name) };
     let suffix = if rule == "epss" { String::new() } else { format!("_{rule}") };
