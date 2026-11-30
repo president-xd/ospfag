@@ -206,3 +206,198 @@ fn stage_floors_and_return() {
         }
     }
 }
+
+/// Costs are (cost, steps) pairs packed as cost * STEP + steps (model::STEP): the solvers must give
+/// exactly the lexicographically least pair, so a cheaper attack always wins however many free
+/// bookkeeping steps it takes, and the step count only breaks ties.
+#[test]
+fn lexicographic_costs_are_exact() {
+    use ospfag::model::{cost_part, steps_part, STEP};
+    let pack = |c: i64, s: i64| c * STEP + s;
+    // a cheaper derivation behind 500 free steps beats a dearer one-step derivation
+    // (with 1 unit per free step, as in the retired Python version, the one-step one would win)
+    let n = 503;
+    let g = 502u32;
+    let mut rules = vec![Rule { head: g, body: vec![0], w: pack(1000, 1) }];
+    for f in 1..=500u32 {
+        rules.push(Rule { head: f, body: vec![f - 1], w: pack(0, 1) });
+    }
+    rules.push(Rule { head: g, body: vec![500], w: pack(999, 1) });
+    for sem in [Sem::Sum, Sem::Max] {
+        let v = knuth(n, &rules, &[(0, 0)], sem)[g as usize];
+        assert_eq!((cost_part(v), steps_part(v)), (999, 501));
+    }
+    // random acyclic systems with many cost ties: the least pair by an independent recursion over tuples
+    let mut rng = Rng::new(77);
+    let mut checked = 0;
+    for _ in 0..2000 {
+        let n = rng.randint(3, 12) as usize;
+        let mut rs: Vec<Rule> = Vec::new();
+        for _ in 0..rng.randint(1, 30) {
+            let head = rng.randint(1, n as i64 - 1) as u32;
+            let k = rng.randint(0, 3.min(head as i64)) as usize;
+            let mut body: Vec<u32> = rng.sample(&(0..head).collect::<Vec<_>>(), k);
+            body.sort();
+            body.dedup();
+            let (c, s) = (if rng.random() < 0.4 { 0 } else { rng.randint(1, 4) }, 1);
+            rs.push(Rule { head, body, w: pack(c, s) });
+        }
+        for sem in [Sem::Sum, Sem::Max] {
+            // reference: facts in id order (every body id is below its head), values as (cost, steps) tuples
+            let mut want: Vec<Option<(i64, i64)>> = vec![None; n];
+            want[0] = Some((0, 0));
+            for f in 1..n as u32 {
+                for r in rs.iter().filter(|r| r.head == f) {
+                    let mut acc = Some((0i64, 0i64));
+                    for &b in &r.body {
+                        acc = match (acc, want[b as usize]) {
+                            (Some(a), Some(x)) => Some(match sem {
+                                Sem::Sum => (a.0 + x.0, a.1 + x.1),
+                                Sem::Max => a.max(x),
+                            }),
+                            _ => None,
+                        };
+                    }
+                    if let Some(a) = acc {
+                        let v = (a.0 + cost_part(r.w), a.1 + steps_part(r.w));
+                        if want[f as usize].is_none_or(|w| v < w) {
+                            want[f as usize] = Some(v);
+                        }
+                    }
+                }
+            }
+            let got = knuth(n, &rs, &[(0, 0)], sem);
+            let mut s = DynamicSolver::new(sem);
+            for _ in 0..n {
+                s.add_fact(false);
+            }
+            s.set_init(0, 0);
+            for (i, r) in rs.iter().enumerate() {
+                s.add_rule(i as u32, r.head, &r.body, r.w);
+            }
+            s.commit();
+            for f in 0..n {
+                let dec = |v: i64| if v == INF { None } else { Some((cost_part(v), steps_part(v))) };
+                assert_eq!(dec(got[f]), want[f], "batch, fact {f}");
+                assert_eq!(dec(s.val[f]), want[f], "incremental, fact {f}");
+                checked += 1;
+            }
+        }
+    }
+    assert!(checked > 20_000, "only {checked} values checked");
+}
+
+
+/// Every hyperpath to the goal by brute force: one rule for every needed fact (fact 0 is the source),
+/// no cycle; (cost with repeats, choice).
+fn all_hyperpaths(rules: &[Rule], goal: u32) -> Vec<(i64, BTreeMap<u32, usize>)> {
+    fn cost(f: u32, rules: &[Rule], choice: &BTreeMap<u32, usize>, on: &mut Vec<u32>) -> Option<i64> {
+        if f == 0 {
+            return Some(0);
+        }
+        if on.contains(&f) {
+            return None; // a cycle
+        }
+        on.push(f);
+        let r = &rules[choice[&f]];
+        let mut c = r.w;
+        for &b in &r.body {
+            c += cost(b, rules, choice, on)?;
+        }
+        on.pop();
+        Some(c)
+    }
+    fn go(rules: &[Rule], goal: u32, todo: &mut Vec<u32>, choice: &mut BTreeMap<u32, usize>, out: &mut Vec<(i64, BTreeMap<u32, usize>)>) {
+        let Some(f) = todo.pop() else {
+            if let Some(c) = cost(goal, rules, choice, &mut Vec::new()) {
+                out.push((c, choice.clone()));
+            }
+            return;
+        };
+        if f == 0 || choice.contains_key(&f) {
+            go(rules, goal, todo, choice, out);
+        } else {
+            for (i, r) in rules.iter().enumerate().filter(|(_, r)| r.head == f) {
+                choice.insert(f, i);
+                let before = todo.len();
+                todo.extend(r.body.iter().copied());
+                go(rules, goal, todo, choice, out);
+                todo.truncate(before);
+                choice.remove(&f);
+            }
+        }
+        todo.push(f);
+    }
+    let mut out = Vec::new();
+    go(rules, goal, &mut vec![goal], &mut BTreeMap::new(), &mut out);
+    out
+}
+
+/// K cheapest hyperpaths (Nielsen, Andersen and Pretolani 2005, by Lawler's partitioning): the costs
+/// are exactly the K smallest over all hyperpaths found by brute force, every plan is a different
+/// hyperpath, and its cost is the cost of its own choice of rules.
+#[test]
+fn k_best_hyperpaths_match_brute_force() {
+    use ospfag::solver::k_best_hyperpaths;
+    let mut rng = Rng::new(4242);
+    let (mut cases, mut plans) = (0, 0);
+    for _ in 0..8000 {
+        let n = rng.randint(3, 7) as usize;
+        let rules: Vec<Rule> = (0..rng.randint(2, 10)).map(|_| random_rule(&mut rng, n, 20)).collect();
+        let goal = (n - 1) as u32;
+        let all = all_hyperpaths(&rules, goal);
+        let mut costs: Vec<i64> = all.iter().map(|x| x.0).collect();
+        costs.sort();
+        for k in [1usize, 3, 8] {
+            let got = k_best_hyperpaths(n, &rules, &[(0, 0)], goal, k);
+            assert_eq!(got.iter().map(|p| p.cost).collect::<Vec<_>>(), costs.iter().copied().take(k).collect::<Vec<_>>(),
+                       "rules {rules:?} k {k}");
+            let mut seen = HashSet::new();
+            for p in &got {
+                let choice: BTreeMap<u32, usize> = p.choice.iter().copied().collect();
+                assert!(seen.insert(format!("{choice:?}")), "a plan came twice");
+                assert!(all.iter().any(|(c, ch)| *c == p.cost && *ch == choice), "not a hyperpath of that cost");
+            }
+            plans += got.len();
+        }
+        cases += 1;
+    }
+    assert!(plans > 5000, "only {plans} plans in {cases} cases");
+}
+
+/// T7: the Even-Shiloach levels after every deletion equal a breadth-first search from scratch.
+#[test]
+fn even_shiloach_equals_bfs_after_every_deletion() {
+    use ospfag::solver::EsTree;
+    let mut rng = Rng::new(99);
+    let mut checks = 0;
+    for _ in 0..400 {
+        let n = rng.randint(2, 25) as usize;
+        let m = rng.randint(1, 80) as usize;
+        let mut edges: Vec<(usize, usize)> = (0..m).map(|_| (rng.randint(0, n as i64 - 1) as usize, rng.randint(0, n as i64 - 1) as usize))
+            .filter(|(a, b)| a != b).collect();
+        let mut es = EsTree::new(n, &edges, 0);
+        while !edges.is_empty() {
+            let i = rng.randint(0, edges.len() as i64 - 1) as usize;
+            let (u, v) = edges.swap_remove(i);
+            es.delete(u, v);
+            // BFS on the edges left
+            let mut lv = vec![EsTree::UNREACHED; n];
+            lv[0] = 0;
+            let mut q = std::collections::VecDeque::from([0usize]);
+            while let Some(x) = q.pop_front() {
+                for &(a, b) in &edges {
+                    if a == x && lv[b] == EsTree::UNREACHED {
+                        lv[b] = lv[x] + 1;
+                        q.push_back(b);
+                    }
+                }
+            }
+            for x in 0..n {
+                assert_eq!(es.level(x), lv[x], "vertex {x}");
+                checks += 1;
+            }
+        }
+    }
+    assert!(checks > 50_000, "only {checks} checks");
+}
