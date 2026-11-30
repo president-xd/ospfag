@@ -1,0 +1,153 @@
+warning: unused dependency `serde`
+ --> crates\ospfag\Cargo.toml:7:1
+  |
+7 | serde = { version = "1", features = ["derive"] }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `serde`
+warning: `ospfag` (manifest) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests src\lib.rs (D:/DAA-Research/dev-target\release\build\ospfag/1db83e0a7219fd9e\out\ospfag-1db83e0a7219fd9e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (D:/DAA-Research/dev-target\release\build\ospfag/648907965a965469\out\ospfag-648907965a965469.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\areas.rs (D:/DAA-Research/dev-target\release\build\ospfag/a7beecf758cab355\out\areas-a7beecf758cab355.exe)
+
+running 7 tests
+test router_in_two_areas_needs_the_backbone ... ok
+test intra_area_preferred_and_ecmp_over_two_border_routers ... ok
+test single_area_reference_is_plain_spf ... ok
+test area_routing_matches_reference ... ok
+test incremental_area_update_equals_full_after_every_change ... ok
+test lies_with_areas_equal_batch_recomputation ... ok
+test joined_update_with_areas_equals_full_recomputation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+
+     Running tests\config.rs (D:/DAA-Research/dev-target\release\build\ospfag/4e4e1e63a5a32879\out\config-4e4e1e63a5a32879.exe)
+
+running 5 tests
+test weakness_change_needs_a_prepared_build ... ok
+test bad_config_change_leaves_state_unchanged ... ok
+test lies_after_config_changes ... ok
+test weakness_added_or_removed_in_place ... ok
+test config_changes_equal_full_recomputation ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.69s
+
+     Running tests\engine.rs (D:/DAA-Research/dev-target\release\build\ospfag/b3302636b06f7b15\out\engine-b3302636b06f7b15.exe)
+
+running 7 tests
+test whatif_failure_matches_full_build ... ok
+test staged_lie_on_generated_network ... ok
+test ladder_order ... ok
+test staged_lie_equals_staged_full_recomputation ... ok
+test outage_matches_predictions ... ok
+test prefix_lie_and_retreat_equal_batch_recomputation ... ok
+test joined_update_equals_full_recomputation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.79s
+
+     Running tests\golden.rs (D:/DAA-Research/dev-target\release\build\ospfag/e7942eba3820249d\out\golden-e7942eba3820249d.exe)
+
+running 3 tests
+test predictions_match_python ... ok
+test traces_match_python ... ok
+test ladders_match_python ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+
+     Running tests\model_checks.rs (D:/DAA-Research/dev-target\release\build\ospfag/23b59cae957f072d\out\model_checks-23b59cae957f072d.exe)
+
+running 4 tests
+test bad_files_are_rejected ... ok
+test planted_filter_sits_on_a_real_path ... ok
+test round_trip ... ok
+test generator_same_seed_same_bytes_and_connected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\n2_gadget.rs (D:/DAA-Research/dev-target\release\build\ospfag/0124160fa2849096\out\n2_gadget-0124160fa2849096.exe)
+
+running 4 tests
+test t_n2_1_single_lie_ladder ... ok
+test t_n2_2_cover_property_every_subset ... ok
+test t_n2_3_random_instances ... ok
+test t_n2_4_exhaustive_multi_lie_plans ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.90s
+
+     Running tests\reach.rs (D:/DAA-Research/dev-target\release\build\ospfag/a1faf0beebbaf955\out\reach-a1faf0beebbaf955.exe)
+
+running 5 tests
+test service_rule_does_not_drop_replies ... ok
+test infra_zone_is_router_addresses ... ok
+test reply_dropped_means_no_session ... ok
+test bfs_equals_brute_force_with_areas ... ok
+test bfs_equals_brute_force ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+
+     Running tests\routing.rs (D:/DAA-Research/dev-target\release\build\ospfag/4ef4f6e499d9e13f\out\routing-4ef4f6e499d9e13f.exe)
+
+running 5 tests
+test equal_cost_paths_give_two_next_hops ... ok
+test one_sided_link_is_not_used ... ok
+test spf_matches_floyd_warshall ... ok
+test incremental_spf_equals_full_after_every_change ... ok
+test incremental_spf_batches_of_changes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running tests\solver.rs (D:/DAA-Research/dev-target\release\build\ospfag/a308a25625ed4a76\out\solver-a308a25625ed4a76.exe)
+
+running 3 tests
+test stage_floors_and_return ... ok
+test incremental_equals_batch_after_every_change ... ok
+test bracket_contains_exact_pay_once_optimum ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests\stateful.rs (D:/DAA-Research/dev-target\release\build\ospfag/e08109255db7f14f\out\stateful-e08109255db7f14f.exe)
+
+running 2 tests
+test stateful_router_on_one_direction_only_drops_the_connection ... ok
+test stateful_router_with_equal_cost_paths_is_judged_per_connection ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\stateful_sets.rs (D:/DAA-Research/dev-target\release\build\ospfag/8887dec1d2e0258b\out\stateful_sets-8887dec1d2e0258b.exe)
+
+running 1 test
+test signature_sets_equal_path_listing ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+
+     Running tests\worked_example.rs (D:/DAA-Research/dev-target\release\build\ospfag/76f247729e11d95a\out\worked_example-76f247729e11d95a.exe)
+
+running 7 tests
+test spf_tables ... ok
+test prefix_lie_alone_reaches_d ... ok
+test prefix_predictions ... ok
+test reach_both_directions ... ok
+test variant_i ... ok
+test variant_ii ... ok
+test double_counting_factor ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ospfag
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
