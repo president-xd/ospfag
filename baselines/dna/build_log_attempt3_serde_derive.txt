@@ -1,0 +1,238 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.32kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [ 1/13] FROM docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+#4 resolve docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb 0.0s done
+#4 DONE 0.1s
+
+#5 [ 2/13] RUN apt-get update && apt-get install -y --no-install-recommends openjdk-11-jdk-headless maven git curl ca-certificates       build-essential pkg-config cmake && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [ 3/13] RUN curl -sSL -o /tmp/fb.tar.gz https://github.com/google/flatbuffers/archive/refs/tags/v1.11.0.tar.gz     && mkdir -p /tmp/fb && tar xzf /tmp/fb.tar.gz -C /tmp/fb --strip-components=1     && cd /tmp/fb && cmake -DFLATBUFFERS_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-Wno-error" .     && make -j4 flatc && cp flatc /usr/local/bin/ && cd / && rm -rf /tmp/fb /tmp/fb.tar.gz
+#6 CACHED
+
+#7 [ 4/13] RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.65.0
+#7 CACHED
+
+#8 [ 5/13] RUN curl -sSL -o /tmp/ddlog.tar.gz https://github.com/vmware-archive/differential-datalog/releases/download/v1.2.3/ddlog-v1.2.3-20211213235218-Linux.tar.gz     && mkdir -p /opt && tar xzf /tmp/ddlog.tar.gz -C /opt && rm /tmp/ddlog.tar.gz
+#8 CACHED
+
+#9 [ 6/13] RUN git clone https://github.com/XJTU-NetVerify/dna /opt/dna && cd /opt/dna && git checkout 6dc8c7f0e519653f21358ac7b3eb22acdb27e1d2
+#9 CACHED
+
+#10 [ 7/13] RUN cd /opt/dna/deps && sh ./install-jars.sh
+#10 CACHED
+
+#11 [ 8/13] RUN cd /opt/dna/projects/dp-generator && ddlog -i routing.dl -j
+#11 CACHED
+
+#12 [ 9/13] RUN rustup toolchain install 1.84.0 --profile minimal     && cd /opt/dna/projects/dp-generator/routing_ddlog     && CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback RUSTC=$(rustup which --toolchain 1.65.0 rustc) cargo +1.84.0 generate-lockfile     && sed -i 's/^version = 4$/version = 3/' Cargo.lock && grep -c '^name = ' Cargo.lock
+#12 0.220 info: syncing channel updates for 1.84.0-x86_64-unknown-linux-gnu
+#12 5.445 info: latest update on 2025-01-09 for version 1.84.0 (9fc6b4312 2025-01-07)
+#12 5.445 info: downloading 3 components
+#12 79.80 
+#12 79.81   1.84.0-x86_64-unknown-linux-gnu installed - rustc 1.84.0 (9fc6b4312 2025-01-07)
+#12 79.81 
+#12 79.81 info: checking for self-update (current version: 1.29.3)
+#12 80.13     Updating crates.io index
+#12 80.42     Updating git repository `https://github.com/ddlog-dev/ddshow`
+#12 82.98     Updating git repository `https://github.com/ddlog-dev/differential-dataflow`
+#12 94.98     Updating git repository `https://github.com/ddlog-dev/timely-dataflow`
+#12 106.1      Locking 187 packages to latest Rust 1.65.0 compatible versions
+#12 106.1       Adding backtrace v0.3.74 (available: v0.3.77, requires Rust 1.88.0)
+#12 106.1       Adding bumpalo v3.14.0 (available: v3.20.4, requires Rust 1.71.1)
+#12 106.1       Adding csv v1.3.1 (available: v1.4.0, requires Rust 1.73)
+#12 106.1       Adding enum-primitive-derive v0.2.2 (available: v0.3.0)
+#12 106.1       Adding erased-serde v0.3.31 (available: v0.4.8)
+#12 106.1       Adding flatbuffers v2.1.2 (available: v25.12.19)
+#12 106.1       Adding futures-macro v0.3.31 (available: v0.3.34, requires Rust 1.71)
+#12 106.1       Adding futures-task v0.3.31 (available: v0.3.34, requires Rust 1.71)
+#12 106.1       Adding futures-util v0.3.31 (available: v0.3.34, requires Rust 1.71)
+#12 106.1       Adding getopts v0.2.22 (available: v0.2.24, requires Rust 1.66)
+#12 106.1       Adding indexmap v2.11.4 (available: v2.14.2, requires Rust 1.85)
+#12 106.1       Adding internment v0.5.6 (available: v0.8.1)
+#12 106.1       Adding itertools v0.10.5 (available: v0.15.0)
+#12 106.1       Adding itoa v1.0.15 (available: v1.0.19, requires Rust 1.68)
+#12 106.1       Adding lock_api v0.4.13 (available: v0.4.14, requires Rust 1.71.0)
+#12 106.1       Adding nom v4.2.3 (available: v8.0.0)
+#12 106.1       Adding num v0.3.1 (available: v0.4.3)
+#12 106.1       Adding ordered-float v2.10.1 (available: v5.4.0)
+#12 106.1       Adding parking_lot v0.12.4 (available: v0.12.5, requires Rust 1.71)
+#12 106.1       Adding parking_lot_core v0.9.11 (available: v0.9.12, requires Rust 1.71.0)
+#12 106.1       Adding phf v0.10.1 (available: v0.12.1)
+#12 106.1       Adding proc-macro2 v1.0.103 (available: v1.0.107, requires Rust 1.71)
+#12 106.1       Adding quote v1.0.41 (available: v1.0.47, requires Rust 1.71)
+#12 106.1       Adding rustyline v1.0.0 (available: v19.0.0)
+#12 106.1       Adding ryu v1.0.20 (available: v1.0.23, requires Rust 1.71)
+#12 106.1       Adding serde_derive v1.0.229 (requires Rust 1.71)
+#12 106.1       Adding serde_json v1.0.145 (available: v1.0.154, requires Rust 1.71)
+#12 106.1       Adding serde_spanned v0.6.8 (available: v0.6.9, requires Rust 1.66)
+#12 106.1       Adding syn v1.0.109 (available: v2.0.106)
+#12 106.1       Adding syn v2.0.106 (available: v2.0.119, requires Rust 1.71)
+#12 106.1       Adding syn v3.0.10 (requires Rust 1.71)
+#12 106.1       Adding time v0.2.27 (available: v0.3.23)
+#12 106.1       Adding toml v0.8.20 (available: v0.8.23, requires Rust 1.66)
+#12 106.1       Adding toml_datetime v0.6.8 (available: v0.6.11, requires Rust 1.66)
+#12 106.2       Adding toml_edit v0.22.24 (available: v0.22.27, requires Rust 1.66)
+#12 106.2       Adding triomphe v0.1.12 (available: v0.1.17, requires Rust 1.85)
+#12 106.2       Adding trybuild v1.0.90 (available: v1.0.125, requires Rust 1.88)
+#12 106.2       Adding twox-hash v1.6.3 (available: v2.1.5, requires Rust 1.81)
+#12 106.2       Adding unicode-ident v1.0.22 (available: v1.0.27, requires Rust 1.71)
+#12 106.2       Adding uuid v0.8.2 (available: v1.20.0)
+#12 106.2       Adding wasm-bindgen v0.2.105 (available: v0.2.130, requires Rust 1.81)
+#12 106.2       Adding wasm-bindgen-macro v0.2.105 (available: v0.2.130, requires Rust 1.81)
+#12 106.2       Adding wasm-bindgen-macro-support v0.2.105 (available: v0.2.130, requires Rust 1.81)
+#12 106.2       Adding wasm-bindgen-shared v0.2.105 (available: v0.2.130, requires Rust 1.81)
+#12 106.2       Adding windows-link v0.2.1 (requires Rust 1.71)
+#12 106.2 201
+#12 DONE 106.3s
+
+#13 [10/13] RUN cd /opt/dna/projects/dp-generator/routing_ddlog && cargo build --features=flatbuf --release
+#13 0.417     Updating crates.io index
+#13 470.8  Downloading crates ...
+#13 471.7   Downloaded time-macros-impl v0.1.2
+#13 471.8   Downloaded sequence_trie v0.3.6
+#13 471.8   Downloaded abomonation_derive v0.5.0
+#13 471.8   Downloaded abomonation v0.7.3
+#13 471.8   Downloaded bitflags v0.4.0
+#13 471.8   Downloaded version_check v0.9.5
+#13 471.8   Downloaded bytecheck_derive v0.5.2
+#13 471.8   Downloaded autocfg v1.5.1
+#13 471.9   Downloaded const_fn v0.4.12
+#13 471.9   Downloaded bytecheck v0.5.2
+#13 471.9   Downloaded version_check v0.1.5
+#13 471.9   Downloaded phf_shared v0.10.0
+#13 472.0   Downloaded libtool v0.1.1
+#13 472.0   Downloaded phf_macros v0.10.0
+#13 472.0   Downloaded memoffset v0.6.5
+#13 472.0   Downloaded enum-primitive-derive v0.2.2
+#13 472.0   Downloaded futures-core v0.3.34
+#13 472.1   Downloaded unicode-xid v0.2.6
+#13 472.2   Downloaded ptr_meta_derive v0.1.4
+#13 472.2   Downloaded cfg-if v1.0.5
+#13 472.2   Downloaded stable_deref_trait v1.2.1
+#13 471.4   Downloaded futures-macro v0.3.31
+#13 471.4   Downloaded futures-task v0.3.31
+#13 471.5   Downloaded time-macros v0.1.1
+#13 471.5   Downloaded siphasher v0.3.11
+#13 471.5   Downloaded proc-macro-hack v0.5.20+deprecated
+#13 471.5   Downloaded rand_chacha v0.3.1
+#13 471.5   Downloaded pin-utils v0.1.1
+#13 470.4   Downloaded unicode-ident v1.0.22
+#13 470.4   Downloaded phf_generator v0.10.0
+#13 470.4   Downloaded fnv v1.0.7
+#13 470.4   Downloaded num-iter v0.1.46
+#13 470.4   Downloaded rustop v1.1.4
+#13 470.4   Downloaded rkyv_derive v0.6.7
+#13 470.4   Downloaded ordered-float v2.10.1
+#13 470.4   Downloaded dyn-clone v1.0.20
+#13 470.4   Downloaded num v0.3.1
+#13 470.4   Downloaded ptr_meta v0.1.4
+#13 470.4   Downloaded phf v0.10.1
+#13 470.4   Downloaded scopeguard v1.2.0
+#13 470.5   Downloaded getopts v0.2.22
+#13 470.5   Downloaded itoa v1.0.15
+#13 470.5   Downloaded rand_core v0.6.4
+#13 470.5   Downloaded triomphe v0.1.12
+#13 470.5   Downloaded byteorder v1.5.0
+#13 470.6   Downloaded slab v0.4.12
+#13 470.6   Downloaded thiserror v1.0.69
+#13 470.6   Downloaded synstructure v0.12.6
+#13 470.6   Downloaded static_assertions v1.1.0
+#13 470.6   Downloaded erased-serde v0.3.31
+#13 470.7   Downloaded num-integer v0.1.47
+#13 470.7   Downloaded ppv-lite86 v0.2.21
+#13 470.7   Downloaded num-rational v0.3.2
+#13 470.7   Downloaded pin-project-lite v0.2.18
+#13 470.8   Downloaded lock_api v0.4.13
+#13 470.8   Downloaded unicode-width v0.1.14
+#13 470.8   Downloaded csv-core v0.1.13
+#13 470.8   Downloaded encode_unicode v0.1.3
+#13 470.8   Downloaded seahash v4.1.0
+#13 470.8   Downloaded dashmap v5.5.3
+#13 471.0   Downloaded twox-hash v1.6.3
+#13 471.0   Downloaded zerocopy v0.8.66
+#13 471.0   Downloaded rustyline v1.0.0
+#13 471.0   Downloaded num-complex v0.3.1
+#13 471.0   Downloaded standback v0.2.17
+#13 471.1   Downloaded bitflags v1.3.2
+#13 471.1   Downloaded ryu v1.0.20
+#13 471.1   Downloaded parking_lot_core v0.9.11
+#13 471.1   Downloaded thiserror-impl v1.0.69
+#13 471.1   Downloaded rkyv v0.6.7
+#13 471.1   Downloaded flatbuffers v2.1.2
+#13 471.1   Downloaded crossbeam-utils v0.8.23
+#13 471.1   Downloaded quote v1.0.41
+#13 471.2   Downloaded smallvec v1.16.6
+#13 471.3   Downloaded simdutf8 v0.1.5
+#13 471.3   Downloaded ahash v0.7.9
+#13 471.4   Downloaded parking_lot v0.12.4
+#13 471.4   Downloaded nix v0.5.1
+#13 471.4   Downloaded num-traits v0.2.19
+#13 471.4   Downloaded internment v0.5.6
+#13 471.4   Downloaded getrandom v0.2.17
+#13 471.5   Downloaded serde_derive v1.0.229
+#13 471.5   Downloaded once_cell v1.21.4
+#13 471.7   Downloaded tinyvec v1.13.3
+#13 471.7   Downloaded time v0.2.27
+#13 471.7   Downloaded serde_core v1.0.229
+#13 471.7   Downloaded proc-macro2 v1.0.103
+#13 471.8   Downloaded crossbeam-channel v0.5.17
+#13 471.9   Downloaded serde v1.0.229
+#13 471.9   Downloaded rand v0.8.8
+#13 472.0   Downloaded memchr v2.8.3
+#13 472.0   Downloaded num-bigint v0.3.3
+#13 472.1   Downloaded nom v4.2.3
+#13 472.2   Downloaded hashbrown v0.12.3
+#13 472.3   Downloaded hashbrown v0.14.5
+#13 472.4   Downloaded serde_json v1.0.145
+#13 472.4   Downloaded regex v1.13.2
+#13 472.4   Downloaded futures-util v0.3.31
+#13 472.4   Downloaded aho-corasick v1.1.5
+#13 472.9   Downloaded syn v1.0.109
+#13 473.0   Downloaded syn v3.0.10
+#13 473.1   Downloaded syn v2.0.106
+#13 473.2   Downloaded regex-syntax v0.8.12
+#13 473.8   Downloaded regex-automata v0.4.19
+#13 474.0   Downloaded csv v1.3.1
+#13 474.0   Downloaded libc v0.2.191
+#13 474.1 error: package `serde_derive v1.0.229` cannot be built because it requires rustc 1.71 or newer, while the currently active rustc version is 1.65.0
+#13 474.1 Either upgrade to rustc 1.71 or newer, or use
+#13 474.1 cargo update -p serde_derive@1.0.229 --precise ver
+#13 474.1 where `ver` is the latest version of `serde_derive` supporting rustc 1.65.0
+#13 ERROR: process "/bin/sh -c cd /opt/dna/projects/dp-generator/routing_ddlog && cargo build --features=flatbuf --release" did not complete successfully: exit code: 101
+------
+ > [10/13] RUN cd /opt/dna/projects/dp-generator/routing_ddlog && cargo build --features=flatbuf --release:
+473.0   Downloaded syn v3.0.10
+473.1   Downloaded syn v2.0.106
+473.2   Downloaded regex-syntax v0.8.12
+473.8   Downloaded regex-automata v0.4.19
+474.0   Downloaded csv v1.3.1
+474.0   Downloaded libc v0.2.191
+474.1 error: package `serde_derive v1.0.229` cannot be built because it requires rustc 1.71 or newer, while the currently active rustc version is 1.65.0
+474.1 Either upgrade to rustc 1.71 or newer, or use
+474.1 cargo update -p serde_derive@1.0.229 --precise ver
+474.1 where `ver` is the latest version of `serde_derive` supporting rustc 1.65.0
+------
+Dockerfile:32
+--------------------
+  30 |         && CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback RUSTC=$(rustup which --toolchain 1.65.0 rustc) cargo +1.84.0 generate-lockfile \
+  31 |         && sed -i 's/^version = 4$/version = 3/' Cargo.lock && grep -c '^name = ' Cargo.lock
+  32 | >>> RUN cd /opt/dna/projects/dp-generator/routing_ddlog && cargo build --features=flatbuf --release
+  33 |     RUN cd /opt/dna/projects/dp-generator/routing_ddlog && cc -shared -fPIC -I${JAVA_HOME}/include -I${JAVA_HOME}/include/linux -I. \
+  34 |           -I${DDLOG_HOME}/lib ${DDLOG_HOME}/java/ddlogapi.c -Ltarget/release/ -lrouting_ddlog -o libddlogapi.so
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c cd /opt/dna/projects/dp-generator/routing_ddlog && cargo build --features=flatbuf --release" did not complete successfully: exit code: 101
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/6njojih2t6j4b2ltp7i38xau8
+exit 1
