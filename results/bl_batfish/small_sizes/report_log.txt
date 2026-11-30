@@ -1,0 +1,61 @@
+skip predict_5: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_6: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_7: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_9: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_10: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_12: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_14: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_15: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_19: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_21: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_22: has a stateful router (IOS stateless ACLs cannot express it)
+skip predict_23: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand3: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand4: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand5: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand12: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand16: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand18: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand21: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand22: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand23: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand25: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand26: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand28: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand30: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand33: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand35: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand37: has a stateful router (IOS stateless ACLs cannot express it)
+skip rand39: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_0: same content as ent0_planted
+skip trace_C1_1: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_2: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_5: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_7: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_8: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_11: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_13: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_14: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_16: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C1_17: has a stateful router (IOS stateless ACLs cannot express it)
+skip trace_C2_0: same content as ent0_planted
+skip trace_C2_1: same content as trace_C1_1
+skip trace_C2_2: same content as trace_C1_2
+skip trace_C2_3: same content as trace_C1_3
+skip trace_C2_4: same content as trace_C1_4
+skip trace_C2_5: same content as trace_C1_5
+skip trace_C2_6: same content as trace_C1_6
+skip trace_C2_7: same content as trace_C1_7
+skip trace_C2_8: same content as trace_C1_8
+skip trace_C2_9: same content as trace_C1_9
+skip trace_C2_10: same content as trace_C1_10
+skip trace_C2_11: same content as trace_C1_11
+skip trace_C2_12: same content as trace_C1_12
+skip trace_C2_13: same content as trace_C1_13
+skip trace_C2_14: same content as trace_C1_14
+skip trace_C2_15: same content as trace_C1_15
+skip trace_C2_16: same content as trace_C1_16
+skip trace_C2_17: same content as trace_C1_17
+skip trace_C2_18: same content as trace_C1_18
+skip trace_C2_19: same content as trace_C1_19
+66 networks to check
