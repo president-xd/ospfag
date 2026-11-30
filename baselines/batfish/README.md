@@ -2,7 +2,8 @@
 
 Batfish is an independent configuration analyzer used in industry. BL5 checks our model's routing
 and two-direction reachability against it on the same networks. It runs on each base network and
-after link failures and cost changes. It covers C0 routing and filtering: routes, `reach`, `mgmt`.
+after link failures, cost changes, withdrawals and prefix lies. It covers routing and filtering:
+routes, `reach`, `mgmt`, and under a prefix lie who answers (`hijack`).
 
 - Rust driver: `crates/bl-batfish` (binary `bl-batfish`). It exports configs, runs Batfish,
   compares the answers and writes the reports.
@@ -42,29 +43,37 @@ target/bl-batfish/release/bl-batfish export inputs/worked_example_ii.json --out 
 network it writes a job, runs `docker exec ospfag-batfish python3 /adapter/bf_adapter.py JOB OUT`,
 and compares. It removes the container at the end unless `--keep` is given.
 
-## Result (final run, 2026-11-29)
+## Result (final run, 2026-11-29 and 30)
 
-- 66 networks and 322 snapshots: 66 base, 126 link failures, 130 cost changes.
-- Agreement: routes 208,165/208,165; reach `ok` 347,670/347,670; `fwd` 347,670/347,670; `ret`
-  333,603/333,603 (where computed); mgmt 28,797/28,797. There are no differences.
-- 5,960 checks have a different predicted value after a change than in the base network, and
+- 69 networks in the corpus. The 3 with several OSPF areas could not be compared because Batfish's own
+  OSPF computation does not converge on them (see "Several OSPF areas" below). The other 66 networks
+  and 452 snapshots: 66 base, 126 link failures, 130 cost changes, 66 withdrawals and
+  64 prefix lies (on 62 networks; each worked example has two; in the other 4 networks every
+  subnet hangs off the router picked as the liar, so it has no other subnet to lie about).
+- Agreement: routes 292,055/292,055 (including the lie halves); reach `ok` 486,810/486,810; `fwd`
+  486,810/486,810; `ret` 464,789/464,789 (where computed: only for flows that reach their
+  destination); mgmt 40,316/40,316; hijack (who answers under a prefix lie) 2,360/2,360. There are
+  no differences.
+- 11,797 checks have a different predicted value after a change than in the base network, and
   Batfish agrees on all of them. So the comparison does see changes.
 - Every config parses. The only warning is the ignored `maximum-paths 32`. Every OSPF session is
-  ESTABLISHED.
+  ESTABLISHED. 20,642 traceroute questions, none of them reached `maxTraces`.
 - An earlier full run had 20 differences, all caused by Batfish's default `maxTraces` (see
   Questions below).
-- Totals: Batfish 3,644 s for all snapshots; our `predict` 1.8 s.
+- Totals: Batfish 4,660 s (1.29 h) for all 452 snapshots; our `predict` 8.4 s, about 560 times less.
+  The whole run took 86 minutes (2026-11-29 22:45 to 2026-11-30 00:11 UTC), alone on the machine and
+  on mains power (`results/final_logs/steps.txt`).
 
 Median per snapshot:
 
 | Routers / subnets | Snapshots | Init (parse or fork) | Data plane + routes | Reach | Questions | Flows | Our predict |
 |---|---|---|---|---|---|---|---|
-| 2-6 / 2-5 | 207 | 0.41 s | 0.28 s | 3.1 s | 20 | 60 | 0.0002 s |
-| 11 / 8 | 75 | 0.69 s | 0.51 s | 7.7 s | 45 | 320 | 0.0011 s |
-| 17 / 12 | 10 | 0.85 s | 0.52 s | 11.9 s | 67 | 750 | 0.0029 s |
-| 27 / 20 | 10 | 1.41 s | 0.77 s | 24.2 s | 109 | 2,090 | 0.0084 s |
-| 47 / 36 | 10 | 2.10 s | 1.57 s | 49.2 s | 197 | 6,912 | 0.031 s |
-| 87 / 68 | 10 | 4.59 s | 4.72 s | 110.2 s | 363 | 24,344 | 0.118 s |
+| 2-6 / 2-5 | 291 | 0.46 s | 0.29 s | 3.1 s | 20 | 60 | 0.0004 s |
+| 11 / 8 | 105 | 0.65 s | 0.30 s | 7.4 s | 45 | 320 | 0.0012 s |
+| 17 / 12 | 14 | 1.03 s | 0.54 s | 11.6 s | 68 | 750 | 0.0028 s |
+| 27 / 20 | 14 | 1.69 s | 0.60 s | 22.0 s | 110 | 2,090 | 0.019 s |
+| 47 / 36 | 14 | 2.92 s | 1.50 s | 42.9 s | 197 | 6,912 | 0.1 s |
+| 87 / 68 | 14 | 4.91 s | 3.60 s | 96.5 s | 363 | 24,344 | 0.43 s |
 
 ## Mapping decisions (exporter: `crates/bl-batfish/src/export.rs`)
 
@@ -88,8 +97,9 @@ subnet, so one representative host per subnet is enough.
 - The exporter refuses overlapping given prefixes and withdrawn links.
 
 **OSPF.**
-- `router ospf 1`, area 0 everywhere, `router-id` = loopback, and one `network <addr> 0.0.0.0
-  area 0` per interface address.
+- `router ospf 1`, `router-id` = loopback, and one `network <addr> 0.0.0.0 area N` per interface
+  address: N is the link's or the subnet's area, and the loopback (and the halves of a prefix lie) are
+  in the router's home area, its lowest area. A single-area network has area 0 everywhere.
 - Link interfaces use `ip ospf network point-to-point`. Each has `ip ospf cost` set to the
   router's own outgoing cost: `cost_ab` on a's interface and `cost_ba` on b's. This is how our SPF
   counts costs.
@@ -101,6 +111,17 @@ subnet, so one representative host per subnet is enough.
   summary counts them separately. Batfish's own OSPF ECMP is not limited, and no route difference
   appeared.
 - A link with `up: false` is exported as `shutdown`. No base network has one.
+- **Withdrawal** (`withdraw A B`, A stops advertising the link): A's interface on the link becomes a
+  passive interface. No adjacency forms on the link, so neither router's LSA lists it, which is the
+  model's two-way check (RFC 2328 section 16.1). The link's /29 is still advertised as a stub, and
+  link prefixes are not compared.
+- **Prefix lie** (`prefix R S`): R gets `Loopback1` and `Loopback2`, one per half of S's prefix (one
+  bit longer), each with `ip ospf network point-to-point` so the loopback is advertised with its
+  mask, passive, cost 1. The half that holds S's host uses the host's own address, so traffic for
+  the host that reaches R is accepted by R, as the model's liar answers for every address of S.
+  R's filter gets `permit ip any <S prefix>` right after the OSPF line: the liar terminates the
+  traffic, and the model applies no filter at R. R's replies are its own traffic, which its inbound
+  ACL never sees, as in the model. Every other router filters both directions as usual.
 
 **Zones to prefixes.** A subnet zone maps to the prefixes of its subnets. `INFRA` maps to every
 link prefix plus every loopback: these are the addresses routers send from and are managed on.
@@ -188,6 +209,16 @@ accepts the flow, and the reply starts there.
   dmz to dc2 smb). That was a comparer bug, now fixed.
 - `ok` = some forward trace is ACCEPTED and some reverse trace is ACCEPTED. It is compared with
   predict's `ok` for every (src, dst, service): 5 services, `mgmt` excluded.
+- **Who accepts.** A trace counts as ACCEPTED only at the node where it should end: a forward trace
+  at the destination host (or the managed router), a reverse trace at the source host. Without lies
+  every ACCEPTED trace ends there. Under a prefix lie, traffic for S that R accepts is hijacked, not
+  delivered, and the reply to a flow from S that R accepts never reaches the source. `ret` is judged
+  on the replies of delivered flows only.
+- **Hijack** (under `prefix R S`): for every entry that predict marks `hijacked_by: R` with a
+  `hijack_ok` value (traffic towards S), `hijack_ok` is compared with "some forward trace ACCEPTED at R
+  and its reverse trace ACCEPTED at the source".
+- **Routes under a prefix lie**: for every router u other than R, Batfish's next hops for the half
+  of S that holds the host must equal predict's `routes[u][R]`.
 - `fwd` is also compared. `ret` is compared only where Batfish computed reverse traces, which it
   does only after a successful forward trace.
 - This matches the model's "some unblocked path in each direction". IOS ACLs are stateless, so
@@ -200,6 +231,7 @@ on TCP 2222.
 - `fail A B`: `fork_snapshot(base, deactivate_interfaces=[both ends of the link])`, Batfish's
   failure snapshot.
 - `cost A B N`: the configs are re-exported with A's interface cost set to N, as a new snapshot.
+- `withdraw A B` and `prefix R S`: re-exported as described under OSPF above, as new snapshots.
 - Each change is compared with `predict(net, ["<change>"])`.
 
 **Causes.** A check that does not agree on `ok`, `fwd` or `ret` gets a cause: model difference,
@@ -220,11 +252,44 @@ Batfish behaviour, or exporter bug. A difference with no known cause is marked `
   - `summary.md` (Corpus notes) lists every skipped file and the reason.
 - **Generated networks**: `ospfag::generate::enterprise` with 16, 32 and 64 access routers, which
   gives 27, 47 and 87 routers and 20, 36 and 68 subnets. ACL modes are `planted` (seed 1) and
-  `random` (seed 2). The networks are saved in `results/bl_batfish/nets/`.
+  `random` (seed 2), and the `planted` network again with several OSPF areas (`--areas`, one area per
+  distribution router). The networks are saved in `results/bl_batfish/nets/`.
 - `tests/golden/nets/we_i.json` and `we_ii.json` differ in content from `inputs/`, so they are
   checked as separate networks with the default changes.
-- **Default changes** per network: fail link 0, fail link n/2, `cost a b 1` on link n/3, and
-  `cost b a (cost_ba+30)` on link 2n/3.
+- **Default changes** per network: fail link 0, fail link n/2, `cost a b 1` on link n/3,
+  `cost b a (cost_ba+30)` on link 2n/3, `withdraw a b` on link n/4, and `prefix R S` where R is end
+  `a` of link n/5 and S the last subnet (in id order) that R does not serve. The worked examples
+  also get `withdraw R1 R2`, `prefix R1 dc` and `prefix R1 office` (the lab's scenarios).
+
+## Several OSPF areas
+
+**The final corpus.** On all three multi-area networks (16, 32 and 64 access routers) Batfish fails
+while computing the data plane of the base snapshot. The driver sees `DATAPLANING_FAIL` /
+`REQUEUEFAILURE` (`logs/gen_a*_planted_s1_areas.log`); Batfish's server log names the cause:
+`org.batfish.common.BdpOscillationException: OSPF did not converge after 100000 iterations`, thrown in
+`IncrementalBdpEngine.initOspfInternalRoutes`. `oscillation_check.txt` has the error and stack of each
+network, reproduced in a fresh container from the saved snapshots. So these networks are not compared.
+The 16-access one was then run on real routers (`lab/README.md`, `inputs/lab/gen_a16_planted_s1_areas.json`):
+FRRouting and BIRD both converge, with the base network and all six changes Batfish was to check, and
+agree with the model in all 14 runs (93,142 checks, 0 differences). The network is valid OSPF; the
+failure is in Batfish's own OSPF computation.
+
+**A small run** (`bl-batfish run --sizes 4,8 --no-golden`, 2026-11-30 00:20 to 00:30 UTC, kept apart in
+`small_sizes/`; the final run's files were set aside and restored unchanged): the worked examples and the
+4- and 8-access networks, 8 networks.
+- The single-area ones agree in every check.
+- `gen_a4_planted_s1_areas` (11 routers, 3 areas) computes, but differs from the model in 87 checks
+  over all 7 snapshots (routes 1,313/1,340, reach 1,900/1,960): Batfish passes no route of area 1
+  into area 2 through the border routers (A1 has no route to office2 and A2's loopback), and reaches a
+  border router over a costlier path. Real FRRouting and BIRD routers route as the model does on this
+  network (6 lab runs, 0 differences; `lab/README.md`), so the difference is Batfish's.
+- `gen_a8_planted_s1_areas`: the base snapshot computes, but after the failure of link A4 to D2 Batfish
+  stops with the same `BdpOscillationException` (`oscillation_check.txt`).
+
+**What this means for BL5.** Batfish is an outside check for single-area networks: there it agrees with
+us in every check. For several areas, the outside check is the real-router lab (44 multi-area runs on
+FRRouting, BIRD and mixed, 163,981 checks, 0 differences); Batfish's multi-area OSPF either differs from
+both real implementations or does not converge on these networks.
 
 ## Timing (BL5)
 
@@ -243,17 +308,22 @@ exclude container start (about 30 s, once) and the diagnostic questions (`filePa
 `initIssues`, `parseWarning`, `ospfSessionCompatibility`), which run once per base snapshot. The
 driver also records the wall time of each `docker exec`.
 
-The machine was shared with other agents during the recorded run: lab containers and cargo builds
-ran at the same time. Expect noise of roughly ±30%. For example, the same-size `ent0_*` and
-`ent2_*` networks took 43-65 s for 5 snapshots.
+The final run ran alone on the machine and on mains power (2026-11-29 22:45 to 2026-11-30 00:11 UTC;
+`results/final_logs/steps.txt`).
 
 Most of Batfish's reach time is per question, about 0.2 s, and not per flow. A question with 20
 flows and one with 32 flows took about the same time.
 
 ## Limitations
 
-- C0 only: no routing lies, prefix lies or `withdraw` changes, which have no faithful IOS
-  equivalent here. Stateful routers are not covered.
+- No own-link lies as such: a lie about one's own link cost is an ordinary cost change in a
+  configuration, which BL5 checks (`cost A B N`), and the attack-graph levels C1 to C4 are not
+  Batfish questions.
+- Stateful routers are not covered. IOS extended ACLs are stateless. Vendors that Batfish models
+  with sessions (zone firewalls) would still not show the model's rule that a firewall which sees
+  only one direction of a TCP connection drops it: `bidirectionalTraceroute` follows the first
+  packet of each direction only, so a firewall that saw the SYN but not the SYN-ACK passes the
+  reply. That rule is checked against real conntrack in the lab instead.
 - Next hops are compared, not path costs. Batfish's metrics are in `raw/*.json`.
 - When forward traffic is blocked, Batfish computes no reverse traces, so our `ret` is not checked
   in those cases. `ok` is checked in all of them.
