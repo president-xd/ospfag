@@ -18,8 +18,9 @@ listed in Section 8.
 | R-exit | Leaving a stage (`end_stage`, then `undo`) restores stage σ0 although some facts that were held only by their floor are not re-marked | Section 3 | Proved |
 | IC | Index completeness: a group whose result can change reads a changed key; this includes the early-exit re-route searches | Section 4 | Proved |
 | N1a | The joined update equals full recomputation: permanent link changes, staged own-link lies, prefix lies, retreat stage, and rollback | Section 4 | Proved under A0 (no integer overflow) and A3 |
-| N1b | Cost of the joined update, with every implementation term made explicit; the clean form O(T_SPF + C·L + ‖δ_AG‖(log‖δ_AG‖ + M)) | Section 4 | Proved for the code; the clean form holds under stated simplifications (single-path forwarding, no re-route candidates, implementation changes listed in Corollary 4.9(iv)) |
-| T3-lex | Lexicographic costs (cost, steps) give a strictly superior system that refines the order of attacks; satisfies the s.w.s.f. condition | Section 5 | Proved; boundedness only in terms of the change of the lexicographic output; the code uses an integer approximation |
+| N1b | Cost of the joined update, with every implementation term made explicit; the clean form O(T_SPF + C·L + ‖δ_AG‖(log‖δ_AG‖ + M)) | Section 4 | Proved for the code; the clean form holds for the code under stated simplifications (single-path forwarding, no re-route candidates, no stateful routers; Corollary 4.9) |
+| N1c | Batch fallback: exact, and never more than a constant factor above a full recomputation (apart from sorting the affected groups) | Section 4 | Proved (Proposition 4.11) |
+| T3-lex | Lexicographic costs (cost, steps) give a strictly superior system that refines the order of attacks; satisfies the s.w.s.f. condition | Section 5 | Proved; boundedness only in terms of the change of the lexicographic output; the code packs the pairs exactly (Remark 5.6) |
 | N4 (one stage) | LB ≤ OPT ≤ UB ≤ TREE; each inequality can be strict | Section 6 | Proved; strictness examples checked by brute force |
 | N4 (staged) | With the stage-separated pay-once optimum OPT_sep: LB ≤ OPT_sep ≤ UB_sep ≤ TREE. With the union optimum OPT_∪ (what the code's UB measures): OPT_∪ ≤ UB ≤ TREE, but LB ≤ OPT_∪ is false in general; for engine-built graphs LB ≤ OPT_∪ + ε·m·U | Section 6 | Proved; the code now reports UB_sep, so its assertion `lb <= ub` is a theorem (O3, closed) |
 | N2a | LIE-PLAN is in NP, for every k (binary k included) | Section 7 | Proved |
@@ -27,6 +28,7 @@ listed in Section 8.
 | N2c | LIE-PLAN is solvable in M^k · poly time (XP) | Section 7 | Proved |
 | N2d | LIE-PLAN parameterised by k is W[2]-hard (so W[1]-hard) and in W[P] | Section 7 | Proved, relying on the cited W[2]-completeness of Set Cover; exact W-class open |
 | N2-C4 | Hardness persists with prefix lies and retreat | Section 7 | Proved (instances in which some element lies in no set are mapped to a fixed no-instance) |
+| N3 | Minimum lie by one router's own costs: without stealth 0, 1 or impossible; with stealth a system of difference constraints, so deciding is polynomial and the fewest changed links is fixed-parameter tractable in deg(r) | Section 7.6 | Proved (Proposition 7.15); tested against brute force; NP-hardness of the fewest-links version with unbounded degree open |
 
 ### 0.2 Map from the task to the sections
 
@@ -67,9 +69,15 @@ graph. Code references are given as `file::function`.
 7. The attacker's start host $x_0$, a list of goal hosts, and the probabilities $p_{\mathrm{lie}},
    p_{\mathrm{reroute}}, p_{\mathrm{sniff}}, p_{\mathrm{login}}$ (defaults 0.95, 0.99, 0.7, 0.95).
 
-**Step costs.** $w(p) = \max(1, \mathrm{round}(10^6 \cdot (-\ln p)))$ with ties rounded to even
-(`model::weight`), and $\varepsilon = 1$ (`EPS`). We write $w_{\mathrm{lie}} = w(p_{\mathrm{lie}})$
-and so on. All rule weights are integers $\ge 1$.
+**Step costs.** A step that succeeds with probability $p$ costs $c(p) = \mathrm{round}(10^6 \cdot
+(-\ln p))$ units, ties rounded to even, and counts as one step; a bookkeeping step (foothold, use,
+open management, reach, carries) costs 0 and counts as one step. Values are pairs (cost, steps),
+compared lexicographically (Section 5). The code packs a pair as $K \cdot \mathrm{cost} +
+\mathrm{steps}$ with $K = 2^{20}$: $w(p) = K c(p) + 1$ (`model::weight`, `model::STEP`) and
+$\varepsilon = 1$ (`EPS`). We write $w_{\mathrm{lie}} = w(p_{\mathrm{lie}})$ and so on. All rule
+weights are integers $\ge 1$. (The retired Python version used $\max(1, c(p))$ and charged
+$\varepsilon = 1$ unit of cost; `model::set_legacy_costs` restores that rule to replay its saved
+answers.)
 
 **Definition 1.2 (routing graph).** $G(N)$ is the directed graph on $V$ that has, for every usable
 link $\ell$, the arc $a \to b$ with cost $c(a \to b)$ and the arc $b \to a$ with cost $c(b \to a)$.
@@ -928,28 +936,70 @@ existing rules costs $O(\kappa_{\max}^2)$ per flow, and each addition or removal
 $R_\delta$. J6 is Proposition 3.5, with every head of an added or removed rule in $P$. $\square$
 
 **Corollary 4.9 (the clean form).** Assume (i) single-path forwarding ($|\mathrm{NH}(u,t)| \le 1$),
-(ii) no re-route candidates are evaluated (level $\le 1$, or every re-walked group is ok), (iii) no
-stateful routers, and (iv) three implementation changes not present in the code: timestamped
-visited arrays (as `reach::Keys` already does for keys), `on_path` done by one reverse pass over the
-visited set, and the key-set comparison done with the marker table instead of a sort. Then $W(g) =
-O(L)$ and the joined update costs
+(ii) no re-route candidates are evaluated (level $\le 1$, or every re-walked group is ok), and (iii) no
+stateful routers. Then $W(g) = O(L)$, plus $O(L \log L)$ to sort the on-path list of a group that
+carries a session, and the joined update costs
 $$O\big(T_{\mathrm{SPF}} + C \cdot L + \Phi_\Delta \kappa_{\max}^2 + R_\delta + \|\delta_{\mathrm{AG}}\| (\log \|\delta_{\mathrm{AG}}\| + M)\big).$$
 With ECMP fan-out at most $\Delta_{\mathrm{ECMP}}$, $L$ is replaced by the size of the explored
 next-hop DAG, at most $\min(n, \sum_{j \le L} \Delta_{\mathrm{ECMP}}^j)$; with re-route candidates,
 by $(1 + q_g)$ times that.
 
+*Implementation (iv), now in the code.* An earlier version of this corollary also needed three
+implementation changes; all three are in the code (`reach::ReachCalc::evaluate`, the common case
+without stateful routers): the forward and return searches use stamped visited arrays that are
+reused across evaluations (`bfs_fast`), so no array of size $n$ is allocated or cleared; the on-path
+set is computed by one memoized depth-first pass over the visited routers (`on_path_fast`: each
+router is finished once and each next-hop list scanned once), instead of repeated passes over all
+$n$ routers; and the keys of a group are kept in discovery order, and an old and a new key list are
+compared as sets with a marker table (`ReachCalc::same_key_set`, used by `eval_group`) instead of
+being sorted. The answers are unchanged: `tests/reach.rs`, `tests/golden.rs` and every engine test
+pass on the new path.
+
 *Proof.* Under (i) and (iii) the forward and return searches each visit at most $L + 1$ routers and
 scan at most $L$ successor lists of length 1, so $E_g = O(L)$ and $|K_g| = O(L)$; (ii) removes the
-candidate searches; (iv) removes the $n$ and logarithmic terms. $\square$
+candidate searches; the implementation (iv) removes the $n$ and logarithmic terms, except the sort
+of the on-path list, $O(L \log L)$, for a group that carries a session. $\square$
 
-*Remark 4.10.* $T_{\mathrm{SPF}}$ in the code contains the $n^2 + |\mathrm{NH}|$ terms of
-Proposition 2.5; the routing layer is therefore not bounded by the size of the change, even though
-the coupling and solver layers are (up to $R_\delta$). The bound is "pays only for real change" in
-the sense of Lemma 4.4. The report's batch fallback (switch to full recomputation above a measured
-threshold) is not in the code; if it is added with the threshold tested after J4 (when $|A|$ and
-$C$ are known), the update never costs more than the batch build plus $O(T_{\mathrm{SPF}} + C)$.
-The prefix-lie path (`apply_hijack`) does not use the index: it examines every flow once (with an
-$O(\text{subnets})$ check for router sources) and evaluates one hijack group per affected session.
+*Remark 4.10.* The bound is "pays only for real change" in the sense of Lemma 4.4. The routing term
+$T_{\mathrm{SPF}}$ is discussed in G2 (Section 8). The prefix-lie path (`apply_hijack`) does not use
+the index: it examines every flow once (with an $O(\text{subnets})$ check for router sources) and
+evaluates one hijack group per affected session.
+
+**Proposition 4.11 (batch fallback; `Analyzer::set_fallback`).** Fix a threshold $\theta \ge 0$. After
+J1 to J3 (the change applied, routing updated, the affected set $A$ found), if the update is not part
+of a lie stage (no lie fact, no active prefix lie, no open solver stage) and $|A| > \theta |G|$, where
+$G$ is the set of traffic groups, the code builds the changed network from scratch (`build_new`)
+instead of J4 to J6, and logs the old analyzer whole (`Log::Replaced`). Then:
+
+1. *(exactness)* Both branches give exactly the values of a full recomputation: the incremental
+   branch by N1a, the fallback branch because it is one. Undo restores the previous state exactly:
+   the logged analyzer is put back, then the routing and link entries logged before it are undone.
+2. *(cost of the fallback branch)* It costs $O(T_{\mathrm{SPF}} + C + |A| \log |A|) + T_{\mathrm{build}}$,
+   where $T_{\mathrm{build}}$ is the time of a full build of the changed network. Each term before the
+   decision is at most a constant times a part of that build: every flagged source pays at most one
+   Dijkstra run (the dynamic update of a row is bounded by a run from scratch), and the full build
+   runs one from every router; the flag test is $O(n |\Delta|)$ with $|\Delta| \le 2m$; $C$ is at most
+   the size of the index, whose keys are recorded once per group by the evaluations of the build;
+   and $|A| \log |A| \le |G| \log |G|$. So the fallback branch costs
+   $O(T_{\mathrm{build}} + |G| \log |G|)$: never more than a constant factor above a full
+   recomputation, apart from sorting the affected groups.
+3. *(when the incremental branch runs)* It runs only when $|A| \le \theta |G|$, so its re-check term
+   $\sum_{g \in A} W(g)$ covers at most a share $\theta$ of the groups.
+
+*Proof.* (1) and (3) are immediate from the code path. (2) The work before the decision is J1 (one
+assignment per change), J2 ($T_{\mathrm{SPF}}$; Proposition 2.5 with the implementation note: per
+flagged source a dynamic update whose heap holds at most the $n$ routers, and the adjacency rebuild
+$O(m \log m)$, both also paid by a full build), J3 (one index lookup per changed key, $C$ in all, and
+sorting $A$). Each index entry of a key was inserted by an evaluation of the build or of a later
+re-check that left it there, and a group's evaluation records each of its keys once, so $C$ is at
+most the total number of keys of all groups, which a full build also records. $\square$
+
+The fallback is off by default because a rebuild renumbers facts and rules, which callers that keep
+ids across changes (the Differential Dataflow baseline) cannot follow. The threshold $\theta$ is
+chosen from the measured crossover (`ospfag-exp crossover`, `results/crossover/`); with
+`theta` = 0 every link change outside a lie rebuilds, which `tests/engine.rs`
+(`batch_fallback_equals_full_recomputation`) uses to test the fallback path against fresh builds
+with what-ifs, permanent changes, configuration changes and lies.
 
 ---
 
@@ -1070,16 +1120,21 @@ derived by a long zero-cost path; inserting a shortcut to $f_0$ changes the step
 $f_j$ and no true cost. A bounded lexicographic update is therefore bounded in the size of the
 change of (cost, steps), not of cost alone.
 
-*Remark 5.6 (the code).* The code does not use pairs: logical steps cost $\varepsilon = 1$ on the
-scale $10^6 \cdot (-\ln p)$, so A1 holds directly and the system is strictly superior. This is the
-"add a small $\varepsilon$" approach and is order-preserving only approximately: two attacks whose
-true costs differ by less than (difference of their numbers of $\varepsilon$-steps) units of
-$10^{-6}$ can be ordered wrongly. Rounding $-\ln p$ to $10^{-6}$ already introduces an error of up to
-half a unit per step, of the same order. An exact integer embedding is $(c, s) \mapsto K c + s$ with
-$K$ larger than every step count that is compared; for pay-once costs $K = |\mathcal{R}| + 1$
-suffices, but for tree values the step count of an optimal tree can grow exponentially with the
-depth of the system, so $K$ (and the risk of overflow, A0) grows accordingly. The difference is at
-the scale of $10^{-6}$ per step and does not affect reachability; it is listed as gap G1.
+*Remark 5.6 (the code).* The code uses the pairs, packed into one integer by the order embedding
+$(c, s) \mapsto K c + s$ with $K = 2^{20}$ (`model::STEP`). For pairs with $s < K$ the embedding is
+strictly increasing in the lexicographic order and turns pair addition into integer addition, and
+$\max$ of packed values is the packed lexicographic maximum, so both semantics are computed exactly
+by the unchanged solvers; every weight is an integer $\ge 1$, so A1 holds and Theorem 3.4 applies.
+Exactness needs $s < K$ for every value compared. For LB (max rule) $s$ is at most the number of
+facts on one chain, and for UB (pay once) at most $|\mathcal{R}|$; for tree values (sum rule, steps
+counted with repeats) $s$ can grow exponentially with the depth of the system. The code therefore
+checks that every reported witness tree has fewer than $K$ rule nodes (`Analyzer::finish`), and it
+stops on any overflow of a 64-bit value (`model::add_cost`, assumption A0) instead of wrapping.
+`tests/solver.rs` (`lexicographic_costs_are_exact`) compares both solvers with an independent
+recursion over (cost, steps) tuples on 2,000 random systems with many cost ties, and checks that a
+cheaper derivation behind 500 free steps beats a dearer one-step derivation, which the earlier rule
+(each free step costing 1 unit) got wrong. Rounding $-\ln p$ to $10^{-6}$ remains, an error of up
+to half a unit per step that no order of steps can remove.
 
 ---
 
@@ -1195,7 +1250,8 @@ the chain weight is at most $\mathrm{cost}_\cup + \varepsilon m U$.
 \mathrm{UB}_\cup$ (`finish`, `finish_retreat`). We could not prove that this assertion never fails: a
 violation needs a critical chain that re-derives use or open-mgmt rules across stages and a witness
 with fewer than that many off-chain rules outside the union, and it is then at most
-$\varepsilon m U$ ($\varepsilon = 10^{-6}$ in $-\ln p$ units). This is open item O3. Three ways to
+$\varepsilon m U$ ($\varepsilon$ is one bookkeeping step: cost 0 and one step, so the cost parts
+always satisfy $\mathrm{LB}_m \le \mathrm{OPT}_\cup$ and only the step counts can differ). This is open item O3. Three ways to
 make the staged bracket a theorem: report $\mathrm{UB}_{\mathrm{sep}}$ (recommended, since it matches
 A5); or keep $\mathrm{UB}_\cup$ and state the lower bound as $\mathrm{LB}_m - \varepsilon m U$; or
 relax the assertion by that amount.
@@ -1414,11 +1470,82 @@ Sahni's minimum AND/OR solution graph problem, NP-hard without any lie. (c) Whet
 unbounded $k$ (any number of lies) is polynomial is open: lies can destroy reachability, so a
 greedy "apply every lie" strategy is not correct in general.
 
-### 7.6 Remark on N3 (the minimum lie)
+### 7.6 N3: the minimum lie
 
-N3 is not treated here. For the integer stealth variant, Bley (2007) shows inapproximability for
-inverse shortest path problems with integer lengths and unique shortest paths; this suggests, but
-does not prove, hardness of the integer version of N3.
+**The problem (MIN-LIE).** A single-area network, a router $r$ the attacker controls, a target pair
+of routers $(s, t)$ with $r \notin \{s, t\}$, and a set $P$ of protected pairs. Find new costs
+$c'(r \to x)$ for $r$'s own usable links (whole numbers in $1..65535$; all other costs fixed) so that
+$r$ lies on some shortest $s \to t$ path (the *shared* variant) or on all of them (the *exclusive*
+variant), and every pair in $P$ keeps exactly its set of shortest paths, changing as few of $r$'s
+links as possible. Write $\Delta_x = c'(r \to x) - c(r \to x)$ for the shift of link $x$, $d$ for
+distances with the current costs and $d_{-r}$ for distances in the graph without $r$.
+
+**Lemma 7.13.** (a) The shifts change neither $d(a, r)$ for any $a$ nor any distance in the graph
+without $r$. (b) For $b \ne r$, every path from $a$ to $b$ either avoids $r$ (a path of the *avoid
+class*) or reaches $r$ once and leaves it over one link $x$ (a path of *class $x$*). The cheapest
+path of class $x$ costs $B_x(a, b) + \Delta_x$ with $B_x(a, b) = d(a, r) + c(r \to x) + d_{-r}(x, b)$,
+and every path of class $x$ moves by exactly $\Delta_x$; paths of the avoid class do not move, the
+cheapest costing $A(a, b) = d_{-r}(a, b)$ ($\infty$ if $a = r$).
+
+*Proof.* (a) A shortest path to $r$ ends at its first visit of $r$ and uses no link leaving $r$; a
+path in the graph without $r$ uses none either. (b) A shortest path visits $r$ at most once (costs
+are positive); a path of class $x$ uses exactly one link of $r$, namely $x$, so its cost moves by
+$\Delta_x$. A flow into $r$ ($b = r$) uses no link of $r$ and never moves. $\square$
+
+**Lemma 7.14.** Let $(a, b)$ be a pair with $d(a, b) < \infty$ and $M$ its *cheapest classes*, the
+classes that contain a shortest path. Its set of shortest paths is unchanged by the shifts iff all
+classes in $M$ move by the same amount $\delta$ ($\delta = 0$ if the avoid class is in $M$) and
+every class outside $M$ stays strictly dearer than $d(a, b) + \delta$:
+$\Delta_x = \delta$ for $x \in M$; $\delta \le A(a, b) - d(a, b) - 1$ if the avoid class is not in
+$M$; and $\Delta_z - \delta \ge d(a, b) - B_z(a, b) + 1$ for every link class $z \notin M$.
+
+*Proof.* Inside a class all paths move alike (Lemma 7.13), so the order inside a class is kept and
+the shortest paths of the pair are the shortest paths of its cheapest classes. The set is unchanged
+iff the cheapest classes after the shift are exactly $M$, which is the stated condition. $\square$
+
+All conditions of Lemma 7.14, the target condition $\Delta_x \le A(s, t) - B_x(s, t)$ (minus 1 in the
+exclusive variant) for the link $x$ that carries the target, the bounds $1 \le c + \Delta \le 65535$,
+and $\Delta_x = 0$ for the links that are not changed are *difference constraints*
+($\Delta_u - \Delta_v \le k$ with an extra zero variable).
+
+**Proposition 7.15 (N3).**
+
+1. *No stealth* ($P = \emptyset$). The target already passes $r$ iff $\min_x B_x(s, t) \le A(s, t)$
+   ($<$ in the exclusive variant); otherwise one changed link suffices iff some link $x$ has
+   $B_x(s, t) < \infty$ and $1 \le A(s, t) - B_x(s, t) + c(r \to x)$ (minus 1 exclusive), with exactly
+   the new costs from 1 up to that value; otherwise it is impossible. Two Dijkstra runs decide it.
+2. *Stealth.* Whether a given set $Z$ of $r$'s links can be changed so that the target passes $r$
+   and every protected pair keeps its paths is a system of difference constraints in the shifts,
+   decided (with integer costs) by Bellman-Ford over $\deg(r) + 1$ variables after $|P| + 1$
+   Dijkstra runs of each kind: $O((|P| + 1)(m + n \log n) + \deg(r)^2 (|P| + 1)\deg(r))$ per set.
+   So the decision version (is there a stealthy lie at all) is polynomial: take $Z$ = all links.
+3. The fewest changed links is found by trying the sets $Z$ in order of size, $O(2^{\deg(r)})$
+   sets: fixed-parameter tractable in the degree of $r$. Two changed links can be needed and one
+   cannot do: a protected pair with equal shortest paths over two links of $r$ forces both to move
+   together (Lemma 7.14), as in `tests/minlie.rs` (`min_lie_needs_two_links`).
+
+*Proof.* (1) With $P = \emptyset$ the only constraints are the target bound on the carrying link and
+the boxes; other links need not change. (2) Lemma 7.14 and the target condition are difference
+constraints; a system of difference constraints with integer bounds has an integer solution iff its
+constraint graph has no negative cycle, which Bellman-Ford decides, and the target passes $r$ over
+some link of $Z$ iff one of the $|Z|$ systems (one per carrying link) is feasible. (3) A minimum set
+has no link with shift 0 (removing it gives a smaller working set), so trying sets in order of size
+finds the minimum. $\square$
+
+The report expected the integer version to be hard by analogy with Bley (2007), whose inverse
+shortest path problems set the weights of the whole network. With only the lying router's own costs
+free, the decision problem is polynomial, integer costs included. Whether the fewest-changed-links
+version is NP-hard when $\deg(r)$ is unbounded is open; the code tries all sets of $r$'s links up to
+degree 14 and sets of at most three links above that, and says which it did (`exhaustive`).
+
+*Code and tests.* `crates/ospfag/src/minlie.rs` (`min_lie`; command `ospfag minlie`).
+`crates/ospfag/tests/minlie.rs` compares it with brute force on random networks: every assignment
+of new costs to $r$'s links in a range wide enough to cross every threshold, the target judged by
+distances, and each protected pair's set of shortest paths compared as the set of links on some
+shortest path. The fewest changed links, every proposed change, and the exact interval of working
+costs of every single link agree in every case; two hand-made networks cover a protected pair whose
+only shortest path uses the target's link (one change works) and one with equal shortest paths over
+two links of $r$ (two changes are needed).
 
 ---
 
@@ -1436,10 +1563,15 @@ does not prove, hardness of the integer version of N3.
   ladder result changed. The Section 5.1 values of `n2_gadget.md` are $\mathrm{UB}_\cup$ values;
   the gadget tests (`crates/ospfag/tests/n2_gadget.rs`) allow the few extra $\varepsilon$ units.
 * **O4 (decremental special case, T7).** Shiloach and Even (1981) give $O(mn)$ total time for
-  decremental single-source shortest paths with hop costs; extending this to AND nodes is open, as
-  the report says. Not treated here.
-* **G1 (T3 in the code).** The code uses $\varepsilon = 1$ at scale $10^6$, an approximation of the
-  lexicographic order (Remark 5.6).
+  decremental single-source shortest paths with hop costs. The code has it for attack graphs without
+  AND nodes, every step counted as 1, under deletions only (a campaign that only patches):
+  `solver::EsTree` keeps a level and an in-edge pointer per vertex, a level only grows and each growth
+  rescans the in-edges once, so all deletions together cost $O(mn)$; `tests/solver.rs` compares the
+  levels with a breadth-first search from scratch after every deletion of 400 random graphs. Our
+  attack graphs have AND nodes (using a service needs a foothold and a reachable flow), so this does
+  not replace the engine's solver; extending the bound to AND nodes stays open, as the report says.
+* **G1 (T3 in the code). Closed.** The code packs (cost, steps) pairs exactly (Remark 5.6); the
+  earlier code charged each bookkeeping step 1 unit, an approximation of the lexicographic order.
 * **G2 (routing layer). Closed for the Dijkstra term.** The $n^2 + |\mathrm{NH}|$ terms of
   Proposition 2.5 are gone from the code (`routing::update_in_place`, see the implementation note
   after Proposition 2.5), and a flagged source no longer runs a full Dijkstra: its distance row is
@@ -1452,11 +1584,12 @@ does not prove, hardness of the integer version of N3.
   final Dijkstra); `tests/routing.rs` compares it with a fresh computation after 60,000 batches of
   up to six random changes (a test that also caught a first version which missed a cost decrease
   next to a removal). The remaining routing work is the $O(n |\Delta|)$ scan for flagged sources
-  and the next-hop rows. In the final scaling run routing is a median 11% of the profiled what-if
+  and the next-hop rows. In the final scaling run routing is a median 12% of the profiled what-if
   time at 87 routers and 5% at 327 (`results/RESULTS.md`, scaling); reach re-checks take most of
   the rest.
-* **G3 (implementation terms).** The clean N1 form needs the changes of Corollary 4.9(iv); rule
-  removal is linear in index-list lengths ($R_\delta$).
+* **G3 (implementation terms). Closed for Corollary 4.9.** The three implementation changes the
+  clean N1 form needs are in the code (Corollary 4.9). Rule removal is still linear in index-list
+  lengths ($R_\delta$).
 * **G4 (UB tie-breaking).** UB of an incremental state and of a fresh build can differ when
   derivations tie (Remark 4.7); LB and TREE cannot.
 * **G5 (model scope).** A0 (no overflow), A3 (consistent LSDB per area, which the partition attack
