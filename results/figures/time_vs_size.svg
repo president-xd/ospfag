@@ -29,46 +29,46 @@
 <line x1="62.0" y1="30.0" x2="62.0" y2="346.0" stroke="#c9c8c1" stroke-width="1"/>
 <text x="344.0" y="380.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle">routers (log scale)</text>
 <text x="14.0" y="188.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5f5e58" text-anchor="middle" transform="rotate(-90 14.0 188.0)">seconds (median, log scale)</text>
-<polyline points="73.7,233.6 127.0,217.3 183.6,197.0 251.5,171.9 326.9,138.8 406.8,103.7 489.1,63.1" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="73.7" cy="233.6" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 11 routers, 0.0014 s</title></circle>
-<circle cx="127.0" cy="217.3" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 17 routers, 0.0028 s</title></circle>
-<circle cx="183.6" cy="197.0" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 27 routers, 0.0068 s</title></circle>
-<circle cx="251.5" cy="171.9" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 47 routers, 0.0203 s</title></circle>
-<circle cx="326.9" cy="138.8" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 87 routers, 0.0861 s</title></circle>
-<circle cx="406.8" cy="103.7" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 167 routers, 0.3991 s</title></circle>
-<circle cx="489.1" cy="63.1" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 327 routers, 2.3493 s</title></circle>
-<polyline points="73.7,302.4 127.0,290.4 183.6,288.9 251.5,273.8 326.9,255.6 406.8,231.0 489.1,199.9" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="73.7" cy="302.4" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 11 routers, 0.0001 s</title></circle>
-<circle cx="127.0" cy="290.4" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 17 routers, 0.0001 s</title></circle>
-<circle cx="183.6" cy="288.9" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 27 routers, 0.0001 s</title></circle>
-<circle cx="251.5" cy="273.8" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 47 routers, 0.0002 s</title></circle>
-<circle cx="326.9" cy="255.6" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 87 routers, 0.0005 s</title></circle>
-<circle cx="406.8" cy="231.0" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 167 routers, 0.0015 s</title></circle>
-<circle cx="489.1" cy="199.9" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 327 routers, 0.0059 s</title></circle>
-<polyline points="73.7,297.6 127.0,288.8 183.6,281.5 251.5,265.3 326.9,248.3 406.8,221.1 489.1,186.6" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="73.7" cy="297.6" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 11 routers, 0.0001 s</title></circle>
-<circle cx="127.0" cy="288.8" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 17 routers, 0.0001 s</title></circle>
-<circle cx="183.6" cy="281.5" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 27 routers, 0.0002 s</title></circle>
-<circle cx="251.5" cy="265.3" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 47 routers, 0.0003 s</title></circle>
-<circle cx="326.9" cy="248.3" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 87 routers, 0.0007 s</title></circle>
-<circle cx="406.8" cy="221.1" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 167 routers, 0.0024 s</title></circle>
-<circle cx="489.1" cy="186.6" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 327 routers, 0.0106 s</title></circle>
-<polyline points="73.7,296.7 127.0,290.3 183.6,279.5 251.5,259.3 326.9,231.5 406.8,200.0 489.1,164.9" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="73.7" cy="296.7" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 11 routers, 0.0001 s</title></circle>
-<circle cx="127.0" cy="290.3" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 17 routers, 0.0001 s</title></circle>
-<circle cx="183.6" cy="279.5" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 27 routers, 0.0002 s</title></circle>
-<circle cx="251.5" cy="259.3" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 47 routers, 0.0004 s</title></circle>
-<circle cx="326.9" cy="231.5" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 87 routers, 0.0015 s</title></circle>
-<circle cx="406.8" cy="200.0" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 167 routers, 0.0059 s</title></circle>
-<circle cx="489.1" cy="164.9" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 327 routers, 0.0274 s</title></circle>
-<polyline points="73.7,316.6 127.0,313.1 183.6,307.2 251.5,293.4 326.9,280.6 406.8,246.6 489.1,207.2" fill="none" stroke="#e87ba4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="73.7" cy="316.6" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 11 routers, 0.0000 s</title></circle>
-<circle cx="127.0" cy="313.1" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 17 routers, 0.0000 s</title></circle>
-<circle cx="183.6" cy="307.2" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 27 routers, 0.0001 s</title></circle>
-<circle cx="251.5" cy="293.4" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 47 routers, 0.0001 s</title></circle>
-<circle cx="326.9" cy="280.6" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 87 routers, 0.0002 s</title></circle>
-<circle cx="406.8" cy="246.6" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 167 routers, 0.0008 s</title></circle>
-<circle cx="489.1" cy="207.2" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 327 routers, 0.0043 s</title></circle>
+<polyline points="73.7,234.2 127.0,218.0 183.6,196.9 251.5,172.3 326.9,139.0 406.8,103.9 489.1,65.5" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="234.2" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 11 routers, 0.0013 s</title></circle>
+<circle cx="127.0" cy="218.0" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 17 routers, 0.0027 s</title></circle>
+<circle cx="183.6" cy="196.9" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 27 routers, 0.0068 s</title></circle>
+<circle cx="251.5" cy="172.3" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 47 routers, 0.0199 s</title></circle>
+<circle cx="326.9" cy="139.0" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 87 routers, 0.0850 s</title></circle>
+<circle cx="406.8" cy="103.9" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 167 routers, 0.3956 s</title></circle>
+<circle cx="489.1" cy="65.5" r="4" fill="#2a78d6" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>full build (BL1): 327 routers, 2.1207 s</title></circle>
+<polyline points="73.7,302.8 127.0,289.9 183.6,289.7 251.5,275.9 326.9,256.8 406.8,232.7 489.1,207.7" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="302.8" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 11 routers, 0.0001 s</title></circle>
+<circle cx="127.0" cy="289.9" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 17 routers, 0.0001 s</title></circle>
+<circle cx="183.6" cy="289.7" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 27 routers, 0.0001 s</title></circle>
+<circle cx="251.5" cy="275.9" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 47 routers, 0.0002 s</title></circle>
+<circle cx="326.9" cy="256.8" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 87 routers, 0.0005 s</title></circle>
+<circle cx="406.8" cy="232.7" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 167 routers, 0.0014 s</title></circle>
+<circle cx="489.1" cy="207.7" r="4" fill="#eb6834" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: link failure: 327 routers, 0.0042 s</title></circle>
+<polyline points="73.7,298.7 127.0,288.6 183.6,282.3 251.5,266.8 326.9,250.2 406.8,224.6 489.1,195.3" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="298.7" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 11 routers, 0.0001 s</title></circle>
+<circle cx="127.0" cy="288.6" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 17 routers, 0.0001 s</title></circle>
+<circle cx="183.6" cy="282.3" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 27 routers, 0.0002 s</title></circle>
+<circle cx="251.5" cy="266.8" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 47 routers, 0.0003 s</title></circle>
+<circle cx="326.9" cy="250.2" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 87 routers, 0.0007 s</title></circle>
+<circle cx="406.8" cy="224.6" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 167 routers, 0.0020 s</title></circle>
+<circle cx="489.1" cy="195.3" r="4" fill="#1baf7a" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: own-link lie: 327 routers, 0.0073 s</title></circle>
+<polyline points="73.7,296.4 127.0,290.0 183.6,279.0 251.5,258.9 326.9,232.4 406.8,200.9 489.1,169.8" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="296.4" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 11 routers, 0.0001 s</title></circle>
+<circle cx="127.0" cy="290.0" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 17 routers, 0.0001 s</title></circle>
+<circle cx="183.6" cy="279.0" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 27 routers, 0.0002 s</title></circle>
+<circle cx="251.5" cy="258.9" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 47 routers, 0.0005 s</title></circle>
+<circle cx="326.9" cy="232.4" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 87 routers, 0.0014 s</title></circle>
+<circle cx="406.8" cy="200.9" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 167 routers, 0.0057 s</title></circle>
+<circle cx="489.1" cy="169.8" r="4" fill="#eda100" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: prefix lie + retreat: 327 routers, 0.0221 s</title></circle>
+<polyline points="73.7,316.3 127.0,311.0 183.6,305.5 251.5,293.9 326.9,279.6 406.8,248.4 489.1,210.6" fill="none" stroke="#e87ba4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.7" cy="316.3" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 11 routers, 0.0000 s</title></circle>
+<circle cx="127.0" cy="311.0" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 17 routers, 0.0000 s</title></circle>
+<circle cx="183.6" cy="305.5" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 27 routers, 0.0001 s</title></circle>
+<circle cx="251.5" cy="293.9" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 47 routers, 0.0001 s</title></circle>
+<circle cx="326.9" cy="279.6" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 87 routers, 0.0002 s</title></circle>
+<circle cx="406.8" cy="248.4" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 167 routers, 0.0007 s</title></circle>
+<circle cx="489.1" cy="210.6" r="4" fill="#e87ba4" fill-opacity="1" stroke="#ffffff" stroke-width="0.6"><title>what-if: configuration change: 327 routers, 0.0037 s</title></circle>
 <line x1="70.0" y1="408.5" x2="84.0" y2="408.5" stroke="#2a78d6" stroke-width="2"/>
 <text x="87.0" y="412.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1d1d1b" text-anchor="start">full build (BL1)</text>
 <line x1="199.0" y1="408.5" x2="213.0" y2="408.5" stroke="#eb6834" stroke-width="2"/>
