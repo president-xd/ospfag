@@ -1,0 +1,11 @@
+stress D:/DAA-Research/dev-target/release/ospfag-exp stress
+stress_areas D:/DAA-Research/dev-target/release/ospfag-exp stress --areas
+stress_all_routers D:/DAA-Research/dev-target/release/ospfag-exp stress --all-routers
+stress_areas_all_routers D:/DAA-Research/dev-target/release/ospfag-exp stress --areas --all-routers
+ladder D:/DAA-Research/dev-target/release/ospfag-exp ladder
+criticality D:/DAA-Research/dev-target/release/ospfag-exp criticality
+visibility D:/DAA-Research/dev-target/release/ospfag-exp visibility
+sensitivity D:/DAA-Research/dev-target/release/ospfag-exp sensitivity
+stateful D:/DAA-Research/dev-target/release/ospfag-exp stateful
+multilie D:/DAA-Research/dev-target/release/ospfag-exp multilie
+minlie D:/DAA-Research/dev-target/release/ospfag-exp minlie
