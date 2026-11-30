@@ -1,3 +1,4 @@
-Measured on 2026-11-30, about 00:40 UTC, on mains power with nothing else running (the machine of results/*/meta.json).
-test suite: cargo test --release -p ospfag (already built): 53 tests in 12 test files, all ok, 32.3 s wall; output in test_suite.log
-clean build: cargo build --release --workspace into an empty target folder: 101.8 s wall
+Measured on 2026-11-30 on mains power with the CPU at full speed and nothing else running (the machine of results/*/meta.json), as steps of the final runs (steps.txt, part G2).
+test suite: cargo test --release -p ospfag (already built): 63 tests in 13 test files, all ok, 29.0 s wall (10:40:30Z to 10:40:59Z); output in test_suite.log
+clean build: cargo build --release --workspace into an empty target folder: 89.3 s wall (10:54:19Z to 10:55:49Z); output in clean_build.log
+The clean build of part F (288.9 s, 07:51 to 07:56 UTC) ran while the CPU was capped after a battery episode and is not used.
