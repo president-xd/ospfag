@@ -1,5 +1,5 @@
 [xsb_configuration loaded]
-[sysinitrc loaded]
+[sysinitrc loaded, cpu time used: 0.0010 seconds]
 [xsbbrat loaded]
 
 XSB Version 3.8.0 (Three-Buck Chuck) of October 28, 2017
@@ -7,10 +7,10 @@ XSB Version 3.8.0 (Three-Buck Chuck) of October 28, 2017
 [Build date: 2026-11-28]
 
 | ?- [Compiling ./run]
-[run compiled, cpu time used: 0.0050 seconds]
+[run compiled, cpu time used: 0.0060 seconds]
 [run loaded]
 [libmulval loaded]
-[translate loaded]
+[translate loaded, cpu time used: 0.0010 seconds]
 [attack_trace loaded]
 [auxiliary loaded]
 [/tmp/runs/rand37_all/running_rules.P dynamically loaded, cpu time used: 0.0060 seconds]
@@ -18,7 +18,7 @@ XSB Version 3.8.0 (Three-Buck Chuck) of October 28, 2017
 [/opt/mulval/src/analyzer/advances_notrim.P dynamically loaded, cpu time used: 0.0000 seconds]
 @@@@@@@@@@@@@@Done transforming in mode dynamic_decl
 
-[/tmp/runs/rand37_all/dynamic_decl.gen dynamically loaded, cpu time used: 0.0010 seconds]
+[/tmp/runs/rand37_all/dynamic_decl.gen dynamically loaded, cpu time used: 0.0020 seconds]
 @@@@@@@@@@@@@@Done transforming in mode completeTrace2
 
 @@@@@@@@@@@@@@Done transforming in mode completeTrace2
