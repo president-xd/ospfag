@@ -1,4 +1,4 @@
-//! RQ1 and RQ5: which capability level first reaches each goal (C0..C4, plus F1), under three
+//! RQ1 and RQ5: which capability level first reaches each goal (C0..C4, plus F1 and F2), under three
 //! filter placements and two vulnerability densities; how much routing lies lower attack cost;
 //! what the prefix lie and lie-then-retreat (C4) add; how wide the cost bracket is; and how wrong
 //! the plain-sum (tree) cost is.
@@ -11,7 +11,7 @@ use serde_json::json;
 use std::collections::BTreeMap;
 use std::time::Instant;
 
-pub const LEVELS: [&str; 6] = ["C0", "C1", "C2", "C3", "C4", "F1"];
+pub const LEVELS: [&str; 7] = ["C0", "C1", "C2", "C3", "C4", "F1", "F2"];
 pub const MODES: [&str; 3] = ["policy", "planted", "random"];
 pub const VULN: [f64; 2] = [0.1, 0.4];
 
@@ -35,7 +35,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     let mut nr = Row::new();
                     nr.set("size", size).set("mode", mode).set("vuln_frac", vf).set("seed", seed);
                     nr.set("routers", net.routers.len()).set("goals", net.goals.len()).set("lies", res.lies);
-                    nr.set("prefix_lies", res.prefix_lies).set("failures", res.failures).set("seconds", res.seconds);
+                    nr.set("prefix_lies", res.prefix_lies).set("failures", res.failures).set("failure_pairs", res.failure_pairs)
+                        .set("seconds", res.seconds);
                     nets.push(nr);
                     for (gi, g) in net.goals.iter().enumerate() {
                         let mut row = Row::new();
