@@ -384,7 +384,7 @@ pub fn write_all(out: &Path, s: &Summary, results: &[NetResult], rows: &[Row], s
     );
     let _ = writeln!(
         m,
-        "**The machine was shared with other experiments while this ran (Docker containers for the router lab, MulVAL, Batfish), so times may be noisy. Final numbers should come from a rerun on an idle machine:** `CARGO_TARGET_DIR=target/bl-networkit cargo run --release -p bl-networkit -- bench`.\n"
+        "Timing needs an otherwise idle machine; the conditions of the final run (power, other jobs) are in `results/final_logs/steps.txt`. Rerun: `CARGO_TARGET_DIR=target/bl-networkit cargo run --release -p bl-networkit -- bench`.\n"
     );
     let _ = writeln!(
         m,
