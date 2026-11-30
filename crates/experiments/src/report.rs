@@ -2,7 +2,7 @@
 //! (no hand-typed numbers).
 
 use crate::ladder::cheaper;
-use crate::util::{median, read_csv, results, sorted, Row};
+use crate::util::{fmt_ci, median, read_csv, results, sorted, Row};
 use std::collections::BTreeMap;
 use std::path::Path;
 
@@ -67,6 +67,45 @@ fn scaling(l: &mut Vec<String>) {
             med_i("routers"), med_i("rules"), med_i("groups"), sub.len(), chk.len(), chk.len(), med_i("build_s"), share * 100.0
         ));
     }
+    // one value per network (its median over its events), then mean, 95% CI and standard deviation over the networks
+    l.push("\nAcross the networks of a size (one value per network: its median over its events; mean ± half-width of the 95% \
+            confidence interval of the mean, standard deviation in brackets):\n".into());
+    l.push("| Access routers | Networks | What-if, all events (ms) | Speed-up over a fresh build, checked events | Groups re-checked (share) |".into());
+    l.push("|---|---|---|---|---|".into());
+    for s in &sizes {
+        let seeds: Vec<i64> = {
+            let mut v: Vec<i64> = inst.iter().filter(|i| i.i("size") == *s).map(|i| i.i("seed")).collect();
+            v.sort();
+            v.dedup();
+            v
+        };
+        let per = |f: &dyn Fn(&Row) -> Option<f64>| -> Vec<f64> {
+            seeds.iter().filter_map(|sd| {
+                let v: Vec<f64> = rows.iter().filter(|r| r.i("size") == *s && r.i("seed") == *sd).filter_map(|r| f(r)).collect();
+                if v.is_empty() { None } else { Some(median(v)) }
+            }).collect()
+        };
+        let w = per(&|r| Some(r.f("whatif_s") * 1000.0));
+        let sp = per(&|r| if r.has("full_s") { Some(r.f("full_s") / r.f("whatif_s")) } else { None });
+        let sh = per(&|r| Some(r.f("groups_rewalked") / r.f("groups_total").max(1.0)));
+        l.push(format!("| {s} | {} | {} | {} | {} |", seeds.len(), fmt_ci(&w, 3), fmt_ci(&sp, 1), fmt_ci(&sh, 4)));
+    }
+    if rows.iter().any(|r| r.has("goals_changed")) {
+        l.push("\nHow the goals' cost brackets move (Q6), per event kind: events that change at least one goal (bracket, or \
+                reachable or not), goals that become reachable or stop being reachable, and the largest change of UB among goals \
+                reachable before and after (cost units of -ln p; median and maximum over the events that change something):\n".into());
+        l.push("| Kind | Events | Change a goal | Goals made reachable | Goals made unreachable | Largest UB change (median / max) |".into());
+        l.push("|---|---|---|---|---|---|".into());
+        for k in crate::scaling::KINDS {
+            let ev: Vec<&Row> = rows.iter().filter(|r| r.get("kind") == k).collect();
+            let ch: Vec<&&Row> = ev.iter().filter(|r| r.i("goals_changed") > 0).collect();
+            let ubs: Vec<f64> = ch.iter().map(|r| r.f("max_ub_change")).collect();
+            let mx = ubs.iter().copied().fold(0.0, f64::max);
+            l.push(format!("| {k} | {} | {} ({}) | {} | {} | {} |", ev.len(), ch.len(), pct(ch.len(), ev.len()),
+                           ev.iter().map(|r| r.i("goals_new")).sum::<i64>(), ev.iter().map(|r| r.i("goals_lost")).sum::<i64>(),
+                           if ubs.is_empty() { "-".into() } else { format!("{:.3} / {:.3}", median(ubs), mx) }));
+        }
+    }
     let chk: Vec<&Row> = rows.iter().filter(|r| r.has("full_s")).collect();
     let slower = chk.iter().filter(|r| r.f("full_s") < r.f("whatif_s")).count();
     l.push(format!("\nFull recomputation was faster than the incremental what-if in {slower} of {} checked events.", chk.len()));
@@ -84,8 +123,8 @@ fn scaling(l: &mut Vec<String>) {
     ));
     if inst.iter().any(|i| i.has("prof_routing_s")) {
         let parts = ["routing", "index", "groups", "rules", "solver", "goals", "undo"];
-        l.push("Where the what-if time goes (share of the profiled time of all events of an instance, median over the instances of a size;                 routing = the incremental SPF, groups = reach re-checks, rules = rule refresh, solver = both attack-graph solvers):
-".into());
+        l.push("Where the what-if time goes (share of the profiled time of all events of an instance, median over the instances of a size; \
+                 routing = the incremental SPF, groups = reach re-checks, rules = rule refresh, solver = both attack-graph solvers):\n".into());
         l.push(format!("| Access routers | {} |", parts.join(" | ")));
         l.push(format!("|---|{}", "---|".repeat(parts.len())));
         for s in &sizes {
@@ -117,8 +156,8 @@ fn ladder(l: &mut Vec<String>) {
     };
     l.push(meta_line(&dir));
     l.push("| Access routers | Filter placement | Vuln. density | Goals | C0 | C1 | C2 | C3 | C4 | Not reachable | Cheaper with an own-link lie (C3 < C2) | \
-            Cheaper again at C4 (C4 < C3) | Failure-only |".into());
-    l.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|".into());
+            Cheaper again at C4 (C4 < C3) | Failure-only (one failure, F1) | Failure-only (two failures, F2, not F1) |".into());
+    l.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|".into());
     let mut keys: Vec<(i64, String, String)> = rows.iter().map(|r| (r.i("size"), r.get("mode").into(), r.get("vuln_frac").into())).collect();
     keys.sort();
     keys.dedup();
@@ -132,11 +171,30 @@ fn ladder(l: &mut Vec<String>) {
         let l3 = sub.iter().filter(|r| cheaper(r, "C2", "C3")).count();
         let l4 = sub.iter().filter(|r| cheaper(r, "C3", "C4")).count();
         let f1 = sub.iter().filter(|r| r.get("first_level") == "none" && r.has("F1_ub")).count();
+        let f2 = sub.iter().filter(|r| r.get("first_level") == "none" && !r.has("F1_ub") && r.has("F2_ub")).count();
         l.push(format!(
-            "| {s} | {m} | {v} | {} | {} | {} | {} | {} | {} | {} | {l3} ({}) | {l4} ({}) | {f1} |",
+            "| {s} | {m} | {v} | {} | {} | {} | {} | {} | {} | {} | {l3} ({}) | {l4} ({}) | {f1} | {f2} |",
             sub.len(), n("C0"), n("C1"), n("C2"), n("C3"), n("C4"), n("none"), pct(l3, sub.len()), pct(l4, sub.len())
         ));
     }
+    // per network: the share of its goals that only a routing lie reaches (first reached at C3 or C4)
+    let mut nets: BTreeMap<(i64, String, String, i64), (usize, usize)> = BTreeMap::new();
+    for r in &rows {
+        let e = nets.entry((r.i("size"), r.get("mode").to_string(), r.get("vuln_frac").to_string(), r.i("seed"))).or_insert((0, 0));
+        e.1 += 1;
+        if matches!(r.get("first_level"), "C3" | "C4") {
+            e.0 += 1;
+        }
+    }
+    let mut sizes: Vec<i64> = nets.keys().map(|k| k.0).collect();
+    sizes.dedup();
+    let share = |f: &dyn Fn(&(i64, String, String, i64)) -> bool| -> Vec<f64> {
+        nets.iter().filter(|(k, _)| f(k)).map(|(_, v)| 100.0 * v.0 as f64 / v.1.max(1) as f64).collect()
+    };
+    let mut parts: Vec<String> = sizes.iter().map(|s| format!("{s} access routers {}", fmt_ci(&share(&|k| k.0 == *s), 2))).collect();
+    parts.push(format!("all {} networks {}", nets.len(), fmt_ci(&share(&|_| true), 2)));
+    l.push(format!("\nPer network, the percentage of its goals that only a routing lie reaches (first reached at C3 or C4), mean ± \
+                    half-width of the 95% confidence interval (standard deviation in brackets): {}.", parts.join("; ")));
     // what C4 adds, by kind of winning scenario
     let gain: Vec<&Row> = rows.iter().filter(|r| r.get("first_level") == "C4" || cheaper(r, "C3", "C4")).collect();
     let prefix = gain.iter().filter(|r| r.get("C4_scenario").contains("more-specific prefix")).count();
@@ -192,14 +250,15 @@ fn criticality(l: &mut Vec<String>) {
         ("spearman_C4_betweenness", "all lies (C4) vs betweenness"),
     ] {
         let all = rows.len();
-        let v = sorted(rows.iter().map(|r| r.f(k)).collect());
+        let v = sorted(rows.iter().filter(|r| r.has(k) && r.f(k).is_finite()).map(|r| r.f(k)).collect());
         if !v.is_empty() {
             l.push(format!(
-                "- Rank correlation, {name}: median {:.2} (range {:.2} to {:.2}; defined in {} of {all} networks, undefined when \
-                 every router has the same score).",
+                "- Rank correlation, {name}: median {:.2} (range {:.2} to {:.2}; mean ± 95% CI {}; defined in {} of {all} networks, \
+                 undefined when every router has the same score).",
                 median(v.clone()),
                 v[0],
                 v.last().unwrap(),
+                fmt_ci(&v, 2),
                 v.len()
             ));
         }
@@ -321,6 +380,9 @@ pub fn write() -> Result<(), String> {
         ("multilie_k3", "Plans with three lies (`ospfag-exp multilie --max-lies 3 --sizes 4`)"),
         ("stateful", "Stateful firewalls (`ospfag-exp stateful`)"),
         ("prepared", "Router weakness added or removed in place (`ospfag-exp prepared`)"),
+        ("crossover", "Batches of changes: the crossover and the batch fallback (`ospfag-exp crossover`)"),
+        ("scale", "Host scale and peak memory (`ospfag-exp scale`)"),
+        ("minlie", "The minimum lie, N3 (`ospfag-exp minlie`)"),
     ] {
         l.push(format!("## {title}\n"));
         l.push(meta_line(&r.join(dir)));
@@ -328,12 +390,20 @@ pub fn write() -> Result<(), String> {
     }
     l.push("## Real topologies and real vulnerability data (`ospfag-exp realmaps`)\n".into());
     include(&mut l, &r.join("realmaps").join("summary.md"), "Real-topology experiment not run yet.");
+    l.push("## Synthetic topologies (`ospfag-exp realmaps --inputs inputs/synthetic --out synthetic`)\n".into());
+    l.push("Barabasi-Albert, Holme-Kim, grid-mesh and Erdos-Renyi router graphs with the enterprise parts of the real maps \
+            (`inputs/synthetic/INDEX.md`); the same measurement as for the real maps.\n".into());
+    l.push(meta_line(&r.join("synthetic")));
+    include(&mut l, &r.join("synthetic").join("summary.md"), "Synthetic-topology run not made yet.");
     l.push("## Baselines\n".into());
     l.push("BL1 (full recomputation with our own code) is part of the scaling and real-map experiments above. BL3 (a strong \
             routing-blind attack graph) is level C1 and BL3' (a weak one) is level C0 of the ladder.\n"
         .into());
     l.push("### BL2: MulVAL (routing-blind attack graphs)\n".into());
     include(&mut l, &r.join("bl_mulval").join("summary.md"), "MulVAL comparison not run yet.");
+    l.push("### BL6: Levner and Tsadikovich's AND/OR path algorithm (`ospfag-exp bl6`)\n".into());
+    l.push(meta_line(&r.join("bl6")));
+    include(&mut l, &r.join("bl6").join("summary.md"), "BL6 not run yet.");
     l.push("### BL4: NetworKit dynamic shortest paths (routing graph only)\n".into());
     include(&mut l, &r.join("bl_networkit").join("summary.md"), "NetworKit comparison not run yet.");
     l.push("### BL5: Batfish (configuration-level reachability)\n".into());
@@ -346,6 +416,8 @@ pub fn write() -> Result<(), String> {
             include(&mut l, &p, "");
         }
     }
+    l.push("### BL8: DNA, differential network analysis (NSDI 2022) (`bl-batfish dna`)\n".into());
+    include(&mut l, &r.join("bl8").join("summary.md"), "DNA comparison not run yet.");
     l.push("## RQ2: model against real FRR routers (`ospfag-lab`)\n".into());
     let mut tables: Vec<_> = std::fs::read_dir(r.join("lab")).map(|d| d.filter_map(|e| e.ok()).map(|e| e.path()).collect()).unwrap_or_default();
     tables.sort();
