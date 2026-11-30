@@ -245,11 +245,11 @@ sniffs, two logins and ten $\varepsilon$ steps = 1560386; every one of these ste
 this is also OPT, and LB < OPT = UB < TREE.
 
 **The same values under the engine's exact costs.** The values above use the cost rule of the
-retired Python version, in which each $arepsilon$ step costs 1 unit. The engine now compares
+retired Python version, in which each $\varepsilon$ step costs 1 unit. The engine now compares
 (cost, steps) pairs exactly (`model::STEP`; `docs/proofs/theory.md`, Section 5): a bookkeeping step
 costs nothing and only adds a step. Then I5 has LB (1152408, 7 steps), UB cost 1152408, TREE
 (1845555, 15 steps), and I2 has LB (1203701, 10 steps), UB cost 1560376, TREE (3691110, 30 steps):
-each cost is the value above minus its $arepsilon$ steps. `tests/n2_gadget.rs` checks these.
+each cost is the value above minus its $\varepsilon$ steps. `tests/n2_gadget.rs` checks these.
 
 ## 6. Suggested automated tests
 
