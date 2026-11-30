@@ -119,6 +119,31 @@ Each file has a `source` block with the map file, its SHA-256, the cost rule, ma
 
 Each file is checked before it is written. `check` uses `ospfag::model::from_value` plus the remaining checks of the Python `from_dict`, and also requires a connected router graph and unique prefixes. The files also pass the core `target\release\ospfag.exe validate`. `inputs/real/INDEX.md` lists every file with its counts.
 
+## `synthetic`: networks on synthetic router graphs
+
+`ospfag-ingest synthetic [--sizes 50,100,200] [--graphs 1,2] [--out DIR]` writes `inputs/synthetic/`:
+router graphs of four kinds, each with the enterprise parts of the real-topology networks (the same
+`build` as `topology`, filters `planted`, seed 1), and an `INDEX.md`:
+
+- `ba`: Barabasi-Albert preferential attachment, m = 2 (power-law degrees);
+- `hk`: Holme-Kim, m = 2 with triad formation p = 0.5 (power-law degrees with clustering);
+- `grid`: a square grid mesh of about n routers;
+- `er`: Erdos-Renyi G(n, p) with mean degree 4, largest connected component.
+
+Link costs are whole numbers drawn uniformly from 1..20, the same in both directions. The same
+arguments give the same bytes. `ospfag-exp realmaps --inputs inputs/synthetic --out synthetic` runs
+the real-map measurement on them (`results/synthetic/`).
+
+## `attack`: the ATT&CK techniques against MITRE's data
+
+`fetch` also downloads the ATT&CK Enterprise v20.1 STIX bundle (key `attack/enterprise-20.1`,
+mitre-attack/attack-stix-data pinned to commit f59b03e, about 55 MB). `ospfag-ingest attack` asks
+the engine's `Analyzer::technique` for one step label of each kind (exploit in the DMZ and inside,
+router take-over, login, password read, own-link and prefix lie, re-route) on the worked example and
+requires each technique it gives to exist in the bundle with exactly that name, neither revoked nor
+deprecated. It writes `data/attack_check.md` (last run: 6 techniques, 0 disagree) and fails if one
+disagrees.
+
 ## Known limits
 
 - The maps are old: Rocketfuel is from 2002 and the Zoo maps are from about 2010. Rocketfuel weights are inferred, not configured. Zoo costs are a distance proxy.
