@@ -1,0 +1,1 @@
+D3: interface eth2: ip ospf cost 54
