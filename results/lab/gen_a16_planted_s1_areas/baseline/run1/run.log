@@ -1,0 +1,19 @@
+20:55:31 === gen_a16_planted_s1_areas.json scenario=baseline run=1 ports=16 tries=3 conntrack=strict model=per-connection
+20:55:34 created 71 networks (plain bridge, no NAT, no host address)
+20:55:48 started 27 routers and sidecars
+20:55:53 started 20 probe hosts
+20:55:59 routers configured, filters installed
+20:56:00   [build] poll 1 t=0.9s routers not Full/expected: 27 stable polls: 0
+20:56:08   [build] poll 5 t=8.9s routers not Full/expected: 27 stable polls: 0
+20:56:18   [build] poll 10 t=18.9s routers not Full/expected: 22 stable polls: 0
+20:56:26   [build] poll 14 t=26.9s routers not Full/expected: 0 stable polls: 1
+20:56:28   [build] poll 15 t=28.9s routers not Full/expected: 0 stable polls: 2
+20:56:32   [build] poll 17 t=32.9s routers not Full/expected: 0 stable polls: 1
+20:56:34   [build] poll 18 t=34.9s routers not Full/expected: 0 stable polls: 2
+20:56:36   [build] poll 19 t=36.9s routers not Full/expected: 0 stable polls: 3
+20:56:36 converged (build) after 36.9 s, 19 polls
+20:59:51 probed 2100 (src, dst, port) checks x 16 source ports in 194.6 s
+21:00:03 captured 4 sessions on 27 routers in 12.1 s
+21:00:07 phase 1 (baseline): 0 differences
+21:00:07 run done: 0 differences {"model bug":0,"lab problem":0,"timing":0} in 276.1 s
+21:00:40 teardown: removed 74 containers, 71 networks
