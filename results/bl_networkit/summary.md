@@ -1,8 +1,8 @@
 # BL4: NetworKit dynamic shortest paths vs. our incremental SPF
 
-Written by `bl-networkit bench` on 2026-11-29 03:21 UTC. NetworKit 11.3 on Python 3.12.16 (numpy 2.5.5), in Docker image `ospfag-networkit:1` (image id `sha256:a1ed983b1fa56952a596752d4eec2a9376b9bd2bb9575fba044ceadfb87cba6e`), base image `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`. Pinned packages: networkit==11.3, numpy==2.5.5, scipy==1.18.1, tabulate==0.10.0. NetworKit threads: 1. CPU: 13th Gen Intel(R) Core(TM) i5-13420H. Our side: `ospfag::routing` in a release build, one thread, on the host (windows).
+Written by `bl-networkit bench` on 2026-11-29 18:13 UTC. NetworKit 11.3 on Python 3.12.16 (numpy 2.5.5), in Docker image `ospfag-networkit:1` (image id `sha256:c424004cf12a1eee2de5a10e6f7ccc0f60259c0319c1149d39d3eb4156867ce5`), base image `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`. Pinned packages: networkit==11.3, numpy==2.5.5, scipy==1.18.1, tabulate==0.10.0. NetworKit threads: 1. CPU: 13th Gen Intel(R) Core(TM) i5-13420H. Our side: `ospfag::routing` in a release build, one thread, on the host (windows).
 
-**The machine was shared with other experiments while this ran (Docker containers for the router lab, MulVAL, Batfish), so times may be noisy. Final numbers should come from a rerun on an idle machine:** `CARGO_TARGET_DIR=target/bl-networkit cargo run --release -p bl-networkit -- bench`.
+Timing needs an otherwise idle machine; the conditions of the final run (power, other jobs) are in `results/final_logs/steps.txt`. Rerun: `CARGO_TARGET_DIR=target/bl-networkit cargo run --release -p bl-networkit -- bench`.
 
 Networks: generated company networks (`ospfag::generate::enterprise`, filters `planted`) with 4, 8, 16, 32, 64, 128, 256 access routers, seeds 1, 2, 3; and one file per real map in `inputs/real/` (`*_policy_s1.json`). Events: 40 per network, in pairs that put the network back: a link failure and its repair, a cost change of one direction to a random value in 1..65535 and its restoration, a cost change to 1 and its restoration (seeded, `ospfag::generate::Rng`, base seed 4). Both sides get the same events: we apply them to the `Network`; NetworKit gets the arcs they change. Every time is the minimum over 3 identical repeats of the whole event sequence. Per-event rows are in `events.csv`; raw adapter input and output in `runs/`.
 
@@ -25,7 +25,7 @@ How each class is used (always: change the graph first, then tell the class):
 
 - **DynAPSP** (the BL4 NetworKit result): `update` accepts only `EDGE_ADDITION` and `EDGE_WEIGHT_INCREMENT` with a negative increment. A repair is passed as two additions, one arc at a time; a cost decrease as one negative increment. A failure (arc removal) or a cost increase is not supported, so for those events the instance is rebuilt from scratch with `run()`, as a user of the library would have to do. These events are counted as *rebuilt* and their time is the rebuild time.
 - **APSP** (static): run from scratch on the changed graph after every event (the from-scratch reference).
-- **DynDijkstra**: one instance per source router, kept through the whole event sequence. Every event goes to `updateBatch` of every instance: a failure as two `EDGE_REMOVAL`s, a repair as two `EDGE_ADDITION`s, a cost change as `EDGE_WEIGHT_UPDATE` with the new weight (its code reads the event weight as the new weight; the probe shows that `EDGE_WEIGHT_INCREMENT` gives wrong distances). It accepts every event type we use. Its Python constructor always keeps predecessor lists and path counts. The time is a Python loop over the instances, one call per source; the same loop with empty batches takes 0.0283 ms (median over networks). *DynDijkstra-fresh* (correctness only, not timed): new instances built on the graph just before the event, then given the event.
+- **DynDijkstra**: one instance per source router, kept through the whole event sequence. Every event goes to `updateBatch` of every instance: a failure as two `EDGE_REMOVAL`s, a repair as two `EDGE_ADDITION`s, a cost change as `EDGE_WEIGHT_UPDATE` with the new weight (its code reads the event weight as the new weight; the probe shows that `EDGE_WEIGHT_INCREMENT` gives wrong distances). It accepts every event type we use. Its Python constructor always keeps predecessor lists and path counts. The time is a Python loop over the instances, one call per source; the same loop with empty batches takes 0.0206 ms (median over networks). *DynDijkstra-fresh* (correctness only, not timed): new instances built on the graph just before the event, then given the event.
 
 Only the update or run calls are timed inside the container (`time.perf_counter_ns`); Docker, JSON, graph edits and reading distances out are not. Python's garbage collector is off during the run.
 
@@ -68,59 +68,59 @@ Milliseconds, median over the events of the set (p90 in brackets). DynAPSP handl
 
 | set | routers | arcs | nets | can update: events | NK DynAPSP update | ours update | ratio | must rebuild: events | NK DynAPSP rebuild | ours update | ratio |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| enterprise, 4 access | 11 | 38 | 3 | 60 | 0.0014 (0.0029) | 0.0092 (0.0141) | 0.1544x | 60 | 0.0119 (0.0145) | 0.0091 (0.0150) | 1.301x |
-| enterprise, 8 access | 17 | 62 | 3 | 60 | 0.0023 (0.0042) | 0.0172 (0.0286) | 0.1327x | 60 | 0.0295 (0.0384) | 0.0203 (0.0331) | 1.457x |
-| enterprise, 16 access | 27 | 102 | 3 | 60 | 0.0032 (0.0074) | 0.0386 (0.0626) | 0.0831x | 60 | 0.0797 (0.0956) | 0.0362 (0.0730) | 2.202x |
-| enterprise, 32 access | 47 | 182 | 3 | 60 | 0.0042 (0.0072) | 0.0430 (0.1877) | 0.0988x | 60 | 0.2889 (0.3188) | 0.0451 (0.1914) | 6.399x |
-| enterprise, 64 access | 87 | 342 | 3 | 60 | 0.0082 (0.0151) | 0.2461 (0.5708) | 0.0333x | 60 | 1.044 (1.090) | 0.2701 (0.5974) | 3.865x |
-| enterprise, 128 access | 167 | 662 | 3 | 60 | 0.0165 (0.0274) | 0.8847 (2.291) | 0.0186x | 60 | 4.159 (4.301) | 0.9771 (2.323) | 4.257x |
-| enterprise, 256 access | 327 | 1302 | 3 | 60 | 0.0339 (0.0561) | 0.5639 (9.354) | 0.0601x | 60 | 16.73 (18.70) | 0.5776 (9.447) | 28.97x |
-| zoo-Abilene | 11 | 28 | 1 | 20 | 0.0015 (0.0028) | 0.0053 (0.0073) | 0.2778x | 20 | 0.0102 (0.0117) | 0.0051 (0.0074) | 1.993x |
-| zoo-Aarnet | 19 | 48 | 1 | 19 | 0.0021 (0.0046) | 0.0189 (0.0293) | 0.1125x | 19 | 0.0293 (0.0359) | 0.0202 (0.0348) | 1.448x |
-| zoo-AttMpls | 25 | 112 | 1 | 20 | 0.0036 (0.0054) | 0.0220 (0.0349) | 0.1656x | 20 | 0.0761 (0.0830) | 0.0257 (0.0339) | 2.959x |
-| zoo-Geant2010 | 37 | 112 | 1 | 20 | 0.0037 (0.0067) | 0.0488 (0.0778) | 0.0760x | 20 | 0.1368 (0.1449) | 0.0567 (0.0779) | 2.413x |
-| zoo-Bellcanada | 48 | 128 | 1 | 20 | 0.0038 (0.0079) | 0.0644 (0.0890) | 0.0589x | 20 | 0.2545 (0.2623) | 0.0655 (0.0940) | 3.886x |
-| zoo-Surfnet | 50 | 136 | 1 | 20 | 0.0050 (0.0082) | 0.0949 (0.1592) | 0.0530x | 20 | 0.2970 (0.3204) | 0.1029 (0.1508) | 2.886x |
-| zoo-Uninett2010 | 74 | 202 | 1 | 20 | 0.0066 (0.0111) | 0.2328 (0.4579) | 0.0283x | 20 | 0.6418 (0.6663) | 0.2491 (0.4257) | 2.577x |
-| rf-AS3967 | 79 | 294 | 1 | 20 | 0.0080 (0.0154) | 0.2336 (0.4349) | 0.0341x | 20 | 0.8807 (0.9428) | 0.2384 (0.4365) | 3.693x |
-| rf-AS1755 | 87 | 322 | 1 | 20 | 0.0108 (0.0169) | 0.2589 (0.4611) | 0.0419x | 20 | 1.090 (1.131) | 0.2928 (0.4842) | 3.724x |
-| rf-AS1221 | 104 | 302 | 1 | 20 | 0.0077 (0.0174) | 0.2740 (0.4985) | 0.0283x | 20 | 1.255 (1.298) | 0.3299 (0.4967) | 3.804x |
-| rf-AS6461 | 138 | 744 | 1 | 20 | 0.0158 (0.0229) | 0.3059 (1.153) | 0.0516x | 20 | 3.165 (3.344) | 0.4388 (1.119) | 7.212x |
-| zoo-GtsCe | 149 | 386 | 1 | 20 | 0.0164 (0.0317) | 0.9290 (1.167) | 0.0176x | 20 | 2.597 (2.727) | 0.9723 (1.157) | 2.671x |
-| zoo-Colt | 153 | 354 | 1 | 20 | 0.0173 (0.0231) | 0.4734 (1.232) | 0.0366x | 20 | 2.897 (3.303) | 0.4739 (1.255) | 6.112x |
-| rf-AS3257 | 161 | 656 | 1 | 20 | 0.0202 (0.0433) | 0.5818 (1.682) | 0.0347x | 20 | 4.134 (5.498) | 0.8809 (1.750) | 4.693x |
-| zoo-Cogentco | 197 | 486 | 1 | 20 | 0.0221 (0.0335) | 1.598 (1.894) | 0.0138x | 20 | 4.469 (4.973) | 1.611 (1.981) | 2.775x |
-| rf-AS1239 | 315 | 1944 | 1 | 20 | 0.0245 (0.0499) | 1.022 (6.088) | 0.0240x | 20 | 17.92 (18.81) | 1.357 (6.020) | 13.20x |
-| all | 11-327 | 202 | 37 | 739 | 0.0057 (0.0271) | 0.0762 (1.579) | 0.0750x | 739 | 0.6430 (16.25) | 0.0805 (1.578) | 7.987x |
+| enterprise, 4 access | 11 | 38 | 3 | 60 | 0.0010 (0.0021) | 0.0049 (0.0070) | 0.2075x | 60 | 0.0081 (0.0097) | 0.0054 (0.0081) | 1.516x |
+| enterprise, 8 access | 17 | 62 | 3 | 60 | 0.0014 (0.0025) | 0.0083 (0.0113) | 0.1739x | 60 | 0.0202 (0.0239) | 0.0093 (0.0135) | 2.168x |
+| enterprise, 16 access | 27 | 102 | 3 | 60 | 0.0021 (0.0041) | 0.0146 (0.0190) | 0.1413x | 60 | 0.0529 (0.0565) | 0.0155 (0.0241) | 3.411x |
+| enterprise, 32 access | 47 | 182 | 3 | 60 | 0.0029 (0.0049) | 0.0210 (0.0424) | 0.1378x | 60 | 0.2089 (0.2218) | 0.0252 (0.0502) | 8.289x |
+| enterprise, 64 access | 87 | 342 | 3 | 60 | 0.0048 (0.0101) | 0.0760 (0.1093) | 0.0628x | 60 | 0.7531 (0.7699) | 0.0892 (0.1176) | 8.443x |
+| enterprise, 128 access | 167 | 662 | 3 | 60 | 0.0095 (0.0184) | 0.2092 (0.3139) | 0.0455x | 60 | 2.905 (2.940) | 0.2329 (0.3547) | 12.47x |
+| enterprise, 256 access | 327 | 1302 | 3 | 60 | 0.0222 (0.0402) | 0.3128 (0.9936) | 0.0710x | 60 | 11.55 (11.65) | 0.3468 (1.082) | 33.29x |
+| zoo-Abilene | 11 | 28 | 1 | 20 | 0.0010 (0.0018) | 0.0046 (0.0055) | 0.2249x | 20 | 0.0073 (0.0080) | 0.0046 (0.0061) | 1.561x |
+| zoo-Aarnet | 19 | 48 | 1 | 19 | 0.0016 (0.0032) | 0.0090 (0.0111) | 0.1751x | 19 | 0.0224 (0.0265) | 0.0093 (0.0144) | 2.406x |
+| zoo-AttMpls | 25 | 112 | 1 | 20 | 0.0023 (0.0031) | 0.0129 (0.0182) | 0.1798x | 20 | 0.0483 (0.0515) | 0.0154 (0.0242) | 3.138x |
+| zoo-Geant2010 | 37 | 112 | 1 | 20 | 0.0026 (0.0049) | 0.0225 (0.0287) | 0.1158x | 20 | 0.1009 (0.1088) | 0.0248 (0.0352) | 4.068x |
+| zoo-Bellcanada | 48 | 128 | 1 | 20 | 0.0031 (0.0054) | 0.0292 (0.0390) | 0.1056x | 20 | 0.1818 (0.1930) | 0.0299 (0.0447) | 6.081x |
+| zoo-Surfnet | 50 | 136 | 1 | 20 | 0.0035 (0.0050) | 0.0335 (0.0420) | 0.1036x | 20 | 0.2100 (0.2234) | 0.0351 (0.0468) | 5.982x |
+| zoo-Uninett2010 | 74 | 202 | 1 | 20 | 0.0041 (0.0077) | 0.0681 (0.0970) | 0.0607x | 20 | 0.4501 (0.4714) | 0.0728 (0.1007) | 6.179x |
+| rf-AS3967 | 79 | 294 | 1 | 20 | 0.0052 (0.0102) | 0.0931 (0.1293) | 0.0554x | 20 | 0.6139 (0.6407) | 0.0958 (0.1541) | 6.405x |
+| rf-AS1755 | 87 | 322 | 1 | 20 | 0.0059 (0.0076) | 0.0915 (0.1200) | 0.0643x | 20 | 0.7810 (0.8021) | 0.1031 (0.1297) | 7.575x |
+| rf-AS1221 | 104 | 302 | 1 | 20 | 0.0046 (0.0095) | 0.0960 (0.1531) | 0.0484x | 20 | 0.9049 (0.9262) | 0.1004 (0.1818) | 9.013x |
+| rf-AS6461 | 138 | 744 | 1 | 20 | 0.0077 (0.0139) | 0.1293 (0.3342) | 0.0596x | 20 | 2.261 (2.306) | 0.1358 (0.3582) | 16.65x |
+| zoo-GtsCe | 149 | 386 | 1 | 20 | 0.0111 (0.0222) | 0.2137 (0.2951) | 0.0519x | 20 | 1.864 (1.874) | 0.2223 (0.4058) | 8.385x |
+| zoo-Colt | 153 | 354 | 1 | 20 | 0.0093 (0.0143) | 0.1585 (0.2270) | 0.0588x | 20 | 1.987 (2.000) | 0.1821 (0.2593) | 10.91x |
+| rf-AS3257 | 161 | 656 | 1 | 20 | 0.0133 (0.0285) | 0.1815 (0.3477) | 0.0734x | 20 | 2.600 (2.925) | 0.2276 (0.4163) | 11.42x |
+| zoo-Cogentco | 197 | 486 | 1 | 20 | 0.0135 (0.0223) | 0.3188 (0.3416) | 0.0424x | 20 | 3.121 (3.154) | 0.3231 (0.3915) | 9.659x |
+| rf-AS1239 | 315 | 1944 | 1 | 20 | 0.0180 (0.0451) | 0.4519 (1.621) | 0.0398x | 20 | 12.49 (12.55) | 0.4812 (1.751) | 25.96x |
+| all | 11-327 | 202 | 37 | 739 | 0.0036 (0.0181) | 0.0347 (0.3132) | 0.1039x | 739 | 0.4504 (11.45) | 0.0379 (0.3274) | 11.88x |
 
 All events of the set together, with the from-scratch times. *NK DynAPSP* = its time for every event (update or rebuild). DynDijkstra gives wrong distances (see Correctness); its column is for reference only.
 
 | set | routers | events | changed distances per event (median / max) | NK DynAPSP | ours update | ratio | NK APSP from scratch | ours compute | NK DynDijkstra (reference) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| enterprise, 4 access | 11 | 120 | 10 / 36 | 0.0085 (0.0134) | 0.0091 (0.0147) | 0.9285x | 0.0061 (0.0080) | 0.0085 (0.0118) | 0.0068 (0.0102) |
-| enterprise, 8 access | 17 | 120 | 16 / 49 | 0.0160 (0.0360) | 0.0193 (0.0307) | 0.8285x | 0.0146 (0.0213) | 0.0214 (0.0239) | 0.0122 (0.0197) |
-| enterprise, 16 access | 27 | 120 | 38 / 190 | 0.0365 (0.0885) | 0.0374 (0.0711) | 0.9761x | 0.0438 (0.0566) | 0.0452 (0.0601) | 0.0201 (0.0360) |
-| enterprise, 32 access | 47 | 120 | 46 / 205 | 0.1411 (0.3063) | 0.0436 (0.1904) | 3.237x | 0.1642 (0.1782) | 0.1460 (0.2488) | 0.0316 (0.0511) |
-| enterprise, 64 access | 87 | 120 | 94.5 / 711 | 0.5119 (1.080) | 0.2547 (0.5828) | 2.010x | 0.6506 (0.7103) | 0.5838 (0.6651) | 0.0706 (0.1582) |
-| enterprise, 128 access | 167 | 120 | 166 / 2682 | 1.960 (4.242) | 0.9397 (2.323) | 2.085x | 2.685 (2.827) | 2.252 (2.429) | 0.1535 (0.5481) |
-| enterprise, 256 access | 327 | 120 | 326 / 6617 | 7.920 (17.61) | 0.5776 (9.447) | 13.71x | 11.81 (12.62) | 8.955 (9.501) | 0.4218 (1.157) |
-| zoo-Abilene | 11 | 40 | 11.5 / 26 | 0.0076 (0.0114) | 0.0051 (0.0074) | 1.492x | 0.0048 (0.0063) | 0.0048 (0.0051) | 0.0061 (0.0090) |
-| zoo-Aarnet | 19 | 40 | 34 / 96 | 0.0059 (0.0334) | 0.0194 (0.0299) | 0.3022x | 0.0123 (0.0160) | 0.0181 (0.0205) | 0.0143 (0.0209) |
-| zoo-AttMpls | 25 | 40 | 27.5 / 123 | 0.0364 (0.0808) | 0.0223 (0.0347) | 1.631x | 0.0423 (0.0502) | 0.0282 (0.0332) | 0.0210 (0.0507) |
-| zoo-Geant2010 | 37 | 40 | 59.5 / 348 | 0.0670 (0.1404) | 0.0511 (0.0779) | 1.311x | 0.0922 (0.1041) | 0.0630 (0.0735) | 0.0309 (0.0514) |
-| zoo-Bellcanada | 48 | 40 | 88 / 592 | 0.1146 (0.2591) | 0.0644 (0.0929) | 1.779x | 0.0990 (0.1098) | 0.0754 (0.0828) | 0.0356 (0.0503) |
-| zoo-Surfnet | 50 | 40 | 122.5 / 296 | 0.1472 (0.3042) | 0.0990 (0.1538) | 1.486x | 0.1482 (0.1585) | 0.1376 (0.1526) | 0.0409 (0.0691) |
-| zoo-Uninett2010 | 74 | 40 | 146 / 1313 | 0.3043 (0.6589) | 0.2410 (0.4579) | 1.262x | 0.3093 (0.3309) | 0.3591 (0.4600) | 0.0559 (0.1150) |
-| rf-AS3967 | 79 | 40 | 98 / 1413 | 0.4290 (0.9057) | 0.2384 (0.4365) | 1.799x | 0.4869 (0.5237) | 0.4174 (0.4255) | 0.0865 (0.3203) |
-| rf-AS1755 | 87 | 40 | 114 / 766 | 0.4887 (1.120) | 0.2711 (0.4842) | 1.803x | 0.6162 (0.7055) | 0.5090 (0.5222) | 0.1002 (0.2269) |
-| rf-AS1221 | 104 | 40 | 125 / 1594 | 0.5129 (1.286) | 0.3004 (0.4985) | 1.707x | 0.6038 (0.6292) | 0.4610 (0.4974) | 0.0760 (0.1462) |
-| rf-AS6461 | 138 | 40 | 110 / 1553 | 1.410 (3.274) | 0.3080 (1.153) | 4.580x | 1.886 (2.035) | 1.528 (1.669) | 0.1343 (0.4615) |
-| zoo-GtsCe | 149 | 40 | 479.5 / 8690 | 1.254 (2.680) | 0.9421 (1.167) | 1.331x | 1.459 (1.522) | 1.130 (1.178) | 0.1705 (0.6506) |
-| zoo-Colt | 153 | 40 | 303 / 2448 | 1.390 (3.028) | 0.4734 (1.247) | 2.936x | 1.457 (1.587) | 1.121 (1.152) | 0.1452 (0.4399) |
-| rf-AS3257 | 161 | 40 | 160 / 3452 | 1.770 (5.058) | 0.7362 (1.750) | 2.404x | 2.510 (3.538) | 1.907 (1.936) | 0.3003 (1.381) |
-| zoo-Cogentco | 197 | 40 | 426 / 3424 | 2.146 (4.682) | 1.599 (1.981) | 1.342x | 2.244 (2.416) | 1.791 (1.900) | 0.2043 (0.5042) |
-| rf-AS1239 | 315 | 40 | 118 / 7711 | 8.369 (18.45) | 1.139 (6.088) | 7.346x | 10.98 (11.37) | 7.977 (8.675) | 0.4720 (1.108) |
-| all | 11-327 | 1480 | 59 / 8690 | 0.0243 (4.112) | 0.0776 (1.549) | 0.3126x | 0.3093 (10.76) | 0.3591 (7.861) | 0.0498 (0.4114) |
+| enterprise, 4 access | 11 | 120 | 10 / 36 | 0.0058 (0.0091) | 0.0051 (0.0073) | 1.143x | 0.0043 (0.0054) | 0.0091 (0.0106) | 0.0048 (0.0072) |
+| enterprise, 8 access | 17 | 120 | 16 / 49 | 0.0108 (0.0220) | 0.0085 (0.0127) | 1.265x | 0.0097 (0.0127) | 0.0171 (0.0204) | 0.0081 (0.0123) |
+| enterprise, 16 access | 27 | 120 | 38 / 190 | 0.0264 (0.0557) | 0.0148 (0.0219) | 1.784x | 0.0282 (0.0341) | 0.0358 (0.0419) | 0.0128 (0.0252) |
+| enterprise, 32 access | 47 | 120 | 46 / 205 | 0.1028 (0.2157) | 0.0228 (0.0463) | 4.511x | 0.1169 (0.1259) | 0.1247 (0.1331) | 0.0221 (0.0358) |
+| enterprise, 64 access | 87 | 120 | 94.5 / 711 | 0.3713 (0.7623) | 0.0859 (0.1152) | 4.325x | 0.4681 (0.4840) | 0.5078 (0.5264) | 0.0454 (0.0932) |
+| enterprise, 128 access | 167 | 120 | 166 / 2682 | 1.436 (2.932) | 0.2162 (0.3309) | 6.641x | 1.922 (1.960) | 1.916 (1.931) | 0.0919 (0.3961) |
+| enterprise, 256 access | 327 | 120 | 326 / 6617 | 5.710 (11.62) | 0.3404 (1.039) | 16.78x | 8.131 (8.338) | 7.120 (7.268) | 0.2831 (0.8454) |
+| zoo-Abilene | 11 | 40 | 11.5 / 26 | 0.0054 (0.0077) | 0.0046 (0.0059) | 1.184x | 0.0035 (0.0045) | 0.0068 (0.0078) | 0.0041 (0.0064) |
+| zoo-Aarnet | 19 | 40 | 34 / 96 | 0.0050 (0.0231) | 0.0087 (0.0126) | 0.5775x | 0.0090 (0.0117) | 0.0127 (0.0148) | 0.0109 (0.0164) |
+| zoo-AttMpls | 25 | 40 | 27.5 / 123 | 0.0241 (0.0505) | 0.0145 (0.0204) | 1.666x | 0.0264 (0.0320) | 0.0321 (0.0381) | 0.0143 (0.0328) |
+| zoo-Geant2010 | 37 | 40 | 59.5 / 348 | 0.0510 (0.1026) | 0.0244 (0.0325) | 2.085x | 0.0637 (0.0707) | 0.0698 (0.0766) | 0.0223 (0.0361) |
+| zoo-Bellcanada | 48 | 40 | 88 / 592 | 0.0849 (0.1884) | 0.0294 (0.0445) | 2.884x | 0.0731 (0.0809) | 0.0809 (0.0872) | 0.0259 (0.0373) |
+| zoo-Surfnet | 50 | 40 | 122.5 / 296 | 0.1053 (0.2186) | 0.0341 (0.0466) | 3.088x | 0.1060 (0.1126) | 0.1079 (0.1143) | 0.0280 (0.0477) |
+| zoo-Uninett2010 | 74 | 40 | 146 / 1313 | 0.2183 (0.4612) | 0.0711 (0.0995) | 3.070x | 0.2219 (0.2311) | 0.2462 (0.2549) | 0.0367 (0.0824) |
+| rf-AS3967 | 79 | 40 | 98 / 1413 | 0.3005 (0.6321) | 0.0948 (0.1435) | 3.168x | 0.3469 (0.3550) | 0.3807 (0.3896) | 0.0509 (0.2188) |
+| rf-AS1755 | 87 | 40 | 114 / 766 | 0.3515 (0.8002) | 0.0955 (0.1295) | 3.679x | 0.4363 (0.4444) | 0.4496 (0.4532) | 0.0634 (0.1333) |
+| rf-AS1221 | 104 | 40 | 125 / 1594 | 0.3975 (0.9177) | 0.0988 (0.1762) | 4.023x | 0.4263 (0.4419) | 0.4302 (0.4398) | 0.0491 (0.1035) |
+| rf-AS6461 | 138 | 40 | 110 / 1553 | 1.023 (2.291) | 0.1293 (0.3407) | 7.918x | 1.332 (1.385) | 1.339 (1.347) | 0.0832 (0.3110) |
+| zoo-GtsCe | 149 | 40 | 479.5 / 8690 | 0.9354 (1.872) | 0.2185 (0.3013) | 4.281x | 1.051 (1.077) | 0.9882 (1.000) | 0.1380 (0.4640) |
+| zoo-Colt | 153 | 40 | 303 / 2448 | 0.9896 (1.995) | 0.1643 (0.2593) | 6.023x | 1.040 (1.059) | 0.9663 (0.9767) | 0.0769 (0.2475) |
+| rf-AS3257 | 161 | 40 | 160 / 3452 | 1.288 (2.906) | 0.2060 (0.3753) | 6.254x | 1.725 (1.753) | 1.617 (1.623) | 0.1460 (0.9133) |
+| zoo-Cogentco | 197 | 40 | 426 / 3424 | 1.534 (3.141) | 0.3218 (0.3758) | 4.766x | 1.594 (1.634) | 1.514 (1.526) | 0.1593 (0.3876) |
+| rf-AS1239 | 315 | 40 | 118 / 7711 | 5.929 (12.52) | 0.4785 (1.751) | 12.39x | 7.641 (7.765) | 6.698 (6.751) | 0.3553 (0.8473) |
+| all | 11-327 | 1480 | 59 / 8690 | 0.0166 (2.890) | 0.0362 (0.3206) | 0.4593x | 0.2219 (7.564) | 0.2462 (6.687) | 0.0333 (0.2840) |
 
 ## By kind of arc change (all networks)
 
@@ -128,11 +128,11 @@ All events of the set together, with the from-scratch times. *NK DynAPSP* = its 
 
 | arc change | events | NK DynAPSP | DynAPSP rebuilt events | ours update | ratio | NK APSP from scratch | ours compute | NK DynDijkstra (reference) | DynDijkstra wrong events | DynDijkstra-fresh wrong events |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| add | 259 | 0.0081 (0.0307) | 0 | 0.0986 (1.843) | 0.0820x | 0.3084 (10.72) | 0.3720 (7.917) | 0.0498 (0.3874) | 64 | 1 |
-| decrease | 480 | 0.0043 (0.0227) | 0 | 0.0619 (1.153) | 0.0699x | 0.2912 (10.75) | 0.3684 (7.764) | 0.0442 (0.3673) | 115 | 7 |
-| increase | 480 | 0.6455 (16.05) | 480 | 0.0629 (1.257) | 10.27x | 0.3188 (10.69) | 0.3872 (7.861) | 0.0478 (0.4414) | 129 | 32 |
-| none | 2 | 0.0000 (0.0000) | 0 | 0.0030 (0.0032) | 0.0000x | 0.0104 (0.0110) | 0.0169 (0.0170) | 0.0001 (0.0001) | 0 | 0 |
-| remove | 259 | 0.6319 (16.40) | 259 | 0.1144 (1.829) | 5.524x | 0.3102 (10.85) | 0.3482 (7.910) | 0.0672 (0.4815) | 67 | 12 |
+| add | 259 | 0.0051 (0.0213) | 0 | 0.0393 (0.3362) | 0.1298x | 0.2152 (7.576) | 0.2477 (6.679) | 0.0333 (0.2670) | 64 | 1 |
+| decrease | 480 | 0.0029 (0.0138) | 0 | 0.0324 (0.2962) | 0.0900x | 0.2154 (7.617) | 0.2445 (6.676) | 0.0302 (0.2596) | 115 | 7 |
+| increase | 480 | 0.4511 (11.45) | 480 | 0.0338 (0.3046) | 13.34x | 0.2279 (7.562) | 0.2496 (6.689) | 0.0333 (0.2904) | 129 | 32 |
+| none | 2 | 0.0000 (0.0000) | 0 | 0.0015 (0.0016) | 0.0000x | 0.0072 (0.0072) | 0.0122 (0.0122) | 0.0001 (0.0001) | 0 | 0 |
+| remove | 259 | 0.4458 (11.45) | 259 | 0.0456 (0.4058) | 9.777x | 0.2235 (7.585) | 0.2465 (6.690) | 0.0430 (0.3365) | 67 | 12 |
 
 ## Limits
 
