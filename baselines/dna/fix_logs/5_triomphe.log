@@ -1,0 +1,123 @@
+ Downloading crates ...
+  Downloaded unicode-width v0.1.13
+   Compiling proc-macro2 v1.0.103
+   Compiling unicode-width v0.1.13
+   Compiling quote v1.0.41
+   Compiling syn v1.0.109
+   Compiling serde v1.0.219
+   Compiling libc v0.2.191
+   Compiling num-traits v0.2.19
+   Compiling crossbeam-utils v0.8.23
+   Compiling pin-project-lite v0.2.18
+   Compiling slab v0.4.12
+   Compiling timely_logging v0.12.0 (https://github.com/ddlog-dev/timely-dataflow?branch=ddlog-4#5b999d00)
+   Compiling futures-task v0.3.31
+   Compiling abomonation v0.7.3
+   Compiling pin-utils v0.1.1
+   Compiling futures-core v0.3.34
+   Compiling memoffset v0.6.5
+   Compiling getopts v0.2.22
+   Compiling standback v0.2.17
+   Compiling proc-macro-hack v0.5.20+deprecated
+   Compiling once_cell v1.21.4
+   Compiling bytecheck v0.5.2
+   Compiling fnv v1.0.7
+   Compiling num-bigint v0.3.3
+   Compiling simdutf8 v0.1.5
+   Compiling rkyv v0.6.7
+   Compiling crossbeam-channel v0.5.17
+   Compiling zerocopy v0.8.66
+   Compiling num-rational v0.3.2
+   Compiling itoa v1.0.15
+   Compiling ryu v1.0.20
+   Compiling serde_json v1.0.140
+   Compiling syn v2.0.106
+   Compiling seahash v4.1.0
+   Compiling csv-core v0.1.13
+   Compiling tinyvec v1.13.3
+   Compiling num-integer v0.1.47
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling stable_deref_trait v1.2.1
+   Compiling byteorder v1.5.0
+   Compiling num-iter v0.1.46
+   Compiling const_fn v0.4.12
+   Compiling sequence_trie v0.3.6
+   Compiling time v0.2.27
+   Compiling dyn-clone v1.0.20
+   Compiling static_assertions v1.1.0
+   Compiling lock_api v0.4.13
+   Compiling smallvec v1.16.6
+   Compiling parking_lot_core v0.9.11
+   Compiling ahash v0.7.9
+   Compiling scopeguard v1.2.0
+   Compiling cfg-if v1.0.5
+   Compiling hashbrown v0.14.5
+   Compiling aho-corasick v1.1.5
+   Compiling parking_lot v0.12.4
+   Compiling hashbrown v0.12.3
+   Compiling version_check v0.1.5
+   Compiling regex-syntax v0.8.12
+   Compiling dashmap v5.5.3
+   Compiling siphasher v0.3.11
+   Compiling nom v4.2.3
+   Compiling phf_shared v0.10.0
+   Compiling internment v0.5.6
+   Compiling bitflags v0.4.0
+   Compiling thiserror v1.0.69
+   Compiling nix v0.5.1
+   Compiling encode_unicode v0.1.3
+   Compiling libtool v0.1.1
+   Compiling routing v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog)
+   Compiling bitflags v1.3.2
+   Compiling rustop v1.1.4
+   Compiling synstructure v0.12.6
+   Compiling regex-automata v0.4.19
+   Compiling rustyline v1.0.0
+   Compiling serde_derive v1.0.219
+   Compiling futures-macro v0.3.31
+   Compiling thiserror-impl v1.0.69
+   Compiling abomonation_derive v0.5.0
+   Compiling futures-util v0.3.31
+   Compiling ptr_meta_derive v0.1.4
+   Compiling bytecheck_derive v0.5.2
+   Compiling rkyv_derive v0.6.7
+   Compiling time-macros-impl v0.1.2
+   Compiling ddlog_derive v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/ddlog_derive)
+   Compiling ptr_meta v0.1.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling regex v1.13.2
+   Compiling rand_chacha v0.3.1
+   Compiling time-macros v0.1.1
+   Compiling rand v0.8.8
+   Compiling flatbuffers v2.1.2
+   Compiling enum-primitive-derive v0.2.2
+   Compiling twox-hash v1.6.3
+   Compiling phf_generator v0.10.0
+   Compiling phf_macros v0.10.0
+   Compiling phf v0.10.1
+   Compiling timely_communication v0.12.0 (https://github.com/ddlog-dev/timely-dataflow?branch=ddlog-4#5b999d00)
+   Compiling csv v1.3.1
+   Compiling num-complex v0.3.1
+   Compiling triomphe v0.1.12
+   Compiling erased-serde v0.3.31
+   Compiling ordered-float v2.10.1
+error[E0425]: cannot find function `addr_eq` in module `ptr`
+   --> /root/.cargo/registry/src/github.com-1ecc6299db9ec823/triomphe-0.1.12/src/arc.rs:282:14
+    |
+282 |         ptr::addr_eq(this.ptr(), other.ptr())
+    |              ^^^^^^^ not found in `ptr`
+
+error[E0658]: use of unstable library feature 'pointer_byte_offsets'
+   --> /root/.cargo/registry/src/github.com-1ecc6299db9ec823/triomphe-0.1.12/src/arc.rs:201:33
+    |
+201 |         let arc_inner_ptr = ptr.byte_sub(offset_of_data);
+    |                                 ^^^^^^^^
+    |
+    = note: see issue #96283 <https://github.com/rust-lang/rust/issues/96283> for more information
+
+Some errors have detailed explanations: E0425, E0658.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `triomphe` due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+exit 101
