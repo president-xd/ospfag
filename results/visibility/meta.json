@@ -1,11 +1,11 @@
 {
   "machine": {
-    "date_utc": "2026-11-29T06:07:46Z",
+    "date_utc": "2026-11-29T14:50:48Z",
     "os": "windows",
     "arch": "x86_64",
     "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
     "threads": 12,
-    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
     "build": "release",
     "single_threaded": true
   },
