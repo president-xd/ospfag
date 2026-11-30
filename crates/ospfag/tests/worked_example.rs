@@ -129,3 +129,18 @@ fn prefix_predictions() {
     assert_eq!(s["hijack_onpath"], serde_json::json!(["R1", "R2"]));
     assert!(predict(&net, &["prefix R1 dmz".to_string()]).is_err()); // R1 serves dmz itself
 }
+
+/// ATT&CK labels of the worked example's attack steps (data/attack_labels.md).
+#[test]
+fn attack_techniques_of_the_steps() {
+    let net = load("ii");
+    let a = Analyzer::new(&net, "C0");
+    let t = |l: &str| a.technique(l).map(|x| x.0);
+    assert_eq!(t("exploit CVE-W on W (http)"), Some("T1190")); // W is in the DMZ
+    assert_eq!(t("take over R1 (weak-password)"), Some("T1078"));
+    assert_eq!(t("log in to D (login) with the stolen password"), Some("T1078"));
+    assert_eq!(t("read the login password of A->D at R1"), Some("T1040"));
+    assert_eq!(t("routing lie: R1: cost R1->R3 = 1"), Some("T1557"));
+    assert_eq!(t("R1 re-routes dmz->dc login"), Some("T1599"));
+    assert_eq!(t("foothold in dmz via W"), None);
+}
