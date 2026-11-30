@@ -1,0 +1,11 @@
+seed 0: 10000 changes checked, 0 differences; 108 lie scenarios, 0 differences (8s)
+seed 1: 20000 changes checked, 0 differences; 230 lie scenarios, 0 differences (328s)
+seed 2: 30000 changes checked, 0 differences; 349 lie scenarios, 0 differences (346s)
+seed 3: 40000 changes checked, 0 differences; 482 lie scenarios, 0 differences (357s)
+seed 4: 50000 changes checked, 0 differences; 584 lie scenarios, 0 differences (363s)
+seed 5: 60000 changes checked, 0 differences; 675 lie scenarios, 0 differences (370s)
+seed 6: 70000 changes checked, 0 differences; 793 lie scenarios, 0 differences (376s)
+seed 7: 80000 changes checked, 0 differences; 885 lie scenarios, 0 differences (380s)
+seed 8: 90000 changes checked, 0 differences; 978 lie scenarios, 0 differences (388s)
+seed 9: 100000 changes checked, 0 differences; 1055 lie scenarios, 0 differences (396s)
+100000 random changes (69768 routing, 30232 configuration) checked against full recomputation: 0 differences. 1055 random lie scenarios (own-link or prefix, with retreat) checked against batch recomputation: 0 differences.
