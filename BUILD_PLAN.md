@@ -1,8 +1,10 @@
-# Complete Rust build: plan and decisions
+# Build plan and change history
 
-This is the durable record of the "complete Rust version" build. Agents working on parts of it should read this file first.
+This file records how the Rust version of ospfag was planned and built: the design decisions, the
+layout of the workspace, the core API, and every change made since, with the newest at the end.
+For how to use the project, see `README.md`.
 
-## Decisions made by the user
+## Design decisions
 
 1. **Scope.** Everything moves to Rust: network maker, file checks, every command, the experiment runner, plots, the report and the lab driver. All five missing items are built:
    - the prefix lie;
@@ -11,28 +13,29 @@ This is the durable record of the "complete Rust version" build. Agents working 
    - real maps and vulnerability data;
    - the N1 and N2 proofs, as a draft document.
 2. **Python.** It is kept as the reference until the Rust build is done, then deleted. Before deletion, its answers on a fixed corpus are saved under `tests/golden/`, so the Rust tests keep an independent cross-check.
-3. **Downloads.** All are approved: real topology maps, vulnerability data, and the baseline tools. Every download is recorded with its date, source URL and SHA-256 in `data/MANIFEST.md`.
+3. **Downloads.** Real topology maps, vulnerability data and the baseline tools are downloaded. Every download is recorded with its date, source URL and SHA-256 in `data/MANIFEST.md`.
 
 ## Workspace layout (Cargo workspace at the project root)
 
-| Crate | Binary | Owner | Contents |
-|---|---|---|---|
-| `crates/ospfag` | `ospfag` | main session | Core library: model, checks, routing, reach, solvers, engine, ladder, predict, network maker, CLI |
-| `crates/experiments` | `ospfag-exp` | main session | Experiments (scaling, ladder, criticality, stress, real maps), figures as plain SVG (own small writer, no font dependencies), RESULTS.md report |
-| `crates/lab` | `ospfag-lab` | lab agent | Real-router lab driver (Docker + FRR), stateful routers, prefix-lie validation |
-| `crates/ingest` | `ospfag-ingest` | data agent | Downloads and imports: Topology Zoo, Rocketfuel/REPETITA, KEV, EPSS, NVD; builds real-topology networks |
-| `crates/bl-mulval` | `bl-mulval` | MulVAL agent | Exports our model to MulVAL facts, runs MulVAL (Docker), compares goal sets and times |
-| `crates/bl-batfish` | `bl-batfish` | Batfish agent | Exports Cisco IOS configs, runs Batfish (Docker allinone), compares two-direction reach |
-| `crates/bl-networkit` | `bl-networkit` | NetworKit agent | BL4: NetworKit dynamic shortest paths (in Docker) against our incremental SPF; distances must be equal after every event |
-| `crates/bl-ddflow` | `bl-ddflow` | Datalog agent | The same ground rules in Differential Dataflow; compares values and update times |
-| `baselines/` | | agents | Dockerfiles and adapter scripts for the external tools, which use the tools' own languages |
-| `docs/proofs/` | | proofs agent | N1 and N2 drafts |
+| Crate | Binary | Contents |
+|---|---|---|
+| `crates/ospfag` | `ospfag` | Core library: model, checks, routing, reach, solvers, engine, ladder, predict, network maker, CLI |
+| `crates/experiments` | `ospfag-exp` | Experiments (scaling, ladder, criticality, stress, real maps), figures as plain SVG (own small writer, no font dependencies), RESULTS.md report |
+| `crates/lab` | `ospfag-lab` | Real-router lab driver (Docker + FRR), stateful routers, prefix-lie validation |
+| `crates/ingest` | `ospfag-ingest` | Downloads and imports: Topology Zoo, Rocketfuel/REPETITA, KEV, EPSS, NVD; builds real-topology networks |
+| `crates/bl-mulval` | `bl-mulval` | Exports our model to MulVAL facts, runs MulVAL (Docker), compares goal sets and times |
+| `crates/bl-batfish` | `bl-batfish` | Exports Cisco IOS configs, runs Batfish (Docker allinone), compares two-direction reach |
+| `crates/bl-networkit` | `bl-networkit` | BL4: NetworKit dynamic shortest paths (in Docker) against our incremental SPF; distances must be equal after every event |
+| `crates/bl-ddflow` | `bl-ddflow` | The same ground rules in Differential Dataflow; compares values and update times |
+| `baselines/` | | Dockerfiles and adapter scripts for the external tools, which use the tools' own languages |
+| `docs/proofs/` | | Definitions and proofs (N1, N2, N3) |
 
-Rules for parallel work:
+Build rules:
 
-- Only the main session edits `crates/ospfag`. Its public API only grows; nothing is renamed.
-- Every agent builds with its own target directory, `CARGO_TARGET_DIR=target/<crate>`, so builds do not block each other.
-- Agents write only inside their own crate and folders.
+- The public API of `crates/ospfag` only grows; nothing is renamed, so the other crates keep working.
+- Each crate can be built in its own target folder (`CARGO_TARGET_DIR=target/<crate>`), so builds do
+  not block each other.
+- Each crate writes only inside its own folders and `results/<name>/`.
 
 ## Core library API (stable)
 
@@ -67,21 +70,21 @@ The lie name for a prefix lie is `"<R>: advertise more-specific prefix of <S>"`.
 
 ## Order of work
 
-1. Main session: workspace and library; golden files from Python.
-2. In parallel: lab, data, the three baselines and the proofs as agents; the main session works on the core (C4, file checks, network maker, commands, tests).
-3. Main session: experiments, plots and report; final runs.
-4. Verify every agent's work; delete Python; update the docs.
+1. The workspace and the core library; the answers of the Python version saved as golden files.
+2. In parallel: the lab, the data, the baselines and the proofs, while the core gets C4, the file checks, the network maker, the commands and the tests.
+3. The experiments, figures and report; the final runs.
+4. Check every part again; remove the Python version; update the docs.
 
-Status on 2026-11-29: all four steps done. Every agent's work was checked by the main session (data hashes and validation; proofs read and their open item O3 closed in code; MulVAL, Batfish, Differential Dataflow and NetworKit comparisons re-run or re-derived from their raw files; the lab's findings reproduced and fixed, then the lab re-run). The Python version was deleted after its answers were saved in `tests/golden/`. The final runs of every experiment and baseline are made by `results/final_runs.sh` (logs in `results/final_logs/`).
+Status on 2026-11-29: all four steps done. Every part was checked again (data hashes and validation; proofs read and their open item O3 closed in code; MulVAL, Batfish, Differential Dataflow and NetworKit comparisons re-run or re-derived from their raw files; the lab's findings reproduced and fixed, then the lab re-run). The Python version was deleted after its answers were saved in `tests/golden/`. The final runs of every experiment and baseline are made by `results/final_runs.sh` (logs in `results/final_logs/`).
 
 ## Changes made during the build
 
 - **Upper bound of staged scenarios (UB_sep).** The proofs (docs/proofs/theory.md, Theorem 6.5 and open item O3) showed that the union-based upper bound of a staged lie scenario does not always sit above the lower bound. The engine now reports UB_sep: a step that gains a privilege is paid once over all stages; a step that only sets up a network fact is paid again in each stage that uses it. This makes LB <= UB <= TREE a theorem. On the golden corpus no ladder result changed; 8 of 2,502 traced lie results rose by exactly 4 units (4 x 10^-6).
 - **Figures.** Plain SVG from a small writer inside `crates/experiments` instead of plotters, so no font libraries are needed and every mark carries a hover title with its exact value.
-- **BL4 added late.** The plan lists four baselines (BL2 MulVAL, BL4 NetworKit, BL5 Batfish, BL7 Differential Dataflow); BL4 had no agent at first and was started after the others.
+- **BL4 added late.** The plan lists four baselines (BL2 MulVAL, BL4 NetworKit, BL5 Batfish, BL7 Differential Dataflow); BL4 was started after the others.
 - **Router criticality.** Reported for C1, C3 and C4. With prefix lies (C4), nearly every router that can be taken over becomes equally dangerous, so the C4 ranking has very few distinct scores; C3 is the informative ranking.
-- **BL4 uses DynAPSP.** NetworKit 11.3's `DynDijkstra` gives wrong distances (reproduced by the agent and again independently by the main session: one node stays at 3600 when 3800 is right, and a source gets distance 20 to itself). BL4 therefore uses `DynAPSP`, rebuilt for link failures and cost increases, which it does not support. Its distances equal ours on every event.
-- **Routing update in place.** `routing::update_in_place` replaces only the distance rows of affected sources and the next-hop rows of affected routers, and records them for undo (`routing::undo`). Before, every update copied and compared the whole n x n tables, so the routing layer was not bounded by the size of the change (noted in the proofs and by the BL4 agent). `routing::update` (copy, then in place) is kept for tests.
+- **BL4 uses DynAPSP.** NetworKit 11.3's `DynDijkstra` gives wrong distances (reproduced twice, independently: one node stays at 3600 when 3800 is right, and a source gets distance 20 to itself). BL4 therefore uses `DynAPSP`, rebuilt for link failures and cost increases, which it does not support. Its distances equal ours on every event.
+- **Routing update in place.** `routing::update_in_place` replaces only the distance rows of affected sources and the next-hop rows of affected routers, and records them for undo (`routing::undo`). Before, every update copied and compared the whole n x n tables, so the routing layer was not bounded by the size of the change (noted in the proofs and in the BL4 work). `routing::update` (copy, then in place) is kept for tests.
 - **Stateful routers, per connection.** The real-router lab showed two errors in the old stateful rule (a router on only one direction of a connection; equal-cost paths judged as a union). The model now judges each connection (one forward and one return path): it works when both paths pass their filters and every stateful router is on both or neither; must-reach and on-path follow from the working connections. Used only when a network has stateful routers (the network maker adds them with `--stateful`). The old rule stays behind `set_legacy_stateful` / `OSPFAG_LEGACY_STATEFUL` for replaying the Python answers; on those 118 networks no ladder result and no saved prediction changes, while on 127 random networks with stateful routers the brute force confirms the new rule where the two differ. The lab default becomes strict conntrack.
 - **Configuration changes in place.** Vulnerabilities, deny rules, management sources and weakness probabilities are what-if events like routing changes (`Analyzer::apply_config`, `whatif_config`, `ospfag whatif`), with exact undo. Tested against fresh builds (`tests/config.rs`, six deliberate bugs caught) and mixed into the stress run (30% of its events) and the scaling and real-map timings. The staged batch check behind the lie tests now matches facts by canonical name, because flows made by configuration changes come in a different order than in a fresh build.
 - **New experiments.** `visibility` (does the cheapest lie break user traffic?), `sensitivity` (a full grid over the hand-set probabilities and shares), `exact` (the true pay-once optimum by an integer program with good_lp and the pure-Rust microlp solver, and by an independent branch and bound; they must agree, and the integer program is stopped after 2 minutes per goal because microlp has no time limit and one instance ran for over 30 minutes; the result: neither LB nor UB is always the optimum, see `docs/proofs/theory.md` G7), `multilie` (every plan of up to two own-link lies, and of up to three on the networks with 4 access routers) and `stateful` (stateful firewalls at the edge and data centres, or in the core).
