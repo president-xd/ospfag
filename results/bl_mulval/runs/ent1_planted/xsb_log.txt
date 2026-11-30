@@ -13,8 +13,8 @@ XSB Version 3.8.0 (Three-Buck Chuck) of October 28, 2017
 [translate loaded]
 [attack_trace loaded]
 [auxiliary loaded]
-[/tmp/runs/ent1_planted/running_rules.P dynamically loaded, cpu time used: 0.0070 seconds]
-[/tmp/runs/ent1_planted/input.P dynamically loaded, cpu time used: 0.0320 seconds]
+[/tmp/runs/ent1_planted/running_rules.P dynamically loaded, cpu time used: 0.0060 seconds]
+[/tmp/runs/ent1_planted/input.P dynamically loaded, cpu time used: 0.0310 seconds]
 [/opt/mulval/src/analyzer/advances_notrim.P dynamically loaded, cpu time used: 0.0000 seconds]
 @@@@@@@@@@@@@@Done transforming in mode dynamic_decl
 
