@@ -1,10 +1,14 @@
 # ospfag-ingest: real maps and real vulnerabilities
 
-Builds analyzable network files for `ospfag` from real router topologies and real CVEs.
+This program builds network files for `ospfag` from real router maps and real vulnerability data,
+and checks the ATT&CK labels against MITRE's data.
 
-1. `fetch` downloads the sources and records where every file came from.
-2. `vulns` picks real CVEs for each host service.
-3. `topology` turns the router maps into network files with enterprise parts attached.
+1. `fetch` downloads the sources and records where every file came from, with its SHA-256.
+2. `vulns` picks real CVEs for each kind of service.
+3. `topology` turns the real router maps into network files, with company parts attached.
+4. `versions` gives the services of a network the CVEs of their exact product and version.
+5. `synthetic` makes networks on synthetic router graphs (four textbook graph models).
+6. `attack` checks the ATT&CK technique of every kind of attack step against MITRE's data.
 
 ## Build and run (from the project root)
 
@@ -28,6 +32,8 @@ $env:CARGO_TARGET_DIR="target/ingest"; cargo build --release -p ospfag-ingest
 | `topology` | `--seeds 1,2` (default), `--p-rule epss\|cvss` (default `epss`), `--out DIR` (default `inputs/real`) | `inputs/real/*.json`, `inputs/real/INDEX.md` |
 | `check` | `FILE...` | nothing; one line per file |
 | `versions` | `NET.json --out OUT.json`, `--p-rule epss\|cvss` (default `epss`) | the network with the CVEs of each service's product and version |
+| `synthetic` | `--sizes 50,100,200`, `--graphs 1,2`, `--out DIR` (default `inputs/synthetic`) | `inputs/synthetic/*.json`, `inputs/synthetic/INDEX.md` |
+| `attack` | none (needs the ATT&CK file from `fetch`) | `data/attack_check.md` |
 
 HTTP downloads use the system `curl.exe` (Windows 11 ships one with Schannel TLS). A Rust TLS stack would need a C compiler (ring) or `dlltool` (windows-sys 0.61 via schannel), and the default `windows-gnu` toolchain here has neither.
 
@@ -39,9 +45,10 @@ HTTP downloads use the system `curl.exe` (Windows 11 ships one with Schannel TLS
 | Internet Topology Zoo (`mroughan/InternetTopologyZoo`, pinned commit) | `graphml.tar.gz` (all 261 maps) and `LICENSE` | `data/raw/topology-zoo/` | CC BY 4.0. Cite Knight et al., IEEE JSAC 29(9), 2011. |
 | CISA KEV | `known_exploited_vulnerabilities.json` | `data/raw/kev/` | CC0 1.0 (as stated by CISA in cisagov/kev-data); no endorsement implied. |
 | FIRST / Empirical Security EPSS | daily `epss_scores-<date>.csv.gz` | `data/raw/epss/` | Free, no registration; no explicit licence stated. Cite Jacobs et al., EPSS. |
+| MITRE ATT&CK (`mitre-attack/attack-stix-data`, pinned commit) | `enterprise-attack-20.1.json`, the ATT&CK Enterprise v20.1 STIX bundle | `data/raw/mitre-attack/` | MITRE's terms of use: free to use with MITRE's copyright notice. |
 | NVD CVE JSON 2.0 feeds | `nvdcve-2.0-<year>.json.gz` and `.meta` for 2002 to 2026 | `data/raw/nvd/` | US Government work. "This product uses data from the NVD API but is not endorsed or certified by the NVD." |
 
-The UW Rocketfuel site was not used (REPETITA has the weighted maps). Nothing else is downloaded.
+The UW Rocketfuel site was not used (REPETITA has the weighted maps). No other source is downloaded.
 
 ### Provenance and reproducibility
 
