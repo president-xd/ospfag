@@ -1,0 +1,60 @@
+size 4 seed 0: 371 facts, 540 rules, BL6 0.0001 s, Knuth 0.00004 s, differing 0
+size 4 seed 1: 240 facts, 349 rules, BL6 0.0000 s, Knuth 0.00002 s, differing 0
+size 4 seed 2: 283 facts, 419 rules, BL6 0.0000 s, Knuth 0.00002 s, differing 0
+size 4 seed 3: 283 facts, 412 rules, BL6 0.0000 s, Knuth 0.00002 s, differing 0
+size 4 seed 4: 301 facts, 434 rules, BL6 0.0000 s, Knuth 0.00002 s, differing 0
+size 4 seed 5: 314 facts, 453 rules, BL6 0.0000 s, Knuth 0.00002 s, differing 0
+size 4 seed 6: 252 facts, 372 rules, BL6 0.0000 s, Knuth 0.00002 s, differing 0
+size 4 seed 7: 238 facts, 338 rules, BL6 0.0000 s, Knuth 0.00002 s, differing 0
+size 4 seed 8: 388 facts, 557 rules, BL6 0.0000 s, Knuth 0.00003 s, differing 0
+size 4 seed 9: 201 facts, 277 rules, BL6 0.0000 s, Knuth 0.00002 s, differing 0
+size 8 seed 0: 539 facts, 810 rules, BL6 0.0001 s, Knuth 0.00004 s, differing 0
+size 8 seed 1: 732 facts, 1096 rules, BL6 0.0001 s, Knuth 0.00005 s, differing 0
+size 8 seed 2: 418 facts, 655 rules, BL6 0.0001 s, Knuth 0.00003 s, differing 0
+size 8 seed 3: 545 facts, 777 rules, BL6 0.0001 s, Knuth 0.00004 s, differing 0
+size 8 seed 4: 539 facts, 817 rules, BL6 0.0001 s, Knuth 0.00004 s, differing 0
+size 8 seed 5: 416 facts, 638 rules, BL6 0.0001 s, Knuth 0.00003 s, differing 0
+size 8 seed 6: 539 facts, 781 rules, BL6 0.0001 s, Knuth 0.00004 s, differing 0
+size 8 seed 7: 696 facts, 1047 rules, BL6 0.0001 s, Knuth 0.00005 s, differing 0
+size 8 seed 8: 453 facts, 668 rules, BL6 0.0001 s, Knuth 0.00003 s, differing 0
+size 8 seed 9: 387 facts, 554 rules, BL6 0.0000 s, Knuth 0.00003 s, differing 0
+size 16 seed 0: 969 facts, 1482 rules, BL6 0.0001 s, Knuth 0.00006 s, differing 0
+size 16 seed 1: 1233 facts, 1977 rules, BL6 0.0001 s, Knuth 0.00009 s, differing 0
+size 16 seed 2: 895 facts, 1453 rules, BL6 0.0001 s, Knuth 0.00006 s, differing 0
+size 16 seed 3: 1244 facts, 2031 rules, BL6 0.0002 s, Knuth 0.00009 s, differing 0
+size 16 seed 4: 1358 facts, 2225 rules, BL6 0.0002 s, Knuth 0.00009 s, differing 0
+size 16 seed 5: 817 facts, 1313 rules, BL6 0.0001 s, Knuth 0.00005 s, differing 0
+size 16 seed 6: 1273 facts, 2050 rules, BL6 0.0001 s, Knuth 0.00009 s, differing 0
+size 16 seed 7: 859 facts, 1414 rules, BL6 0.0001 s, Knuth 0.00006 s, differing 0
+size 16 seed 8: 1317 facts, 2194 rules, BL6 0.0001 s, Knuth 0.00009 s, differing 0
+size 16 seed 9: 985 facts, 1657 rules, BL6 0.0001 s, Knuth 0.00008 s, differing 0
+size 32 seed 0: 2963 facts, 5186 rules, BL6 0.0004 s, Knuth 0.00021 s, differing 0
+size 32 seed 1: 3512 facts, 5672 rules, BL6 0.0004 s, Knuth 0.00023 s, differing 0
+size 32 seed 2: 2988 facts, 5243 rules, BL6 0.0004 s, Knuth 0.00022 s, differing 0
+size 32 seed 3: 2773 facts, 4674 rules, BL6 0.0003 s, Knuth 0.00018 s, differing 0
+size 32 seed 4: 2154 facts, 3821 rules, BL6 0.0002 s, Knuth 0.00015 s, differing 0
+size 32 seed 5: 2730 facts, 4578 rules, BL6 0.0004 s, Knuth 0.00018 s, differing 0
+size 32 seed 6: 3830 facts, 6474 rules, BL6 0.0005 s, Knuth 0.00028 s, differing 0
+size 32 seed 7: 2603 facts, 4347 rules, BL6 0.0003 s, Knuth 0.00017 s, differing 0
+size 32 seed 8: 3037 facts, 5251 rules, BL6 0.0004 s, Knuth 0.00021 s, differing 0
+size 32 seed 9: 2914 facts, 5044 rules, BL6 0.0004 s, Knuth 0.00022 s, differing 0
+size 64 seed 0: 10573 facts, 18450 rules, BL6 0.0017 s, Knuth 0.00078 s, differing 0
+size 64 seed 1: 10796 facts, 19246 rules, BL6 0.0018 s, Knuth 0.00082 s, differing 0
+size 64 seed 2: 8163 facts, 14498 rules, BL6 0.0013 s, Knuth 0.00062 s, differing 0
+size 64 seed 3: 9438 facts, 16762 rules, BL6 0.0014 s, Knuth 0.00066 s, differing 0
+size 64 seed 4: 10536 facts, 18317 rules, BL6 0.0017 s, Knuth 0.00085 s, differing 0
+size 64 seed 5: 8711 facts, 15582 rules, BL6 0.0014 s, Knuth 0.00073 s, differing 0
+size 64 seed 6: 9198 facts, 16067 rules, BL6 0.0016 s, Knuth 0.00069 s, differing 0
+size 64 seed 7: 11194 facts, 19284 rules, BL6 0.0020 s, Knuth 0.00076 s, differing 0
+size 64 seed 8: 9631 facts, 16860 rules, BL6 0.0016 s, Knuth 0.00070 s, differing 0
+size 64 seed 9: 10499 facts, 18651 rules, BL6 0.0017 s, Knuth 0.00076 s, differing 0
+BL6: the AND/OR path algorithm of Levner and Tsadikovich (Algorithms 2024, Algorithm 1) on our attack graphs (level C2), against our max-rule solver (every fact value), Knuth's method with a heap (max rule, from scratch) and our incremental what-if of a single link failure (medians over the seeds).
+
+| Access routers | Routers | Facts | Rules | Differing facts | BL6 from scratch (ms) | Knuth from scratch (ms) | BL6 / Knuth | Our what-if (ms) |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 11 | 283 | 416 | 0 | 0.037 | 0.022 | 2x | 0.056 |
+| 8 | 17 | 539 | 779 | 0 | 0.061 | 0.039 | 2x | 0.103 |
+| 16 | 27 | 1109 | 1817 | 0 | 0.129 | 0.080 | 2x | 0.127 |
+| 32 | 47 | 2938 | 5115 | 0 | 0.367 | 0.207 | 2x | 0.199 |
+| 64 | 87 | 10065 | 17588 | 0 | 1.622 | 0.743 | 2x | 0.432 |
+
