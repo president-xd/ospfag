@@ -1,0 +1,3 @@
+Measured on 2026-11-30, about 00:40 UTC, on mains power with nothing else running (the machine of results/*/meta.json).
+test suite: cargo test --release -p ospfag (already built): 53 tests in 12 test files, all ok, 32.3 s wall; output in test_suite.log
+clean build: cargo build --release --workspace into an empty target folder: 101.8 s wall
