@@ -1,7 +1,9 @@
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running tests\stateful_sets.rs (D:/DAA-Research/dev-target\release\build\ospfag/8887dec1d2e0258b\out\stateful_sets-8887dec1d2e0258b.exe)
 
 running 1 test
 20x20 grid, build and one stateful connection: 0.012 s
 test signature_sets_equal_path_listing ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
 
