@@ -1,0 +1,631 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.74kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [ 1/13] FROM docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+#4 resolve docker.io/library/ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb 0.0s done
+#4 DONE 0.0s
+
+#5 [ 2/13] RUN apt-get update && apt-get install -y --no-install-recommends openjdk-11-jdk-headless maven git curl ca-certificates       build-essential pkg-config cmake && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 47.63kB done
+#6 DONE 0.1s
+
+#7 [ 3/13] RUN curl -sSL -o /tmp/fb.tar.gz https://github.com/google/flatbuffers/archive/refs/tags/v2.0.0.tar.gz     && echo "9ddb9031798f4f8754d00fca2f1a68ecf9d0f83dfac7239af1311e4fd9a565c4  /tmp/fb.tar.gz" | sha256sum -c -     && mkdir -p /tmp/fb && tar xzf /tmp/fb.tar.gz -C /tmp/fb --strip-components=1     && cd /tmp/fb && cmake -DFLATBUFFERS_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-Wno-error" .     && make -j4 flatc && cp flatc /usr/local/bin/ && cd / && rm -rf /tmp/fb /tmp/fb.tar.gz
+#7 2.427 /tmp/fb.tar.gz: OK
+#7 2.527 -- The C compiler identification is GNU 11.4.0
+#7 2.566 -- The CXX compiler identification is GNU 11.4.0
+#7 2.572 -- Detecting C compiler ABI info
+#7 2.616 -- Detecting C compiler ABI info - done
+#7 2.621 -- Check for working C compiler: /usr/bin/cc - skipped
+#7 2.622 -- Detecting C compile features
+#7 2.622 -- Detecting C compile features - done
+#7 2.625 -- Detecting CXX compiler ABI info
+#7 2.678 -- Detecting CXX compiler ABI info - done
+#7 2.684 -- Check for working CXX compiler: /usr/bin/c++ - skipped
+#7 2.684 -- Detecting CXX compile features
+#7 2.685 -- Detecting CXX compile features - done
+#7 2.686 -- Looking for strtof_l
+#7 2.743 -- Looking for strtof_l - found
+#7 2.744 -- Looking for strtoull_l
+#7 2.801 -- Looking for strtoull_l - found
+#7 2.801 -- CMAKE_CXX_FLAGS: -Wno-error -std=c++0x -Wall -pedantic -Werror -Wextra -Werror=shadow -faligned-new -Werror=implicit-fallthrough=2 -Wunused-result -Werror=unused-result -Wunused-parameter -Werror=unused-parameter -fsigned-char
+#7 2.804 fatal: not a git repository (or any of the parent directories): .git
+#7 2.804 CMake Warning at CMake/Version.cmake:22 (message):
+#7 2.804   git describe failed with exit code: 128
+#7 2.804 Call Stack (most recent call first):
+#7 2.804   CMakeLists.txt:559 (include)
+#7 2.804 
+#7 2.804 
+#7 2.804 -- Proceeding with version: 2.0.0.0
+#7 2.806 -- Configuring done
+#7 2.813 -- Generating done
+#7 2.814 -- Build files have been written to: /tmp/fb
+#7 2.849 [  6%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_text.cpp.o
+#7 2.849 [  6%] Building CXX object CMakeFiles/flatc.dir/src/idl_parser.cpp.o
+#7 2.850 [ 10%] Building CXX object CMakeFiles/flatc.dir/src/reflection.cpp.o
+#7 2.853 [ 13%] Building CXX object CMakeFiles/flatc.dir/src/util.cpp.o
+#7 3.408 [ 16%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_cpp.cpp.o
+#7 4.506 [ 20%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_csharp.cpp.o
+#7 4.918 [ 23%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_dart.cpp.o
+#7 7.105 [ 26%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_kotlin.cpp.o
+#7 8.221 [ 30%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_go.cpp.o
+#7 9.187 [ 33%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_java.cpp.o
+#7 8.724 [ 36%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_ts.cpp.o
+#7 9.170 [ 40%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_php.cpp.o
+#7 10.13 [ 43%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_python.cpp.o
+#7 10.83 [ 46%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_lobster.cpp.o
+#7 11.44 [ 50%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_lua.cpp.o
+#7 12.26 [ 53%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_rust.cpp.o
+#7 12.84 [ 56%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_fbs.cpp.o
+#7 13.44 [ 60%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_grpc.cpp.o
+#7 13.56 [ 63%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_json_schema.cpp.o
+#7 13.99 [ 66%] Building CXX object CMakeFiles/flatc.dir/src/idl_gen_swift.cpp.o
+#7 15.11 [ 70%] Building CXX object CMakeFiles/flatc.dir/src/flatc.cpp.o
+#7 15.32 [ 73%] Building CXX object CMakeFiles/flatc.dir/src/flatc_main.cpp.o
+#7 16.28 [ 76%] Building CXX object CMakeFiles/flatc.dir/src/code_generators.cpp.o
+#7 17.09 [ 80%] Building CXX object CMakeFiles/flatc.dir/grpc/src/compiler/cpp_generator.cc.o
+#7 17.65 [ 83%] Building CXX object CMakeFiles/flatc.dir/grpc/src/compiler/go_generator.cc.o
+#7 17.73 [ 86%] Building CXX object CMakeFiles/flatc.dir/grpc/src/compiler/java_generator.cc.o
+#7 17.75 [ 90%] Building CXX object CMakeFiles/flatc.dir/grpc/src/compiler/python_generator.cc.o
+#7 18.41 [ 93%] Building CXX object CMakeFiles/flatc.dir/grpc/src/compiler/swift_generator.cc.o
+#7 18.79 [ 96%] Building CXX object CMakeFiles/flatc.dir/grpc/src/compiler/ts_generator.cc.o
+#7 20.28 [100%] Linking CXX executable flatc
+#7 20.38 [100%] Built target flatc
+#7 DONE 20.4s
+
+#8 [ 4/13] RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.65.0
+#8 0.615 info: downloading installer
+#8 10.12 info: profile set to minimal
+#8 10.12 info: default host tuple is x86_64-unknown-linux-gnu
+#8 10.12 info: syncing channel updates for 1.65.0-x86_64-unknown-linux-gnu
+#8 10.85 info: latest update on 2022-11-03 for version 1.65.0 (897e37553 2022-11-02)
+#8 10.85 info: downloading 3 components
+#8 49.62 
+#8 49.62 info: default toolchain set to 1.65.0-x86_64-unknown-linux-gnu
+#8 49.63   1.65.0-x86_64-unknown-linux-gnu installed - rustc 1.65.0 (897e37553 2022-11-02)
+#8 49.63 
+#8 49.63 
+#8 49.63 Rust is installed now. Great!
+#8 49.63 
+#8 49.63 To get started you may need to restart your current shell.
+#8 49.63 This would reload your PATH environment variable to include
+#8 49.63 Cargo's bin directory ($HOME/.cargo/bin).
+#8 49.63 
+#8 49.63 To configure your current shell, you need to source the
+#8 49.63 corresponding env file under $HOME/.cargo.
+#8 49.63 
+#8 49.63 Consider running the right command for your shell (note the leading DOT):
+#8 49.63 . "$HOME/.cargo/env" # For sh/ash/dash/pdksh/bash
+#8 49.63 cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+#8 49.63 CC_x86_64-unknown-linux-gnu = None
+#8 49.63 cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+#8 49.63 CC_x86_64_unknown_linux_gnu = None
+#8 49.63 cargo:rerun-if-env-changed=HOST_CC
+#8 49.63 HOST_CC = None
+#8 49.63 cargo:rerun-if-env-changed=CC
+#8 49.63 CC = None
+#8 49.63 cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+#8 49.65 cargo:rerun-if-env-changed=CPATH
+#8 49.65 cargo:rerun-if-env-changed=C_INCLUDE_PATH
+#8 49.65 cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+#8 49.65 cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+#8 49.65 cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+#8 49.65 cargo:rerun-if-env-changed=COMPILER_PATH
+#8 49.65 cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+#8 49.65 cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+#8 49.65 cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+#8 49.65 CRATE_CC_NO_DEFAULTS = None
+#8 49.65 cargo:rerun-if-env-changed=CFLAGS
+#8 49.65 CFLAGS = None
+#8 49.65 cargo:rerun-if-env-changed=HOST_CFLAGS
+#8 49.65 HOST_CFLAGS = None
+#8 49.65 cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+#8 49.65 CFLAGS_x86_64_unknown_linux_gnu = None
+#8 49.65 cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+#8 49.65 CFLAGS_x86_64-unknown-linux-gnu = None
+#8 DONE 49.8s
+
+#9 [ 5/13] RUN curl -sSL -o /tmp/ddlog.tar.gz https://github.com/vmware-archive/differential-datalog/releases/download/v1.2.3/ddlog-v1.2.3-20211213235218-Linux.tar.gz     && echo "a54eb4bc8bfce926e5391a9c03e0b07477de0c26799c05b6e381436803104115  /tmp/ddlog.tar.gz" | sha256sum -c -     && mkdir -p /opt && tar xzf /tmp/ddlog.tar.gz -C /opt && rm /tmp/ddlog.tar.gz
+#9 16.17 /tmp/ddlog.tar.gz: OK
+#9 DONE 17.3s
+
+#10 [ 6/13] RUN git clone https://github.com/XJTU-NetVerify/dna /opt/dna && cd /opt/dna && git checkout 6dc8c7f0e519653f21358ac7b3eb22acdb27e1d2
+#10 0.249 Cloning into '/opt/dna'...
+#10 22.71 Note: switching to '6dc8c7f0e519653f21358ac7b3eb22acdb27e1d2'.
+#10 22.71 
+#10 22.71 You are in 'detached HEAD' state. You can look around, make experimental
+#10 22.71 changes and commit them, and you can discard any commits you make in this
+#10 22.71 state without impacting any branches by switching back to a branch.
+#10 22.71 
+#10 22.71 If you want to create a new branch to retain commits you create, you may
+#10 22.71 do so (now or later) by using -c with the switch command. Example:
+#10 22.71 
+#10 22.71   git switch -c <new-branch-name>
+#10 22.71 
+#10 22.71 Or undo this operation with:
+#10 22.71 
+#10 22.71   git switch -
+#10 22.71 
+#10 22.71 Turn off this advice by setting config variable advice.detachedHead to false
+#10 22.71 
+#10 22.71 HEAD is now at 6dc8c7f first commit
+#10 DONE 22.8s
+
+#11 [ 7/13] RUN cd /opt/dna/deps && sh ./install-jars.sh
+#11 0.880 [[1;34mINFO[m] Scanning for projects...
+#11 1.065 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.pom
+#11 1.355 Progress (1): 3.9 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.pom (3.9 kB at 12 kB/s)
+#11 1.415 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/22/maven-plugins-22.pom
+#11 1.462 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 13 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/22/maven-plugins-22.pom (13 kB at 136 kB/s)
+#11 1.516 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/21/maven-parent-21.pom
+#11 1.558 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 16 kBProgress (1): 20 kBProgress (1): 25 kBProgress (1): 26 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/21/maven-parent-21.pom (26 kB at 314 kB/s)
+#11 1.605 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/10/apache-10.pom
+#11 1.653 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 15 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/10/apache-10.pom (15 kB at 159 kB/s)
+#11 1.708 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.jar
+#11 1.753 Progress (1): 3.3/25 kBProgress (1): 6.0/25 kBProgress (1): 8.2/25 kBProgress (1): 11/25 kB Progress (1): 14/25 kBProgress (1): 16/25 kBProgress (1): 19/25 kBProgress (1): 22/25 kBProgress (1): 25/25 kBProgress (1): 25 kB                      Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-clean-plugin/2.5/maven-clean-plugin-2.5.jar (25 kB at 268 kB/s)
+#11 1.807 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-install-plugin/2.4/maven-install-plugin-2.4.pom
+#11 1.852 Progress (1): 4.1 kBProgress (1): 6.4 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-install-plugin/2.4/maven-install-plugin-2.4.pom (6.4 kB at 73 kB/s)
+#11 1.898 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/23/maven-plugins-23.pom
+#11 1.941 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 9.2 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-plugins/23/maven-plugins-23.pom (9.2 kB at 111 kB/s)
+#11 1.984 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/22/maven-parent-22.pom
+#11 2.026 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 16 kBProgress (1): 20 kBProgress (1): 25 kBProgress (1): 29 kBProgress (1): 30 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/22/maven-parent-22.pom (30 kB at 350 kB/s)
+#11 2.073 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/11/apache-11.pom
+#11 2.122 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 15 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/11/apache-11.pom (15 kB at 161 kB/s)
+#11 2.169 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-install-plugin/2.4/maven-install-plugin-2.4.jar
+#11 2.210 Progress (1): 3.4/27 kBProgress (1): 7.5/27 kBProgress (1): 12/27 kB Progress (1): 16/27 kBProgress (1): 20/27 kBProgress (1): 24/27 kBProgress (1): 27 kB                      Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/plugins/maven-install-plugin/2.4/maven-install-plugin-2.4.jar (27 kB at 306 kB/s)
+#11 2.264 [[1;34mINFO[m] 
+#11 2.264 [[1;34mINFO[m] [1m------------------< [0;36morg.apache.maven:standalone-pom[0;1m >-------------------[m
+#11 2.264 [[1;34mINFO[m] [1mBuilding Maven Stub Project (No POM) 1[m
+#11 2.264 [[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+#11 2.270 [[1;34mINFO[m] 
+#11 2.270 [[1;34mINFO[m] [1m--- [0;32mmaven-install-plugin:2.4:install-file[m [1m(default-cli)[m @ [36mstandalone-pom[0;1m ---[m
+#11 2.278 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.pom
+#11 2.319 Progress (1): 1.5 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.pom (1.5 kB at 18 kB/s)
+#11 2.362 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven/2.0.6/maven-2.0.6.pom
+#11 2.403 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 9.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven/2.0.6/maven-2.0.6.pom (9.0 kB at 109 kB/s)
+#11 2.448 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/5/maven-parent-5.pom
+#11 2.489 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 15 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-parent/5/maven-parent-5.pom (15 kB at 188 kB/s)
+#11 2.532 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/3/apache-3.pom
+#11 2.574 Progress (1): 3.4 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/apache/3/apache-3.pom (3.4 kB at 41 kB/s)
+#11 2.642 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-project/2.0.6/maven-project-2.0.6.pom
+#11 2.683 Progress (1): 2.6 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-project/2.0.6/maven-project-2.0.6.pom (2.6 kB at 31 kB/s)
+#11 2.731 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-settings/2.0.6/maven-settings-2.0.6.pom
+#11 2.775 Progress (1): 2.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-settings/2.0.6/maven-settings-2.0.6.pom (2.0 kB at 24 kB/s)
+#11 2.820 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-model/2.0.6/maven-model-2.0.6.pom
+#11 2.863 Progress (1): 3.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-model/2.0.6/maven-model-2.0.6.pom (3.0 kB at 35 kB/s)
+#11 2.912 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/1.4.1/plexus-utils-1.4.1.pom
+#11 2.953 Progress (1): 1.9 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/1.4.1/plexus-utils-1.4.1.pom (1.9 kB at 24 kB/s)
+#11 2.996 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/1.0.11/plexus-1.0.11.pom
+#11 3.038 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 9.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/1.0.11/plexus-1.0.11.pom (9.0 kB at 108 kB/s)
+#11 3.083 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.pom
+#11 3.124 Progress (1): 3.9 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.pom (3.9 kB at 48 kB/s)
+#11 3.168 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-containers/1.0.3/plexus-containers-1.0.3.pom
+#11 3.258 Progress (1): 492 B                   Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-containers/1.0.3/plexus-containers-1.0.3.pom (492 B at 3.7 kB/s)
+#11 3.302 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/1.0.4/plexus-1.0.4.pom
+#11 3.343 Progress (1): 4.1 kBProgress (1): 5.7 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/1.0.4/plexus-1.0.4.pom (5.7 kB at 71 kB/s)
+#11 3.386 Downloading from central: https://repo.maven.apache.org/maven2/junit/junit/3.8.1/junit-3.8.1.pom
+#11 3.430 Progress (1): 998 B                   Downloaded from central: https://repo.maven.apache.org/maven2/junit/junit/3.8.1/junit-3.8.1.pom (998 B at 12 kB/s)
+#11 3.475 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/1.0.4/plexus-utils-1.0.4.pom
+#11 3.517 Progress (1): 4.1 kBProgress (1): 6.9 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/1.0.4/plexus-utils-1.0.4.pom (6.9 kB at 81 kB/s)
+#11 3.564 Downloading from central: https://repo.maven.apache.org/maven2/classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.pom
+#11 3.607 Progress (1): 3.1 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.pom (3.1 kB at 37 kB/s)
+#11 3.653 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.pom
+#11 3.695 Progress (1): 2.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.pom (2.0 kB at 24 kB/s)
+#11 3.743 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.pom
+#11 3.785 Progress (1): 2.6 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.pom (2.6 kB at 32 kB/s)
+#11 3.830 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.pom
+#11 3.872 Progress (1): 1.9 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.pom (1.9 kB at 22 kB/s)
+#11 3.918 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.pom
+#11 3.962 Progress (1): 1.6 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.pom (1.6 kB at 19 kB/s)
+#11 4.006 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.pom
+#11 4.047 Progress (1): 1.9 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.pom (1.9 kB at 25 kB/s)
+#11 4.088 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/3.0.5/plexus-utils-3.0.5.pom
+#11 4.130 Progress (1): 2.5 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/3.0.5/plexus-utils-3.0.5.pom (2.5 kB at 31 kB/s)
+#11 4.172 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/3.1/plexus-3.1.pom
+#11 4.216 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 16 kBProgress (1): 19 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/3.1/plexus-3.1.pom (19 kB at 214 kB/s)
+#11 4.262 Downloading from central: https://repo.maven.apache.org/maven2/org/sonatype/spice/spice-parent/17/spice-parent-17.pom
+#11 4.303 Progress (1): 4.1 kBProgress (1): 6.8 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/sonatype/spice/spice-parent/17/spice-parent-17.pom (6.8 kB at 84 kB/s)
+#11 4.344 Downloading from central: https://repo.maven.apache.org/maven2/org/sonatype/forge/forge-parent/10/forge-parent-10.pom
+#11 4.385 Progress (1): 4.1 kBProgress (1): 8.2 kBProgress (1): 12 kB Progress (1): 14 kB                   Downloaded from central: https://repo.maven.apache.org/maven2/org/sonatype/forge/forge-parent/10/forge-parent-10.pom (14 kB at 165 kB/s)
+#11 4.430 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-digest/1.0/plexus-digest-1.0.pom
+#11 4.473 Progress (1): 1.1 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-digest/1.0/plexus-digest-1.0.pom (1.1 kB at 12 kB/s)
+#11 4.518 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-components/1.1.7/plexus-components-1.1.7.pom
+#11 4.558 Progress (1): 4.1 kBProgress (1): 5.0 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-components/1.1.7/plexus-components-1.1.7.pom (5.0 kB at 60 kB/s)
+#11 4.603 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/1.0.8/plexus-1.0.8.pom
+#11 4.645 Progress (1): 4.1 kBProgress (1): 7.2 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus/1.0.8/plexus-1.0.8.pom (7.2 kB at 87 kB/s)
+#11 4.689 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-container-default/1.0-alpha-8/plexus-container-default-1.0-alpha-8.pom
+#11 4.735 Progress (1): 4.1 kBProgress (1): 7.3 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-container-default/1.0-alpha-8/plexus-container-default-1.0-alpha-8.pom (7.3 kB at 84 kB/s)
+#11 4.786 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.jar
+#11 4.786 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-project/2.0.6/maven-project-2.0.6.jar
+#11 4.788 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-settings/2.0.6/maven-settings-2.0.6.jar
+#11 4.788 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.jar
+#11 4.791 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.jar
+#11 4.837 Progress (1): 4.1/13 kBProgress (1): 7.4/13 kBProgress (1): 11/13 kB Progress (1): 13 kB                      Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-plugin-api/2.0.6/maven-plugin-api-2.0.6.jar (13 kB at 134 kB/s)
+#11 4.881 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.jar
+#11 4.913 Progress (1): 3.3/49 kBProgress (1): 6.0/49 kBProgress (1): 9.1/49 kBProgress (1): 12/49 kB Progress (1): 15/49 kBProgress (1): 17/49 kBProgress (1): 20/49 kBProgress (1): 23/49 kBProgress (1): 26/49 kBProgress (1): 28/49 kBProgress (1): 31/49 kBProgress (1): 34/49 kBProgress (1): 36/49 kBProgress (2): 36/49 kB | 3.2/29 kBProgress (2): 39/49 kB | 3.2/29 kBProgress (2): 42/49 kB | 3.2/29 kBProgress (2): 45/49 kB | 3.2/29 kBProgress (2): 47/49 kB | 3.2/29 kBProgress (2): 49 kB | 3.2/29 kB   Progress (3): 49 kB | 3.2/29 kB | 3.3/116 kBProgress (3): 49 kB | 3.2/29 kB | 6.0/116 kBProgress (3): 49 kB | 3.2/29 kB | 8.8/116 kBProgress (3): 49 kB | 3.2/29 kB | 12/116 kB Progress (3): 49 kB | 5.9/29 kB | 12/116 kBProgress (3): 49 kB | 8.7/29 kB | 12/116 kBProgress (3): 49 kB | 8.7/29 kB | 14/116 kBProgress (3): 49 kB | 11/29 kB | 14/116 kB Progress (3): 49 kB | 14/29 kB | 14/116 kBProgress (3): 49 kB | 14/29 kB | 17/116 kBProgress (3): 49 kB | 17/29 kB | 17/116 kBProgress (4): 49 kB | 17/29 kB | 17/116 kB | 3.3/35 kBProgress (4): 49 kB | 20/29 kB | 17/116 kB | 3.3/35 kBProgress (4): 49 kB | 20/29 kB | 17/116 kB | 6.0/35 kBProgress (4): 49 kB | 22/29 kB | 17/116 kB | 6.0/35 kBProgress (4): 49 kB | 25/29 kB | 17/116 kB | 6.0/35 kBProgress (4): 49 kB | 28/29 kB | 17/116 kB | 6.0/35 kBProgress (4): 49 kB | 28/29 kB | 17/116 kB | 8.2/35 kBProgress (4): 49 kB | 29 kB | 17/116 kB | 8.2/35 kB   Progress (4): 49 kB | 29 kB | 17/116 kB | 11/35 kB Progress (4): 49 kB | 29 kB | 17/116 kB | 14/35 kB                                                  Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-settings/2.0.6/maven-settings-2.0.6.jar (49 kB at 281 kB/s)
+#11 4.961 Downloading from central: https://repo.maven.apache.org/maven2/junit/junit/3.8.1/junit-3.8.1.jar
+#11 4.972 Progress (3): 29 kB | 20/116 kB | 14/35 kB                                          Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-plugin-registry/2.0.6/maven-plugin-registry-2.0.6.jar (29 kB at 156 kB/s)
+#11 4.974 Progress (2): 22/116 kB | 14/35 kB                                  Downloading from central: https://repo.maven.apache.org/maven2/classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.jar
+#11 4.976 Progress (2): 25/116 kB | 14/35 kBProgress (2): 28/116 kB | 14/35 kBProgress (2): 31/116 kB | 14/35 kBProgress (2): 34/116 kB | 14/35 kBProgress (2): 36/116 kB | 14/35 kBProgress (3): 36/116 kB | 14/35 kB | 4.1/194 kBProgress (3): 36/116 kB | 14/35 kB | 7.4/194 kBProgress (3): 39/116 kB | 14/35 kB | 7.4/194 kBProgress (3): 39/116 kB | 14/35 kB | 11/194 kB Progress (3): 39/116 kB | 14/35 kB | 16/194 kBProgress (3): 39/116 kB | 14/35 kB | 20/194 kBProgress (3): 42/116 kB | 14/35 kB | 20/194 kBProgress (3): 42/116 kB | 14/35 kB | 24/194 kBProgress (3): 42/116 kB | 14/35 kB | 28/194 kBProgress (3): 42/116 kB | 14/35 kB | 32/194 kBProgress (3): 42/116 kB | 14/35 kB | 36/194 kBProgress (3): 42/116 kB | 14/35 kB | 40/194 kBProgress (3): 42/116 kB | 14/35 kB | 44/194 kBProgress (3): 42/116 kB | 14/35 kB | 48/194 kBProgress (3): 45/116 kB | 14/35 kB | 48/194 kBProgress (3): 47/116 kB | 14/35 kB | 48/194 kBProgress (3): 50/116 kB | 14/35 kB | 48/194 kBProgress (3): 53/116 kB | 14/35 kB | 48/194 kBProgress (3): 57/116 kB | 14/35 kB | 48/194 kBProgress (3): 61/116 kB | 14/35 kB | 48/194 kBProgress (3): 65/116 kB | 14/35 kB | 48/194 kBProgress (3): 69/116 kB | 14/35 kB | 48/194 kBProgress (3): 73/116 kB | 14/35 kB | 48/194 kBProgress (3): 77/116 kB | 14/35 kB | 48/194 kBProgress (3): 80/116 kB | 14/35 kB | 48/194 kBProgress (3): 84/116 kB | 14/35 kB | 48/194 kBProgress (3): 88/116 kB | 14/35 kB | 48/194 kBProgress (3): 92/116 kB | 14/35 kB | 48/194 kBProgress (3): 96/116 kB | 14/35 kB | 48/194 kBProgress (3): 100/116 kB | 14/35 kB | 48/194 kBProgress (4): 100/116 kB | 14/35 kB | 48/194 kB | 4.1/121 kBProgress (4): 100/116 kB | 14/35 kB | 48/194 kB | 6.1/121 kBProgress (4): 100/116 kB | 14/35 kB | 48/194 kB | 10/121 kB Progress (4): 100/116 kB | 14/35 kB | 48/194 kB | 14/121 kBProgress (4): 100/116 kB | 14/35 kB | 52/194 kB | 14/121 kBProgress (4): 100/116 kB | 14/35 kB | 57/194 kB | 14/121 kBProgress (4): 100/116 kB | 14/35 kB | 57/194 kB | 18/121 kBProgress (4): 100/116 kB | 14/35 kB | 57/194 kB | 23/121 kBProgress (4): 100/116 kB | 14/35 kB | 57/194 kB | 27/121 kBProgress (4): 100/116 kB | 14/35 kB | 57/194 kB | 31/121 kBProgress (5): 100/116 kB | 14/35 kB | 57/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 100/116 kB | 14/35 kB | 61/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 104/116 kB | 14/35 kB | 61/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 104/116 kB | 14/35 kB | 65/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 104/116 kB | 14/35 kB | 69/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 104/116 kB | 14/35 kB | 73/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 104/116 kB | 14/35 kB | 77/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 104/116 kB | 14/35 kB | 81/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 104/116 kB | 14/35 kB | 85/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 104/116 kB | 14/35 kB | 89/194 kB | 31/121 kB | 3.3/38 kBProgress (5): 104/116 kB | 14/35 kB | 89/194 kB | 31/121 kB | 6.0/38 kBProgress (5): 104/116 kB | 14/35 kB | 89/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 93/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 97/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 102/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 106/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 110/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 114/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 118/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 122/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 126/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 130/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 134/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 138/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 143/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 31/121 kB | 8.2/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 31/121 kB | 11/38 kB Progress (5): 104/116 kB | 14/35 kB | 147/194 kB | 31/121 kB | 14/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 31/121 kB | 16/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 31/121 kB | 19/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 31/121 kB | 22/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 31/121 kB | 25/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 31/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 35/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 39/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 43/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 47/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 51/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 55/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 59/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 63/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 68/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 72/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 74/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 78/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 82/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 86/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 90/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 94/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 98/121 kB | 29/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 98/121 kB | 33/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 98/121 kB | 37/38 kBProgress (5): 104/116 kB | 14/35 kB | 147/194 kB | 98/121 kB | 38 kB   Progress (5): 108/116 kB | 14/35 kB | 147/194 kB | 98/121 kB | 38 kBProgress (5): 108/116 kB | 14/35 kB | 151/194 kB | 98/121 kB | 38 kBProgress (5): 108/116 kB | 14/35 kB | 155/194 kB | 98/121 kB | 38 kBProgress (5): 112/116 kB | 14/35 kB | 155/194 kB | 98/121 kB | 38 kBProgress (5): 112/116 kB | 14/35 kB | 159/194 kB | 98/121 kB | 38 kBProgress (5): 112/116 kB | 14/35 kB | 163/194 kB | 98/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 163/194 kB | 98/121 kB | 38 kB    Progress (5): 116 kB | 14/35 kB | 167/194 kB | 98/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 171/194 kB | 98/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 175/194 kB | 98/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 179/194 kB | 98/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 179/194 kB | 102/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 183/194 kB | 102/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 183/194 kB | 107/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 188/194 kB | 107/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 192/194 kB | 107/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 192/194 kB | 111/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 194 kB | 111/121 kB | 38 kB    Progress (5): 116 kB | 14/35 kB | 194 kB | 115/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 194 kB | 119/121 kB | 38 kBProgress (5): 116 kB | 14/35 kB | 194 kB | 121 kB | 38 kB                                                             Downloaded from central: https://repo.maven.apache.org/maven2/classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.jar (38 kB at 99 kB/s)
+#11 5.170 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-model/2.0.6/maven-model-2.0.6.jar
+#11 5.181 Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-project/2.0.6/maven-project-2.0.6.jar (116 kB at 293 kB/s)
+#11 5.181 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.jar
+#11 5.210 Downloaded from central: https://repo.maven.apache.org/maven2/junit/junit/3.8.1/junit-3.8.1.jar (121 kB at 288 kB/s)
+#11 5.210 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.jar
+#11 5.210 Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.jar (194 kB at 460 kB/s)
+#11 5.210 Downloading from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.jar
+#11 5.212 Progress (2): 14/35 kB | 3.1/86 kBProgress (2): 14/35 kB | 7.2/86 kBProgress (2): 14/35 kB | 11/86 kB Progress (2): 14/35 kB | 15/86 kBProgress (2): 14/35 kB | 20/86 kBProgress (3): 14/35 kB | 20/86 kB | 3.4/57 kBProgress (3): 14/35 kB | 24/86 kB | 3.4/57 kBProgress (3): 14/35 kB | 24/86 kB | 7.5/57 kBProgress (3): 14/35 kB | 24/86 kB | 12/57 kB Progress (3): 14/35 kB | 24/86 kB | 16/57 kBProgress (3): 14/35 kB | 28/86 kB | 16/57 kBProgress (3): 14/35 kB | 28/86 kB | 20/57 kBProgress (3): 14/35 kB | 28/86 kB | 24/57 kBProgress (3): 14/35 kB | 32/86 kB | 24/57 kBProgress (3): 14/35 kB | 32/86 kB | 28/57 kBProgress (3): 14/35 kB | 32/86 kB | 32/57 kBProgress (3): 14/35 kB | 32/86 kB | 36/57 kBProgress (3): 14/35 kB | 32/86 kB | 40/57 kBProgress (3): 14/35 kB | 32/86 kB | 44/57 kBProgress (3): 14/35 kB | 36/86 kB | 44/57 kBProgress (3): 14/35 kB | 36/86 kB | 48/57 kBProgress (3): 14/35 kB | 36/86 kB | 53/57 kBProgress (3): 14/35 kB | 36/86 kB | 57 kB   Progress (3): 14/35 kB | 40/86 kB | 57 kBProgress (3): 14/35 kB | 44/86 kB | 57 kBProgress (3): 14/35 kB | 48/86 kB | 57 kBProgress (3): 14/35 kB | 52/86 kB | 57 kBProgress (3): 14/35 kB | 56/86 kB | 57 kBProgress (3): 14/35 kB | 60/86 kB | 57 kBProgress (3): 14/35 kB | 65/86 kB | 57 kBProgress (3): 14/35 kB | 69/86 kB | 57 kBProgress (4): 14/35 kB | 69/86 kB | 57 kB | 3.4/87 kBProgress (4): 14/35 kB | 73/86 kB | 57 kB | 3.4/87 kBProgress (4): 14/35 kB | 77/86 kB | 57 kB | 3.4/87 kBProgress (4): 14/35 kB | 77/86 kB | 57 kB | 7.5/87 kBProgress (4): 14/35 kB | 77/86 kB | 57 kB | 12/87 kB Progress (4): 14/35 kB | 77/86 kB | 57 kB | 16/87 kBProgress (4): 14/35 kB | 77/86 kB | 57 kB | 20/87 kBProgress (4): 14/35 kB | 77/86 kB | 57 kB | 24/87 kBProgress (4): 14/35 kB | 77/86 kB | 57 kB | 28/87 kBProgress (4): 14/35 kB | 77/86 kB | 57 kB | 32/87 kB                                                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact-manager/2.0.6/maven-artifact-manager-2.0.6.jar (57 kB at 117 kB/s)
+#11 5.274 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/3.0.5/plexus-utils-3.0.5.jar
+#11 5.298 Progress (3): 16/35 kB | 77/86 kB | 32/87 kBProgress (3): 19/35 kB | 77/86 kB | 32/87 kBProgress (3): 22/35 kB | 77/86 kB | 32/87 kBProgress (3): 25/35 kB | 77/86 kB | 32/87 kBProgress (3): 27/35 kB | 77/86 kB | 32/87 kBProgress (3): 30/35 kB | 77/86 kB | 32/87 kBProgress (3): 33/35 kB | 77/86 kB | 32/87 kBProgress (3): 33/35 kB | 77/86 kB | 36/87 kBProgress (3): 33/35 kB | 77/86 kB | 40/87 kBProgress (3): 33/35 kB | 77/86 kB | 44/87 kBProgress (3): 33/35 kB | 77/86 kB | 48/87 kBProgress (3): 33/35 kB | 77/86 kB | 53/87 kBProgress (3): 33/35 kB | 77/86 kB | 57/87 kBProgress (3): 33/35 kB | 77/86 kB | 61/87 kBProgress (3): 33/35 kB | 77/86 kB | 65/87 kBProgress (3): 33/35 kB | 77/86 kB | 69/87 kBProgress (3): 33/35 kB | 77/86 kB | 73/87 kBProgress (3): 33/35 kB | 77/86 kB | 77/87 kBProgress (3): 33/35 kB | 77/86 kB | 81/87 kBProgress (3): 33/35 kB | 77/86 kB | 85/87 kBProgress (3): 33/35 kB | 77/86 kB | 87 kB   Progress (4): 33/35 kB | 77/86 kB | 87 kB | 4.1/24 kBProgress (4): 33/35 kB | 77/86 kB | 87 kB | 7.4/24 kBProgress (4): 33/35 kB | 77/86 kB | 87 kB | 11/24 kB Progress (4): 33/35 kB | 77/86 kB | 87 kB | 16/24 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 16/24 kB | 3.4/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 16/24 kB | 7.5/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 20/24 kB | 7.5/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24/24 kB | 7.5/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24/24 kB | 12/230 kB Progress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 12/230 kB   Progress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 16/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 20/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 24/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 28/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 32/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 36/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 40/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 44/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 48/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 53/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 57/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 61/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 65/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 69/230 kBProgress (5): 33/35 kB | 77/86 kB | 87 kB | 24 kB | 73/230 kBProgress (5): 35 kB | 77/86 kB | 87 kB | 24 kB | 73/230 kB   Progress (5): 35 kB | 77/86 kB | 87 kB | 24 kB | 77/230 kBProgress (5): 35 kB | 77/86 kB | 87 kB | 24 kB | 81/230 kBProgress (5): 35 kB | 77/86 kB | 87 kB | 24 kB | 85/230 kBProgress (5): 35 kB | 77/86 kB | 87 kB | 24 kB | 89/230 kB                                                          Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-repository-metadata/2.0.6/maven-repository-metadata-2.0.6.jar (24 kB at 42 kB/s)
+#11 5.374 Downloading from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-digest/1.0/plexus-digest-1.0.jar
+#11 5.378 Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-profile/2.0.6/maven-profile-2.0.6.jar (35 kB at 60 kB/s)
+#11 5.379 Progress (3): 77/86 kB | 87 kB | 94/230 kBProgress (3): 77/86 kB | 87 kB | 98/230 kBProgress (3): 77/86 kB | 87 kB | 102/230 kBProgress (3): 77/86 kB | 87 kB | 106/230 kBProgress (3): 77/86 kB | 87 kB | 110/230 kBProgress (3): 77/86 kB | 87 kB | 114/230 kBProgress (3): 77/86 kB | 87 kB | 118/230 kBProgress (3): 77/86 kB | 87 kB | 122/230 kBProgress (3): 77/86 kB | 87 kB | 126/230 kBProgress (3): 77/86 kB | 87 kB | 130/230 kBProgress (3): 77/86 kB | 87 kB | 134/230 kBProgress (3): 77/86 kB | 87 kB | 139/230 kBProgress (3): 77/86 kB | 87 kB | 143/230 kBProgress (3): 77/86 kB | 87 kB | 147/230 kBProgress (3): 77/86 kB | 87 kB | 151/230 kBProgress (3): 77/86 kB | 87 kB | 155/230 kBProgress (3): 77/86 kB | 87 kB | 159/230 kBProgress (3): 77/86 kB | 87 kB | 163/230 kBProgress (3): 77/86 kB | 87 kB | 167/230 kBProgress (3): 77/86 kB | 87 kB | 171/230 kBProgress (3): 77/86 kB | 87 kB | 175/230 kBProgress (3): 77/86 kB | 87 kB | 180/230 kBProgress (3): 77/86 kB | 87 kB | 184/230 kBProgress (3): 77/86 kB | 87 kB | 188/230 kBProgress (3): 77/86 kB | 87 kB | 192/230 kBProgress (3): 77/86 kB | 87 kB | 196/230 kBProgress (3): 77/86 kB | 87 kB | 200/230 kBProgress (3): 77/86 kB | 87 kB | 204/230 kBProgress (3): 77/86 kB | 87 kB | 208/230 kBProgress (3): 77/86 kB | 87 kB | 212/230 kBProgress (3): 77/86 kB | 87 kB | 216/230 kBProgress (3): 77/86 kB | 87 kB | 220/230 kBProgress (3): 77/86 kB | 87 kB | 225/230 kBProgress (3): 77/86 kB | 87 kB | 229/230 kBProgress (3): 77/86 kB | 87 kB | 230 kB    Progress (4): 77/86 kB | 87 kB | 230 kB | 4.1/12 kBProgress (4): 77/86 kB | 87 kB | 230 kB | 6.3/12 kBProgress (4): 77/86 kB | 87 kB | 230 kB | 10/12 kB Progress (4): 77/86 kB | 87 kB | 230 kB | 12 kB   Progress (4): 81/86 kB | 87 kB | 230 kB | 12 kBProgress (4): 85/86 kB | 87 kB | 230 kB | 12 kBProgress (4): 86 kB | 87 kB | 230 kB | 12 kB                                               Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-utils/3.0.5/plexus-utils-3.0.5.jar (230 kB at 354 kB/s)
+#11 5.455 Downloaded from central: https://repo.maven.apache.org/maven2/org/codehaus/plexus/plexus-digest/1.0/plexus-digest-1.0.jar (12 kB at 18 kB/s)
+#11 5.479 Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-model/2.0.6/maven-model-2.0.6.jar (86 kB at 125 kB/s)
+#11 5.594 Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/maven/maven-artifact/2.0.6/maven-artifact-2.0.6.jar (87 kB at 109 kB/s)
+#11 5.639 [[1;34mINFO[m] Installing /opt/dna/deps/batfish-0.36.0.jar to /root/.m2/repository/org/batfish/batfish/0.36.0/batfish-0.36.0.jar
+#11 5.668 [[1;34mINFO[m] Installing /tmp/mvninstall13045942154638136982.pom to /root/.m2/repository/org/batfish/batfish/0.36.0/batfish-0.36.0.pom
+#11 5.673 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+#11 5.673 [[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+#11 5.673 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+#11 5.674 [[1;34mINFO[m] Total time:  4.805 s
+#11 5.675 [[1;34mINFO[m] Finished at: 2026-11-30T03:09:09Z
+#11 5.675 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+#11 6.411 [[1;34mINFO[m] Scanning for projects...
+#11 6.499 [[1;34mINFO[m] 
+#11 6.499 [[1;34mINFO[m] [1m------------------< [0;36morg.apache.maven:standalone-pom[0;1m >-------------------[m
+#11 6.500 [[1;34mINFO[m] [1mBuilding Maven Stub Project (No POM) 1[m
+#11 6.500 [[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+#11 6.511 [[1;34mINFO[m] 
+#11 6.512 [[1;34mINFO[m] [1m--- [0;32mmaven-install-plugin:2.4:install-file[m [1m(default-cli)[m @ [36mstandalone-pom[0;1m ---[m
+#11 6.635 [[1;34mINFO[m] Installing /opt/dna/deps/batfish-common-protocol-0.36.0.jar to /root/.m2/repository/org/batfish/batfish-common-protocol/0.36.0/batfish-common-protocol-0.36.0.jar
+#11 6.656 [[1;34mINFO[m] Installing /tmp/mvninstall12820206449199086131.pom to /root/.m2/repository/org/batfish/batfish-common-protocol/0.36.0/batfish-common-protocol-0.36.0.pom
+#11 6.662 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+#11 6.662 [[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+#11 6.663 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+#11 6.664 [[1;34mINFO[m] Total time:  0.269 s
+#11 6.665 [[1;34mINFO[m] Finished at: 2026-11-30T03:09:10Z
+#11 6.665 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+#11 7.481 [[1;34mINFO[m] Scanning for projects...
+#11 7.582 [[1;34mINFO[m] 
+#11 7.582 [[1;34mINFO[m] [1m------------------< [0;36morg.apache.maven:standalone-pom[0;1m >-------------------[m
+#11 7.583 [[1;34mINFO[m] [1mBuilding Maven Stub Project (No POM) 1[m
+#11 7.584 [[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+#11 7.594 [[1;34mINFO[m] 
+#11 7.594 [[1;34mINFO[m] [1m--- [0;32mmaven-install-plugin:2.4:install-file[m [1m(default-cli)[m @ [36mstandalone-pom[0;1m ---[m
+#11 7.723 [[1;34mINFO[m] Installing /opt/dna/deps/ddlogapi.jar to /root/.m2/repository/org/ddlog/ddlogapi/1.2.3/ddlogapi-1.2.3.jar
+#11 7.733 [[1;34mINFO[m] Installing /tmp/mvninstall12338272260643779904.pom to /root/.m2/repository/org/ddlog/ddlogapi/1.2.3/ddlogapi-1.2.3.pom
+#11 7.738 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+#11 7.738 [[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+#11 7.738 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+#11 7.740 [[1;34mINFO[m] Total time:  0.272 s
+#11 7.740 [[1;34mINFO[m] Finished at: 2026-11-30T03:09:11Z
+#11 7.740 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+#11 DONE 7.8s
+
+#12 [ 8/13] RUN cd /opt/dna/projects/dp-generator && ddlog -i routing.dl -j
+#12 8.619 [92;1mFinished compiling "routing.dl"[m in 8.35s
+#12 DONE 8.7s
+
+#13 [ 9/13] COPY routing_ddlog.Cargo.lock /opt/dna/projects/dp-generator/routing_ddlog/Cargo.lock
+#13 DONE 0.1s
+
+#14 [10/13] RUN cd /opt/dna/projects/dp-generator/routing_ddlog && cargo build --features=flatbuf --release --locked
+#14 0.284     Updating git repository `https://github.com/ddlog-dev/ddshow`
+#14 3.277     Updating crates.io index
+#14 395.4     Updating git repository `https://github.com/ddlog-dev/differential-dataflow`
+#14 405.0     Updating git repository `https://github.com/ddlog-dev/timely-dataflow`
+#14 409.8  Downloading crates ...
+#14 410.5   Downloaded num-bigint v0.3.3
+#14 410.6   Downloaded num-iter v0.1.46
+#14 410.6   Downloaded memoffset v0.6.5
+#14 410.6   Downloaded version_check v0.1.5
+#14 410.6   Downloaded version_check v0.9.5
+#14 410.6   Downloaded futures-core v0.3.34
+#14 410.6   Downloaded unicode-xid v0.2.6
+#14 410.7   Downloaded num v0.3.1
+#14 410.7   Downloaded futures-task v0.3.31
+#14 410.7   Downloaded phf_generator v0.10.0
+#14 410.7   Downloaded abomonation v0.7.3
+#14 410.7   Downloaded rustop v1.1.4
+#14 410.7   Downloaded phf_macros v0.10.0
+#14 410.7   Downloaded zerocopy v0.8.66
+#14 410.8   Downloaded stable_deref_trait v1.2.1
+#14 410.8   Downloaded phf_shared v0.10.0
+#14 410.8   Downloaded bytecheck_derive v0.5.2
+#14 410.8   Downloaded libtool v0.1.1
+#14 410.8   Downloaded rand_chacha v0.3.1
+#14 410.8   Downloaded bitflags v0.4.0
+#14 410.9   Downloaded fnv v1.0.7
+#14 410.9   Downloaded itoa v1.0.15
+#14 410.9   Downloaded bytecheck v0.5.2
+#14 410.9   Downloaded dyn-clone v1.0.20
+#14 410.9   Downloaded rkyv_derive v0.6.7
+#14 410.9   Downloaded abomonation_derive v0.5.0
+#14 410.9   Downloaded siphasher v0.3.11
+#14 410.9   Downloaded scopeguard v1.2.0
+#14 410.9   Downloaded phf v0.10.1
+#14 411.0   Downloaded ptr_meta_derive v0.1.4
+#14 411.0   Downloaded enum-primitive-derive v0.2.2
+#14 411.0   Downloaded ptr_meta v0.1.4
+#14 411.0   Downloaded futures-macro v0.3.31
+#14 411.1   Downloaded proc-macro-hack v0.5.20+deprecated
+#14 411.1   Downloaded time-macros-impl v0.1.2
+#14 411.1   Downloaded sequence_trie v0.3.6
+#14 411.1   Downloaded ordered-float v2.10.1
+#14 411.1   Downloaded pin-utils v0.1.1
+#14 411.1   Downloaded time-macros v0.1.1
+#14 411.1   Downloaded const_fn v0.4.12
+#14 411.2   Downloaded synstructure v0.12.6
+#14 411.2   Downloaded rustyline v1.0.0
+#14 411.2   Downloaded cfg-if v1.0.5
+#14 411.2   Downloaded num-integer v0.1.47
+#14 411.2   Downloaded static_assertions v1.1.0
+#14 411.2   Downloaded ppv-lite86 v0.2.21
+#14 411.3   Downloaded thiserror-impl v1.0.69
+#14 411.3   Downloaded slab v0.4.12
+#14 411.3   Downloaded bitflags v1.3.2
+#14 411.3   Downloaded flatbuffers v2.0.0
+#14 411.3   Downloaded triomphe v0.1.8
+#14 411.3   Downloaded num-rational v0.3.2
+#14 411.3   Downloaded thiserror v1.0.69
+#14 411.3   Downloaded dashmap v5.5.3
+#14 411.3   Downloaded csv-core v0.1.13
+#14 411.3   Downloaded autocfg v1.5.1
+#14 411.4   Downloaded standback v0.2.17
+#14 411.4   Downloaded byteorder v1.5.0
+#14 411.4   Downloaded internment v0.5.6
+#14 411.4   Downloaded encode_unicode v0.1.3
+#14 411.4   Downloaded pin-project-lite v0.2.18
+#14 411.4   Downloaded twox-hash v1.6.3
+#14 411.4   Downloaded lock_api v0.4.13
+#14 411.5   Downloaded seahash v4.1.0
+#14 411.5   Downloaded getopts v0.2.22
+#14 411.5   Downloaded num-complex v0.3.1
+#14 411.5   Downloaded once_cell v1.21.4
+#14 411.5   Downloaded getrandom v0.2.17
+#14 411.5   Downloaded simdutf8 v0.1.5
+#14 411.5   Downloaded parking_lot v0.12.4
+#14 411.6   Downloaded rand_core v0.6.4
+#14 411.6   Downloaded rkyv v0.6.7
+#14 411.6   Downloaded unicode-ident v1.0.22
+#14 411.6   Downloaded quote v1.0.41
+#14 411.7   Downloaded ryu v1.0.20
+#14 411.7   Downloaded smallvec v1.16.6
+#14 411.7   Downloaded crossbeam-utils v0.8.23
+#14 411.7   Downloaded proc-macro2 v1.0.103
+#14 411.7   Downloaded tinyvec v1.13.3
+#14 411.7   Downloaded nix v0.5.1
+#14 411.7   Downloaded time v0.2.27
+#14 411.7   Downloaded num-traits v0.2.19
+#14 411.7   Downloaded serde_derive v1.0.219
+#14 411.7   Downloaded parking_lot_core v0.9.11
+#14 411.8   Downloaded erased-serde v0.3.31
+#14 411.9   Downloaded ahash v0.7.9
+#14 411.9   Downloaded serde v1.0.219
+#14 412.0   Downloaded crossbeam-channel v0.5.17
+#14 412.1   Downloaded rand v0.8.8
+#14 412.1   Downloaded hashbrown v0.12.3
+#14 412.2   Downloaded nom v4.2.3
+#14 412.2   Downloaded memchr v2.8.3
+#14 412.3   Downloaded hashbrown v0.14.5
+#14 412.4   Downloaded futures-util v0.3.31
+#14 412.4   Downloaded regex v1.13.2
+#14 412.5   Downloaded serde_json v1.0.140
+#14 412.5   Downloaded aho-corasick v1.1.5
+#14 412.7   Downloaded syn v1.0.109
+#14 412.8   Downloaded syn v2.0.106
+#14 412.9   Downloaded regex-syntax v0.8.12
+#14 413.1   Downloaded unicode-width v0.1.13
+#14 413.3   Downloaded regex-automata v0.4.19
+#14 413.4   Downloaded libc v0.2.191
+#14 413.5   Downloaded csv v1.3.1
+#14 413.6    Compiling proc-macro2 v1.0.103
+#14 413.6    Compiling quote v1.0.41
+#14 413.6    Compiling unicode-ident v1.0.22
+#14 413.6    Compiling autocfg v1.5.1
+#14 413.6    Compiling libc v0.2.191
+#14 413.6    Compiling syn v1.0.109
+#14 413.6    Compiling serde v1.0.219
+#14 413.6    Compiling version_check v0.9.5
+#14 413.6    Compiling zerocopy v0.8.66
+#14 413.6    Compiling crossbeam-utils v0.8.23
+#14 413.6    Compiling cfg-if v1.0.5
+#14 413.6    Compiling unicode-width v0.1.13
+#14 413.6    Compiling unicode-xid v0.2.6
+#14 413.7    Compiling memchr v2.8.3
+#14 413.8    Compiling getopts v0.2.22
+#14 413.1    Compiling futures-core v0.3.34
+#14 412.0    Compiling futures-task v0.3.31
+#14 412.1    Compiling slab v0.4.12
+#14 412.1    Compiling abomonation v0.7.3
+#14 412.1    Compiling timely_bytes v0.12.0 (https://github.com/ddlog-dev/timely-dataflow?branch=ddlog-4#5b999d00)
+#14 412.2    Compiling pin-project-lite v0.2.18
+#14 412.2    Compiling pin-utils v0.1.1
+#14 412.3    Compiling timely_logging v0.12.0 (https://github.com/ddlog-dev/timely-dataflow?branch=ddlog-4#5b999d00)
+#14 412.3    Compiling standback v0.2.17
+#14 412.3    Compiling num-traits v0.2.19
+#14 412.3    Compiling memoffset v0.6.5
+#14 412.3    Compiling fnv v1.0.7
+#14 412.4    Compiling bytecheck v0.5.2
+#14 412.4    Compiling proc-macro-hack v0.5.20+deprecated
+#14 412.4    Compiling once_cell v1.21.4
+#14 412.6    Compiling num-bigint v0.3.3
+#14 412.7    Compiling rkyv v0.6.7
+#14 412.7    Compiling simdutf8 v0.1.5
+#14 412.9    Compiling crossbeam-channel v0.5.17
+#14 413.3    Compiling num-rational v0.3.2
+#14 413.4    Compiling syn v2.0.106
+#14 413.6    Compiling ryu v1.0.20
+#14 413.6    Compiling itoa v1.0.15
+#14 413.6    Compiling serde_json v1.0.140
+#14 413.6    Compiling seahash v4.1.0
+#14 413.9    Compiling num-integer v0.1.47
+#14 414.0    Compiling csv-core v0.1.13
+#14 414.1    Compiling tinyvec v1.13.3
+#14 414.2    Compiling const_fn v0.4.12
+#14 414.2    Compiling byteorder v1.5.0
+#14 414.2    Compiling stable_deref_trait v1.2.1
+#14 414.3    Compiling sequence_trie v0.3.6
+#14 414.4    Compiling num-iter v0.1.46
+#14 414.4    Compiling time v0.2.27
+#14 414.5    Compiling dyn-clone v1.0.20
+#14 414.5    Compiling static_assertions v1.1.0
+#14 414.6    Compiling getrandom v0.2.17
+#14 414.6    Compiling lock_api v0.4.13
+#14 414.7    Compiling smallvec v1.16.6
+#14 414.8    Compiling parking_lot_core v0.9.11
+#14 414.8    Compiling rand_core v0.6.4
+#14 415.0    Compiling ahash v0.7.9
+#14 415.0    Compiling scopeguard v1.2.0
+#14 415.0    Compiling hashbrown v0.14.5
+#14 415.2    Compiling aho-corasick v1.1.5
+#14 415.4    Compiling parking_lot v0.12.4
+#14 415.7    Compiling version_check v0.1.5
+#14 415.7    Compiling siphasher v0.3.11
+#14 415.8    Compiling hashbrown v0.12.3
+#14 416.0    Compiling dashmap v5.5.3
+#14 416.0    Compiling regex-syntax v0.8.12
+#14 416.1    Compiling nom v4.2.3
+#14 416.3    Compiling phf_shared v0.10.0
+#14 416.6    Compiling thiserror v1.0.69
+#14 416.6    Compiling internment v0.5.6
+#14 417.0    Compiling bitflags v0.4.0
+#14 417.1    Compiling nix v0.5.1
+#14 417.2    Compiling libtool v0.1.1
+#14 417.2    Compiling encode_unicode v0.1.3
+#14 417.4    Compiling routing v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog)
+#14 417.8    Compiling bitflags v1.3.2
+#14 417.9    Compiling rustop v1.1.4
+#14 419.2    Compiling synstructure v0.12.6
+#14 419.2    Compiling regex-automata v0.4.19
+#14 419.8    Compiling rustyline v1.0.0
+#14 419.9    Compiling serde_derive v1.0.219
+#14 420.2    Compiling futures-macro v0.3.31
+#14 420.2    Compiling thiserror-impl v1.0.69
+#14 421.5    Compiling abomonation_derive v0.5.0
+#14 422.0    Compiling futures-util v0.3.31
+#14 422.5    Compiling ptr_meta_derive v0.1.4
+#14 422.6    Compiling bytecheck_derive v0.5.2
+#14 422.6    Compiling rkyv_derive v0.6.7
+#14 422.9    Compiling ppv-lite86 v0.2.21
+#14 422.9    Compiling time-macros-impl v0.1.2
+#14 422.9    Compiling ddlog_derive v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/ddlog_derive)
+#14 423.4    Compiling rand_chacha v0.3.1
+#14 423.4    Compiling ptr_meta v0.1.4
+#14 423.5    Compiling regex v1.13.2
+#14 424.4    Compiling rand v0.8.8
+#14 424.6    Compiling time-macros v0.1.1
+#14 424.9    Compiling enum-primitive-derive v0.2.2
+#14 424.9    Compiling flatbuffers v2.0.0
+#14 425.9    Compiling twox-hash v1.6.3
+#14 426.0    Compiling phf_generator v0.10.0
+#14 426.1    Compiling phf_macros v0.10.0
+#14 427.3    Compiling phf v0.10.1
+#14 429.7    Compiling timely_communication v0.12.0 (https://github.com/ddlog-dev/timely-dataflow?branch=ddlog-4#5b999d00)
+#14 429.7    Compiling num-complex v0.3.1
+#14 429.7    Compiling csv v1.3.1
+#14 429.7    Compiling erased-serde v0.3.31
+#14 429.7    Compiling ordered-float v2.10.1
+#14 429.7    Compiling triomphe v0.1.8
+#14 430.1    Compiling timely v0.12.0 (https://github.com/ddlog-dev/timely-dataflow?branch=ddlog-4#5b999d00)
+#14 432.4    Compiling num v0.3.1
+#14 433.0    Compiling differential-dataflow v0.12.0 (https://github.com/ddlog-dev/differential-dataflow?branch=ddlog-4#f225896b)
+#14 434.7    Compiling ddshow-types v0.1.1 (https://github.com/ddlog-dev/ddshow?branch=ddlog-4#376e0c80)
+#14 434.7    Compiling dogsdogsdogs v0.1.0 (https://github.com/ddlog-dev/differential-dataflow?branch=ddlog-4#f225896b)
+#14 434.7    Compiling ddlog_profiler v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/ddlog_profiler)
+#14 435.9    Compiling ddshow-sink v0.1.1 (https://github.com/ddlog-dev/ddshow?branch=ddlog-4#376e0c80)
+#14 436.0    Compiling differential_datalog v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/differential_datalog)
+#14 437.9 warning: unused return value of `CString::from_raw` that must be used
+#14 437.9     --> differential_datalog/src/api/c_api.rs:1043:5
+#14 437.9      |
+#14 437.9 1043 |     CString::from_raw(s);
+#14 437.9      |     ^^^^^^^^^^^^^^^^^^^^^
+#14 437.9      |
+#14 437.9      = note: `#[warn(unused_must_use)]` on by default
+#14 437.9      = note: call `drop(from_raw(ptr))` if you intend to drop the `CString`
+#14 437.9 
+#14 437.9 warning: unused return value of `Box::<T>::from_raw` that must be used
+#14 437.9     --> differential_datalog/src/api/c_api.rs:1137:9
+#14 437.9      |
+#14 437.9 1137 |         Box::from_raw(delta);
+#14 437.9      |         ^^^^^^^^^^^^^^^^^^^^^
+#14 437.9      |
+#14 437.9      = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+#14 437.9 
+#14 437.9 warning: unused return value of `Box::<T>::from_raw` that must be used
+#14 437.9     --> differential_datalog/src/record/mod.rs:1177:5
+#14 437.9      |
+#14 437.9 1177 |     Box::from_raw(rec);
+#14 437.9      |     ^^^^^^^^^^^^^^^^^^^
+#14 437.9      |
+#14 437.9      = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+#14 437.9 
+#14 438.2    Compiling ddlog_rt v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/ddlog_rt)
+#14 438.2    Compiling ddlog_log v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/ddlog_log)
+#14 438.2    Compiling cmd_parser v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/cmd_parser)
+#14 438.3    Compiling ddlog_bigint v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/ddlog_bigint)
+#14 438.5 warning: unused return value of `Box::<T>::from_raw` that must be used
+#14 438.5    --> types/ddlog_bigint/ddlog_bigint.rs:661:9
+#14 438.5     |
+#14 438.5 661 |         Box::from_raw(x);
+#14 438.5     |         ^^^^^^^^^^^^^^^^^
+#14 438.5     |
+#14 438.5     = note: `#[warn(unused_must_use)]` on by default
+#14 438.5     = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+#14 438.5 
+#14 438.5 warning: unused return value of `Box::<T>::from_raw` that must be used
+#14 438.5    --> types/ddlog_bigint/ddlog_bigint.rs:680:9
+#14 438.5     |
+#14 438.5 680 |         Box::from_raw(x);
+#14 438.5     |         ^^^^^^^^^^^^^^^^^
+#14 438.5     |
+#14 438.5     = note: call `drop(from_raw(ptr))` if you intend to drop the `Box`
+#14 438.5 
+#14 438.5    Compiling ddlog_std v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/ddlog_std)
+#14 438.9 warning: `ddlog_bigint` (lib) generated 2 warnings
+#14 441.3    Compiling internment v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/internment)
+#14 441.3    Compiling debug v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/debug)
+#14 441.4    Compiling types__regex v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types/regex)
+#14 441.6    Compiling types v0.1.0 (/opt/dna/projects/dp-generator/routing_ddlog/types)
+#14 543.8 warning: `differential_datalog` (lib) generated 3 warnings
+#14 552.4     Finished release [optimized] target(s) in 9m 54s
+#14 DONE 552.8s
+
+#15 [11/13] RUN cd /opt/dna/projects/dp-generator/routing_ddlog && cc -shared -fPIC -I/usr/lib/jvm/java-11-openjdk-amd64/include -I/usr/lib/jvm/java-11-openjdk-amd64/include/linux -I.       -I/opt/ddlog/lib /opt/ddlog/java/ddlogapi.c -Ltarget/release/ -lrouting_ddlog -o libddlogapi.so
+#15 DONE 2.5s
+
+#16 [12/13] RUN cd /opt/dna/projects && sed -i 's|^  <modules>|  <dependencies>\n    <dependency><groupId>org.openjfx</groupId><artifactId>javafx-base</artifactId><version>11.0.2</version><classifier>linux</classifier></dependency>\n  </dependencies>\n  <modules>|' pom.xml     && grep -q javafx-base pom.xml && mvn -q package -DskipTests
+#16 DONE 37.7s
+
+#17 [13/13] WORKDIR /opt/dna/projects
+#17 DONE 0.1s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 45.0s done
+#18 exporting manifest sha256:6a61b3c4c5aed5fb3ae3c375eba9ccd191f233f7aecd63fb7596709f4c7f33f2 0.0s done
+#18 exporting config sha256:43ea6a086a7b359bac43e38733cbca6a77c2ce3ccdbb299b83b66cb9f6d4c912 0.0s done
+#18 exporting attestation manifest sha256:ef3fc477b4c94d0b9eb64b46d639ef46d18d10ce3658d43ab1fa1690b84137fd
+#18 exporting attestation manifest sha256:ef3fc477b4c94d0b9eb64b46d639ef46d18d10ce3658d43ab1fa1690b84137fd 0.1s done
+#18 exporting manifest list sha256:f9f48e54fac4c38428f3c8416cd984c837be0b847337768e212111d5bb8ef0b2 0.0s done
+#18 naming to docker.io/library/ospfag-dna:1
+#18 naming to docker.io/library/ospfag-dna:1 0.0s done
+#18 unpacking to docker.io/library/ospfag-dna:1
+#18 unpacking to docker.io/library/ospfag-dna:1 15.1s done
+#18 DONE 60.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/kogfgwv0alq5o6m0ijgs9ucw3
+exit 0
