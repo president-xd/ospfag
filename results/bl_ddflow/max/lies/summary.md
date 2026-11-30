@@ -6,5 +6,5 @@ Written by `bl-ddflow lies`. For each lie, DD gets the difference between the si
 
 | networks | lies | rules removed / added (median) | DD lie (median) | DD back (median) | ours, whole what-if (median) |
 |---|---:|---:|---:|---:|---:|
-| golden | 461 | 0 / 1 | 0.7996 | 0.7427 | 0.0415 |
-| generated | 15 | 0 / 1 | 4.8081 | 4.1758 | 0.2593 |
+| golden | 461 | 0 / 1 | 0.8236 | 0.7379 | 0.0586 |
+| generated | 15 | 0 / 1 | 4.9251 | 4.3378 | 0.2863 |
