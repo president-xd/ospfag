@@ -10,3 +10,7 @@
 /results/bl_batfish/snapshots/
 /results/bl_batfish/jobs/
 /results/bl_batfish/compare.csv
+
+# DNA (BL8): bulk output, about 70 MB; regenerate with `bl-batfish dna` (summary, times, logs and the lab check are kept)
+/results/bl8/raw/
+/results/bl8/compare.csv
