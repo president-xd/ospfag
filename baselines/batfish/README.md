@@ -5,7 +5,7 @@ and two-direction reachability against it on the same networks. It runs on each 
 after link failures, cost changes, withdrawals and prefix lies. It covers routing and filtering:
 routes, `reach`, `mgmt`, and under a prefix lie who answers (`hijack`).
 
-- Rust driver: `crates/bl-batfish` (binary `bl-batfish`). It exports configs, runs Batfish,
+- Driver: `crates/bl-batfish` (binary `bl-batfish`). It exports configs, runs Batfish,
   compares the answers and writes the reports.
 - Adapter: `baselines/batfish/bf_adapter.py`. It runs inside the container and uses only
   pybatfish, Batfish's own client. It asks the questions and dumps the raw answers as JSON. It
@@ -43,7 +43,7 @@ target/bl-batfish/release/bl-batfish export inputs/worked_example_ii.json --out 
 network it writes a job, runs `docker exec ospfag-batfish python3 /adapter/bf_adapter.py JOB OUT`,
 and compares. It removes the container at the end unless `--keep` is given.
 
-## Result (final run, 2026-11-29 and 30)
+## Results
 
 - 69 networks in the corpus. The 3 with several OSPF areas could not be compared because Batfish's own
   OSPF computation does not converge on them (see "Several OSPF areas" below). The other 66 networks
