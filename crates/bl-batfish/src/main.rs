@@ -4,11 +4,15 @@
 //!   bl-batfish run [--only SUBSTR] [--sizes 16,32,64] [--no-golden] [--no-changes] [--keep] [--from-raw]
 //!                                                         export, run Batfish in Docker, compare, report
 //!                                                         (--from-raw: report again from saved answers)
+//!   bl-batfish dna [--only SUBSTR] [--sizes 16,32,64] [--no-golden] [--from-raw]
+//!                                                         baseline BL8: DNA (NSDI 2022) on the same
+//!                                                         snapshots, single link failures (src/dna.rs)
 //!
 //! Batfish runs in the container `ospfag-batfish` (batfish/allinone, pinned below); the adapter
 //! baselines/batfish/bf_adapter.py runs inside it with pybatfish. Output: results/bl_batfish/.
 
 mod compare;
+mod dna;
 mod export;
 
 use export::{ip, Layout};
@@ -288,6 +292,14 @@ fn cmd_run(args: &[String]) -> Result<(), String> {
         let lay = Layout::new(&case.net).map_err(|e| format!("{}: {e}", case.name))?;
         let raw_path = out.join("raw").join(format!("{}.json", case.name));
         if from_raw {
+            if !raw_path.exists() {
+                // Batfish failed on this network in the run, so there are no saved answers
+                let msg = format!("{}: Batfish failed in the run, network not compared (see results/bl_batfish/logs/{}.log)", case.name, case.name);
+                println!("{msg}");
+                log.push_str(&msg);
+                log.push('\n');
+                continue;
+            }
             let raw: Value = serde_json::from_str(&std::fs::read_to_string(&raw_path).map_err(|e| e.to_string())?)
                 .map_err(|e| e.to_string())?;
             results.push(compare::compare_case(case, &lay, &raw, 0.0)?);
@@ -325,12 +337,32 @@ fn cmd_run(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn cmd_dna(args: &[String]) -> Result<(), String> {
+    let root = std::env::current_dir().map_err(|e| e.to_string())?;
+    let out = root.join("results").join("bl_batfish");
+    let sizes: Vec<usize> = arg(args, "--sizes")
+        .unwrap_or_else(|| "16,32,64".into())
+        .split(',')
+        .filter(|s| !s.is_empty())
+        .map(|s| s.parse().map_err(|_| format!("bad size {s}")))
+        .collect::<Result<_, _>>()?;
+    let mut log = String::new();
+    let mut cases = corpus(&root, &out, &sizes, !args.iter().any(|a| a == "--no-golden"), &mut log)?;
+    if let Some(o) = arg(args, "--only") {
+        cases.retain(|c| c.name.contains(&o));
+    }
+    print!("{log}");
+    println!("{} networks for DNA", cases.len());
+    dna::cmd_dna(&root, &cases, args.iter().any(|a| a == "--from-raw"))
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let r = match args.first().map(|s| s.as_str()) {
         Some("export") if args.len() > 1 => cmd_export(&args[1..]),
         Some("run") => cmd_run(&args[1..]),
-        _ => Err("usage: bl-batfish export NET --out DIR [--change SPEC]... | run [--only S] [--sizes 16,32,64] [--no-golden] [--no-changes] [--keep] [--from-raw]".into()),
+        Some("dna") => cmd_dna(&args[1..]),
+        _ => Err("usage: bl-batfish export NET --out DIR [--change SPEC]... | run [--only S] [--sizes 16,32,64] [--no-golden] [--no-changes] [--keep] [--from-raw] | dna [--only S] [--sizes 16,32,64] [--no-golden] [--from-raw]".into()),
     };
     if let Err(e) = r {
         eprintln!("error: {e}");
