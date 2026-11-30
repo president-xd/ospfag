@@ -256,3 +256,118 @@ fn outage_matches_predictions() {
     }
     assert!(checked > 500, "only {checked} lies checked");
 }
+
+/// The batch fallback (Proposition 4.11 of docs/proofs/theory.md): with any threshold, what-ifs,
+/// permanent link changes, configuration changes and lies give exactly the values of a fresh build,
+/// and undo restores the state exactly (hash checked), whether or not a change took the fallback.
+#[test]
+fn batch_fallback_equals_full_recomputation() {
+    let mut took = 0u64;
+    for theta in [0.0, 0.05, 0.3, 2.0] {
+        for level in ["C1", "C2"] {
+            for seed in 0..40 {
+                let mut rng = Rng::new(seed * 97 + 13);
+                let net = from_value(&random_network(seed, 6, true)).unwrap();
+                let mut a = Analyzer::new(&net, level);
+                a.set_fallback(Some(theta));
+                for step in 0..10 {
+                    let k = rng.randint(1, 4);
+                    let ch: Vec<Change> = (0..k).map(|_| random_change(&mut rng, &a.net)).collect();
+                    let w = a.whatif_links(&ch, true, true);
+                    let mut n2 = a.net.clone();
+                    for c in &ch {
+                        n2.apply(c);
+                    }
+                    assert_eq!(w.values.unwrap(), full(&n2, level), "theta {theta} seed {seed} {level}: what-if");
+                    let ch: Vec<Change> = (0..rng.randint(1, 3)).map(|_| random_change(&mut rng, &a.net)).collect();
+                    let s = a.apply_permanent(&ch);
+                    took += s.fallback as u64;
+                    assert_eq!([a.canon_values(0), a.canon_values(1)], full(&a.net, level), "theta {theta} seed {seed} {level}: permanent");
+                    a.groups_fresh().unwrap_or_else(|e| panic!("theta {theta} seed {seed} {level}: {e}"));
+                    if step % 3 == 0 {
+                        let c = ospfag::testgen::random_config(&mut rng, &a.net);
+                        if a.apply_config(&c).is_ok() {
+                            assert_eq!([a.canon_values(0), a.canon_values(1)], full(&a.net, level), "theta {theta} seed {seed}: config");
+                        }
+                    }
+                }
+                // lies still work on an analyzer that was rebuilt by the fallback
+                if level == "C2" {
+                    for (r, name, ch) in lies_of(&a).into_iter().take(3) {
+                        let want = staged_full_values(&a, r, &name, &ch).unwrap();
+                        let sc = a.run_scenario(r, &name, Action::Links(&ch), false, true, true).unwrap();
+                        assert_eq!(sc.values.unwrap(), want, "theta {theta} seed {seed}: lie {name}");
+                    }
+                }
+            }
+        }
+    }
+    assert!(took > 100, "the fallback was taken only {took} times");
+}
+
+/// F2 (C1 plus two accidental link failures): the best result over every pair of failures equals,
+/// goal by goal, the best over fresh C1 builds of the doubly failed networks.
+#[test]
+fn f2_equals_fresh_builds_of_every_failure_pair() {
+    let mut pairs = 0;
+    for seed in 0..100 {
+        let net = from_value(&random_network(seed, 6, true)).unwrap();
+        let out = ladder(&net, false);
+        let fails = Analyzer::new(&net, "C1").failures();
+        let mut best: Vec<Option<(i64, i64)>> = vec![None; net.goals.len()];
+        for i in 0..fails.len() {
+            for j in i + 1..fails.len() {
+                let mut n2 = net.clone();
+                for c in fails[i].1.iter().chain(fails[j].1.iter()) {
+                    n2.apply(c);
+                }
+                for (gi, (_, r)) in Analyzer::new(&n2, "C1").goal_results().into_iter().enumerate() {
+                    if let Some(r) = r {
+                        if best[gi].is_none_or(|b| (r.ub, r.lb) < b) {
+                            best[gi] = Some((r.ub, r.lb));
+                        }
+                    }
+                }
+                pairs += 1;
+            }
+        }
+        if fails.len() <= ospfag::engine::F2_MAX_LINKS {
+            let got: Vec<Option<(i64, i64)>> = out.levels["F2"].iter().map(|(_, r)| r.as_ref().map(|r| (r.ub, r.lb))).collect();
+            assert_eq!(got, best, "seed {seed}");
+            assert_eq!(out.failure_pairs, fails.len() * (fails.len() - 1) / 2);
+        }
+    }
+    assert!(pairs > 500, "only {pairs} pairs");
+}
+
+/// Top plans: the first plan costs the goal's plain sum (TREE), plans come in order of plain sum with
+/// different attack steps, and every plan's pay-once cost lies between LB and its plain sum.
+#[test]
+fn top_plans_are_ordered_and_bracketed() {
+    let mut plans = 0;
+    for seed in 0..60 {
+        let net = from_value(&random_network(seed, 6, true)).unwrap();
+        let a = Analyzer::new(&net, "C2");
+        for (g, r) in a.goal_results() {
+            let ps = a.top_plans(&g, 5);
+            match r {
+                None => assert!(ps.is_empty()),
+                Some(r) => {
+                    assert_eq!(ps[0].tree, r.tree, "seed {seed} {g}: first plan");
+                    for w in ps.windows(2) {
+                        assert!(w[0].tree <= w[1].tree, "seed {seed} {g}: order");
+                    }
+                    let mut seen = std::collections::HashSet::new();
+                    for p in &ps {
+                        assert!(r.lb <= p.pay_once && p.pay_once <= p.tree, "seed {seed} {g}: bracket");
+                        let mut s: Vec<&str> = p.steps.iter().map(|x| x.0.as_str()).collect();
+                        s.sort();
+                        assert!(seen.insert(s.join("|")), "seed {seed} {g}: repeated steps");
+                    }
+                    plans += ps.len();
+                }
+            }
+        }
+    }
+    assert!(plans > 100, "only {plans} plans");
+}
