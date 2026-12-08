@@ -1,0 +1,77 @@
+size 8 policy vuln=0.1 seed 5: 9448 stages in 30.3s (30s)
+size 8 policy vuln=0.1 seed 11: 25628 stages in 110.3s (141s)
+size 8 policy vuln=0.1 seed 17: 21630 stages in 119.7s (260s)
+size 8 policy vuln=0.1 seed 23: 11488 stages in 50.1s (310s)
+size 8 policy vuln=0.1 seed 29: 10852 stages in 36.7s (347s)
+size 8 policy vuln=0.4 seed 5: 4530 stages in 14.5s (362s)
+size 8 policy vuln=0.4 seed 11: 9850 stages in 40.4s (402s)
+size 8 policy vuln=0.4 seed 17: 18786 stages in 153.6s (556s)
+size 8 policy vuln=0.4 seed 23: 7783 stages in 36.5s (592s)
+size 8 policy vuln=0.4 seed 29: 6435 stages in 37.9s (630s)
+size 8 planted vuln=0.1 seed 5: 9448 stages in 29.8s (660s)
+size 8 planted vuln=0.1 seed 11: 25628 stages in 106.9s (767s)
+size 8 planted vuln=0.1 seed 17: 21630 stages in 123.8s (891s)
+size 8 planted vuln=0.1 seed 23: 11488 stages in 53.4s (944s)
+size 8 planted vuln=0.1 seed 29: 10852 stages in 37.7s (982s)
+size 8 planted vuln=0.4 seed 5: 4530 stages in 14.8s (997s)
+size 8 planted vuln=0.4 seed 11: 9850 stages in 41.7s (1038s)
+size 8 planted vuln=0.4 seed 17: 18786 stages in 157.0s (1195s)
+size 8 planted vuln=0.4 seed 23: 7783 stages in 35.7s (1231s)
+size 8 planted vuln=0.4 seed 29: 6435 stages in 36.6s (1268s)
+size 8 random vuln=0.1 seed 5: 5513 stages in 13.7s (1281s)
+size 8 random vuln=0.1 seed 11: 19648 stages in 67.3s (1349s)
+size 8 random vuln=0.1 seed 17: 8142 stages in 33.2s (1382s)
+size 8 random vuln=0.1 seed 23: 9258 stages in 52.5s (1434s)
+size 8 random vuln=0.1 seed 29: 6756 stages in 21.7s (1456s)
+size 8 random vuln=0.4 seed 5: 3531 stages in 13.1s (1469s)
+size 8 random vuln=0.4 seed 11: 6602 stages in 27.3s (1497s)
+size 8 random vuln=0.4 seed 17: 20479 stages in 153.2s (1650s)
+size 8 random vuln=0.4 seed 23: 8142 stages in 32.9s (1683s)
+size 8 random vuln=0.4 seed 29: 7609 stages in 34.1s (1717s)
+size 16 policy vuln=0.1 seed 5: 14462 stages in 75.8s (1793s)
+size 16 policy vuln=0.1 seed 11: 6639 stages in 21.5s (1814s)
+size 16 policy vuln=0.1 seed 17: 11286 stages in 89.8s (1904s)
+size 16 policy vuln=0.1 seed 23: 52935 stages in 623.4s (2527s)
+size 16 policy vuln=0.1 seed 29: 9845 stages in 66.5s (2594s)
+size 16 policy vuln=0.4 seed 5: 7092 stages in 60.1s (2654s)
+size 16 policy vuln=0.4 seed 11: 3637 stages in 39.9s (2694s)
+size 16 policy vuln=0.4 seed 17: 40042 stages in 644.9s (3339s)
+size 16 policy vuln=0.4 seed 23: 40867 stages in 601.7s (3941s)
+size 16 policy vuln=0.4 seed 29: 8330 stages in 74.8s (4015s)
+size 16 planted vuln=0.1 seed 5: 14462 stages in 79.6s (4095s)
+size 16 planted vuln=0.1 seed 11: 6639 stages in 21.7s (4117s)
+size 16 planted vuln=0.1 seed 17: 11286 stages in 90.2s (4207s)
+size 16 planted vuln=0.1 seed 23: 52935 stages in 643.3s (4850s)
+size 16 planted vuln=0.1 seed 29: 9845 stages in 65.5s (4916s)
+size 16 planted vuln=0.4 seed 5: 7092 stages in 60.6s (4976s)
+size 16 planted vuln=0.4 seed 11: 3637 stages in 34.8s (5011s)
+size 16 planted vuln=0.4 seed 17: 40042 stages in 650.7s (5662s)
+size 16 planted vuln=0.4 seed 23: 40867 stages in 690.7s (6353s)
+size 16 planted vuln=0.4 seed 29: 8330 stages in 69.3s (6422s)
+size 16 random vuln=0.1 seed 5: 29004 stages in 114.9s (6537s)
+size 16 random vuln=0.1 seed 11: 5810 stages in 36.7s (6573s)
+size 16 random vuln=0.1 seed 17: 27287 stages in 367.9s (6941s)
+size 16 random vuln=0.1 seed 23: 58119 stages in 636.3s (7578s)
+size 16 random vuln=0.1 seed 29: 6280 stages in 29.7s (7607s)
+size 16 random vuln=0.4 seed 5: 1623 stages in 9.9s (7617s)
+size 16 random vuln=0.4 seed 11: 20210 stages in 270.9s (7888s)
+size 16 random vuln=0.4 seed 17: 36163 stages in 383.0s (8271s)
+size 16 random vuln=0.4 seed 23: 40028 stages in 468.4s (8740s)
+size 16 random vuln=0.4 seed 29: 7796 stages in 57.1s (8797s)
+Every plan of up to two own-link lies by routers the attacker controls at that point, searched exhaustively; costs are the lower bound LB (max rule). The last two columns compare the best plan with up to two lies against the best with one fewer.
+
+| Access routers | Filters | Vuln frac | Goals | Reachable with 0 / 1 / 2 lies | Lie 2 makes reachable | Lie 2 lowers LB | Stages built (median) | Seconds per network (median) |
+|---|---|---|---|---|---|---|---|---|
+| 8 | planted | 0.1 | 180 | 141 / 144 / 144 | 0 | 54 | 10232 | 34.8 |
+| 8 | planted | 0.4 | 180 | 171 / 171 / 171 | 0 | 29 | 8612 | 39.1 |
+| 8 | policy | 0.1 | 180 | 141 / 144 / 144 | 0 | 49 | 10232 | 35.4 |
+| 8 | policy | 0.4 | 180 | 171 / 171 / 171 | 0 | 21 | 8612 | 43.1 |
+| 8 | random | 0.1 | 180 | 144 / 145 / 145 | 0 | 43 | 8141 | 34.9 |
+| 8 | random | 0.4 | 180 | 167 / 168 / 168 | 0 | 21 | 7106 | 34.7 |
+| 16 | planted | 0.1 | 180 | 137 / 140 / 140 | 0 | 58 | 14700 | 128.7 |
+| 16 | planted | 0.4 | 180 | 158 / 159 / 160 | 1 | 42 | 15695 | 193.3 |
+| 16 | policy | 0.1 | 180 | 137 / 140 / 140 | 0 | 56 | 14700 | 123.3 |
+| 16 | policy | 0.4 | 180 | 158 / 159 / 160 | 1 | 37 | 15695 | 188.7 |
+| 16 | random | 0.1 | 180 | 141 / 144 / 146 | 2 | 36 | 17896 | 158.8 |
+| 16 | random | 0.4 | 180 | 160 / 162 / 163 | 1 | 30 | 20646 | 243.6 |
+
